@@ -1,0 +1,16 @@
+uavcan.Timestamp timestamp
+
+uint32 devid
+
+int16 pitch #0.01deg
+int16 roll 
+int16 yaw
+
+uint2 MODE_FIX_YAW = 1
+uint2 MODE_FOLLOW_YAW = 2
+uint2 mount_mode
+
+bool recording
+uint2 primary_image
+uint2 ir_type
+

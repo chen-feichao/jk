@@ -1,0 +1,13 @@
+uavcan.Timestamp timestamp
+
+uint32 devid
+uint16 type
+int32[<=3] paramI
+float32[<=4] paramF
+
+uint8 TYPE_LIGHT = 1
+uint8 TYPE_THROW = 2
+uint8 CMD_TYPE_DROP_TEMP = 3
+uint8 CMD_TYPE_FRAME_TEMP = 4
+uint8 TYPE_HALYARD = 5
+uint8 TYPE_RMLD = 6

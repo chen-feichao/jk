@@ -1,0 +1,660 @@
+ARM GAS  /tmp/cca20zXZ.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"spi_lld.c"
+  14              		.section	.text.spi_lld_serve_tx_interrupt,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	spi_lld_serve_tx_interrupt, %function
+  21              	spi_lld_serve_tx_interrupt:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 11F00C0F 		tst	r1, #12
+  26 0004 02D0     		beq	.L1
+  27 0006 0248     		ldr	r0, .L3
+  28 0008 FFF7FEBF 		b	chSysHalt
+  29              	.L1:
+  30 000c 7047     		bx	lr
+  31              	.L4:
+  32 000e 00BF     		.align	2
+  33              	.L3:
+  34 0010 00000000 		.word	.LC0
+  35              		.size	spi_lld_serve_tx_interrupt, .-spi_lld_serve_tx_interrupt
+  36              		.section	.text.spi_lld_serve_rx_interrupt,"ax",%progbits
+  37              		.align	1
+  38              		.syntax unified
+  39              		.thumb
+  40              		.thumb_func
+  41              		.fpu fpv4-sp-d16
+  42              		.type	spi_lld_serve_rx_interrupt, %function
+  43              	spi_lld_serve_rx_interrupt:
+  44              		@ args = 0, pretend = 0, frame = 0
+  45              		@ frame_needed = 0, uses_anonymous_args = 0
+  46 0000 11F00C0F 		tst	r1, #12
+  47 0004 10B5     		push	{r4, lr}
+  48 0006 0446     		mov	r4, r0
+  49 0008 02D0     		beq	.L6
+  50 000a 1B48     		ldr	r0, .L19
+  51 000c FFF7FEFF 		bl	chSysHalt
+  52              	.L6:
+  53 0010 A36A     		ldr	r3, [r4, #40]
+  54 0012 1A68     		ldr	r2, [r3]
+  55 0014 1168     		ldr	r1, [r2]
+  56 0016 21F01F01 		bic	r1, r1, #31
+  57 001a 1160     		str	r1, [r2]
+ARM GAS  /tmp/cca20zXZ.s 			page 2
+
+
+  58              	.L7:
+  59 001c 1168     		ldr	r1, [r2]
+  60 001e C807     		lsls	r0, r1, #31
+  61 0020 FCD4     		bmi	.L7
+  62 0022 197A     		ldrb	r1, [r3, #8]	@ zero_extendqisi2
+  63 0024 5A68     		ldr	r2, [r3, #4]
+  64 0026 3D23     		movs	r3, #61
+  65 0028 8B40     		lsls	r3, r3, r1
+  66 002a 1360     		str	r3, [r2]
+  67 002c 636A     		ldr	r3, [r4, #36]
+  68 002e 1A68     		ldr	r2, [r3]
+  69 0030 1168     		ldr	r1, [r2]
+  70 0032 21F01F01 		bic	r1, r1, #31
+  71 0036 1160     		str	r1, [r2]
+  72              	.L8:
+  73 0038 1168     		ldr	r1, [r2]
+  74 003a C907     		lsls	r1, r1, #31
+  75 003c FCD4     		bmi	.L8
+  76 003e 197A     		ldrb	r1, [r3, #8]	@ zero_extendqisi2
+  77 0040 5A68     		ldr	r2, [r3, #4]
+  78 0042 3D23     		movs	r3, #61
+  79 0044 8B40     		lsls	r3, r3, r1
+  80 0046 1360     		str	r3, [r2]
+  81 0048 6368     		ldr	r3, [r4, #4]
+  82 004a 1B68     		ldr	r3, [r3]
+  83 004c 33B1     		cbz	r3, .L9
+  84 004e 0422     		movs	r2, #4
+  85 0050 2270     		strb	r2, [r4]
+  86 0052 2046     		mov	r0, r4
+  87 0054 9847     		blx	r3
+  88 0056 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+  89 0058 042B     		cmp	r3, #4
+  90 005a 01D1     		bne	.L10
+  91              	.L9:
+  92 005c 0223     		movs	r3, #2
+  93 005e 2370     		strb	r3, [r4]
+  94              	.L10:
+  95 0060 2023     		movs	r3, #32
+  96              		.syntax unified
+  97              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  98 0062 83F31188 		MSR basepri, r3
+  99              	@ 0 "" 2
+ 100              		.thumb
+ 101              		.syntax unified
+ 102 0066 0021     		movs	r1, #0
+ 103 0068 04F10800 		add	r0, r4, #8
+ 104 006c FFF7FEFF 		bl	chThdResumeI
+ 105 0070 0023     		movs	r3, #0
+ 106              		.syntax unified
+ 107              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 108 0072 83F31188 		MSR basepri, r3
+ 109              	@ 0 "" 2
+ 110              		.thumb
+ 111              		.syntax unified
+ 112 0076 10BD     		pop	{r4, pc}
+ 113              	.L20:
+ 114              		.align	2
+ARM GAS  /tmp/cca20zXZ.s 			page 3
+
+
+ 115              	.L19:
+ 116 0078 00000000 		.word	.LC0
+ 117              		.size	spi_lld_serve_rx_interrupt, .-spi_lld_serve_rx_interrupt
+ 118              		.section	.text.spi_lld_init,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	spi_lld_init
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu fpv4-sp-d16
+ 125              		.type	spi_lld_init, %function
+ 126              	spi_lld_init:
+ 127              		@ args = 0, pretend = 0, frame = 0
+ 128              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129 0000 38B5     		push	{r3, r4, r5, lr}
+ 130 0002 114C     		ldr	r4, .L22
+ 131 0004 114B     		ldr	r3, .L22+4
+ 132 0006 124D     		ldr	r5, .L22+8
+ 133 0008 4FF6FF72 		movw	r2, #65535
+ 134 000c 2046     		mov	r0, r4
+ 135 000e 1A80     		strh	r2, [r3]	@ movhi
+ 136 0010 FFF7FEFF 		bl	spiObjectInit
+ 137 0014 0F4B     		ldr	r3, .L22+12
+ 138 0016 2362     		str	r3, [r4, #32]
+ 139 0018 05F12403 		add	r3, r5, #36
+ 140 001c A362     		str	r3, [r4, #40]
+ 141 001e 0E4B     		ldr	r3, .L22+16
+ 142 0020 E362     		str	r3, [r4, #44]
+ 143 0022 3033     		adds	r3, r3, #48
+ 144 0024 6562     		str	r5, [r4, #36]
+ 145 0026 2363     		str	r3, [r4, #48]
+ 146 0028 0C4C     		ldr	r4, .L22+20
+ 147 002a 2046     		mov	r0, r4
+ 148 002c FFF7FEFF 		bl	spiObjectInit
+ 149 0030 0B4B     		ldr	r3, .L22+24
+ 150 0032 2362     		str	r3, [r4, #32]
+ 151 0034 A5F13C03 		sub	r3, r5, #60
+ 152 0038 6362     		str	r3, [r4, #36]
+ 153 003a 0A4B     		ldr	r3, .L22+28
+ 154 003c E362     		str	r3, [r4, #44]
+ 155 003e 303D     		subs	r5, r5, #48
+ 156 0040 3033     		adds	r3, r3, #48
+ 157 0042 A562     		str	r5, [r4, #40]
+ 158 0044 2363     		str	r3, [r4, #48]
+ 159 0046 38BD     		pop	{r3, r4, r5, pc}
+ 160              	.L23:
+ 161              		.align	2
+ 162              	.L22:
+ 163 0048 00000000 		.word	.LANCHOR1
+ 164 004c 00000000 		.word	.LANCHOR0
+ 165 0050 60000000 		.word	_stm32_dma_streams+96
+ 166 0054 00300140 		.word	1073819648
+ 167 0058 16000106 		.word	100728854
+ 168 005c 00000000 		.word	.LANCHOR2
+ 169 0060 00380040 		.word	1073756160
+ 170 0064 16000100 		.word	65558
+ 171              		.size	spi_lld_init, .-spi_lld_init
+ARM GAS  /tmp/cca20zXZ.s 			page 4
+
+
+ 172              		.section	.text.spi_lld_start,"ax",%progbits
+ 173              		.align	1
+ 174              		.global	spi_lld_start
+ 175              		.syntax unified
+ 176              		.thumb
+ 177              		.thumb_func
+ 178              		.fpu fpv4-sp-d16
+ 179              		.type	spi_lld_start, %function
+ 180              	spi_lld_start:
+ 181              		@ args = 0, pretend = 0, frame = 0
+ 182              		@ frame_needed = 0, uses_anonymous_args = 0
+ 183 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 184 0002 012B     		cmp	r3, #1
+ 185 0004 10B5     		push	{r4, lr}
+ 186 0006 0446     		mov	r4, r0
+ 187 0008 1BD1     		bne	.L25
+ 188 000a 284B     		ldr	r3, .L31
+ 189 000c 9842     		cmp	r0, r3
+ 190 000e 38D1     		bne	.L26
+ 191 0010 0346     		mov	r3, r0
+ 192 0012 274A     		ldr	r2, .L31+4
+ 193 0014 406A     		ldr	r0, [r0, #36]
+ 194 0016 0A21     		movs	r1, #10
+ 195 0018 FFF7FEFF 		bl	dmaStreamAllocate
+ 196 001c 2346     		mov	r3, r4
+ 197 001e 254A     		ldr	r2, .L31+8
+ 198 0020 A06A     		ldr	r0, [r4, #40]
+ 199 0022 0A21     		movs	r1, #10
+ 200 0024 FFF7FEFF 		bl	dmaStreamAllocate
+ 201 0028 234A     		ldr	r2, .L31+12
+ 202 002a 536C     		ldr	r3, [r2, #68]
+ 203 002c 43F48053 		orr	r3, r3, #4096
+ 204 0030 5364     		str	r3, [r2, #68]
+ 205              	.L27:
+ 206 0032 636A     		ldr	r3, [r4, #36]
+ 207 0034 1A68     		ldr	r2, [r3]
+ 208 0036 236A     		ldr	r3, [r4, #32]
+ 209 0038 0C33     		adds	r3, r3, #12
+ 210 003a 9360     		str	r3, [r2, #8]
+ 211 003c A26A     		ldr	r2, [r4, #40]
+ 212 003e 1268     		ldr	r2, [r2]
+ 213 0040 9360     		str	r3, [r2, #8]
+ 214              	.L25:
+ 215 0042 6368     		ldr	r3, [r4, #4]
+ 216 0044 E26A     		ldr	r2, [r4, #44]
+ 217 0046 5989     		ldrh	r1, [r3, #10]
+ 218 0048 236B     		ldr	r3, [r4, #48]
+ 219 004a 0805     		lsls	r0, r1, #20
+ 220 004c 23F4F043 		bic	r3, r3, #30720
+ 221 0050 22F4F042 		bic	r2, r2, #30720
+ 222 0054 48BF     		it	mi
+ 223 0056 43F42053 		orrmi	r3, r3, #10240
+ 224 005a 2363     		str	r3, [r4, #48]
+ 225 005c 48BF     		it	mi
+ 226 005e 42F42052 		orrmi	r2, r2, #10240
+ 227 0062 236A     		ldr	r3, [r4, #32]
+ 228 0064 54BF     		ite	pl
+ARM GAS  /tmp/cca20zXZ.s 			page 5
+
+
+ 229 0066 E262     		strpl	r2, [r4, #44]
+ 230 0068 E262     		strmi	r2, [r4, #44]
+ 231 006a 0022     		movs	r2, #0
+ 232 006c 1A60     		str	r2, [r3]
+ 233 006e 41F44171 		orr	r1, r1, #772
+ 234 0072 0722     		movs	r2, #7
+ 235 0074 1960     		str	r1, [r3]
+ 236 0076 5A60     		str	r2, [r3, #4]
+ 237 0078 1A68     		ldr	r2, [r3]
+ 238 007a 42F04002 		orr	r2, r2, #64
+ 239 007e 1A60     		str	r2, [r3]
+ 240 0080 10BD     		pop	{r4, pc}
+ 241              	.L26:
+ 242 0082 0E4B     		ldr	r3, .L31+16
+ 243 0084 9842     		cmp	r0, r3
+ 244 0086 D4D1     		bne	.L27
+ 245 0088 0346     		mov	r3, r0
+ 246 008a 094A     		ldr	r2, .L31+4
+ 247 008c 406A     		ldr	r0, [r0, #36]
+ 248 008e 0A21     		movs	r1, #10
+ 249 0090 FFF7FEFF 		bl	dmaStreamAllocate
+ 250 0094 2346     		mov	r3, r4
+ 251 0096 074A     		ldr	r2, .L31+8
+ 252 0098 A06A     		ldr	r0, [r4, #40]
+ 253 009a 0A21     		movs	r1, #10
+ 254 009c FFF7FEFF 		bl	dmaStreamAllocate
+ 255 00a0 054A     		ldr	r2, .L31+12
+ 256 00a2 136C     		ldr	r3, [r2, #64]
+ 257 00a4 43F48043 		orr	r3, r3, #16384
+ 258 00a8 1364     		str	r3, [r2, #64]
+ 259 00aa C2E7     		b	.L27
+ 260              	.L32:
+ 261              		.align	2
+ 262              	.L31:
+ 263 00ac 00000000 		.word	.LANCHOR1
+ 264 00b0 00000000 		.word	spi_lld_serve_rx_interrupt
+ 265 00b4 00000000 		.word	spi_lld_serve_tx_interrupt
+ 266 00b8 00380240 		.word	1073887232
+ 267 00bc 00000000 		.word	.LANCHOR2
+ 268              		.size	spi_lld_start, .-spi_lld_start
+ 269              		.section	.text.spi_lld_stop,"ax",%progbits
+ 270              		.align	1
+ 271              		.global	spi_lld_stop
+ 272              		.syntax unified
+ 273              		.thumb
+ 274              		.thumb_func
+ 275              		.fpu fpv4-sp-d16
+ 276              		.type	spi_lld_stop, %function
+ 277              	spi_lld_stop:
+ 278              		@ args = 0, pretend = 0, frame = 0
+ 279              		@ frame_needed = 0, uses_anonymous_args = 0
+ 280 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 281 0002 022B     		cmp	r3, #2
+ 282 0004 10B5     		push	{r4, lr}
+ 283 0006 0446     		mov	r4, r0
+ 284 0008 11D1     		bne	.L33
+ 285 000a 036A     		ldr	r3, [r0, #32]
+ARM GAS  /tmp/cca20zXZ.s 			page 6
+
+
+ 286 000c 406A     		ldr	r0, [r0, #36]
+ 287 000e 0022     		movs	r2, #0
+ 288 0010 1A60     		str	r2, [r3]
+ 289 0012 5A60     		str	r2, [r3, #4]
+ 290 0014 FFF7FEFF 		bl	dmaStreamRelease
+ 291 0018 A06A     		ldr	r0, [r4, #40]
+ 292 001a FFF7FEFF 		bl	dmaStreamRelease
+ 293 001e 094B     		ldr	r3, .L38
+ 294 0020 9C42     		cmp	r4, r3
+ 295 0022 05D1     		bne	.L36
+ 296 0024 084A     		ldr	r2, .L38+4
+ 297 0026 536C     		ldr	r3, [r2, #68]
+ 298 0028 23F48053 		bic	r3, r3, #4096
+ 299 002c 5364     		str	r3, [r2, #68]
+ 300              	.L33:
+ 301 002e 10BD     		pop	{r4, pc}
+ 302              	.L36:
+ 303 0030 064B     		ldr	r3, .L38+8
+ 304 0032 9C42     		cmp	r4, r3
+ 305 0034 01BF     		itttt	eq
+ 306 0036 044A     		ldreq	r2, .L38+4
+ 307 0038 136C     		ldreq	r3, [r2, #64]
+ 308 003a 23F48043 		biceq	r3, r3, #16384
+ 309 003e 1364     		streq	r3, [r2, #64]
+ 310 0040 F5E7     		b	.L33
+ 311              	.L39:
+ 312 0042 00BF     		.align	2
+ 313              	.L38:
+ 314 0044 00000000 		.word	.LANCHOR1
+ 315 0048 00380240 		.word	1073887232
+ 316 004c 00000000 		.word	.LANCHOR2
+ 317              		.size	spi_lld_stop, .-spi_lld_stop
+ 318              		.section	.text.spi_lld_select,"ax",%progbits
+ 319              		.align	1
+ 320              		.global	spi_lld_select
+ 321              		.syntax unified
+ 322              		.thumb
+ 323              		.thumb_func
+ 324              		.fpu fpv4-sp-d16
+ 325              		.type	spi_lld_select, %function
+ 326              	spi_lld_select:
+ 327              		@ args = 0, pretend = 0, frame = 0
+ 328              		@ frame_needed = 0, uses_anonymous_args = 0
+ 329              		@ link register save eliminated.
+ 330 0000 4368     		ldr	r3, [r0, #4]
+ 331 0002 1989     		ldrh	r1, [r3, #8]
+ 332 0004 5A68     		ldr	r2, [r3, #4]
+ 333 0006 0123     		movs	r3, #1
+ 334 0008 8B40     		lsls	r3, r3, r1
+ 335 000a 9BB2     		uxth	r3, r3
+ 336 000c 5383     		strh	r3, [r2, #26]	@ movhi
+ 337 000e 7047     		bx	lr
+ 338              		.size	spi_lld_select, .-spi_lld_select
+ 339              		.section	.text.spi_lld_unselect,"ax",%progbits
+ 340              		.align	1
+ 341              		.global	spi_lld_unselect
+ 342              		.syntax unified
+ARM GAS  /tmp/cca20zXZ.s 			page 7
+
+
+ 343              		.thumb
+ 344              		.thumb_func
+ 345              		.fpu fpv4-sp-d16
+ 346              		.type	spi_lld_unselect, %function
+ 347              	spi_lld_unselect:
+ 348              		@ args = 0, pretend = 0, frame = 0
+ 349              		@ frame_needed = 0, uses_anonymous_args = 0
+ 350              		@ link register save eliminated.
+ 351 0000 4368     		ldr	r3, [r0, #4]
+ 352 0002 1989     		ldrh	r1, [r3, #8]
+ 353 0004 5A68     		ldr	r2, [r3, #4]
+ 354 0006 0123     		movs	r3, #1
+ 355 0008 8B40     		lsls	r3, r3, r1
+ 356 000a 9BB2     		uxth	r3, r3
+ 357 000c 1383     		strh	r3, [r2, #24]	@ movhi
+ 358 000e 7047     		bx	lr
+ 359              		.size	spi_lld_unselect, .-spi_lld_unselect
+ 360              		.section	.text.spi_lld_ignore,"ax",%progbits
+ 361              		.align	1
+ 362              		.global	spi_lld_ignore
+ 363              		.syntax unified
+ 364              		.thumb
+ 365              		.thumb_func
+ 366              		.fpu fpv4-sp-d16
+ 367              		.type	spi_lld_ignore, %function
+ 368              	spi_lld_ignore:
+ 369              		@ args = 0, pretend = 0, frame = 0
+ 370              		@ frame_needed = 0, uses_anonymous_args = 0
+ 371 0000 436A     		ldr	r3, [r0, #36]
+ 372 0002 1A68     		ldr	r2, [r3]
+ 373 0004 0A4B     		ldr	r3, .L43
+ 374 0006 10B5     		push	{r4, lr}
+ 375 0008 D360     		str	r3, [r2, #12]
+ 376 000a C36A     		ldr	r3, [r0, #44]
+ 377 000c 5160     		str	r1, [r2, #4]
+ 378 000e 1360     		str	r3, [r2]
+ 379 0010 836A     		ldr	r3, [r0, #40]
+ 380 0012 084C     		ldr	r4, .L43+4
+ 381 0014 1B68     		ldr	r3, [r3]
+ 382 0016 DC60     		str	r4, [r3, #12]
+ 383 0018 5960     		str	r1, [r3, #4]
+ 384 001a 016B     		ldr	r1, [r0, #48]
+ 385 001c 1960     		str	r1, [r3]
+ 386 001e 1168     		ldr	r1, [r2]
+ 387 0020 41F00101 		orr	r1, r1, #1
+ 388 0024 1160     		str	r1, [r2]
+ 389 0026 1A68     		ldr	r2, [r3]
+ 390 0028 42F00102 		orr	r2, r2, #1
+ 391 002c 1A60     		str	r2, [r3]
+ 392 002e 10BD     		pop	{r4, pc}
+ 393              	.L44:
+ 394              		.align	2
+ 395              	.L43:
+ 396 0030 00000000 		.word	.LANCHOR3
+ 397 0034 00000000 		.word	.LANCHOR0
+ 398              		.size	spi_lld_ignore, .-spi_lld_ignore
+ 399              		.section	.text.spi_lld_exchange,"ax",%progbits
+ARM GAS  /tmp/cca20zXZ.s 			page 8
+
+
+ 400              		.align	1
+ 401              		.global	spi_lld_exchange
+ 402              		.syntax unified
+ 403              		.thumb
+ 404              		.thumb_func
+ 405              		.fpu fpv4-sp-d16
+ 406              		.type	spi_lld_exchange, %function
+ 407              	spi_lld_exchange:
+ 408              		@ args = 0, pretend = 0, frame = 0
+ 409              		@ frame_needed = 0, uses_anonymous_args = 0
+ 410 0000 10B5     		push	{r4, lr}
+ 411 0002 446A     		ldr	r4, [r0, #36]
+ 412 0004 2468     		ldr	r4, [r4]
+ 413 0006 E360     		str	r3, [r4, #12]
+ 414 0008 C36A     		ldr	r3, [r0, #44]
+ 415 000a 6160     		str	r1, [r4, #4]
+ 416 000c 43F48063 		orr	r3, r3, #1024
+ 417 0010 2360     		str	r3, [r4]
+ 418 0012 836A     		ldr	r3, [r0, #40]
+ 419 0014 1B68     		ldr	r3, [r3]
+ 420 0016 DA60     		str	r2, [r3, #12]
+ 421 0018 026B     		ldr	r2, [r0, #48]
+ 422 001a 5960     		str	r1, [r3, #4]
+ 423 001c 42F48062 		orr	r2, r2, #1024
+ 424 0020 1A60     		str	r2, [r3]
+ 425 0022 2268     		ldr	r2, [r4]
+ 426 0024 42F00102 		orr	r2, r2, #1
+ 427 0028 2260     		str	r2, [r4]
+ 428 002a 1A68     		ldr	r2, [r3]
+ 429 002c 42F00102 		orr	r2, r2, #1
+ 430 0030 1A60     		str	r2, [r3]
+ 431 0032 10BD     		pop	{r4, pc}
+ 432              		.size	spi_lld_exchange, .-spi_lld_exchange
+ 433              		.section	.text.spi_lld_send,"ax",%progbits
+ 434              		.align	1
+ 435              		.global	spi_lld_send
+ 436              		.syntax unified
+ 437              		.thumb
+ 438              		.thumb_func
+ 439              		.fpu fpv4-sp-d16
+ 440              		.type	spi_lld_send, %function
+ 441              	spi_lld_send:
+ 442              		@ args = 0, pretend = 0, frame = 0
+ 443              		@ frame_needed = 0, uses_anonymous_args = 0
+ 444 0000 436A     		ldr	r3, [r0, #36]
+ 445 0002 10B5     		push	{r4, lr}
+ 446 0004 1C68     		ldr	r4, [r3]
+ 447 0006 0B4B     		ldr	r3, .L47
+ 448 0008 E360     		str	r3, [r4, #12]
+ 449 000a C36A     		ldr	r3, [r0, #44]
+ 450 000c 6160     		str	r1, [r4, #4]
+ 451 000e 2360     		str	r3, [r4]
+ 452 0010 836A     		ldr	r3, [r0, #40]
+ 453 0012 1B68     		ldr	r3, [r3]
+ 454 0014 DA60     		str	r2, [r3, #12]
+ 455 0016 026B     		ldr	r2, [r0, #48]
+ 456 0018 5960     		str	r1, [r3, #4]
+ARM GAS  /tmp/cca20zXZ.s 			page 9
+
+
+ 457 001a 42F48062 		orr	r2, r2, #1024
+ 458 001e 1A60     		str	r2, [r3]
+ 459 0020 2268     		ldr	r2, [r4]
+ 460 0022 42F00102 		orr	r2, r2, #1
+ 461 0026 2260     		str	r2, [r4]
+ 462 0028 1A68     		ldr	r2, [r3]
+ 463 002a 42F00102 		orr	r2, r2, #1
+ 464 002e 1A60     		str	r2, [r3]
+ 465 0030 10BD     		pop	{r4, pc}
+ 466              	.L48:
+ 467 0032 00BF     		.align	2
+ 468              	.L47:
+ 469 0034 00000000 		.word	.LANCHOR3
+ 470              		.size	spi_lld_send, .-spi_lld_send
+ 471              		.section	.text.spi_lld_receive,"ax",%progbits
+ 472              		.align	1
+ 473              		.global	spi_lld_receive
+ 474              		.syntax unified
+ 475              		.thumb
+ 476              		.thumb_func
+ 477              		.fpu fpv4-sp-d16
+ 478              		.type	spi_lld_receive, %function
+ 479              	spi_lld_receive:
+ 480              		@ args = 0, pretend = 0, frame = 0
+ 481              		@ frame_needed = 0, uses_anonymous_args = 0
+ 482 0000 436A     		ldr	r3, [r0, #36]
+ 483 0002 10B5     		push	{r4, lr}
+ 484 0004 1C68     		ldr	r4, [r3]
+ 485 0006 C36A     		ldr	r3, [r0, #44]
+ 486 0008 E260     		str	r2, [r4, #12]
+ 487 000a 43F48063 		orr	r3, r3, #1024
+ 488 000e 6160     		str	r1, [r4, #4]
+ 489 0010 2360     		str	r3, [r4]
+ 490 0012 836A     		ldr	r3, [r0, #40]
+ 491 0014 074A     		ldr	r2, .L50
+ 492 0016 1B68     		ldr	r3, [r3]
+ 493 0018 DA60     		str	r2, [r3, #12]
+ 494 001a 026B     		ldr	r2, [r0, #48]
+ 495 001c 5960     		str	r1, [r3, #4]
+ 496 001e 1A60     		str	r2, [r3]
+ 497 0020 2268     		ldr	r2, [r4]
+ 498 0022 42F00102 		orr	r2, r2, #1
+ 499 0026 2260     		str	r2, [r4]
+ 500 0028 1A68     		ldr	r2, [r3]
+ 501 002a 42F00102 		orr	r2, r2, #1
+ 502 002e 1A60     		str	r2, [r3]
+ 503 0030 10BD     		pop	{r4, pc}
+ 504              	.L51:
+ 505 0032 00BF     		.align	2
+ 506              	.L50:
+ 507 0034 00000000 		.word	.LANCHOR0
+ 508              		.size	spi_lld_receive, .-spi_lld_receive
+ 509              		.section	.text.spi_lld_polled_exchange,"ax",%progbits
+ 510              		.align	1
+ 511              		.global	spi_lld_polled_exchange
+ 512              		.syntax unified
+ 513              		.thumb
+ARM GAS  /tmp/cca20zXZ.s 			page 10
+
+
+ 514              		.thumb_func
+ 515              		.fpu fpv4-sp-d16
+ 516              		.type	spi_lld_polled_exchange, %function
+ 517              	spi_lld_polled_exchange:
+ 518              		@ args = 0, pretend = 0, frame = 0
+ 519              		@ frame_needed = 0, uses_anonymous_args = 0
+ 520              		@ link register save eliminated.
+ 521 0000 036A     		ldr	r3, [r0, #32]
+ 522 0002 D960     		str	r1, [r3, #12]
+ 523              	.L53:
+ 524 0004 9A68     		ldr	r2, [r3, #8]
+ 525 0006 D207     		lsls	r2, r2, #31
+ 526 0008 FCD5     		bpl	.L53
+ 527 000a D868     		ldr	r0, [r3, #12]
+ 528 000c 80B2     		uxth	r0, r0
+ 529 000e 7047     		bx	lr
+ 530              		.size	spi_lld_polled_exchange, .-spi_lld_polled_exchange
+ 531              		.global	SPID2
+ 532              		.global	SPID1
+ 533              		.section	.bss.SPID1,"aw",%nobits
+ 534              		.align	2
+ 535              		.set	.LANCHOR1,. + 0
+ 536              		.type	SPID1, %object
+ 537              		.size	SPID1, 52
+ 538              	SPID1:
+ 539 0000 00000000 		.space	52
+ 539      00000000 
+ 539      00000000 
+ 539      00000000 
+ 539      00000000 
+ 540              		.section	.bss.SPID2,"aw",%nobits
+ 541              		.align	2
+ 542              		.set	.LANCHOR2,. + 0
+ 543              		.type	SPID2, %object
+ 544              		.size	SPID2, 52
+ 545              	SPID2:
+ 546 0000 00000000 		.space	52
+ 546      00000000 
+ 546      00000000 
+ 546      00000000 
+ 546      00000000 
+ 547              		.section	.bss.dummyrx,"aw",%nobits
+ 548              		.align	1
+ 549              		.set	.LANCHOR3,. + 0
+ 550              		.type	dummyrx, %object
+ 551              		.size	dummyrx, 2
+ 552              	dummyrx:
+ 553 0000 0000     		.space	2
+ 554              		.section	.bss.dummytx,"aw",%nobits
+ 555              		.align	1
+ 556              		.set	.LANCHOR0,. + 0
+ 557              		.type	dummytx, %object
+ 558              		.size	dummytx, 2
+ 559              	dummytx:
+ 560 0000 0000     		.space	2
+ 561              		.section	.rodata.spi_lld_serve_tx_interrupt.str1.1,"aMS",%progbits,1
+ 562              	.LC0:
+ARM GAS  /tmp/cca20zXZ.s 			page 11
+
+
+ 563 0000 444D4120 		.ascii	"DMA failure\000"
+ 563      6661696C 
+ 563      75726500 
+ 564              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cca20zXZ.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 spi_lld.c
+     /tmp/cca20zXZ.s:15     .text.spi_lld_serve_tx_interrupt:0000000000000000 $t
+     /tmp/cca20zXZ.s:21     .text.spi_lld_serve_tx_interrupt:0000000000000000 spi_lld_serve_tx_interrupt
+     /tmp/cca20zXZ.s:34     .text.spi_lld_serve_tx_interrupt:0000000000000010 $d
+     /tmp/cca20zXZ.s:37     .text.spi_lld_serve_rx_interrupt:0000000000000000 $t
+     /tmp/cca20zXZ.s:43     .text.spi_lld_serve_rx_interrupt:0000000000000000 spi_lld_serve_rx_interrupt
+     /tmp/cca20zXZ.s:116    .text.spi_lld_serve_rx_interrupt:0000000000000078 $d
+     /tmp/cca20zXZ.s:119    .text.spi_lld_init:0000000000000000 $t
+     /tmp/cca20zXZ.s:126    .text.spi_lld_init:0000000000000000 spi_lld_init
+     /tmp/cca20zXZ.s:163    .text.spi_lld_init:0000000000000048 $d
+     /tmp/cca20zXZ.s:173    .text.spi_lld_start:0000000000000000 $t
+     /tmp/cca20zXZ.s:180    .text.spi_lld_start:0000000000000000 spi_lld_start
+     /tmp/cca20zXZ.s:263    .text.spi_lld_start:00000000000000ac $d
+     /tmp/cca20zXZ.s:270    .text.spi_lld_stop:0000000000000000 $t
+     /tmp/cca20zXZ.s:277    .text.spi_lld_stop:0000000000000000 spi_lld_stop
+     /tmp/cca20zXZ.s:314    .text.spi_lld_stop:0000000000000044 $d
+     /tmp/cca20zXZ.s:319    .text.spi_lld_select:0000000000000000 $t
+     /tmp/cca20zXZ.s:326    .text.spi_lld_select:0000000000000000 spi_lld_select
+     /tmp/cca20zXZ.s:340    .text.spi_lld_unselect:0000000000000000 $t
+     /tmp/cca20zXZ.s:347    .text.spi_lld_unselect:0000000000000000 spi_lld_unselect
+     /tmp/cca20zXZ.s:361    .text.spi_lld_ignore:0000000000000000 $t
+     /tmp/cca20zXZ.s:368    .text.spi_lld_ignore:0000000000000000 spi_lld_ignore
+     /tmp/cca20zXZ.s:396    .text.spi_lld_ignore:0000000000000030 $d
+     /tmp/cca20zXZ.s:400    .text.spi_lld_exchange:0000000000000000 $t
+     /tmp/cca20zXZ.s:407    .text.spi_lld_exchange:0000000000000000 spi_lld_exchange
+     /tmp/cca20zXZ.s:434    .text.spi_lld_send:0000000000000000 $t
+     /tmp/cca20zXZ.s:441    .text.spi_lld_send:0000000000000000 spi_lld_send
+     /tmp/cca20zXZ.s:469    .text.spi_lld_send:0000000000000034 $d
+     /tmp/cca20zXZ.s:472    .text.spi_lld_receive:0000000000000000 $t
+     /tmp/cca20zXZ.s:479    .text.spi_lld_receive:0000000000000000 spi_lld_receive
+     /tmp/cca20zXZ.s:507    .text.spi_lld_receive:0000000000000034 $d
+     /tmp/cca20zXZ.s:510    .text.spi_lld_polled_exchange:0000000000000000 $t
+     /tmp/cca20zXZ.s:517    .text.spi_lld_polled_exchange:0000000000000000 spi_lld_polled_exchange
+     /tmp/cca20zXZ.s:545    .bss.SPID2:0000000000000000 SPID2
+     /tmp/cca20zXZ.s:538    .bss.SPID1:0000000000000000 SPID1
+     /tmp/cca20zXZ.s:534    .bss.SPID1:0000000000000000 $d
+     /tmp/cca20zXZ.s:541    .bss.SPID2:0000000000000000 $d
+     /tmp/cca20zXZ.s:548    .bss.dummyrx:0000000000000000 $d
+     /tmp/cca20zXZ.s:552    .bss.dummyrx:0000000000000000 dummyrx
+     /tmp/cca20zXZ.s:555    .bss.dummytx:0000000000000000 $d
+     /tmp/cca20zXZ.s:559    .bss.dummytx:0000000000000000 dummytx
+
+UNDEFINED SYMBOLS
+chSysHalt
+chThdResumeI
+spiObjectInit
+_stm32_dma_streams
+dmaStreamAllocate
+dmaStreamRelease

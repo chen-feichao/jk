@@ -1,0 +1,454 @@
+ARM GAS  /tmp/ccVzibdu.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chmboxes.c"
+  14              		.section	.text.chMBObjectInit,"ax",%progbits
+  15              		.align	1
+  16              		.global	chMBObjectInit
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	chMBObjectInit, %function
+  22              	chMBObjectInit:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 10B5     		push	{r4, lr}
+  26 0002 01EB8203 		add	r3, r1, r2, lsl #2
+  27 0006 0160     		str	r1, [r0]
+  28 0008 0446     		mov	r4, r0
+  29 000a C0E90211 		strd	r1, r1, [r0, #8]
+  30 000e 4360     		str	r3, [r0, #4]
+  31 0010 1146     		mov	r1, r2
+  32 0012 1C30     		adds	r0, r0, #28
+  33 0014 FFF7FEFF 		bl	chSemObjectInit
+  34 0018 04F11000 		add	r0, r4, #16
+  35 001c 0021     		movs	r1, #0
+  36 001e BDE81040 		pop	{r4, lr}
+  37 0022 FFF7FEBF 		b	chSemObjectInit
+  38              		.size	chMBObjectInit, .-chMBObjectInit
+  39              		.section	.text.chMBResetI,"ax",%progbits
+  40              		.align	1
+  41              		.global	chMBResetI
+  42              		.syntax unified
+  43              		.thumb
+  44              		.thumb_func
+  45              		.fpu fpv4-sp-d16
+  46              		.type	chMBResetI, %function
+  47              	chMBResetI:
+  48              		@ args = 0, pretend = 0, frame = 0
+  49              		@ frame_needed = 0, uses_anonymous_args = 0
+  50 0000 10B5     		push	{r4, lr}
+  51 0002 0368     		ldr	r3, [r0]
+  52 0004 4168     		ldr	r1, [r0, #4]
+  53 0006 C91A     		subs	r1, r1, r3
+  54 0008 0446     		mov	r4, r0
+  55 000a C0E90233 		strd	r3, r3, [r0, #8]
+  56 000e 8910     		asrs	r1, r1, #2
+  57 0010 1C30     		adds	r0, r0, #28
+ARM GAS  /tmp/ccVzibdu.s 			page 2
+
+
+  58 0012 FFF7FEFF 		bl	chSemResetI
+  59 0016 04F11000 		add	r0, r4, #16
+  60 001a 0021     		movs	r1, #0
+  61 001c BDE81040 		pop	{r4, lr}
+  62 0020 FFF7FEBF 		b	chSemResetI
+  63              		.size	chMBResetI, .-chMBResetI
+  64              		.section	.text.chMBReset,"ax",%progbits
+  65              		.align	1
+  66              		.global	chMBReset
+  67              		.syntax unified
+  68              		.thumb
+  69              		.thumb_func
+  70              		.fpu fpv4-sp-d16
+  71              		.type	chMBReset, %function
+  72              	chMBReset:
+  73              		@ args = 0, pretend = 0, frame = 0
+  74              		@ frame_needed = 0, uses_anonymous_args = 0
+  75 0000 08B5     		push	{r3, lr}
+  76 0002 2023     		movs	r3, #32
+  77              		.syntax unified
+  78              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  79 0004 83F31188 		MSR basepri, r3
+  80              	@ 0 "" 2
+  81              		.thumb
+  82              		.syntax unified
+  83 0008 FFF7FEFF 		bl	chMBResetI
+  84 000c FFF7FEFF 		bl	chSchRescheduleS
+  85 0010 0023     		movs	r3, #0
+  86              		.syntax unified
+  87              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  88 0012 83F31188 		MSR basepri, r3
+  89              	@ 0 "" 2
+  90              		.thumb
+  91              		.syntax unified
+  92 0016 08BD     		pop	{r3, pc}
+  93              		.size	chMBReset, .-chMBReset
+  94              		.section	.text.chMBPostS,"ax",%progbits
+  95              		.align	1
+  96              		.global	chMBPostS
+  97              		.syntax unified
+  98              		.thumb
+  99              		.thumb_func
+ 100              		.fpu fpv4-sp-d16
+ 101              		.type	chMBPostS, %function
+ 102              	chMBPostS:
+ 103              		@ args = 0, pretend = 0, frame = 0
+ 104              		@ frame_needed = 0, uses_anonymous_args = 0
+ 105 0000 70B5     		push	{r4, r5, r6, lr}
+ 106 0002 0446     		mov	r4, r0
+ 107 0004 0E46     		mov	r6, r1
+ 108 0006 1C30     		adds	r0, r0, #28
+ 109 0008 1146     		mov	r1, r2
+ 110 000a FFF7FEFF 		bl	chSemWaitTimeoutS
+ 111 000e 0546     		mov	r5, r0
+ 112 0010 70B9     		cbnz	r0, .L4
+ 113 0012 A268     		ldr	r2, [r4, #8]
+ 114 0014 131D     		adds	r3, r2, #4
+ARM GAS  /tmp/ccVzibdu.s 			page 3
+
+
+ 115 0016 A360     		str	r3, [r4, #8]
+ 116 0018 1660     		str	r6, [r2]
+ 117 001a 6268     		ldr	r2, [r4, #4]
+ 118 001c 9342     		cmp	r3, r2
+ 119 001e 24BF     		itt	cs
+ 120 0020 2368     		ldrcs	r3, [r4]
+ 121 0022 A360     		strcs	r3, [r4, #8]
+ 122 0024 04F11000 		add	r0, r4, #16
+ 123 0028 FFF7FEFF 		bl	chSemSignalI
+ 124 002c FFF7FEFF 		bl	chSchRescheduleS
+ 125              	.L4:
+ 126 0030 2846     		mov	r0, r5
+ 127 0032 70BD     		pop	{r4, r5, r6, pc}
+ 128              		.size	chMBPostS, .-chMBPostS
+ 129              		.section	.text.chMBPost,"ax",%progbits
+ 130              		.align	1
+ 131              		.global	chMBPost
+ 132              		.syntax unified
+ 133              		.thumb
+ 134              		.thumb_func
+ 135              		.fpu fpv4-sp-d16
+ 136              		.type	chMBPost, %function
+ 137              	chMBPost:
+ 138              		@ args = 0, pretend = 0, frame = 0
+ 139              		@ frame_needed = 0, uses_anonymous_args = 0
+ 140 0000 08B5     		push	{r3, lr}
+ 141 0002 2023     		movs	r3, #32
+ 142              		.syntax unified
+ 143              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 144 0004 83F31188 		MSR basepri, r3
+ 145              	@ 0 "" 2
+ 146              		.thumb
+ 147              		.syntax unified
+ 148 0008 FFF7FEFF 		bl	chMBPostS
+ 149 000c 0023     		movs	r3, #0
+ 150              		.syntax unified
+ 151              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 152 000e 83F31188 		MSR basepri, r3
+ 153              	@ 0 "" 2
+ 154              		.thumb
+ 155              		.syntax unified
+ 156 0012 08BD     		pop	{r3, pc}
+ 157              		.size	chMBPost, .-chMBPost
+ 158              		.section	.text.chMBPostI,"ax",%progbits
+ 159              		.align	1
+ 160              		.global	chMBPostI
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 164              		.fpu fpv4-sp-d16
+ 165              		.type	chMBPostI, %function
+ 166              	chMBPostI:
+ 167              		@ args = 0, pretend = 0, frame = 0
+ 168              		@ frame_needed = 0, uses_anonymous_args = 0
+ 169 0000 08B5     		push	{r3, lr}
+ 170 0002 436A     		ldr	r3, [r0, #36]
+ 171 0004 002B     		cmp	r3, #0
+ARM GAS  /tmp/ccVzibdu.s 			page 4
+
+
+ 172 0006 0FDD     		ble	.L11
+ 173 0008 8268     		ldr	r2, [r0, #8]
+ 174 000a 013B     		subs	r3, r3, #1
+ 175 000c 4362     		str	r3, [r0, #36]
+ 176 000e 131D     		adds	r3, r2, #4
+ 177 0010 8360     		str	r3, [r0, #8]
+ 178 0012 1160     		str	r1, [r2]
+ 179 0014 4268     		ldr	r2, [r0, #4]
+ 180 0016 9342     		cmp	r3, r2
+ 181 0018 24BF     		itt	cs
+ 182 001a 0368     		ldrcs	r3, [r0]
+ 183 001c 8360     		strcs	r3, [r0, #8]
+ 184 001e 1030     		adds	r0, r0, #16
+ 185 0020 FFF7FEFF 		bl	chSemSignalI
+ 186 0024 0020     		movs	r0, #0
+ 187              	.L8:
+ 188 0026 08BD     		pop	{r3, pc}
+ 189              	.L11:
+ 190 0028 4FF0FF30 		mov	r0, #-1
+ 191 002c FBE7     		b	.L8
+ 192              		.size	chMBPostI, .-chMBPostI
+ 193              		.section	.text.chMBPostAheadS,"ax",%progbits
+ 194              		.align	1
+ 195              		.global	chMBPostAheadS
+ 196              		.syntax unified
+ 197              		.thumb
+ 198              		.thumb_func
+ 199              		.fpu fpv4-sp-d16
+ 200              		.type	chMBPostAheadS, %function
+ 201              	chMBPostAheadS:
+ 202              		@ args = 0, pretend = 0, frame = 0
+ 203              		@ frame_needed = 0, uses_anonymous_args = 0
+ 204 0000 70B5     		push	{r4, r5, r6, lr}
+ 205 0002 0446     		mov	r4, r0
+ 206 0004 0E46     		mov	r6, r1
+ 207 0006 1C30     		adds	r0, r0, #28
+ 208 0008 1146     		mov	r1, r2
+ 209 000a FFF7FEFF 		bl	chSemWaitTimeoutS
+ 210 000e 0546     		mov	r5, r0
+ 211 0010 80B9     		cbnz	r0, .L12
+ 212 0012 E368     		ldr	r3, [r4, #12]
+ 213 0014 2268     		ldr	r2, [r4]
+ 214 0016 043B     		subs	r3, r3, #4
+ 215 0018 9342     		cmp	r3, r2
+ 216 001a E360     		str	r3, [r4, #12]
+ 217 001c 3EBF     		ittt	cc
+ 218 001e 6368     		ldrcc	r3, [r4, #4]
+ 219 0020 043B     		subcc	r3, r3, #4
+ 220 0022 E360     		strcc	r3, [r4, #12]
+ 221 0024 E368     		ldr	r3, [r4, #12]
+ 222 0026 04F11000 		add	r0, r4, #16
+ 223 002a 1E60     		str	r6, [r3]
+ 224 002c FFF7FEFF 		bl	chSemSignalI
+ 225 0030 FFF7FEFF 		bl	chSchRescheduleS
+ 226              	.L12:
+ 227 0034 2846     		mov	r0, r5
+ 228 0036 70BD     		pop	{r4, r5, r6, pc}
+ARM GAS  /tmp/ccVzibdu.s 			page 5
+
+
+ 229              		.size	chMBPostAheadS, .-chMBPostAheadS
+ 230              		.section	.text.chMBPostAhead,"ax",%progbits
+ 231              		.align	1
+ 232              		.global	chMBPostAhead
+ 233              		.syntax unified
+ 234              		.thumb
+ 235              		.thumb_func
+ 236              		.fpu fpv4-sp-d16
+ 237              		.type	chMBPostAhead, %function
+ 238              	chMBPostAhead:
+ 239              		@ args = 0, pretend = 0, frame = 0
+ 240              		@ frame_needed = 0, uses_anonymous_args = 0
+ 241 0000 08B5     		push	{r3, lr}
+ 242 0002 2023     		movs	r3, #32
+ 243              		.syntax unified
+ 244              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 245 0004 83F31188 		MSR basepri, r3
+ 246              	@ 0 "" 2
+ 247              		.thumb
+ 248              		.syntax unified
+ 249 0008 FFF7FEFF 		bl	chMBPostAheadS
+ 250 000c 0023     		movs	r3, #0
+ 251              		.syntax unified
+ 252              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 253 000e 83F31188 		MSR basepri, r3
+ 254              	@ 0 "" 2
+ 255              		.thumb
+ 256              		.syntax unified
+ 257 0012 08BD     		pop	{r3, pc}
+ 258              		.size	chMBPostAhead, .-chMBPostAhead
+ 259              		.section	.text.chMBPostAheadI,"ax",%progbits
+ 260              		.align	1
+ 261              		.global	chMBPostAheadI
+ 262              		.syntax unified
+ 263              		.thumb
+ 264              		.thumb_func
+ 265              		.fpu fpv4-sp-d16
+ 266              		.type	chMBPostAheadI, %function
+ 267              	chMBPostAheadI:
+ 268              		@ args = 0, pretend = 0, frame = 0
+ 269              		@ frame_needed = 0, uses_anonymous_args = 0
+ 270 0000 08B5     		push	{r3, lr}
+ 271 0002 436A     		ldr	r3, [r0, #36]
+ 272 0004 002B     		cmp	r3, #0
+ 273 0006 11DD     		ble	.L19
+ 274 0008 013B     		subs	r3, r3, #1
+ 275 000a 4362     		str	r3, [r0, #36]
+ 276 000c C368     		ldr	r3, [r0, #12]
+ 277 000e 0268     		ldr	r2, [r0]
+ 278 0010 043B     		subs	r3, r3, #4
+ 279 0012 9342     		cmp	r3, r2
+ 280 0014 C360     		str	r3, [r0, #12]
+ 281 0016 3EBF     		ittt	cc
+ 282 0018 4368     		ldrcc	r3, [r0, #4]
+ 283 001a 043B     		subcc	r3, r3, #4
+ 284 001c C360     		strcc	r3, [r0, #12]
+ 285 001e C368     		ldr	r3, [r0, #12]
+ARM GAS  /tmp/ccVzibdu.s 			page 6
+
+
+ 286 0020 1030     		adds	r0, r0, #16
+ 287 0022 1960     		str	r1, [r3]
+ 288 0024 FFF7FEFF 		bl	chSemSignalI
+ 289 0028 0020     		movs	r0, #0
+ 290              	.L16:
+ 291 002a 08BD     		pop	{r3, pc}
+ 292              	.L19:
+ 293 002c 4FF0FF30 		mov	r0, #-1
+ 294 0030 FBE7     		b	.L16
+ 295              		.size	chMBPostAheadI, .-chMBPostAheadI
+ 296              		.section	.text.chMBFetchS,"ax",%progbits
+ 297              		.align	1
+ 298              		.global	chMBFetchS
+ 299              		.syntax unified
+ 300              		.thumb
+ 301              		.thumb_func
+ 302              		.fpu fpv4-sp-d16
+ 303              		.type	chMBFetchS, %function
+ 304              	chMBFetchS:
+ 305              		@ args = 0, pretend = 0, frame = 0
+ 306              		@ frame_needed = 0, uses_anonymous_args = 0
+ 307 0000 70B5     		push	{r4, r5, r6, lr}
+ 308 0002 0446     		mov	r4, r0
+ 309 0004 0E46     		mov	r6, r1
+ 310 0006 1030     		adds	r0, r0, #16
+ 311 0008 1146     		mov	r1, r2
+ 312 000a FFF7FEFF 		bl	chSemWaitTimeoutS
+ 313 000e 0546     		mov	r5, r0
+ 314 0010 78B9     		cbnz	r0, .L20
+ 315 0012 E268     		ldr	r2, [r4, #12]
+ 316 0014 131D     		adds	r3, r2, #4
+ 317 0016 1268     		ldr	r2, [r2]
+ 318 0018 E360     		str	r3, [r4, #12]
+ 319 001a 3260     		str	r2, [r6]
+ 320 001c 6268     		ldr	r2, [r4, #4]
+ 321 001e 9342     		cmp	r3, r2
+ 322 0020 24BF     		itt	cs
+ 323 0022 2368     		ldrcs	r3, [r4]
+ 324 0024 E360     		strcs	r3, [r4, #12]
+ 325 0026 04F11C00 		add	r0, r4, #28
+ 326 002a FFF7FEFF 		bl	chSemSignalI
+ 327 002e FFF7FEFF 		bl	chSchRescheduleS
+ 328              	.L20:
+ 329 0032 2846     		mov	r0, r5
+ 330 0034 70BD     		pop	{r4, r5, r6, pc}
+ 331              		.size	chMBFetchS, .-chMBFetchS
+ 332              		.section	.text.chMBFetch,"ax",%progbits
+ 333              		.align	1
+ 334              		.global	chMBFetch
+ 335              		.syntax unified
+ 336              		.thumb
+ 337              		.thumb_func
+ 338              		.fpu fpv4-sp-d16
+ 339              		.type	chMBFetch, %function
+ 340              	chMBFetch:
+ 341              		@ args = 0, pretend = 0, frame = 0
+ 342              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccVzibdu.s 			page 7
+
+
+ 343 0000 08B5     		push	{r3, lr}
+ 344 0002 2023     		movs	r3, #32
+ 345              		.syntax unified
+ 346              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 347 0004 83F31188 		MSR basepri, r3
+ 348              	@ 0 "" 2
+ 349              		.thumb
+ 350              		.syntax unified
+ 351 0008 FFF7FEFF 		bl	chMBFetchS
+ 352 000c 0023     		movs	r3, #0
+ 353              		.syntax unified
+ 354              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 355 000e 83F31188 		MSR basepri, r3
+ 356              	@ 0 "" 2
+ 357              		.thumb
+ 358              		.syntax unified
+ 359 0012 08BD     		pop	{r3, pc}
+ 360              		.size	chMBFetch, .-chMBFetch
+ 361              		.section	.text.chMBFetchI,"ax",%progbits
+ 362              		.align	1
+ 363              		.global	chMBFetchI
+ 364              		.syntax unified
+ 365              		.thumb
+ 366              		.thumb_func
+ 367              		.fpu fpv4-sp-d16
+ 368              		.type	chMBFetchI, %function
+ 369              	chMBFetchI:
+ 370              		@ args = 0, pretend = 0, frame = 0
+ 371              		@ frame_needed = 0, uses_anonymous_args = 0
+ 372 0000 08B5     		push	{r3, lr}
+ 373 0002 8369     		ldr	r3, [r0, #24]
+ 374 0004 002B     		cmp	r3, #0
+ 375 0006 10DD     		ble	.L27
+ 376 0008 C268     		ldr	r2, [r0, #12]
+ 377 000a 013B     		subs	r3, r3, #1
+ 378 000c 8361     		str	r3, [r0, #24]
+ 379 000e 131D     		adds	r3, r2, #4
+ 380 0010 1268     		ldr	r2, [r2]
+ 381 0012 C360     		str	r3, [r0, #12]
+ 382 0014 0A60     		str	r2, [r1]
+ 383 0016 4268     		ldr	r2, [r0, #4]
+ 384 0018 9342     		cmp	r3, r2
+ 385 001a 24BF     		itt	cs
+ 386 001c 0368     		ldrcs	r3, [r0]
+ 387 001e C360     		strcs	r3, [r0, #12]
+ 388 0020 1C30     		adds	r0, r0, #28
+ 389 0022 FFF7FEFF 		bl	chSemSignalI
+ 390 0026 0020     		movs	r0, #0
+ 391              	.L24:
+ 392 0028 08BD     		pop	{r3, pc}
+ 393              	.L27:
+ 394 002a 4FF0FF30 		mov	r0, #-1
+ 395 002e FBE7     		b	.L24
+ 396              		.size	chMBFetchI, .-chMBFetchI
+ 397              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccVzibdu.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chmboxes.c
+     /tmp/ccVzibdu.s:15     .text.chMBObjectInit:0000000000000000 $t
+     /tmp/ccVzibdu.s:22     .text.chMBObjectInit:0000000000000000 chMBObjectInit
+     /tmp/ccVzibdu.s:40     .text.chMBResetI:0000000000000000 $t
+     /tmp/ccVzibdu.s:47     .text.chMBResetI:0000000000000000 chMBResetI
+     /tmp/ccVzibdu.s:65     .text.chMBReset:0000000000000000 $t
+     /tmp/ccVzibdu.s:72     .text.chMBReset:0000000000000000 chMBReset
+     /tmp/ccVzibdu.s:95     .text.chMBPostS:0000000000000000 $t
+     /tmp/ccVzibdu.s:102    .text.chMBPostS:0000000000000000 chMBPostS
+     /tmp/ccVzibdu.s:130    .text.chMBPost:0000000000000000 $t
+     /tmp/ccVzibdu.s:137    .text.chMBPost:0000000000000000 chMBPost
+     /tmp/ccVzibdu.s:159    .text.chMBPostI:0000000000000000 $t
+     /tmp/ccVzibdu.s:166    .text.chMBPostI:0000000000000000 chMBPostI
+     /tmp/ccVzibdu.s:194    .text.chMBPostAheadS:0000000000000000 $t
+     /tmp/ccVzibdu.s:201    .text.chMBPostAheadS:0000000000000000 chMBPostAheadS
+     /tmp/ccVzibdu.s:231    .text.chMBPostAhead:0000000000000000 $t
+     /tmp/ccVzibdu.s:238    .text.chMBPostAhead:0000000000000000 chMBPostAhead
+     /tmp/ccVzibdu.s:260    .text.chMBPostAheadI:0000000000000000 $t
+     /tmp/ccVzibdu.s:267    .text.chMBPostAheadI:0000000000000000 chMBPostAheadI
+     /tmp/ccVzibdu.s:297    .text.chMBFetchS:0000000000000000 $t
+     /tmp/ccVzibdu.s:304    .text.chMBFetchS:0000000000000000 chMBFetchS
+     /tmp/ccVzibdu.s:333    .text.chMBFetch:0000000000000000 $t
+     /tmp/ccVzibdu.s:340    .text.chMBFetch:0000000000000000 chMBFetch
+     /tmp/ccVzibdu.s:362    .text.chMBFetchI:0000000000000000 $t
+     /tmp/ccVzibdu.s:369    .text.chMBFetchI:0000000000000000 chMBFetchI
+
+UNDEFINED SYMBOLS
+chSemObjectInit
+chSemResetI
+chSchRescheduleS
+chSemWaitTimeoutS
+chSemSignalI

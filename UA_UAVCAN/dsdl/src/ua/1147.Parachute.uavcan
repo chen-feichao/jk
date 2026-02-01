@@ -1,0 +1,110 @@
+#
+### UAVCAN protocol definition of Flyfire parachute system
+#
+
+#
+# Package counter
+# Parachute <-> Vehicle
+#
+uint8 pkgcnt                   # Package count number from 0 to 255, reset every 256 package
+
+#
+# Type of this package
+#
+uint3 TYPE_PARACHUTE_SSEND = 0 # Infomation package send from parachute to vehicle
+uint3 TYPE_PARACHUTE_SACK  = 1 # Response package send from parachute to vehicle
+uint3 TYPE_PARACHUTE_SCMD  = 2 # Active command package send from parachute to vehicle
+uint3 TYPE_VEHICLE_MCMD    = 3 # Active command package send from vehicle to parachute
+uint3 TYPE_VEHICLE_MACK    = 4 # Response package send from vehicle to parachute
+uint3 TYPE_VEHICLE_MSEND   = 5 # Broadcast command package send from vehicle to parachute
+uint3 pkgtype                  # Type of this package
+
+#
+# Main status of the parachute
+# Parachute -> Vehicle
+#
+uint3 STATUS_VOID                = 0 # Undefined status
+uint3 STATUS_STARTUP             = 1 # Parachute is booting up
+uint3 STATUS_CONDITION_CHECKING  = 2 # Parachute is performing system check
+uint3 STATUS_ALL_SYSTEM_GO       = 3 # Parachute is ready to fly
+uint3 STATUS_ARMED               = 4 # Parachute is armed
+uint3 STATUS_LAUNCHED            = 5 # Parachute is deployed
+uint3 STATUS_LAUNCHED_TOUCHDOWN  = 6 # Parachute is touchdown after deployment
+uint3 STATUS_CONDITION_VIOLATED  = 7 # Parachute is malfunction, do not takeoff
+uint3 status                         # Main status of the parachute
+
+#
+# Command of flight termination system
+# Parachute -> Vehicle
+# Valid only when type == 2
+#
+uint4 STOP_PROPELLER_VOID        = 0 # Idle command
+uint4 STOP_PROPELLER_IMMEDIATELY = 9 # Vehicle should stop all propellers immediately
+uint4 stop_propeller                 # Command of flight termination system
+
+#
+# Command to the beeper on parachute pack.
+# Vehicle <-> Parachute
+#
+bool beeper_on                      # The beeper on parachute pack will sound continuously if true
+
+#
+# Commands to the indicator on parachute pack
+# Vehicle <-> Parachute
+#
+bool night_mode                     # The light on parachute pack will be turn off if true
+
+#
+# Commands of the Automatic Parachute System (APS)
+# Vehicle -> Parachute
+#
+uint4 APS_VOID        = 0            # Idle command
+uint4 APS_TAKEOFF     = 1            # Force parachute to enter takeoff status
+uint4 APS_ARM         = 2            # Force parachute to arm the APS
+uint4 APS_DISARM      = 3            # Force parachute to disarm the APS
+uint4 APS_DEPLOY      = 4            # Deploy parachute unconditionally
+uint4 APS_ENABLE      = 5            # To reenable the APS after disabling (APS is enabled by default)
+uint4 APS_DISABLE     = 6            # Disable the APS so that parachute will not be deployed automatically
+uint4 cmd                            # Commands of the APS
+
+#
+# Fusioned altitude data from GPS or barometer. 
+# Vehicle <-> Parachute
+#
+float16  altitude                    
+
+#
+# Vertical velocity in global navigation coordinate
+# Vehicle <-> Parachute
+#
+float16  velocity                 
+
+float16  main_power_voltage			# Main power of parachute controller, normally range between 5V~24V
+
+float16  backup_power_voltage 		# Backup power of parachute controller, normally range between 3.7V~4.2V
+
+uint8 APS_index						# Parachute will be launched when 'APS_index' >= 60
+
+bool APS_isArmed					# Parachute auto-launch system is activated if 'APS_isArmed' == true
+
+bool parachute_launcher_enabled		# Parachute could never be launched when 'parachute_launcher_enabled' == false
+
+bool vehicle_killswitch_enabled		# Vehicle killswitch if invalidated when 'vehicle_killswitch_enabled' == false
+
+bool auto_parachute_system_enabled	# Parachute might be launched automatically when 'auto_parachute_system_enabled' == true
+
+bool auto_takeoff_enabled			# Parachute will enter flying mode automatically when 'auto_takeoff_enabled' == true
+
+bool auto_touchdown_enabled			# Parachute will exit flyfing mode automatically when 'auto_touchdown_enabled' == ture
+
+bool parachute_pack_ok				# Parachute pack selfcheking is passed when 'parachute_pack_ok' == true
+
+bool parachute_launcher_booster_ok	# Parachute launcher selfcheking is passed when 'parachute_launcher_booster_ok' == true
+
+bool vehicle_connection_ok			# Parachute is communicating with vehicle if 'vehicle_connection_ok' == true
+
+bool logger_storage_ok				# Parachute will be logging when 'logger_storage_ok' == true
+
+bool parachute_sensor_ok			# Self checking of parachute onboard sensor is passed when 'parachute_sensor_ok' == true
+
+

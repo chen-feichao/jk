@@ -1,0 +1,17 @@
+uint40 MAGIC_NUMBER = 0xACCE55A5A5
+uint40 magic_number
+
+uint8 TYPE_ACTIVE_POWER = 0x01
+uint8 TYPE_PRE_ACTIVE = 0x02
+uint8 TYPE_CHG_ACTIVE = 0x03
+
+uint8 VALUE_ENABLE = 0x5A
+uint8 VALUE_DISABLE = 0xA5
+
+uint8 cmd_type
+uint8 cmd_value
+---
+
+bool ok
+uint8 res_type
+

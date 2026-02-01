@@ -1,0 +1,200 @@
+ARM GAS  /tmp/ccLjOvYO.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chtm.c"
+  14              		.section	.text.chTMObjectInit,"ax",%progbits
+  15              		.align	1
+  16              		.global	chTMObjectInit
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	chTMObjectInit, %function
+  22              	chTMObjectInit:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 0023     		movs	r3, #0
+  27 0002 4FF0FF32 		mov	r2, #-1
+  28 0006 C0E90023 		strd	r2, r3, [r0]
+  29 000a C0E90233 		strd	r3, r3, [r0, #8]
+  30 000e 0022     		movs	r2, #0
+  31 0010 0023     		movs	r3, #0
+  32 0012 C0E90423 		strd	r2, [r0, #16]
+  33 0016 7047     		bx	lr
+  34              		.size	chTMObjectInit, .-chTMObjectInit
+  35              		.section	.text.chTMStartMeasurementX,"ax",%progbits
+  36              		.align	1
+  37              		.global	chTMStartMeasurementX
+  38              		.syntax unified
+  39              		.thumb
+  40              		.thumb_func
+  41              		.fpu fpv4-sp-d16
+  42              		.type	chTMStartMeasurementX, %function
+  43              	chTMStartMeasurementX:
+  44              		@ args = 0, pretend = 0, frame = 0
+  45              		@ frame_needed = 0, uses_anonymous_args = 0
+  46              		@ link register save eliminated.
+  47 0000 014B     		ldr	r3, .L3
+  48 0002 5B68     		ldr	r3, [r3, #4]
+  49 0004 8360     		str	r3, [r0, #8]
+  50 0006 7047     		bx	lr
+  51              	.L4:
+  52              		.align	2
+  53              	.L3:
+  54 0008 001000E0 		.word	-536866816
+  55              		.size	chTMStartMeasurementX, .-chTMStartMeasurementX
+  56              		.section	.text.chTMStopMeasurementX,"ax",%progbits
+  57              		.align	1
+ARM GAS  /tmp/ccLjOvYO.s 			page 2
+
+
+  58              		.global	chTMStopMeasurementX
+  59              		.syntax unified
+  60              		.thumb
+  61              		.thumb_func
+  62              		.fpu fpv4-sp-d16
+  63              		.type	chTMStopMeasurementX, %function
+  64              	chTMStopMeasurementX:
+  65              		@ args = 0, pretend = 0, frame = 0
+  66              		@ frame_needed = 0, uses_anonymous_args = 0
+  67 0000 0D4A     		ldr	r2, .L8
+  68 0002 0E4B     		ldr	r3, .L8+4
+  69 0004 516F     		ldr	r1, [r2, #116]
+  70 0006 C268     		ldr	r2, [r0, #12]
+  71 0008 5B68     		ldr	r3, [r3, #4]
+  72 000a 0132     		adds	r2, r2, #1
+  73 000c C260     		str	r2, [r0, #12]
+  74 000e 8268     		ldr	r2, [r0, #8]
+  75 0010 30B5     		push	{r4, r5, lr}
+  76 0012 D0E90445 		ldrd	r4, [r0, #16]
+  77 0016 9B1A     		subs	r3, r3, r2
+  78 0018 5B1A     		subs	r3, r3, r1
+  79 001a E118     		adds	r1, r4, r3
+  80 001c 45F10002 		adc	r2, r5, #0
+  81 0020 C0E90412 		strd	r1, [r0, #16]
+  82 0024 4268     		ldr	r2, [r0, #4]
+  83 0026 8360     		str	r3, [r0, #8]
+  84 0028 9342     		cmp	r3, r2
+  85 002a 0268     		ldr	r2, [r0]
+  86 002c 88BF     		it	hi
+  87 002e 4360     		strhi	r3, [r0, #4]
+  88 0030 9342     		cmp	r3, r2
+  89 0032 38BF     		it	cc
+  90 0034 0360     		strcc	r3, [r0]
+  91 0036 30BD     		pop	{r4, r5, pc}
+  92              	.L9:
+  93              		.align	2
+  94              	.L8:
+  95 0038 00000000 		.word	ch
+  96 003c 001000E0 		.word	-536866816
+  97              		.size	chTMStopMeasurementX, .-chTMStopMeasurementX
+  98              		.section	.text._tm_init,"ax",%progbits
+  99              		.align	1
+ 100              		.global	_tm_init
+ 101              		.syntax unified
+ 102              		.thumb
+ 103              		.thumb_func
+ 104              		.fpu fpv4-sp-d16
+ 105              		.type	_tm_init, %function
+ 106              	_tm_init:
+ 107              		@ args = 0, pretend = 0, frame = 24
+ 108              		@ frame_needed = 0, uses_anonymous_args = 0
+ 109 0000 10B5     		push	{r4, lr}
+ 110 0002 084C     		ldr	r4, .L11
+ 111 0004 86B0     		sub	sp, sp, #24
+ 112 0006 0023     		movs	r3, #0
+ 113 0008 6846     		mov	r0, sp
+ 114 000a 6367     		str	r3, [r4, #116]
+ARM GAS  /tmp/ccLjOvYO.s 			page 3
+
+
+ 115 000c FFF7FEFF 		bl	chTMObjectInit
+ 116 0010 6846     		mov	r0, sp
+ 117 0012 FFF7FEFF 		bl	chTMStartMeasurementX
+ 118 0016 6846     		mov	r0, sp
+ 119 0018 FFF7FEFF 		bl	chTMStopMeasurementX
+ 120 001c 029B     		ldr	r3, [sp, #8]
+ 121 001e 6367     		str	r3, [r4, #116]
+ 122 0020 06B0     		add	sp, sp, #24
+ 123              		@ sp needed
+ 124 0022 10BD     		pop	{r4, pc}
+ 125              	.L12:
+ 126              		.align	2
+ 127              	.L11:
+ 128 0024 00000000 		.word	ch
+ 129              		.size	_tm_init, .-_tm_init
+ 130              		.section	.text.chTMChainMeasurementToX,"ax",%progbits
+ 131              		.align	1
+ 132              		.global	chTMChainMeasurementToX
+ 133              		.syntax unified
+ 134              		.thumb
+ 135              		.thumb_func
+ 136              		.fpu fpv4-sp-d16
+ 137              		.type	chTMChainMeasurementToX, %function
+ 138              	chTMChainMeasurementToX:
+ 139              		@ args = 0, pretend = 0, frame = 0
+ 140              		@ frame_needed = 0, uses_anonymous_args = 0
+ 141 0000 0C4B     		ldr	r3, .L16
+ 142 0002 C268     		ldr	r2, [r0, #12]
+ 143 0004 5B68     		ldr	r3, [r3, #4]
+ 144 0006 30B5     		push	{r4, r5, lr}
+ 145 0008 0132     		adds	r2, r2, #1
+ 146 000a 8B60     		str	r3, [r1, #8]
+ 147 000c D0E90445 		ldrd	r4, [r0, #16]
+ 148 0010 C260     		str	r2, [r0, #12]
+ 149 0012 8268     		ldr	r2, [r0, #8]
+ 150 0014 9B1A     		subs	r3, r3, r2
+ 151 0016 E118     		adds	r1, r4, r3
+ 152 0018 45F10002 		adc	r2, r5, #0
+ 153 001c C0E90412 		strd	r1, [r0, #16]
+ 154 0020 4268     		ldr	r2, [r0, #4]
+ 155 0022 8360     		str	r3, [r0, #8]
+ 156 0024 9342     		cmp	r3, r2
+ 157 0026 0268     		ldr	r2, [r0]
+ 158 0028 88BF     		it	hi
+ 159 002a 4360     		strhi	r3, [r0, #4]
+ 160 002c 9342     		cmp	r3, r2
+ 161 002e 38BF     		it	cc
+ 162 0030 0360     		strcc	r3, [r0]
+ 163 0032 30BD     		pop	{r4, r5, pc}
+ 164              	.L17:
+ 165              		.align	2
+ 166              	.L16:
+ 167 0034 001000E0 		.word	-536866816
+ 168              		.size	chTMChainMeasurementToX, .-chTMChainMeasurementToX
+ 169              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccLjOvYO.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chtm.c
+     /tmp/ccLjOvYO.s:15     .text.chTMObjectInit:0000000000000000 $t
+     /tmp/ccLjOvYO.s:22     .text.chTMObjectInit:0000000000000000 chTMObjectInit
+     /tmp/ccLjOvYO.s:36     .text.chTMStartMeasurementX:0000000000000000 $t
+     /tmp/ccLjOvYO.s:43     .text.chTMStartMeasurementX:0000000000000000 chTMStartMeasurementX
+     /tmp/ccLjOvYO.s:54     .text.chTMStartMeasurementX:0000000000000008 $d
+     /tmp/ccLjOvYO.s:57     .text.chTMStopMeasurementX:0000000000000000 $t
+     /tmp/ccLjOvYO.s:64     .text.chTMStopMeasurementX:0000000000000000 chTMStopMeasurementX
+     /tmp/ccLjOvYO.s:95     .text.chTMStopMeasurementX:0000000000000038 $d
+     /tmp/ccLjOvYO.s:99     .text._tm_init:0000000000000000 $t
+     /tmp/ccLjOvYO.s:106    .text._tm_init:0000000000000000 _tm_init
+     /tmp/ccLjOvYO.s:128    .text._tm_init:0000000000000024 $d
+     /tmp/ccLjOvYO.s:131    .text.chTMChainMeasurementToX:0000000000000000 $t
+     /tmp/ccLjOvYO.s:138    .text.chTMChainMeasurementToX:0000000000000000 chTMChainMeasurementToX
+     /tmp/ccLjOvYO.s:167    .text.chTMChainMeasurementToX:0000000000000034 $d
+
+UNDEFINED SYMBOLS
+ch

@@ -1,0 +1,300 @@
+ARM GAS  /tmp/ccnRIkn1.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"uc_crc.cpp"
+  14              		.global	_ZN6uavcan11TransferCRC5TableE
+  15              		.section	.rodata._ZN6uavcan11TransferCRC5TableE,"a",%progbits
+  16              		.align	2
+  17              		.type	_ZN6uavcan11TransferCRC5TableE, %object
+  18              		.size	_ZN6uavcan11TransferCRC5TableE, 512
+  19              	_ZN6uavcan11TransferCRC5TableE:
+  20 0000 0000     		.short	0
+  21 0002 2110     		.short	4129
+  22 0004 4220     		.short	8258
+  23 0006 6330     		.short	12387
+  24 0008 8440     		.short	16516
+  25 000a A550     		.short	20645
+  26 000c C660     		.short	24774
+  27 000e E770     		.short	28903
+  28 0010 0881     		.short	-32504
+  29 0012 2991     		.short	-28375
+  30 0014 4AA1     		.short	-24246
+  31 0016 6BB1     		.short	-20117
+  32 0018 8CC1     		.short	-15988
+  33 001a ADD1     		.short	-11859
+  34 001c CEE1     		.short	-7730
+  35 001e EFF1     		.short	-3601
+  36 0020 3112     		.short	4657
+  37 0022 1002     		.short	528
+  38 0024 7332     		.short	12915
+  39 0026 5222     		.short	8786
+  40 0028 B552     		.short	21173
+  41 002a 9442     		.short	17044
+  42 002c F772     		.short	29431
+  43 002e D662     		.short	25302
+  44 0030 3993     		.short	-27847
+  45 0032 1883     		.short	-31976
+  46 0034 7BB3     		.short	-19589
+  47 0036 5AA3     		.short	-23718
+  48 0038 BDD3     		.short	-11331
+  49 003a 9CC3     		.short	-15460
+  50 003c FFF3     		.short	-3073
+  51 003e DEE3     		.short	-7202
+  52 0040 6224     		.short	9314
+  53 0042 4334     		.short	13379
+  54 0044 2004     		.short	1056
+  55 0046 0114     		.short	5121
+  56 0048 E664     		.short	25830
+  57 004a C774     		.short	29895
+ARM GAS  /tmp/ccnRIkn1.s 			page 2
+
+
+  58 004c A444     		.short	17572
+  59 004e 8554     		.short	21637
+  60 0050 6AA5     		.short	-23190
+  61 0052 4BB5     		.short	-19125
+  62 0054 2885     		.short	-31448
+  63 0056 0995     		.short	-27383
+  64 0058 EEE5     		.short	-6674
+  65 005a CFF5     		.short	-2609
+  66 005c ACC5     		.short	-14932
+  67 005e 8DD5     		.short	-10867
+  68 0060 5336     		.short	13907
+  69 0062 7226     		.short	9842
+  70 0064 1116     		.short	5649
+  71 0066 3006     		.short	1584
+  72 0068 D776     		.short	30423
+  73 006a F666     		.short	26358
+  74 006c 9556     		.short	22165
+  75 006e B446     		.short	18100
+  76 0070 5BB7     		.short	-18597
+  77 0072 7AA7     		.short	-22662
+  78 0074 1997     		.short	-26855
+  79 0076 3887     		.short	-30920
+  80 0078 DFF7     		.short	-2081
+  81 007a FEE7     		.short	-6146
+  82 007c 9DD7     		.short	-10339
+  83 007e BCC7     		.short	-14404
+  84 0080 C448     		.short	18628
+  85 0082 E558     		.short	22757
+  86 0084 8668     		.short	26758
+  87 0086 A778     		.short	30887
+  88 0088 4008     		.short	2112
+  89 008a 6118     		.short	6241
+  90 008c 0228     		.short	10242
+  91 008e 2338     		.short	14371
+  92 0090 CCC9     		.short	-13876
+  93 0092 EDD9     		.short	-9747
+  94 0094 8EE9     		.short	-5746
+  95 0096 AFF9     		.short	-1617
+  96 0098 4889     		.short	-30392
+  97 009a 6999     		.short	-26263
+  98 009c 0AA9     		.short	-22262
+  99 009e 2BB9     		.short	-18133
+ 100 00a0 F55A     		.short	23285
+ 101 00a2 D44A     		.short	19156
+ 102 00a4 B77A     		.short	31415
+ 103 00a6 966A     		.short	27286
+ 104 00a8 711A     		.short	6769
+ 105 00aa 500A     		.short	2640
+ 106 00ac 333A     		.short	14899
+ 107 00ae 122A     		.short	10770
+ 108 00b0 FDDB     		.short	-9219
+ 109 00b2 DCCB     		.short	-13348
+ 110 00b4 BFFB     		.short	-1089
+ 111 00b6 9EEB     		.short	-5218
+ 112 00b8 799B     		.short	-25735
+ 113 00ba 588B     		.short	-29864
+ 114 00bc 3BBB     		.short	-17605
+ARM GAS  /tmp/ccnRIkn1.s 			page 3
+
+
+ 115 00be 1AAB     		.short	-21734
+ 116 00c0 A66C     		.short	27814
+ 117 00c2 877C     		.short	31879
+ 118 00c4 E44C     		.short	19684
+ 119 00c6 C55C     		.short	23749
+ 120 00c8 222C     		.short	11298
+ 121 00ca 033C     		.short	15363
+ 122 00cc 600C     		.short	3168
+ 123 00ce 411C     		.short	7233
+ 124 00d0 AEED     		.short	-4690
+ 125 00d2 8FFD     		.short	-625
+ 126 00d4 ECCD     		.short	-12820
+ 127 00d6 CDDD     		.short	-8755
+ 128 00d8 2AAD     		.short	-21206
+ 129 00da 0BBD     		.short	-17141
+ 130 00dc 688D     		.short	-29336
+ 131 00de 499D     		.short	-25271
+ 132 00e0 977E     		.short	32407
+ 133 00e2 B66E     		.short	28342
+ 134 00e4 D55E     		.short	24277
+ 135 00e6 F44E     		.short	20212
+ 136 00e8 133E     		.short	15891
+ 137 00ea 322E     		.short	11826
+ 138 00ec 511E     		.short	7761
+ 139 00ee 700E     		.short	3696
+ 140 00f0 9FFF     		.short	-97
+ 141 00f2 BEEF     		.short	-4162
+ 142 00f4 DDDF     		.short	-8227
+ 143 00f6 FCCF     		.short	-12292
+ 144 00f8 1BBF     		.short	-16613
+ 145 00fa 3AAF     		.short	-20678
+ 146 00fc 599F     		.short	-24743
+ 147 00fe 788F     		.short	-28808
+ 148 0100 8891     		.short	-28280
+ 149 0102 A981     		.short	-32343
+ 150 0104 CAB1     		.short	-20022
+ 151 0106 EBA1     		.short	-24085
+ 152 0108 0CD1     		.short	-12020
+ 153 010a 2DC1     		.short	-16083
+ 154 010c 4EF1     		.short	-3762
+ 155 010e 6FE1     		.short	-7825
+ 156 0110 8010     		.short	4224
+ 157 0112 A100     		.short	161
+ 158 0114 C230     		.short	12482
+ 159 0116 E320     		.short	8419
+ 160 0118 0450     		.short	20484
+ 161 011a 2540     		.short	16421
+ 162 011c 4670     		.short	28742
+ 163 011e 6760     		.short	24679
+ 164 0120 B983     		.short	-31815
+ 165 0122 9893     		.short	-27752
+ 166 0124 FBA3     		.short	-23557
+ 167 0126 DAB3     		.short	-19494
+ 168 0128 3DC3     		.short	-15555
+ 169 012a 1CD3     		.short	-11492
+ 170 012c 7FE3     		.short	-7297
+ 171 012e 5EF3     		.short	-3234
+ARM GAS  /tmp/ccnRIkn1.s 			page 4
+
+
+ 172 0130 B102     		.short	689
+ 173 0132 9012     		.short	4752
+ 174 0134 F322     		.short	8947
+ 175 0136 D232     		.short	13010
+ 176 0138 3542     		.short	16949
+ 177 013a 1452     		.short	21012
+ 178 013c 7762     		.short	25207
+ 179 013e 5672     		.short	29270
+ 180 0140 EAB5     		.short	-18966
+ 181 0142 CBA5     		.short	-23093
+ 182 0144 A895     		.short	-27224
+ 183 0146 8985     		.short	-31351
+ 184 0148 6EF5     		.short	-2706
+ 185 014a 4FE5     		.short	-6833
+ 186 014c 2CD5     		.short	-10964
+ 187 014e 0DC5     		.short	-15091
+ 188 0150 E234     		.short	13538
+ 189 0152 C324     		.short	9411
+ 190 0154 A014     		.short	5280
+ 191 0156 8104     		.short	1153
+ 192 0158 6674     		.short	29798
+ 193 015a 4764     		.short	25671
+ 194 015c 2454     		.short	21540
+ 195 015e 0544     		.short	17413
+ 196 0160 DBA7     		.short	-22565
+ 197 0162 FAB7     		.short	-18438
+ 198 0164 9987     		.short	-30823
+ 199 0166 B897     		.short	-26696
+ 200 0168 5FE7     		.short	-6305
+ 201 016a 7EF7     		.short	-2178
+ 202 016c 1DC7     		.short	-14563
+ 203 016e 3CD7     		.short	-10436
+ 204 0170 D326     		.short	9939
+ 205 0172 F236     		.short	14066
+ 206 0174 9106     		.short	1681
+ 207 0176 B016     		.short	5808
+ 208 0178 5766     		.short	26199
+ 209 017a 7676     		.short	30326
+ 210 017c 1546     		.short	17941
+ 211 017e 3456     		.short	22068
+ 212 0180 4CD9     		.short	-9908
+ 213 0182 6DC9     		.short	-13971
+ 214 0184 0EF9     		.short	-1778
+ 215 0186 2FE9     		.short	-5841
+ 216 0188 C899     		.short	-26168
+ 217 018a E989     		.short	-30231
+ 218 018c 8AB9     		.short	-18038
+ 219 018e ABA9     		.short	-22101
+ 220 0190 4458     		.short	22596
+ 221 0192 6548     		.short	18533
+ 222 0194 0678     		.short	30726
+ 223 0196 2768     		.short	26663
+ 224 0198 C018     		.short	6336
+ 225 019a E108     		.short	2273
+ 226 019c 8238     		.short	14466
+ 227 019e A328     		.short	10403
+ 228 01a0 7DCB     		.short	-13443
+ARM GAS  /tmp/ccnRIkn1.s 			page 5
+
+
+ 229 01a2 5CDB     		.short	-9380
+ 230 01a4 3FEB     		.short	-5313
+ 231 01a6 1EFB     		.short	-1250
+ 232 01a8 F98B     		.short	-29703
+ 233 01aa D89B     		.short	-25640
+ 234 01ac BBAB     		.short	-21573
+ 235 01ae 9ABB     		.short	-17510
+ 236 01b0 754A     		.short	19061
+ 237 01b2 545A     		.short	23124
+ 238 01b4 376A     		.short	27191
+ 239 01b6 167A     		.short	31254
+ 240 01b8 F10A     		.short	2801
+ 241 01ba D01A     		.short	6864
+ 242 01bc B32A     		.short	10931
+ 243 01be 923A     		.short	14994
+ 244 01c0 2EFD     		.short	-722
+ 245 01c2 0FED     		.short	-4849
+ 246 01c4 6CDD     		.short	-8852
+ 247 01c6 4DCD     		.short	-12979
+ 248 01c8 AABD     		.short	-16982
+ 249 01ca 8BAD     		.short	-21109
+ 250 01cc E89D     		.short	-25112
+ 251 01ce C98D     		.short	-29239
+ 252 01d0 267C     		.short	31782
+ 253 01d2 076C     		.short	27655
+ 254 01d4 645C     		.short	23652
+ 255 01d6 454C     		.short	19525
+ 256 01d8 A23C     		.short	15522
+ 257 01da 832C     		.short	11395
+ 258 01dc E01C     		.short	7392
+ 259 01de C10C     		.short	3265
+ 260 01e0 1FEF     		.short	-4321
+ 261 01e2 3EFF     		.short	-194
+ 262 01e4 5DCF     		.short	-12451
+ 263 01e6 7CDF     		.short	-8324
+ 264 01e8 9BAF     		.short	-20581
+ 265 01ea BABF     		.short	-16454
+ 266 01ec D98F     		.short	-28711
+ 267 01ee F89F     		.short	-24584
+ 268 01f0 176E     		.short	28183
+ 269 01f2 367E     		.short	32310
+ 270 01f4 554E     		.short	20053
+ 271 01f6 745E     		.short	24180
+ 272 01f8 932E     		.short	11923
+ 273 01fa B23E     		.short	16050
+ 274 01fc D10E     		.short	3793
+ 275 01fe F01E     		.short	7920
+ 276              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccnRIkn1.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 uc_crc.cpp
+     /tmp/ccnRIkn1.s:19     .rodata._ZN6uavcan11TransferCRC5TableE:0000000000000000 _ZN6uavcan11TransferCRC5TableE
+     /tmp/ccnRIkn1.s:16     .rodata._ZN6uavcan11TransferCRC5TableE:0000000000000000 $d
+
+NO UNDEFINED SYMBOLS

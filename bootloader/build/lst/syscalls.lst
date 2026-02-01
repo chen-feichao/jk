@@ -1,0 +1,207 @@
+ARM GAS  /tmp/cc5xIa6p.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"syscalls.c"
+  14              		.section	.text._read_r,"ax",%progbits
+  15              		.align	1
+  16              		.global	_read_r
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_read_r, %function
+  22              	_read_r:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 10B4     		push	{r4}
+  27 0002 0C46     		mov	r4, r1
+  28 0004 1146     		mov	r1, r2
+  29 0006 1A46     		mov	r2, r3
+  30 0008 3BB1     		cbz	r3, .L2
+  31 000a 34B9     		cbnz	r4, .L2
+  32 000c 4FF0FF33 		mov	r3, #-1
+  33 0010 0548     		ldr	r0, .L9
+  34 0012 5DF8044B 		ldr	r4, [sp], #4
+  35 0016 FFF7FEBF 		b	iqReadTimeout
+  36              	.L2:
+  37 001a 1623     		movs	r3, #22
+  38 001c 0360     		str	r3, [r0]
+  39 001e 5DF8044B 		ldr	r4, [sp], #4
+  40 0022 4FF0FF30 		mov	r0, #-1
+  41 0026 7047     		bx	lr
+  42              	.L10:
+  43              		.align	2
+  44              	.L9:
+  45 0028 0C000000 		.word	SD1+12
+  46              		.size	_read_r, .-_read_r
+  47              		.section	.text._lseek_r,"ax",%progbits
+  48              		.align	1
+  49              		.global	_lseek_r
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  53              		.fpu fpv4-sp-d16
+  54              		.type	_lseek_r, %function
+  55              	_lseek_r:
+  56              		@ args = 0, pretend = 0, frame = 0
+  57              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/cc5xIa6p.s 			page 2
+
+
+  58              		@ link register save eliminated.
+  59 0000 0020     		movs	r0, #0
+  60 0002 7047     		bx	lr
+  61              		.size	_lseek_r, .-_lseek_r
+  62              		.section	.text._write_r,"ax",%progbits
+  63              		.align	1
+  64              		.global	_write_r
+  65              		.syntax unified
+  66              		.thumb
+  67              		.thumb_func
+  68              		.fpu fpv4-sp-d16
+  69              		.type	_write_r, %function
+  70              	_write_r:
+  71              		@ args = 0, pretend = 0, frame = 0
+  72              		@ frame_needed = 0, uses_anonymous_args = 0
+  73 0000 0129     		cmp	r1, #1
+  74 0002 38B5     		push	{r3, r4, r5, lr}
+  75 0004 1546     		mov	r5, r2
+  76 0006 1C46     		mov	r4, r3
+  77 0008 05D0     		beq	.L13
+  78 000a 1623     		movs	r3, #22
+  79 000c 0360     		str	r3, [r0]
+  80 000e 4FF0FF34 		mov	r4, #-1
+  81              	.L14:
+  82 0012 2046     		mov	r0, r4
+  83 0014 38BD     		pop	{r3, r4, r5, pc}
+  84              	.L13:
+  85 0016 4FF0FF33 		mov	r3, #-1
+  86 001a 2246     		mov	r2, r4
+  87 001c 2946     		mov	r1, r5
+  88 001e 0248     		ldr	r0, .L15
+  89 0020 FFF7FEFF 		bl	oqWriteTimeout
+  90 0024 F5E7     		b	.L14
+  91              	.L16:
+  92 0026 00BF     		.align	2
+  93              	.L15:
+  94 0028 30000000 		.word	SD1+48
+  95              		.size	_write_r, .-_write_r
+  96              		.section	.text._close_r,"ax",%progbits
+  97              		.align	1
+  98              		.global	_close_r
+  99              		.syntax unified
+ 100              		.thumb
+ 101              		.thumb_func
+ 102              		.fpu fpv4-sp-d16
+ 103              		.type	_close_r, %function
+ 104              	_close_r:
+ 105              		@ args = 0, pretend = 0, frame = 0
+ 106              		@ frame_needed = 0, uses_anonymous_args = 0
+ 107              		@ link register save eliminated.
+ 108 0000 0020     		movs	r0, #0
+ 109 0002 7047     		bx	lr
+ 110              		.size	_close_r, .-_close_r
+ 111              		.section	.text._sbrk_r,"ax",%progbits
+ 112              		.align	1
+ 113              		.global	_sbrk_r
+ 114              		.syntax unified
+ARM GAS  /tmp/cc5xIa6p.s 			page 3
+
+
+ 115              		.thumb
+ 116              		.thumb_func
+ 117              		.fpu fpv4-sp-d16
+ 118              		.type	_sbrk_r, %function
+ 119              	_sbrk_r:
+ 120              		@ args = 0, pretend = 0, frame = 0
+ 121              		@ frame_needed = 0, uses_anonymous_args = 0
+ 122 0000 10B5     		push	{r4, lr}
+ 123 0002 0446     		mov	r4, r0
+ 124 0004 0846     		mov	r0, r1
+ 125 0006 FFF7FEFF 		bl	chCoreAlloc
+ 126 000a 18B9     		cbnz	r0, .L18
+ 127 000c 0C23     		movs	r3, #12
+ 128 000e 2360     		str	r3, [r4]
+ 129 0010 4FF0FF30 		mov	r0, #-1
+ 130              	.L18:
+ 131 0014 10BD     		pop	{r4, pc}
+ 132              		.size	_sbrk_r, .-_sbrk_r
+ 133              		.section	.text._fstat_r,"ax",%progbits
+ 134              		.align	1
+ 135              		.global	_fstat_r
+ 136              		.syntax unified
+ 137              		.thumb
+ 138              		.thumb_func
+ 139              		.fpu fpv4-sp-d16
+ 140              		.type	_fstat_r, %function
+ 141              	_fstat_r:
+ 142              		@ args = 0, pretend = 0, frame = 0
+ 143              		@ frame_needed = 0, uses_anonymous_args = 0
+ 144 0000 08B5     		push	{r3, lr}
+ 145 0002 1346     		mov	r3, r2
+ 146 0004 0021     		movs	r1, #0
+ 147 0006 5822     		movs	r2, #88
+ 148 0008 1846     		mov	r0, r3
+ 149 000a FFF7FEFF 		bl	memset
+ 150 000e 4FF40052 		mov	r2, #8192
+ 151 0012 4260     		str	r2, [r0, #4]
+ 152 0014 0020     		movs	r0, #0
+ 153 0016 08BD     		pop	{r3, pc}
+ 154              		.size	_fstat_r, .-_fstat_r
+ 155              		.section	.text._isatty_r,"ax",%progbits
+ 156              		.align	1
+ 157              		.global	_isatty_r
+ 158              		.syntax unified
+ 159              		.thumb
+ 160              		.thumb_func
+ 161              		.fpu fpv4-sp-d16
+ 162              		.type	_isatty_r, %function
+ 163              	_isatty_r:
+ 164              		@ args = 0, pretend = 0, frame = 0
+ 165              		@ frame_needed = 0, uses_anonymous_args = 0
+ 166              		@ link register save eliminated.
+ 167 0000 0120     		movs	r0, #1
+ 168 0002 7047     		bx	lr
+ 169              		.size	_isatty_r, .-_isatty_r
+ 170              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cc5xIa6p.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 syscalls.c
+     /tmp/cc5xIa6p.s:15     .text._read_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:22     .text._read_r:0000000000000000 _read_r
+     /tmp/cc5xIa6p.s:45     .text._read_r:0000000000000028 $d
+     /tmp/cc5xIa6p.s:48     .text._lseek_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:55     .text._lseek_r:0000000000000000 _lseek_r
+     /tmp/cc5xIa6p.s:63     .text._write_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:70     .text._write_r:0000000000000000 _write_r
+     /tmp/cc5xIa6p.s:94     .text._write_r:0000000000000028 $d
+     /tmp/cc5xIa6p.s:97     .text._close_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:104    .text._close_r:0000000000000000 _close_r
+     /tmp/cc5xIa6p.s:112    .text._sbrk_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:119    .text._sbrk_r:0000000000000000 _sbrk_r
+     /tmp/cc5xIa6p.s:134    .text._fstat_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:141    .text._fstat_r:0000000000000000 _fstat_r
+     /tmp/cc5xIa6p.s:156    .text._isatty_r:0000000000000000 $t
+     /tmp/cc5xIa6p.s:163    .text._isatty_r:0000000000000000 _isatty_r
+
+UNDEFINED SYMBOLS
+iqReadTimeout
+SD1
+oqWriteTimeout
+chCoreAlloc
+memset

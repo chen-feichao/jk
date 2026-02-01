@@ -1,0 +1,913 @@
+ARM GAS  /tmp/cc64NN1C.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"stm32_dma.c"
+  14              		.section	.text.Vector6C,"ax",%progbits
+  15              		.align	1
+  16              		.global	Vector6C
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	Vector6C, %function
+  22              	Vector6C:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 08B5     		push	{r3, lr}
+  26 0002 074B     		ldr	r3, .L6
+  27 0004 074A     		ldr	r2, .L6+4
+  28 0006 1968     		ldr	r1, [r3]
+  29 0008 01F03D01 		and	r1, r1, #61
+  30 000c 9960     		str	r1, [r3, #8]
+  31 000e 1368     		ldr	r3, [r2]
+  32 0010 0BB1     		cbz	r3, .L2
+  33 0012 5068     		ldr	r0, [r2, #4]
+  34 0014 9847     		blx	r3
+  35              	.L2:
+  36 0016 BDE80840 		pop	{r3, lr}
+  37 001a FFF7FEBF 		b	_port_irq_epilogue
+  38              	.L7:
+  39 001e 00BF     		.align	2
+  40              	.L6:
+  41 0020 00600240 		.word	1073897472
+  42 0024 00000000 		.word	.LANCHOR0
+  43              		.size	Vector6C, .-Vector6C
+  44              		.section	.text.Vector70,"ax",%progbits
+  45              		.align	1
+  46              		.global	Vector70
+  47              		.syntax unified
+  48              		.thumb
+  49              		.thumb_func
+  50              		.fpu fpv4-sp-d16
+  51              		.type	Vector70, %function
+  52              	Vector70:
+  53              		@ args = 0, pretend = 0, frame = 0
+  54              		@ frame_needed = 0, uses_anonymous_args = 0
+  55 0000 08B5     		push	{r3, lr}
+  56 0002 084B     		ldr	r3, .L13
+  57 0004 1968     		ldr	r1, [r3]
+ARM GAS  /tmp/cc64NN1C.s 			page 2
+
+
+  58 0006 8909     		lsrs	r1, r1, #6
+  59 0008 01F03D01 		and	r1, r1, #61
+  60 000c 8A01     		lsls	r2, r1, #6
+  61 000e 9A60     		str	r2, [r3, #8]
+  62 0010 054A     		ldr	r2, .L13+4
+  63 0012 9368     		ldr	r3, [r2, #8]
+  64 0014 0BB1     		cbz	r3, .L9
+  65 0016 D068     		ldr	r0, [r2, #12]
+  66 0018 9847     		blx	r3
+  67              	.L9:
+  68 001a BDE80840 		pop	{r3, lr}
+  69 001e FFF7FEBF 		b	_port_irq_epilogue
+  70              	.L14:
+  71 0022 00BF     		.align	2
+  72              	.L13:
+  73 0024 00600240 		.word	1073897472
+  74 0028 00000000 		.word	.LANCHOR0
+  75              		.size	Vector70, .-Vector70
+  76              		.section	.text.Vector74,"ax",%progbits
+  77              		.align	1
+  78              		.global	Vector74
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  82              		.fpu fpv4-sp-d16
+  83              		.type	Vector74, %function
+  84              	Vector74:
+  85              		@ args = 0, pretend = 0, frame = 0
+  86              		@ frame_needed = 0, uses_anonymous_args = 0
+  87 0000 08B5     		push	{r3, lr}
+  88 0002 084B     		ldr	r3, .L20
+  89 0004 1968     		ldr	r1, [r3]
+  90 0006 090C     		lsrs	r1, r1, #16
+  91 0008 01F03D01 		and	r1, r1, #61
+  92 000c 0A04     		lsls	r2, r1, #16
+  93 000e 9A60     		str	r2, [r3, #8]
+  94 0010 054A     		ldr	r2, .L20+4
+  95 0012 1369     		ldr	r3, [r2, #16]
+  96 0014 0BB1     		cbz	r3, .L16
+  97 0016 5069     		ldr	r0, [r2, #20]
+  98 0018 9847     		blx	r3
+  99              	.L16:
+ 100 001a BDE80840 		pop	{r3, lr}
+ 101 001e FFF7FEBF 		b	_port_irq_epilogue
+ 102              	.L21:
+ 103 0022 00BF     		.align	2
+ 104              	.L20:
+ 105 0024 00600240 		.word	1073897472
+ 106 0028 00000000 		.word	.LANCHOR0
+ 107              		.size	Vector74, .-Vector74
+ 108              		.section	.text.Vector78,"ax",%progbits
+ 109              		.align	1
+ 110              		.global	Vector78
+ 111              		.syntax unified
+ 112              		.thumb
+ 113              		.thumb_func
+ 114              		.fpu fpv4-sp-d16
+ARM GAS  /tmp/cc64NN1C.s 			page 3
+
+
+ 115              		.type	Vector78, %function
+ 116              	Vector78:
+ 117              		@ args = 0, pretend = 0, frame = 0
+ 118              		@ frame_needed = 0, uses_anonymous_args = 0
+ 119 0000 08B5     		push	{r3, lr}
+ 120 0002 084B     		ldr	r3, .L27
+ 121 0004 1968     		ldr	r1, [r3]
+ 122 0006 890D     		lsrs	r1, r1, #22
+ 123 0008 01F03D01 		and	r1, r1, #61
+ 124 000c 8A05     		lsls	r2, r1, #22
+ 125 000e 9A60     		str	r2, [r3, #8]
+ 126 0010 054A     		ldr	r2, .L27+4
+ 127 0012 9369     		ldr	r3, [r2, #24]
+ 128 0014 0BB1     		cbz	r3, .L23
+ 129 0016 D069     		ldr	r0, [r2, #28]
+ 130 0018 9847     		blx	r3
+ 131              	.L23:
+ 132 001a BDE80840 		pop	{r3, lr}
+ 133 001e FFF7FEBF 		b	_port_irq_epilogue
+ 134              	.L28:
+ 135 0022 00BF     		.align	2
+ 136              	.L27:
+ 137 0024 00600240 		.word	1073897472
+ 138 0028 00000000 		.word	.LANCHOR0
+ 139              		.size	Vector78, .-Vector78
+ 140              		.section	.text.Vector7C,"ax",%progbits
+ 141              		.align	1
+ 142              		.global	Vector7C
+ 143              		.syntax unified
+ 144              		.thumb
+ 145              		.thumb_func
+ 146              		.fpu fpv4-sp-d16
+ 147              		.type	Vector7C, %function
+ 148              	Vector7C:
+ 149              		@ args = 0, pretend = 0, frame = 0
+ 150              		@ frame_needed = 0, uses_anonymous_args = 0
+ 151 0000 08B5     		push	{r3, lr}
+ 152 0002 074B     		ldr	r3, .L34
+ 153 0004 074A     		ldr	r2, .L34+4
+ 154 0006 5968     		ldr	r1, [r3, #4]
+ 155 0008 01F03D01 		and	r1, r1, #61
+ 156 000c D960     		str	r1, [r3, #12]
+ 157 000e 136A     		ldr	r3, [r2, #32]
+ 158 0010 0BB1     		cbz	r3, .L30
+ 159 0012 506A     		ldr	r0, [r2, #36]
+ 160 0014 9847     		blx	r3
+ 161              	.L30:
+ 162 0016 BDE80840 		pop	{r3, lr}
+ 163 001a FFF7FEBF 		b	_port_irq_epilogue
+ 164              	.L35:
+ 165 001e 00BF     		.align	2
+ 166              	.L34:
+ 167 0020 00600240 		.word	1073897472
+ 168 0024 00000000 		.word	.LANCHOR0
+ 169              		.size	Vector7C, .-Vector7C
+ 170              		.section	.text.Vector80,"ax",%progbits
+ 171              		.align	1
+ARM GAS  /tmp/cc64NN1C.s 			page 4
+
+
+ 172              		.global	Vector80
+ 173              		.syntax unified
+ 174              		.thumb
+ 175              		.thumb_func
+ 176              		.fpu fpv4-sp-d16
+ 177              		.type	Vector80, %function
+ 178              	Vector80:
+ 179              		@ args = 0, pretend = 0, frame = 0
+ 180              		@ frame_needed = 0, uses_anonymous_args = 0
+ 181 0000 08B5     		push	{r3, lr}
+ 182 0002 084B     		ldr	r3, .L41
+ 183 0004 5968     		ldr	r1, [r3, #4]
+ 184 0006 8909     		lsrs	r1, r1, #6
+ 185 0008 01F03D01 		and	r1, r1, #61
+ 186 000c 8A01     		lsls	r2, r1, #6
+ 187 000e DA60     		str	r2, [r3, #12]
+ 188 0010 054A     		ldr	r2, .L41+4
+ 189 0012 936A     		ldr	r3, [r2, #40]
+ 190 0014 0BB1     		cbz	r3, .L37
+ 191 0016 D06A     		ldr	r0, [r2, #44]
+ 192 0018 9847     		blx	r3
+ 193              	.L37:
+ 194 001a BDE80840 		pop	{r3, lr}
+ 195 001e FFF7FEBF 		b	_port_irq_epilogue
+ 196              	.L42:
+ 197 0022 00BF     		.align	2
+ 198              	.L41:
+ 199 0024 00600240 		.word	1073897472
+ 200 0028 00000000 		.word	.LANCHOR0
+ 201              		.size	Vector80, .-Vector80
+ 202              		.section	.text.Vector84,"ax",%progbits
+ 203              		.align	1
+ 204              		.global	Vector84
+ 205              		.syntax unified
+ 206              		.thumb
+ 207              		.thumb_func
+ 208              		.fpu fpv4-sp-d16
+ 209              		.type	Vector84, %function
+ 210              	Vector84:
+ 211              		@ args = 0, pretend = 0, frame = 0
+ 212              		@ frame_needed = 0, uses_anonymous_args = 0
+ 213 0000 08B5     		push	{r3, lr}
+ 214 0002 084B     		ldr	r3, .L48
+ 215 0004 5968     		ldr	r1, [r3, #4]
+ 216 0006 090C     		lsrs	r1, r1, #16
+ 217 0008 01F03D01 		and	r1, r1, #61
+ 218 000c 0A04     		lsls	r2, r1, #16
+ 219 000e DA60     		str	r2, [r3, #12]
+ 220 0010 054A     		ldr	r2, .L48+4
+ 221 0012 136B     		ldr	r3, [r2, #48]
+ 222 0014 0BB1     		cbz	r3, .L44
+ 223 0016 506B     		ldr	r0, [r2, #52]
+ 224 0018 9847     		blx	r3
+ 225              	.L44:
+ 226 001a BDE80840 		pop	{r3, lr}
+ 227 001e FFF7FEBF 		b	_port_irq_epilogue
+ 228              	.L49:
+ARM GAS  /tmp/cc64NN1C.s 			page 5
+
+
+ 229 0022 00BF     		.align	2
+ 230              	.L48:
+ 231 0024 00600240 		.word	1073897472
+ 232 0028 00000000 		.word	.LANCHOR0
+ 233              		.size	Vector84, .-Vector84
+ 234              		.section	.text.VectorFC,"ax",%progbits
+ 235              		.align	1
+ 236              		.global	VectorFC
+ 237              		.syntax unified
+ 238              		.thumb
+ 239              		.thumb_func
+ 240              		.fpu fpv4-sp-d16
+ 241              		.type	VectorFC, %function
+ 242              	VectorFC:
+ 243              		@ args = 0, pretend = 0, frame = 0
+ 244              		@ frame_needed = 0, uses_anonymous_args = 0
+ 245 0000 08B5     		push	{r3, lr}
+ 246 0002 084B     		ldr	r3, .L55
+ 247 0004 5968     		ldr	r1, [r3, #4]
+ 248 0006 890D     		lsrs	r1, r1, #22
+ 249 0008 01F03D01 		and	r1, r1, #61
+ 250 000c 8A05     		lsls	r2, r1, #22
+ 251 000e DA60     		str	r2, [r3, #12]
+ 252 0010 054A     		ldr	r2, .L55+4
+ 253 0012 936B     		ldr	r3, [r2, #56]
+ 254 0014 0BB1     		cbz	r3, .L51
+ 255 0016 D06B     		ldr	r0, [r2, #60]
+ 256 0018 9847     		blx	r3
+ 257              	.L51:
+ 258 001a BDE80840 		pop	{r3, lr}
+ 259 001e FFF7FEBF 		b	_port_irq_epilogue
+ 260              	.L56:
+ 261 0022 00BF     		.align	2
+ 262              	.L55:
+ 263 0024 00600240 		.word	1073897472
+ 264 0028 00000000 		.word	.LANCHOR0
+ 265              		.size	VectorFC, .-VectorFC
+ 266              		.section	.text.Vector120,"ax",%progbits
+ 267              		.align	1
+ 268              		.global	Vector120
+ 269              		.syntax unified
+ 270              		.thumb
+ 271              		.thumb_func
+ 272              		.fpu fpv4-sp-d16
+ 273              		.type	Vector120, %function
+ 274              	Vector120:
+ 275              		@ args = 0, pretend = 0, frame = 0
+ 276              		@ frame_needed = 0, uses_anonymous_args = 0
+ 277 0000 08B5     		push	{r3, lr}
+ 278 0002 074B     		ldr	r3, .L62
+ 279 0004 074A     		ldr	r2, .L62+4
+ 280 0006 1968     		ldr	r1, [r3]
+ 281 0008 01F03D01 		and	r1, r1, #61
+ 282 000c 9960     		str	r1, [r3, #8]
+ 283 000e 136C     		ldr	r3, [r2, #64]
+ 284 0010 0BB1     		cbz	r3, .L58
+ 285 0012 506C     		ldr	r0, [r2, #68]
+ARM GAS  /tmp/cc64NN1C.s 			page 6
+
+
+ 286 0014 9847     		blx	r3
+ 287              	.L58:
+ 288 0016 BDE80840 		pop	{r3, lr}
+ 289 001a FFF7FEBF 		b	_port_irq_epilogue
+ 290              	.L63:
+ 291 001e 00BF     		.align	2
+ 292              	.L62:
+ 293 0020 00640240 		.word	1073898496
+ 294 0024 00000000 		.word	.LANCHOR0
+ 295              		.size	Vector120, .-Vector120
+ 296              		.section	.text.Vector124,"ax",%progbits
+ 297              		.align	1
+ 298              		.global	Vector124
+ 299              		.syntax unified
+ 300              		.thumb
+ 301              		.thumb_func
+ 302              		.fpu fpv4-sp-d16
+ 303              		.type	Vector124, %function
+ 304              	Vector124:
+ 305              		@ args = 0, pretend = 0, frame = 0
+ 306              		@ frame_needed = 0, uses_anonymous_args = 0
+ 307 0000 08B5     		push	{r3, lr}
+ 308 0002 084B     		ldr	r3, .L69
+ 309 0004 1968     		ldr	r1, [r3]
+ 310 0006 8909     		lsrs	r1, r1, #6
+ 311 0008 01F03D01 		and	r1, r1, #61
+ 312 000c 8A01     		lsls	r2, r1, #6
+ 313 000e 9A60     		str	r2, [r3, #8]
+ 314 0010 054A     		ldr	r2, .L69+4
+ 315 0012 936C     		ldr	r3, [r2, #72]
+ 316 0014 0BB1     		cbz	r3, .L65
+ 317 0016 D06C     		ldr	r0, [r2, #76]
+ 318 0018 9847     		blx	r3
+ 319              	.L65:
+ 320 001a BDE80840 		pop	{r3, lr}
+ 321 001e FFF7FEBF 		b	_port_irq_epilogue
+ 322              	.L70:
+ 323 0022 00BF     		.align	2
+ 324              	.L69:
+ 325 0024 00640240 		.word	1073898496
+ 326 0028 00000000 		.word	.LANCHOR0
+ 327              		.size	Vector124, .-Vector124
+ 328              		.section	.text.Vector128,"ax",%progbits
+ 329              		.align	1
+ 330              		.global	Vector128
+ 331              		.syntax unified
+ 332              		.thumb
+ 333              		.thumb_func
+ 334              		.fpu fpv4-sp-d16
+ 335              		.type	Vector128, %function
+ 336              	Vector128:
+ 337              		@ args = 0, pretend = 0, frame = 0
+ 338              		@ frame_needed = 0, uses_anonymous_args = 0
+ 339 0000 08B5     		push	{r3, lr}
+ 340 0002 084B     		ldr	r3, .L76
+ 341 0004 1968     		ldr	r1, [r3]
+ 342 0006 090C     		lsrs	r1, r1, #16
+ARM GAS  /tmp/cc64NN1C.s 			page 7
+
+
+ 343 0008 01F03D01 		and	r1, r1, #61
+ 344 000c 0A04     		lsls	r2, r1, #16
+ 345 000e 9A60     		str	r2, [r3, #8]
+ 346 0010 054A     		ldr	r2, .L76+4
+ 347 0012 136D     		ldr	r3, [r2, #80]
+ 348 0014 0BB1     		cbz	r3, .L72
+ 349 0016 506D     		ldr	r0, [r2, #84]
+ 350 0018 9847     		blx	r3
+ 351              	.L72:
+ 352 001a BDE80840 		pop	{r3, lr}
+ 353 001e FFF7FEBF 		b	_port_irq_epilogue
+ 354              	.L77:
+ 355 0022 00BF     		.align	2
+ 356              	.L76:
+ 357 0024 00640240 		.word	1073898496
+ 358 0028 00000000 		.word	.LANCHOR0
+ 359              		.size	Vector128, .-Vector128
+ 360              		.section	.text.Vector12C,"ax",%progbits
+ 361              		.align	1
+ 362              		.global	Vector12C
+ 363              		.syntax unified
+ 364              		.thumb
+ 365              		.thumb_func
+ 366              		.fpu fpv4-sp-d16
+ 367              		.type	Vector12C, %function
+ 368              	Vector12C:
+ 369              		@ args = 0, pretend = 0, frame = 0
+ 370              		@ frame_needed = 0, uses_anonymous_args = 0
+ 371 0000 08B5     		push	{r3, lr}
+ 372 0002 084B     		ldr	r3, .L83
+ 373 0004 1968     		ldr	r1, [r3]
+ 374 0006 890D     		lsrs	r1, r1, #22
+ 375 0008 01F03D01 		and	r1, r1, #61
+ 376 000c 8A05     		lsls	r2, r1, #22
+ 377 000e 9A60     		str	r2, [r3, #8]
+ 378 0010 054A     		ldr	r2, .L83+4
+ 379 0012 936D     		ldr	r3, [r2, #88]
+ 380 0014 0BB1     		cbz	r3, .L79
+ 381 0016 D06D     		ldr	r0, [r2, #92]
+ 382 0018 9847     		blx	r3
+ 383              	.L79:
+ 384 001a BDE80840 		pop	{r3, lr}
+ 385 001e FFF7FEBF 		b	_port_irq_epilogue
+ 386              	.L84:
+ 387 0022 00BF     		.align	2
+ 388              	.L83:
+ 389 0024 00640240 		.word	1073898496
+ 390 0028 00000000 		.word	.LANCHOR0
+ 391              		.size	Vector12C, .-Vector12C
+ 392              		.section	.text.Vector130,"ax",%progbits
+ 393              		.align	1
+ 394              		.global	Vector130
+ 395              		.syntax unified
+ 396              		.thumb
+ 397              		.thumb_func
+ 398              		.fpu fpv4-sp-d16
+ 399              		.type	Vector130, %function
+ARM GAS  /tmp/cc64NN1C.s 			page 8
+
+
+ 400              	Vector130:
+ 401              		@ args = 0, pretend = 0, frame = 0
+ 402              		@ frame_needed = 0, uses_anonymous_args = 0
+ 403 0000 08B5     		push	{r3, lr}
+ 404 0002 074B     		ldr	r3, .L90
+ 405 0004 074A     		ldr	r2, .L90+4
+ 406 0006 5968     		ldr	r1, [r3, #4]
+ 407 0008 01F03D01 		and	r1, r1, #61
+ 408 000c D960     		str	r1, [r3, #12]
+ 409 000e 136E     		ldr	r3, [r2, #96]
+ 410 0010 0BB1     		cbz	r3, .L86
+ 411 0012 506E     		ldr	r0, [r2, #100]
+ 412 0014 9847     		blx	r3
+ 413              	.L86:
+ 414 0016 BDE80840 		pop	{r3, lr}
+ 415 001a FFF7FEBF 		b	_port_irq_epilogue
+ 416              	.L91:
+ 417 001e 00BF     		.align	2
+ 418              	.L90:
+ 419 0020 00640240 		.word	1073898496
+ 420 0024 00000000 		.word	.LANCHOR0
+ 421              		.size	Vector130, .-Vector130
+ 422              		.section	.text.Vector150,"ax",%progbits
+ 423              		.align	1
+ 424              		.global	Vector150
+ 425              		.syntax unified
+ 426              		.thumb
+ 427              		.thumb_func
+ 428              		.fpu fpv4-sp-d16
+ 429              		.type	Vector150, %function
+ 430              	Vector150:
+ 431              		@ args = 0, pretend = 0, frame = 0
+ 432              		@ frame_needed = 0, uses_anonymous_args = 0
+ 433 0000 08B5     		push	{r3, lr}
+ 434 0002 084B     		ldr	r3, .L97
+ 435 0004 5968     		ldr	r1, [r3, #4]
+ 436 0006 8909     		lsrs	r1, r1, #6
+ 437 0008 01F03D01 		and	r1, r1, #61
+ 438 000c 8A01     		lsls	r2, r1, #6
+ 439 000e DA60     		str	r2, [r3, #12]
+ 440 0010 054A     		ldr	r2, .L97+4
+ 441 0012 936E     		ldr	r3, [r2, #104]
+ 442 0014 0BB1     		cbz	r3, .L93
+ 443 0016 D06E     		ldr	r0, [r2, #108]
+ 444 0018 9847     		blx	r3
+ 445              	.L93:
+ 446 001a BDE80840 		pop	{r3, lr}
+ 447 001e FFF7FEBF 		b	_port_irq_epilogue
+ 448              	.L98:
+ 449 0022 00BF     		.align	2
+ 450              	.L97:
+ 451 0024 00640240 		.word	1073898496
+ 452 0028 00000000 		.word	.LANCHOR0
+ 453              		.size	Vector150, .-Vector150
+ 454              		.section	.text.Vector154,"ax",%progbits
+ 455              		.align	1
+ 456              		.global	Vector154
+ARM GAS  /tmp/cc64NN1C.s 			page 9
+
+
+ 457              		.syntax unified
+ 458              		.thumb
+ 459              		.thumb_func
+ 460              		.fpu fpv4-sp-d16
+ 461              		.type	Vector154, %function
+ 462              	Vector154:
+ 463              		@ args = 0, pretend = 0, frame = 0
+ 464              		@ frame_needed = 0, uses_anonymous_args = 0
+ 465 0000 08B5     		push	{r3, lr}
+ 466 0002 084B     		ldr	r3, .L104
+ 467 0004 5968     		ldr	r1, [r3, #4]
+ 468 0006 090C     		lsrs	r1, r1, #16
+ 469 0008 01F03D01 		and	r1, r1, #61
+ 470 000c 0A04     		lsls	r2, r1, #16
+ 471 000e DA60     		str	r2, [r3, #12]
+ 472 0010 054A     		ldr	r2, .L104+4
+ 473 0012 136F     		ldr	r3, [r2, #112]
+ 474 0014 0BB1     		cbz	r3, .L100
+ 475 0016 506F     		ldr	r0, [r2, #116]
+ 476 0018 9847     		blx	r3
+ 477              	.L100:
+ 478 001a BDE80840 		pop	{r3, lr}
+ 479 001e FFF7FEBF 		b	_port_irq_epilogue
+ 480              	.L105:
+ 481 0022 00BF     		.align	2
+ 482              	.L104:
+ 483 0024 00640240 		.word	1073898496
+ 484 0028 00000000 		.word	.LANCHOR0
+ 485              		.size	Vector154, .-Vector154
+ 486              		.section	.text.Vector158,"ax",%progbits
+ 487              		.align	1
+ 488              		.global	Vector158
+ 489              		.syntax unified
+ 490              		.thumb
+ 491              		.thumb_func
+ 492              		.fpu fpv4-sp-d16
+ 493              		.type	Vector158, %function
+ 494              	Vector158:
+ 495              		@ args = 0, pretend = 0, frame = 0
+ 496              		@ frame_needed = 0, uses_anonymous_args = 0
+ 497 0000 08B5     		push	{r3, lr}
+ 498 0002 084B     		ldr	r3, .L111
+ 499 0004 5968     		ldr	r1, [r3, #4]
+ 500 0006 890D     		lsrs	r1, r1, #22
+ 501 0008 01F03D01 		and	r1, r1, #61
+ 502 000c 8A05     		lsls	r2, r1, #22
+ 503 000e DA60     		str	r2, [r3, #12]
+ 504 0010 054A     		ldr	r2, .L111+4
+ 505 0012 936F     		ldr	r3, [r2, #120]
+ 506 0014 0BB1     		cbz	r3, .L107
+ 507 0016 D06F     		ldr	r0, [r2, #124]
+ 508 0018 9847     		blx	r3
+ 509              	.L107:
+ 510 001a BDE80840 		pop	{r3, lr}
+ 511 001e FFF7FEBF 		b	_port_irq_epilogue
+ 512              	.L112:
+ 513 0022 00BF     		.align	2
+ARM GAS  /tmp/cc64NN1C.s 			page 10
+
+
+ 514              	.L111:
+ 515 0024 00640240 		.word	1073898496
+ 516 0028 00000000 		.word	.LANCHOR0
+ 517              		.size	Vector158, .-Vector158
+ 518              		.section	.text.dmaInit,"ax",%progbits
+ 519              		.align	1
+ 520              		.global	dmaInit
+ 521              		.syntax unified
+ 522              		.thumb
+ 523              		.thumb_func
+ 524              		.fpu fpv4-sp-d16
+ 525              		.type	dmaInit, %function
+ 526              	dmaInit:
+ 527              		@ args = 0, pretend = 0, frame = 0
+ 528              		@ frame_needed = 0, uses_anonymous_args = 0
+ 529 0000 0D4A     		ldr	r2, .L116
+ 530 0002 0E49     		ldr	r1, .L116+4
+ 531 0004 30B5     		push	{r4, r5, lr}
+ 532 0006 0023     		movs	r3, #0
+ 533 0008 0D4C     		ldr	r4, .L116+8
+ 534 000a 1360     		str	r3, [r2]
+ 535 000c 0C25     		movs	r5, #12
+ 536 000e 1A46     		mov	r2, r3
+ 537              	.L114:
+ 538 0010 05FB03F0 		mul	r0, r5, r3
+ 539 0014 0059     		ldr	r0, [r0, r4]
+ 540 0016 0260     		str	r2, [r0]
+ 541 0018 41F83320 		str	r2, [r1, r3, lsl #3]
+ 542 001c 0133     		adds	r3, r3, #1
+ 543 001e 102B     		cmp	r3, #16
+ 544 0020 F6D1     		bne	.L114
+ 545 0022 084A     		ldr	r2, .L116+12
+ 546 0024 4FF0FF33 		mov	r3, #-1
+ 547 0028 9360     		str	r3, [r2, #8]
+ 548 002a D360     		str	r3, [r2, #12]
+ 549 002c C2F80834 		str	r3, [r2, #1032]
+ 550 0030 C2F80C34 		str	r3, [r2, #1036]
+ 551 0034 30BD     		pop	{r4, r5, pc}
+ 552              	.L117:
+ 553 0036 00BF     		.align	2
+ 554              	.L116:
+ 555 0038 00000000 		.word	.LANCHOR1
+ 556 003c 00000000 		.word	.LANCHOR0
+ 557 0040 00000000 		.word	.LANCHOR2
+ 558 0044 00600240 		.word	1073897472
+ 559              		.size	dmaInit, .-dmaInit
+ 560              		.section	.text.dmaStreamAllocate,"ax",%progbits
+ 561              		.align	1
+ 562              		.global	dmaStreamAllocate
+ 563              		.syntax unified
+ 564              		.thumb
+ 565              		.thumb_func
+ 566              		.fpu fpv4-sp-d16
+ 567              		.type	dmaStreamAllocate, %function
+ 568              	dmaStreamAllocate:
+ 569              		@ args = 0, pretend = 0, frame = 0
+ 570              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/cc64NN1C.s 			page 11
+
+
+ 571 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 572 0002 1F4F     		ldr	r7, .L132
+ 573 0004 467A     		ldrb	r6, [r0, #9]	@ zero_extendqisi2
+ 574 0006 D7F800C0 		ldr	ip, [r7]
+ 575 000a 0125     		movs	r5, #1
+ 576 000c 05FA06F4 		lsl	r4, r5, r6
+ 577 0010 14EA0C0F 		tst	r4, ip
+ 578 0014 30D1     		bne	.L123
+ 579 0016 1B4D     		ldr	r5, .L132+4
+ 580 0018 45F83620 		str	r2, [r5, r6, lsl #3]
+ 581 001c 05EBC605 		add	r5, r5, r6, lsl #3
+ 582 0020 6B60     		str	r3, [r5, #4]
+ 583 0022 44EA0C03 		orr	r3, r4, ip
+ 584 0026 13F0FF0F 		tst	r3, #255
+ 585 002a 18BF     		it	ne
+ 586 002c 164D     		ldrne	r5, .L132+8
+ 587 002e 3B60     		str	r3, [r7]
+ 588 0030 1EBF     		ittt	ne
+ 589 0032 2C6B     		ldrne	r4, [r5, #48]
+ 590 0034 44F40014 		orrne	r4, r4, #2097152
+ 591 0038 2C63     		strne	r4, [r5, #48]
+ 592 003a 13F47F4F 		tst	r3, #65280
+ 593 003e 1FBF     		itttt	ne
+ 594 0040 114C     		ldrne	r4, .L132+8
+ 595 0042 236B     		ldrne	r3, [r4, #48]
+ 596 0044 43F48003 		orrne	r3, r3, #4194304
+ 597 0048 2363     		strne	r3, [r4, #48]
+ 598 004a 0368     		ldr	r3, [r0]
+ 599 004c 1C68     		ldr	r4, [r3]
+ 600 004e 24F01F04 		bic	r4, r4, #31
+ 601 0052 1C60     		str	r4, [r3]
+ 602              	.L122:
+ 603 0054 1C68     		ldr	r4, [r3]
+ 604 0056 14F00104 		ands	r4, r4, #1
+ 605 005a FBD1     		bne	.L122
+ 606 005c 077A     		ldrb	r7, [r0, #8]	@ zero_extendqisi2
+ 607 005e 4668     		ldr	r6, [r0, #4]
+ 608 0060 3D25     		movs	r5, #61
+ 609 0062 BD40     		lsls	r5, r5, r7
+ 610 0064 3560     		str	r5, [r6]
+ 611 0066 2125     		movs	r5, #33
+ 612 0068 1C60     		str	r4, [r3]
+ 613 006a 5D61     		str	r5, [r3, #20]
+ 614 006c 32B1     		cbz	r2, .L124
+ 615 006e 807A     		ldrb	r0, [r0, #10]	@ zero_extendqisi2
+ 616 0070 FFF7FEFF 		bl	nvicEnableVector
+ 617 0074 2046     		mov	r0, r4
+ 618              	.L119:
+ 619 0076 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 620              	.L123:
+ 621 0078 2846     		mov	r0, r5
+ 622 007a FCE7     		b	.L119
+ 623              	.L124:
+ 624 007c 1046     		mov	r0, r2
+ 625 007e FAE7     		b	.L119
+ 626              	.L133:
+ 627              		.align	2
+ARM GAS  /tmp/cc64NN1C.s 			page 12
+
+
+ 628              	.L132:
+ 629 0080 00000000 		.word	.LANCHOR1
+ 630 0084 00000000 		.word	.LANCHOR0
+ 631 0088 00380240 		.word	1073887232
+ 632              		.size	dmaStreamAllocate, .-dmaStreamAllocate
+ 633              		.section	.text.dmaStreamRelease,"ax",%progbits
+ 634              		.align	1
+ 635              		.global	dmaStreamRelease
+ 636              		.syntax unified
+ 637              		.thumb
+ 638              		.thumb_func
+ 639              		.fpu fpv4-sp-d16
+ 640              		.type	dmaStreamRelease, %function
+ 641              	dmaStreamRelease:
+ 642              		@ args = 0, pretend = 0, frame = 0
+ 643              		@ frame_needed = 0, uses_anonymous_args = 0
+ 644 0000 10B5     		push	{r4, lr}
+ 645 0002 0446     		mov	r4, r0
+ 646 0004 807A     		ldrb	r0, [r0, #10]	@ zero_extendqisi2
+ 647 0006 FFF7FEFF 		bl	nvicDisableVector
+ 648 000a 0D49     		ldr	r1, .L137
+ 649 000c 627A     		ldrb	r2, [r4, #9]	@ zero_extendqisi2
+ 650 000e 0123     		movs	r3, #1
+ 651 0010 03FA02F2 		lsl	r2, r3, r2
+ 652 0014 0B68     		ldr	r3, [r1]
+ 653 0016 23EA0203 		bic	r3, r3, r2
+ 654 001a 13F0FF0F 		tst	r3, #255
+ 655 001e 0B60     		str	r3, [r1]
+ 656 0020 01BF     		itttt	eq
+ 657 0022 0849     		ldreq	r1, .L137+4
+ 658 0024 0A6B     		ldreq	r2, [r1, #48]
+ 659 0026 22F40012 		biceq	r2, r2, #2097152
+ 660 002a 0A63     		streq	r2, [r1, #48]
+ 661 002c 13F47F4F 		tst	r3, #65280
+ 662 0030 01BF     		itttt	eq
+ 663 0032 044A     		ldreq	r2, .L137+4
+ 664 0034 136B     		ldreq	r3, [r2, #48]
+ 665 0036 23F48003 		biceq	r3, r3, #4194304
+ 666 003a 1363     		streq	r3, [r2, #48]
+ 667 003c 10BD     		pop	{r4, pc}
+ 668              	.L138:
+ 669 003e 00BF     		.align	2
+ 670              	.L137:
+ 671 0040 00000000 		.word	.LANCHOR1
+ 672 0044 00380240 		.word	1073887232
+ 673              		.size	dmaStreamRelease, .-dmaStreamRelease
+ 674              		.global	_stm32_dma_streams
+ 675              		.section	.bss.dma_isr_redir,"aw",%nobits
+ 676              		.align	2
+ 677              		.set	.LANCHOR0,. + 0
+ 678              		.type	dma_isr_redir, %object
+ 679              		.size	dma_isr_redir, 128
+ 680              	dma_isr_redir:
+ 681 0000 00000000 		.space	128
+ 681      00000000 
+ 681      00000000 
+ 681      00000000 
+ARM GAS  /tmp/cc64NN1C.s 			page 13
+
+
+ 681      00000000 
+ 682              		.section	.bss.dma_streams_mask,"aw",%nobits
+ 683              		.align	2
+ 684              		.set	.LANCHOR1,. + 0
+ 685              		.type	dma_streams_mask, %object
+ 686              		.size	dma_streams_mask, 4
+ 687              	dma_streams_mask:
+ 688 0000 00000000 		.space	4
+ 689              		.section	.rodata._stm32_dma_streams,"a",%progbits
+ 690              		.align	2
+ 691              		.set	.LANCHOR2,. + 0
+ 692              		.type	_stm32_dma_streams, %object
+ 693              		.size	_stm32_dma_streams, 192
+ 694              	_stm32_dma_streams:
+ 695 0000 10600240 		.word	1073897488
+ 696 0004 08600240 		.word	1073897480
+ 697 0008 00       		.byte	0
+ 698 0009 00       		.byte	0
+ 699 000a 0B       		.byte	11
+ 700 000b 00       		.space	1
+ 701 000c 28600240 		.word	1073897512
+ 702 0010 08600240 		.word	1073897480
+ 703 0014 06       		.byte	6
+ 704 0015 01       		.byte	1
+ 705 0016 0C       		.byte	12
+ 706 0017 00       		.space	1
+ 707 0018 40600240 		.word	1073897536
+ 708 001c 08600240 		.word	1073897480
+ 709 0020 10       		.byte	16
+ 710 0021 02       		.byte	2
+ 711 0022 0D       		.byte	13
+ 712 0023 00       		.space	1
+ 713 0024 58600240 		.word	1073897560
+ 714 0028 08600240 		.word	1073897480
+ 715 002c 16       		.byte	22
+ 716 002d 03       		.byte	3
+ 717 002e 0E       		.byte	14
+ 718 002f 00       		.space	1
+ 719 0030 70600240 		.word	1073897584
+ 720 0034 0C600240 		.word	1073897484
+ 721 0038 00       		.byte	0
+ 722 0039 04       		.byte	4
+ 723 003a 0F       		.byte	15
+ 724 003b 00       		.space	1
+ 725 003c 88600240 		.word	1073897608
+ 726 0040 0C600240 		.word	1073897484
+ 727 0044 06       		.byte	6
+ 728 0045 05       		.byte	5
+ 729 0046 10       		.byte	16
+ 730 0047 00       		.space	1
+ 731 0048 A0600240 		.word	1073897632
+ 732 004c 0C600240 		.word	1073897484
+ 733 0050 10       		.byte	16
+ 734 0051 06       		.byte	6
+ 735 0052 11       		.byte	17
+ 736 0053 00       		.space	1
+ 737 0054 B8600240 		.word	1073897656
+ARM GAS  /tmp/cc64NN1C.s 			page 14
+
+
+ 738 0058 0C600240 		.word	1073897484
+ 739 005c 16       		.byte	22
+ 740 005d 07       		.byte	7
+ 741 005e 2F       		.byte	47
+ 742 005f 00       		.space	1
+ 743 0060 10640240 		.word	1073898512
+ 744 0064 08640240 		.word	1073898504
+ 745 0068 00       		.byte	0
+ 746 0069 08       		.byte	8
+ 747 006a 38       		.byte	56
+ 748 006b 00       		.space	1
+ 749 006c 28640240 		.word	1073898536
+ 750 0070 08640240 		.word	1073898504
+ 751 0074 06       		.byte	6
+ 752 0075 09       		.byte	9
+ 753 0076 39       		.byte	57
+ 754 0077 00       		.space	1
+ 755 0078 40640240 		.word	1073898560
+ 756 007c 08640240 		.word	1073898504
+ 757 0080 10       		.byte	16
+ 758 0081 0A       		.byte	10
+ 759 0082 3A       		.byte	58
+ 760 0083 00       		.space	1
+ 761 0084 58640240 		.word	1073898584
+ 762 0088 08640240 		.word	1073898504
+ 763 008c 16       		.byte	22
+ 764 008d 0B       		.byte	11
+ 765 008e 3B       		.byte	59
+ 766 008f 00       		.space	1
+ 767 0090 70640240 		.word	1073898608
+ 768 0094 0C640240 		.word	1073898508
+ 769 0098 00       		.byte	0
+ 770 0099 0C       		.byte	12
+ 771 009a 3C       		.byte	60
+ 772 009b 00       		.space	1
+ 773 009c 88640240 		.word	1073898632
+ 774 00a0 0C640240 		.word	1073898508
+ 775 00a4 06       		.byte	6
+ 776 00a5 0D       		.byte	13
+ 777 00a6 44       		.byte	68
+ 778 00a7 00       		.space	1
+ 779 00a8 A0640240 		.word	1073898656
+ 780 00ac 0C640240 		.word	1073898508
+ 781 00b0 10       		.byte	16
+ 782 00b1 0E       		.byte	14
+ 783 00b2 45       		.byte	69
+ 784 00b3 00       		.space	1
+ 785 00b4 B8640240 		.word	1073898680
+ 786 00b8 0C640240 		.word	1073898508
+ 787 00bc 16       		.byte	22
+ 788 00bd 0F       		.byte	15
+ 789 00be 46       		.byte	70
+ 790 00bf 00       		.space	1
+ 791              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cc64NN1C.s 			page 15
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 stm32_dma.c
+     /tmp/cc64NN1C.s:15     .text.Vector6C:0000000000000000 $t
+     /tmp/cc64NN1C.s:22     .text.Vector6C:0000000000000000 Vector6C
+     /tmp/cc64NN1C.s:41     .text.Vector6C:0000000000000020 $d
+     /tmp/cc64NN1C.s:45     .text.Vector70:0000000000000000 $t
+     /tmp/cc64NN1C.s:52     .text.Vector70:0000000000000000 Vector70
+     /tmp/cc64NN1C.s:73     .text.Vector70:0000000000000024 $d
+     /tmp/cc64NN1C.s:77     .text.Vector74:0000000000000000 $t
+     /tmp/cc64NN1C.s:84     .text.Vector74:0000000000000000 Vector74
+     /tmp/cc64NN1C.s:105    .text.Vector74:0000000000000024 $d
+     /tmp/cc64NN1C.s:109    .text.Vector78:0000000000000000 $t
+     /tmp/cc64NN1C.s:116    .text.Vector78:0000000000000000 Vector78
+     /tmp/cc64NN1C.s:137    .text.Vector78:0000000000000024 $d
+     /tmp/cc64NN1C.s:141    .text.Vector7C:0000000000000000 $t
+     /tmp/cc64NN1C.s:148    .text.Vector7C:0000000000000000 Vector7C
+     /tmp/cc64NN1C.s:167    .text.Vector7C:0000000000000020 $d
+     /tmp/cc64NN1C.s:171    .text.Vector80:0000000000000000 $t
+     /tmp/cc64NN1C.s:178    .text.Vector80:0000000000000000 Vector80
+     /tmp/cc64NN1C.s:199    .text.Vector80:0000000000000024 $d
+     /tmp/cc64NN1C.s:203    .text.Vector84:0000000000000000 $t
+     /tmp/cc64NN1C.s:210    .text.Vector84:0000000000000000 Vector84
+     /tmp/cc64NN1C.s:231    .text.Vector84:0000000000000024 $d
+     /tmp/cc64NN1C.s:235    .text.VectorFC:0000000000000000 $t
+     /tmp/cc64NN1C.s:242    .text.VectorFC:0000000000000000 VectorFC
+     /tmp/cc64NN1C.s:263    .text.VectorFC:0000000000000024 $d
+     /tmp/cc64NN1C.s:267    .text.Vector120:0000000000000000 $t
+     /tmp/cc64NN1C.s:274    .text.Vector120:0000000000000000 Vector120
+     /tmp/cc64NN1C.s:293    .text.Vector120:0000000000000020 $d
+     /tmp/cc64NN1C.s:297    .text.Vector124:0000000000000000 $t
+     /tmp/cc64NN1C.s:304    .text.Vector124:0000000000000000 Vector124
+     /tmp/cc64NN1C.s:325    .text.Vector124:0000000000000024 $d
+     /tmp/cc64NN1C.s:329    .text.Vector128:0000000000000000 $t
+     /tmp/cc64NN1C.s:336    .text.Vector128:0000000000000000 Vector128
+     /tmp/cc64NN1C.s:357    .text.Vector128:0000000000000024 $d
+     /tmp/cc64NN1C.s:361    .text.Vector12C:0000000000000000 $t
+     /tmp/cc64NN1C.s:368    .text.Vector12C:0000000000000000 Vector12C
+     /tmp/cc64NN1C.s:389    .text.Vector12C:0000000000000024 $d
+     /tmp/cc64NN1C.s:393    .text.Vector130:0000000000000000 $t
+     /tmp/cc64NN1C.s:400    .text.Vector130:0000000000000000 Vector130
+     /tmp/cc64NN1C.s:419    .text.Vector130:0000000000000020 $d
+     /tmp/cc64NN1C.s:423    .text.Vector150:0000000000000000 $t
+     /tmp/cc64NN1C.s:430    .text.Vector150:0000000000000000 Vector150
+     /tmp/cc64NN1C.s:451    .text.Vector150:0000000000000024 $d
+     /tmp/cc64NN1C.s:455    .text.Vector154:0000000000000000 $t
+     /tmp/cc64NN1C.s:462    .text.Vector154:0000000000000000 Vector154
+     /tmp/cc64NN1C.s:483    .text.Vector154:0000000000000024 $d
+     /tmp/cc64NN1C.s:487    .text.Vector158:0000000000000000 $t
+     /tmp/cc64NN1C.s:494    .text.Vector158:0000000000000000 Vector158
+     /tmp/cc64NN1C.s:515    .text.Vector158:0000000000000024 $d
+     /tmp/cc64NN1C.s:519    .text.dmaInit:0000000000000000 $t
+     /tmp/cc64NN1C.s:526    .text.dmaInit:0000000000000000 dmaInit
+     /tmp/cc64NN1C.s:555    .text.dmaInit:0000000000000038 $d
+     /tmp/cc64NN1C.s:561    .text.dmaStreamAllocate:0000000000000000 $t
+     /tmp/cc64NN1C.s:568    .text.dmaStreamAllocate:0000000000000000 dmaStreamAllocate
+     /tmp/cc64NN1C.s:629    .text.dmaStreamAllocate:0000000000000080 $d
+     /tmp/cc64NN1C.s:634    .text.dmaStreamRelease:0000000000000000 $t
+ARM GAS  /tmp/cc64NN1C.s 			page 16
+
+
+     /tmp/cc64NN1C.s:641    .text.dmaStreamRelease:0000000000000000 dmaStreamRelease
+     /tmp/cc64NN1C.s:671    .text.dmaStreamRelease:0000000000000040 $d
+     /tmp/cc64NN1C.s:694    .rodata._stm32_dma_streams:0000000000000000 _stm32_dma_streams
+     /tmp/cc64NN1C.s:676    .bss.dma_isr_redir:0000000000000000 $d
+     /tmp/cc64NN1C.s:680    .bss.dma_isr_redir:0000000000000000 dma_isr_redir
+     /tmp/cc64NN1C.s:683    .bss.dma_streams_mask:0000000000000000 $d
+     /tmp/cc64NN1C.s:687    .bss.dma_streams_mask:0000000000000000 dma_streams_mask
+     /tmp/cc64NN1C.s:690    .rodata._stm32_dma_streams:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+_port_irq_epilogue
+nvicEnableVector
+nvicDisableVector

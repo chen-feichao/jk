@@ -1,0 +1,7 @@
+uavcan.Timestamp timestamp
+uint32 devid
+
+bool battery_check #true:means check pass
+uint8[2] func_rpm #scale 0-255
+float32 mount_current #unit:A
+uint8[6] brightness  #scale 0-255 seq:front right back left top bottom

@@ -1,0 +1,43 @@
+uavcan.Timestamp timestamp
+
+uint8 CMD_BLINK_LIGHT = 2
+
+uint8 ENABLE = 0xA5	
+uint8 DISABLE = 0X5A
+
+uint8 CMD_TYPE_ARM_LIGHT_CTL = 1
+uint8 CMD_TYPE_BLINK_LIGHT_CTL = 2
+uint8 CMD_TYPE_OFFBOARD_UPGRADE = 9
+uint8 CMD_TYPE_SET_LIGHT_SWITCH = 10
+uint8 CMD_TYPE_SET_LIGHT_BRIGHTNESS = 11
+uint8 CMD_TYPE_SET_LIGHT_FLASH = 12
+uint8 CMD_TYPE_POWEROFF_REQUEST = 13    
+uint8 CMD_TYPE_SET_ARM_THROW = 14
+uint8 CMD_TYPE_SET_ARM_HANGER = 15
+uint8 CMD_TYPE_DATALINK_PAIR = 18
+uint8 CMD_TYPE_FAN_DETECTION = 19
+uint8 CMD_TYPE_RESTART_OFFBOARD_COMPUTER = 20
+uint8 CMD_TYPE_HALYARD_CTL = 21
+uint8 CMD_TYPE_RMLD_CTL = 22
+
+
+
+uint8 cmd 
+int32 param1
+int32 param2
+int32 param3
+float32 param4
+float32 param5
+float32 param6
+float32 param7
+
+---
+
+uint8 res_cmd
+int32 param1
+int32 param2
+int32 param3
+float32 param4
+float32 param5
+float32 param6
+float32 param7

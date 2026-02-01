@@ -1,0 +1,197 @@
+ARM GAS  /tmp/cctjVWdi.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"sys_stm32.cpp"
+  14              		.section	.text._ZN2os14emergencyPrintEPKc,"ax",%progbits
+  15              		.align	1
+  16              		.global	_ZN2os14emergencyPrintEPKc
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_ZN2os14emergencyPrintEPKc, %function
+  22              	_ZN2os14emergencyPrintEPKc:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 054B     		ldr	r3, .L7
+  27 0002 0138     		subs	r0, r0, #1
+  28              	.L4:
+  29 0004 10F8012F 		ldrb	r2, [r0, #1]!	@ zero_extendqisi2
+  30 0008 22B1     		cbz	r2, .L1
+  31              	.L3:
+  32 000a 1968     		ldr	r1, [r3]
+  33 000c 0906     		lsls	r1, r1, #24
+  34 000e FCD5     		bpl	.L3
+  35 0010 5A60     		str	r2, [r3, #4]
+  36 0012 F7E7     		b	.L4
+  37              	.L1:
+  38 0014 7047     		bx	lr
+  39              	.L8:
+  40 0016 00BF     		.align	2
+  41              	.L7:
+  42 0018 00100140 		.word	1073811456
+  43              		.size	_ZN2os14emergencyPrintEPKc, .-_ZN2os14emergencyPrintEPKc
+  44              		.section	.text.NMI_Handler,"ax",%progbits
+  45              		.align	1
+  46              		.global	NMI_Handler
+  47              		.syntax unified
+  48              		.thumb
+  49              		.thumb_func
+  50              		.fpu fpv4-sp-d16
+  51              		.type	NMI_Handler, %function
+  52              	NMI_Handler:
+  53              		@ args = 0, pretend = 0, frame = 0
+  54              		@ frame_needed = 0, uses_anonymous_args = 0
+  55              		@ link register save eliminated.
+  56 0000 0148     		ldr	r0, .L10
+  57 0002 FFF7FEBF 		b	chSysHalt
+ARM GAS  /tmp/cctjVWdi.s 			page 2
+
+
+  58              	.L11:
+  59 0006 00BF     		.align	2
+  60              	.L10:
+  61 0008 00000000 		.word	.LC0
+  62              		.size	NMI_Handler, .-NMI_Handler
+  63              		.section	.text.HardFault_Handler,"ax",%progbits
+  64              		.align	1
+  65              		.global	HardFault_Handler
+  66              		.syntax unified
+  67              		.thumb
+  68              		.thumb_func
+  69              		.fpu fpv4-sp-d16
+  70              		.type	HardFault_Handler, %function
+  71              	HardFault_Handler:
+  72              		@ args = 0, pretend = 0, frame = 0
+  73              		@ frame_needed = 0, uses_anonymous_args = 0
+  74              		@ link register save eliminated.
+  75 0000 0148     		ldr	r0, .L13
+  76 0002 FFF7FEBF 		b	chSysHalt
+  77              	.L14:
+  78 0006 00BF     		.align	2
+  79              	.L13:
+  80 0008 00000000 		.word	.LC1
+  81              		.size	HardFault_Handler, .-HardFault_Handler
+  82              		.section	.text.MemManage_Handler,"ax",%progbits
+  83              		.align	1
+  84              		.global	MemManage_Handler
+  85              		.syntax unified
+  86              		.thumb
+  87              		.thumb_func
+  88              		.fpu fpv4-sp-d16
+  89              		.type	MemManage_Handler, %function
+  90              	MemManage_Handler:
+  91              		@ args = 0, pretend = 0, frame = 0
+  92              		@ frame_needed = 0, uses_anonymous_args = 0
+  93              		@ link register save eliminated.
+  94 0000 0148     		ldr	r0, .L16
+  95 0002 FFF7FEBF 		b	chSysHalt
+  96              	.L17:
+  97 0006 00BF     		.align	2
+  98              	.L16:
+  99 0008 00000000 		.word	.LC2
+ 100              		.size	MemManage_Handler, .-MemManage_Handler
+ 101              		.section	.text.BusFault_Handler,"ax",%progbits
+ 102              		.align	1
+ 103              		.global	BusFault_Handler
+ 104              		.syntax unified
+ 105              		.thumb
+ 106              		.thumb_func
+ 107              		.fpu fpv4-sp-d16
+ 108              		.type	BusFault_Handler, %function
+ 109              	BusFault_Handler:
+ 110              		@ args = 0, pretend = 0, frame = 0
+ 111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 112              		@ link register save eliminated.
+ 113 0000 0148     		ldr	r0, .L19
+ 114 0002 FFF7FEBF 		b	chSysHalt
+ARM GAS  /tmp/cctjVWdi.s 			page 3
+
+
+ 115              	.L20:
+ 116 0006 00BF     		.align	2
+ 117              	.L19:
+ 118 0008 00000000 		.word	.LC3
+ 119              		.size	BusFault_Handler, .-BusFault_Handler
+ 120              		.section	.text.UsageFault_Handler,"ax",%progbits
+ 121              		.align	1
+ 122              		.global	UsageFault_Handler
+ 123              		.syntax unified
+ 124              		.thumb
+ 125              		.thumb_func
+ 126              		.fpu fpv4-sp-d16
+ 127              		.type	UsageFault_Handler, %function
+ 128              	UsageFault_Handler:
+ 129              		@ args = 0, pretend = 0, frame = 0
+ 130              		@ frame_needed = 0, uses_anonymous_args = 0
+ 131              		@ link register save eliminated.
+ 132 0000 0148     		ldr	r0, .L22
+ 133 0002 FFF7FEBF 		b	chSysHalt
+ 134              	.L23:
+ 135 0006 00BF     		.align	2
+ 136              	.L22:
+ 137 0008 00000000 		.word	.LC4
+ 138              		.size	UsageFault_Handler, .-UsageFault_Handler
+ 139              		.section	.rodata.BusFault_Handler.str1.1,"aMS",%progbits,1
+ 140              	.LC3:
+ 141 0000 42757346 		.ascii	"BusFault\000"
+ 141      61756C74 
+ 141      00
+ 142              		.section	.rodata.HardFault_Handler.str1.1,"aMS",%progbits,1
+ 143              	.LC1:
+ 144 0000 48617264 		.ascii	"HardFault\000"
+ 144      4661756C 
+ 144      7400
+ 145              		.section	.rodata.MemManage_Handler.str1.1,"aMS",%progbits,1
+ 146              	.LC2:
+ 147 0000 4D656D4D 		.ascii	"MemManage\000"
+ 147      616E6167 
+ 147      6500
+ 148              		.section	.rodata.NMI_Handler.str1.1,"aMS",%progbits,1
+ 149              	.LC0:
+ 150 0000 4E4D4900 		.ascii	"NMI\000"
+ 151              		.section	.rodata.UsageFault_Handler.str1.1,"aMS",%progbits,1
+ 152              	.LC4:
+ 153 0000 55736167 		.ascii	"UsageFault\000"
+ 153      65466175 
+ 153      6C7400
+ 154              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cctjVWdi.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 sys_stm32.cpp
+     /tmp/cctjVWdi.s:15     .text._ZN2os14emergencyPrintEPKc:0000000000000000 $t
+     /tmp/cctjVWdi.s:22     .text._ZN2os14emergencyPrintEPKc:0000000000000000 _ZN2os14emergencyPrintEPKc
+     /tmp/cctjVWdi.s:42     .text._ZN2os14emergencyPrintEPKc:0000000000000018 $d
+     /tmp/cctjVWdi.s:45     .text.NMI_Handler:0000000000000000 $t
+     /tmp/cctjVWdi.s:52     .text.NMI_Handler:0000000000000000 NMI_Handler
+     /tmp/cctjVWdi.s:61     .text.NMI_Handler:0000000000000008 $d
+     /tmp/cctjVWdi.s:64     .text.HardFault_Handler:0000000000000000 $t
+     /tmp/cctjVWdi.s:71     .text.HardFault_Handler:0000000000000000 HardFault_Handler
+     /tmp/cctjVWdi.s:80     .text.HardFault_Handler:0000000000000008 $d
+     /tmp/cctjVWdi.s:83     .text.MemManage_Handler:0000000000000000 $t
+     /tmp/cctjVWdi.s:90     .text.MemManage_Handler:0000000000000000 MemManage_Handler
+     /tmp/cctjVWdi.s:99     .text.MemManage_Handler:0000000000000008 $d
+     /tmp/cctjVWdi.s:102    .text.BusFault_Handler:0000000000000000 $t
+     /tmp/cctjVWdi.s:109    .text.BusFault_Handler:0000000000000000 BusFault_Handler
+     /tmp/cctjVWdi.s:118    .text.BusFault_Handler:0000000000000008 $d
+     /tmp/cctjVWdi.s:121    .text.UsageFault_Handler:0000000000000000 $t
+     /tmp/cctjVWdi.s:128    .text.UsageFault_Handler:0000000000000000 UsageFault_Handler
+     /tmp/cctjVWdi.s:137    .text.UsageFault_Handler:0000000000000008 $d
+
+UNDEFINED SYMBOLS
+chSysHalt

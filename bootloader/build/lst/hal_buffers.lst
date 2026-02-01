@@ -1,0 +1,1002 @@
+ARM GAS  /tmp/ccNtNpVe.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"hal_buffers.c"
+  14              		.section	.text.ibqObjectInit,"ax",%progbits
+  15              		.align	1
+  16              		.global	ibqObjectInit
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	ibqObjectInit, %function
+  22              	ibqObjectInit:
+  23              		@ args = 8, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 30B5     		push	{r4, r5, lr}
+  26 0002 0432     		adds	r2, r2, #4
+  27 0004 03FB0215 		mla	r5, r3, r2, r1
+  28 0008 C0E90731 		strd	r3, r1, [r0, #28]
+  29 000c 039B     		ldr	r3, [sp, #12]
+  30 000e C362     		str	r3, [r0, #44]
+  31 0010 0024     		movs	r4, #0
+  32 0012 049B     		ldr	r3, [sp, #16]
+  33 0014 8460     		str	r4, [r0, #8]
+  34 0016 C0E90000 		strd	r0, r0, [r0]
+  35 001a C0E90311 		strd	r1, r1, [r0, #12]
+  36 001e C0E90552 		strd	r5, r2, [r0, #20]
+  37 0022 C0E90944 		strd	r4, r4, [r0, #36]
+  38 0026 0363     		str	r3, [r0, #48]
+  39 0028 30BD     		pop	{r4, r5, pc}
+  40              		.size	ibqObjectInit, .-ibqObjectInit
+  41              		.section	.text.ibqResetI,"ax",%progbits
+  42              		.align	1
+  43              		.global	ibqResetI
+  44              		.syntax unified
+  45              		.thumb
+  46              		.thumb_func
+  47              		.fpu fpv4-sp-d16
+  48              		.type	ibqResetI, %function
+  49              	ibqResetI:
+  50              		@ args = 0, pretend = 0, frame = 0
+  51              		@ frame_needed = 0, uses_anonymous_args = 0
+  52              		@ link register save eliminated.
+  53 0000 016A     		ldr	r1, [r0, #32]
+  54 0002 0022     		movs	r2, #0
+  55 0004 C0E90311 		strd	r1, r1, [r0, #12]
+  56 0008 8260     		str	r2, [r0, #8]
+  57 000a C0E90922 		strd	r2, r2, [r0, #36]
+ARM GAS  /tmp/ccNtNpVe.s 			page 2
+
+
+  58 000e 6FF00101 		mvn	r1, #1
+  59 0012 FFF7FEBF 		b	chThdDequeueAllI
+  60              		.size	ibqResetI, .-ibqResetI
+  61              		.section	.text.ibqGetEmptyBufferI,"ax",%progbits
+  62              		.align	1
+  63              		.global	ibqGetEmptyBufferI
+  64              		.syntax unified
+  65              		.thumb
+  66              		.thumb_func
+  67              		.fpu fpv4-sp-d16
+  68              		.type	ibqGetEmptyBufferI, %function
+  69              	ibqGetEmptyBufferI:
+  70              		@ args = 0, pretend = 0, frame = 0
+  71              		@ frame_needed = 0, uses_anonymous_args = 0
+  72              		@ link register save eliminated.
+  73 0000 D0E90332 		ldrd	r3, r2, [r0, #12]
+  74 0004 9342     		cmp	r3, r2
+  75 0006 01D1     		bne	.L4
+  76 0008 8268     		ldr	r2, [r0, #8]
+  77 000a 0AB9     		cbnz	r2, .L6
+  78              	.L4:
+  79 000c 181D     		adds	r0, r3, #4
+  80 000e 7047     		bx	lr
+  81              	.L6:
+  82 0010 0020     		movs	r0, #0
+  83 0012 7047     		bx	lr
+  84              		.size	ibqGetEmptyBufferI, .-ibqGetEmptyBufferI
+  85              		.section	.text.ibqPostFullBufferI,"ax",%progbits
+  86              		.align	1
+  87              		.global	ibqPostFullBufferI
+  88              		.syntax unified
+  89              		.thumb
+  90              		.thumb_func
+  91              		.fpu fpv4-sp-d16
+  92              		.type	ibqPostFullBufferI, %function
+  93              	ibqPostFullBufferI:
+  94              		@ args = 0, pretend = 0, frame = 0
+  95              		@ frame_needed = 0, uses_anonymous_args = 0
+  96              		@ link register save eliminated.
+  97 0000 C368     		ldr	r3, [r0, #12]
+  98 0002 1960     		str	r1, [r3]
+  99 0004 8268     		ldr	r2, [r0, #8]
+ 100 0006 0132     		adds	r2, r2, #1
+ 101 0008 8260     		str	r2, [r0, #8]
+ 102 000a 8269     		ldr	r2, [r0, #24]
+ 103 000c 1344     		add	r3, r3, r2
+ 104 000e 4269     		ldr	r2, [r0, #20]
+ 105 0010 C360     		str	r3, [r0, #12]
+ 106 0012 9342     		cmp	r3, r2
+ 107 0014 24BF     		itt	cs
+ 108 0016 036A     		ldrcs	r3, [r0, #32]
+ 109 0018 C360     		strcs	r3, [r0, #12]
+ 110 001a 0021     		movs	r1, #0
+ 111 001c FFF7FEBF 		b	chThdDequeueNextI
+ 112              		.size	ibqPostFullBufferI, .-ibqPostFullBufferI
+ 113              		.section	.text.ibqGetFullBufferTimeoutS,"ax",%progbits
+ 114              		.align	1
+ARM GAS  /tmp/ccNtNpVe.s 			page 3
+
+
+ 115              		.global	ibqGetFullBufferTimeoutS
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ 119              		.fpu fpv4-sp-d16
+ 120              		.type	ibqGetFullBufferTimeoutS, %function
+ 121              	ibqGetFullBufferTimeoutS:
+ 122              		@ args = 0, pretend = 0, frame = 0
+ 123              		@ frame_needed = 0, uses_anonymous_args = 0
+ 124 0000 38B5     		push	{r3, r4, r5, lr}
+ 125 0002 0446     		mov	r4, r0
+ 126 0004 0D46     		mov	r5, r1
+ 127              	.L10:
+ 128 0006 A368     		ldr	r3, [r4, #8]
+ 129 0008 3BB1     		cbz	r3, .L12
+ 130 000a 2269     		ldr	r2, [r4, #16]
+ 131 000c 131D     		adds	r3, r2, #4
+ 132 000e 1268     		ldr	r2, [r2]
+ 133 0010 6362     		str	r3, [r4, #36]
+ 134 0012 1344     		add	r3, r3, r2
+ 135 0014 A362     		str	r3, [r4, #40]
+ 136 0016 0020     		movs	r0, #0
+ 137 0018 05E0     		b	.L9
+ 138              	.L12:
+ 139 001a 2946     		mov	r1, r5
+ 140 001c 2046     		mov	r0, r4
+ 141 001e FFF7FEFF 		bl	chThdEnqueueTimeoutS
+ 142 0022 0028     		cmp	r0, #0
+ 143 0024 EFDA     		bge	.L10
+ 144              	.L9:
+ 145 0026 38BD     		pop	{r3, r4, r5, pc}
+ 146              		.size	ibqGetFullBufferTimeoutS, .-ibqGetFullBufferTimeoutS
+ 147              		.section	.text.ibqGetFullBufferTimeout,"ax",%progbits
+ 148              		.align	1
+ 149              		.global	ibqGetFullBufferTimeout
+ 150              		.syntax unified
+ 151              		.thumb
+ 152              		.thumb_func
+ 153              		.fpu fpv4-sp-d16
+ 154              		.type	ibqGetFullBufferTimeout, %function
+ 155              	ibqGetFullBufferTimeout:
+ 156              		@ args = 0, pretend = 0, frame = 0
+ 157              		@ frame_needed = 0, uses_anonymous_args = 0
+ 158 0000 08B5     		push	{r3, lr}
+ 159 0002 2023     		movs	r3, #32
+ 160              		.syntax unified
+ 161              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 162 0004 83F31188 		MSR basepri, r3
+ 163              	@ 0 "" 2
+ 164              		.thumb
+ 165              		.syntax unified
+ 166 0008 FFF7FEFF 		bl	ibqGetFullBufferTimeoutS
+ 167 000c 0023     		movs	r3, #0
+ 168              		.syntax unified
+ 169              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 170 000e 83F31188 		MSR basepri, r3
+ 171              	@ 0 "" 2
+ARM GAS  /tmp/ccNtNpVe.s 			page 4
+
+
+ 172              		.thumb
+ 173              		.syntax unified
+ 174 0012 08BD     		pop	{r3, pc}
+ 175              		.size	ibqGetFullBufferTimeout, .-ibqGetFullBufferTimeout
+ 176              		.section	.text.ibqReleaseEmptyBufferS,"ax",%progbits
+ 177              		.align	1
+ 178              		.global	ibqReleaseEmptyBufferS
+ 179              		.syntax unified
+ 180              		.thumb
+ 181              		.thumb_func
+ 182              		.fpu fpv4-sp-d16
+ 183              		.type	ibqReleaseEmptyBufferS, %function
+ 184              	ibqReleaseEmptyBufferS:
+ 185              		@ args = 0, pretend = 0, frame = 0
+ 186              		@ frame_needed = 0, uses_anonymous_args = 0
+ 187              		@ link register save eliminated.
+ 188 0000 8368     		ldr	r3, [r0, #8]
+ 189 0002 8269     		ldr	r2, [r0, #24]
+ 190 0004 013B     		subs	r3, r3, #1
+ 191 0006 8360     		str	r3, [r0, #8]
+ 192 0008 0369     		ldr	r3, [r0, #16]
+ 193 000a 1344     		add	r3, r3, r2
+ 194 000c 4269     		ldr	r2, [r0, #20]
+ 195 000e 0361     		str	r3, [r0, #16]
+ 196 0010 9342     		cmp	r3, r2
+ 197 0012 24BF     		itt	cs
+ 198 0014 036A     		ldrcs	r3, [r0, #32]
+ 199 0016 0361     		strcs	r3, [r0, #16]
+ 200 0018 0023     		movs	r3, #0
+ 201 001a 4362     		str	r3, [r0, #36]
+ 202 001c C36A     		ldr	r3, [r0, #44]
+ 203 001e 03B1     		cbz	r3, .L14
+ 204 0020 1847     		bx	r3	@ indirect register sibling call
+ 205              	.L14:
+ 206 0022 7047     		bx	lr
+ 207              		.size	ibqReleaseEmptyBufferS, .-ibqReleaseEmptyBufferS
+ 208              		.section	.text.ibqReleaseEmptyBuffer,"ax",%progbits
+ 209              		.align	1
+ 210              		.global	ibqReleaseEmptyBuffer
+ 211              		.syntax unified
+ 212              		.thumb
+ 213              		.thumb_func
+ 214              		.fpu fpv4-sp-d16
+ 215              		.type	ibqReleaseEmptyBuffer, %function
+ 216              	ibqReleaseEmptyBuffer:
+ 217              		@ args = 0, pretend = 0, frame = 0
+ 218              		@ frame_needed = 0, uses_anonymous_args = 0
+ 219 0000 08B5     		push	{r3, lr}
+ 220 0002 2023     		movs	r3, #32
+ 221              		.syntax unified
+ 222              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 223 0004 83F31188 		MSR basepri, r3
+ 224              	@ 0 "" 2
+ 225              		.thumb
+ 226              		.syntax unified
+ 227 0008 FFF7FEFF 		bl	ibqReleaseEmptyBufferS
+ 228 000c 0023     		movs	r3, #0
+ARM GAS  /tmp/ccNtNpVe.s 			page 5
+
+
+ 229              		.syntax unified
+ 230              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 231 000e 83F31188 		MSR basepri, r3
+ 232              	@ 0 "" 2
+ 233              		.thumb
+ 234              		.syntax unified
+ 235 0012 08BD     		pop	{r3, pc}
+ 236              		.size	ibqReleaseEmptyBuffer, .-ibqReleaseEmptyBuffer
+ 237              		.section	.text.ibqGetTimeout,"ax",%progbits
+ 238              		.align	1
+ 239              		.global	ibqGetTimeout
+ 240              		.syntax unified
+ 241              		.thumb
+ 242              		.thumb_func
+ 243              		.fpu fpv4-sp-d16
+ 244              		.type	ibqGetTimeout, %function
+ 245              	ibqGetTimeout:
+ 246              		@ args = 0, pretend = 0, frame = 0
+ 247              		@ frame_needed = 0, uses_anonymous_args = 0
+ 248 0000 70B5     		push	{r4, r5, r6, lr}
+ 249 0002 2023     		movs	r3, #32
+ 250 0004 0446     		mov	r4, r0
+ 251              		.syntax unified
+ 252              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 253 0006 83F31188 		MSR basepri, r3
+ 254              	@ 0 "" 2
+ 255              		.thumb
+ 256              		.syntax unified
+ 257 000a 466A     		ldr	r6, [r0, #36]
+ 258 000c 3EB9     		cbnz	r6, .L19
+ 259 000e FFF7FEFF 		bl	ibqGetFullBufferTimeoutS
+ 260 0012 0546     		mov	r5, r0
+ 261 0014 18B1     		cbz	r0, .L19
+ 262              		.syntax unified
+ 263              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 264 0016 86F31188 		MSR basepri, r6
+ 265              	@ 0 "" 2
+ 266              		.thumb
+ 267              		.syntax unified
+ 268              	.L18:
+ 269 001a 2846     		mov	r0, r5
+ 270 001c 70BD     		pop	{r4, r5, r6, pc}
+ 271              	.L19:
+ 272 001e 636A     		ldr	r3, [r4, #36]
+ 273 0020 A26A     		ldr	r2, [r4, #40]
+ 274 0022 13F8015B 		ldrb	r5, [r3], #1	@ zero_extendqisi2
+ 275 0026 6362     		str	r3, [r4, #36]
+ 276 0028 9342     		cmp	r3, r2
+ 277 002a 02D3     		bcc	.L21
+ 278 002c 2046     		mov	r0, r4
+ 279 002e FFF7FEFF 		bl	ibqReleaseEmptyBufferS
+ 280              	.L21:
+ 281 0032 0023     		movs	r3, #0
+ 282              		.syntax unified
+ 283              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 284 0034 83F31188 		MSR basepri, r3
+ 285              	@ 0 "" 2
+ARM GAS  /tmp/ccNtNpVe.s 			page 6
+
+
+ 286              		.thumb
+ 287              		.syntax unified
+ 288 0038 EFE7     		b	.L18
+ 289              		.size	ibqGetTimeout, .-ibqGetTimeout
+ 290              		.section	.text.ibqReadTimeout,"ax",%progbits
+ 291              		.align	1
+ 292              		.global	ibqReadTimeout
+ 293              		.syntax unified
+ 294              		.thumb
+ 295              		.thumb_func
+ 296              		.fpu fpv4-sp-d16
+ 297              		.type	ibqReadTimeout, %function
+ 298              	ibqReadTimeout:
+ 299              		@ args = 0, pretend = 0, frame = 8
+ 300              		@ frame_needed = 0, uses_anonymous_args = 0
+ 301 0000 2DE9F74F 		push	{r0, r1, r2, r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 302 0004 1F46     		mov	r7, r3
+ 303 0006 0446     		mov	r4, r0
+ 304 0008 0E46     		mov	r6, r1
+ 305 000a 9146     		mov	r9, r2
+ 306 000c 2023     		movs	r3, #32
+ 307              		.syntax unified
+ 308              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 309 000e 83F31188 		MSR basepri, r3
+ 310              	@ 0 "" 2
+ 311              		.thumb
+ 312              		.syntax unified
+ 313 0012 2A4B     		ldr	r3, .L41
+ 314 0014 5A6A     		ldr	r2, [r3, #36]
+ 315 0016 0025     		movs	r5, #0
+ 316 0018 BA18     		adds	r2, r7, r2
+ 317 001a 0092     		str	r2, [sp]
+ 318 001c 07F1FF3A 		add	r10, r7, #-1
+ 319 0020 9846     		mov	r8, r3
+ 320 0022 AB46     		mov	fp, r5
+ 321              	.L35:
+ 322 0024 636A     		ldr	r3, [r4, #36]
+ 323 0026 ABB9     		cbnz	r3, .L26
+ 324 0028 1AF1030F 		cmn	r10, #3
+ 325 002c 06D9     		bls	.L27
+ 326 002e 3946     		mov	r1, r7
+ 327              	.L29:
+ 328 0030 2046     		mov	r0, r4
+ 329 0032 FFF7FEFF 		bl	ibqGetFullBufferTimeoutS
+ 330 0036 68B1     		cbz	r0, .L26
+ 331 0038 0023     		movs	r3, #0
+ 332 003a 05E0     		b	.L40
+ 333              	.L27:
+ 334 003c D8F82410 		ldr	r1, [r8, #36]
+ 335 0040 009A     		ldr	r2, [sp]
+ 336 0042 511A     		subs	r1, r2, r1
+ 337 0044 8F42     		cmp	r7, r1
+ 338 0046 F3D2     		bcs	.L29
+ 339              	.L40:
+ 340              		.syntax unified
+ 341              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 342 0048 83F31188 		MSR basepri, r3
+ARM GAS  /tmp/ccNtNpVe.s 			page 7
+
+
+ 343              	@ 0 "" 2
+ 344              		.thumb
+ 345              		.syntax unified
+ 346              	.L25:
+ 347 004c 2846     		mov	r0, r5
+ 348 004e 03B0     		add	sp, sp, #12
+ 349              		@ sp needed
+ 350 0050 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 351              	.L26:
+ 352 0054 D4E90913 		ldrd	r1, r3, [r4, #36]
+ 353 0058 A9EB0502 		sub	r2, r9, r5
+ 354 005c 5B1A     		subs	r3, r3, r1
+ 355 005e 9342     		cmp	r3, r2
+ 356 0060 28BF     		it	cs
+ 357 0062 1346     		movcs	r3, r2
+ 358 0064 402B     		cmp	r3, #64
+ 359 0066 1CD9     		bls	.L31
+ 360 0068 3346     		mov	r3, r6
+ 361 006a 01F14002 		add	r2, r1, #64
+ 362              	.L32:
+ 363 006e 51F8040B 		ldr	r0, [r1], #4	@ unaligned
+ 364 0072 43F8040B 		str	r0, [r3], #4	@ unaligned
+ 365 0076 9142     		cmp	r1, r2
+ 366 0078 F9D1     		bne	.L32
+ 367 007a 636A     		ldr	r3, [r4, #36]
+ 368 007c 4033     		adds	r3, r3, #64
+ 369 007e 4036     		adds	r6, r6, #64
+ 370 0080 6362     		str	r3, [r4, #36]
+ 371 0082 4035     		adds	r5, r5, #64
+ 372              	.L33:
+ 373 0084 D4E90923 		ldrd	r2, r3, [r4, #36]
+ 374 0088 9A42     		cmp	r2, r3
+ 375 008a 02D3     		bcc	.L34
+ 376 008c 2046     		mov	r0, r4
+ 377 008e FFF7FEFF 		bl	ibqReleaseEmptyBufferS
+ 378              	.L34:
+ 379              		.syntax unified
+ 380              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 381 0092 8BF31188 		MSR basepri, fp
+ 382              	@ 0 "" 2
+ 383              		.thumb
+ 384              		.syntax unified
+ 385 0096 4D45     		cmp	r5, r9
+ 386 0098 D8D2     		bcs	.L25
+ 387 009a 2023     		movs	r3, #32
+ 388              		.syntax unified
+ 389              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 390 009c 83F31188 		MSR basepri, r3
+ 391              	@ 0 "" 2
+ 392              		.thumb
+ 393              		.syntax unified
+ 394 00a0 C0E7     		b	.L35
+ 395              	.L31:
+ 396 00a2 1A46     		mov	r2, r3
+ 397 00a4 3046     		mov	r0, r6
+ 398 00a6 0193     		str	r3, [sp, #4]
+ 399 00a8 FFF7FEFF 		bl	memcpy
+ARM GAS  /tmp/ccNtNpVe.s 			page 8
+
+
+ 400 00ac 019B     		ldr	r3, [sp, #4]
+ 401 00ae 626A     		ldr	r2, [r4, #36]
+ 402 00b0 1A44     		add	r2, r2, r3
+ 403 00b2 1E44     		add	r6, r6, r3
+ 404 00b4 6262     		str	r2, [r4, #36]
+ 405 00b6 1D44     		add	r5, r5, r3
+ 406 00b8 E4E7     		b	.L33
+ 407              	.L42:
+ 408 00ba 00BF     		.align	2
+ 409              	.L41:
+ 410 00bc 000C0040 		.word	1073744896
+ 411              		.size	ibqReadTimeout, .-ibqReadTimeout
+ 412              		.section	.text.obqObjectInit,"ax",%progbits
+ 413              		.align	1
+ 414              		.global	obqObjectInit
+ 415              		.syntax unified
+ 416              		.thumb
+ 417              		.thumb_func
+ 418              		.fpu fpv4-sp-d16
+ 419              		.type	obqObjectInit, %function
+ 420              	obqObjectInit:
+ 421              		@ args = 8, pretend = 0, frame = 0
+ 422              		@ frame_needed = 0, uses_anonymous_args = 0
+ 423 0000 10B5     		push	{r4, lr}
+ 424 0002 0432     		adds	r2, r2, #4
+ 425 0004 03FB0214 		mla	r4, r3, r2, r1
+ 426 0008 8360     		str	r3, [r0, #8]
+ 427 000a C0E90731 		strd	r3, r1, [r0, #28]
+ 428 000e 0023     		movs	r3, #0
+ 429 0010 C0E90933 		strd	r3, r3, [r0, #36]
+ 430 0014 029B     		ldr	r3, [sp, #8]
+ 431 0016 C362     		str	r3, [r0, #44]
+ 432 0018 039B     		ldr	r3, [sp, #12]
+ 433 001a 0363     		str	r3, [r0, #48]
+ 434 001c C0E90000 		strd	r0, r0, [r0]
+ 435 0020 C0E90311 		strd	r1, r1, [r0, #12]
+ 436 0024 C0E90542 		strd	r4, r2, [r0, #20]
+ 437 0028 10BD     		pop	{r4, pc}
+ 438              		.size	obqObjectInit, .-obqObjectInit
+ 439              		.section	.text.obqResetI,"ax",%progbits
+ 440              		.align	1
+ 441              		.global	obqResetI
+ 442              		.syntax unified
+ 443              		.thumb
+ 444              		.thumb_func
+ 445              		.fpu fpv4-sp-d16
+ 446              		.type	obqResetI, %function
+ 447              	obqResetI:
+ 448              		@ args = 0, pretend = 0, frame = 0
+ 449              		@ frame_needed = 0, uses_anonymous_args = 0
+ 450              		@ link register save eliminated.
+ 451 0000 C269     		ldr	r2, [r0, #28]
+ 452 0002 8260     		str	r2, [r0, #8]
+ 453 0004 026A     		ldr	r2, [r0, #32]
+ 454 0006 C0E90322 		strd	r2, r2, [r0, #12]
+ 455 000a 0022     		movs	r2, #0
+ 456 000c C0E90922 		strd	r2, r2, [r0, #36]
+ARM GAS  /tmp/ccNtNpVe.s 			page 9
+
+
+ 457 0010 6FF00101 		mvn	r1, #1
+ 458 0014 FFF7FEBF 		b	chThdDequeueAllI
+ 459              		.size	obqResetI, .-obqResetI
+ 460              		.section	.text.obqGetFullBufferI,"ax",%progbits
+ 461              		.align	1
+ 462              		.global	obqGetFullBufferI
+ 463              		.syntax unified
+ 464              		.thumb
+ 465              		.thumb_func
+ 466              		.fpu fpv4-sp-d16
+ 467              		.type	obqGetFullBufferI, %function
+ 468              	obqGetFullBufferI:
+ 469              		@ args = 0, pretend = 0, frame = 0
+ 470              		@ frame_needed = 0, uses_anonymous_args = 0
+ 471              		@ link register save eliminated.
+ 472 0000 D0E90323 		ldrd	r2, r3, [r0, #12]
+ 473 0004 9A42     		cmp	r2, r3
+ 474 0006 01D1     		bne	.L46
+ 475 0008 8268     		ldr	r2, [r0, #8]
+ 476 000a 22B9     		cbnz	r2, .L48
+ 477              	.L46:
+ 478 000c 1846     		mov	r0, r3
+ 479 000e 50F8043B 		ldr	r3, [r0], #4
+ 480 0012 0B60     		str	r3, [r1]
+ 481 0014 7047     		bx	lr
+ 482              	.L48:
+ 483 0016 0020     		movs	r0, #0
+ 484 0018 7047     		bx	lr
+ 485              		.size	obqGetFullBufferI, .-obqGetFullBufferI
+ 486              		.section	.text.obqReleaseEmptyBufferI,"ax",%progbits
+ 487              		.align	1
+ 488              		.global	obqReleaseEmptyBufferI
+ 489              		.syntax unified
+ 490              		.thumb
+ 491              		.thumb_func
+ 492              		.fpu fpv4-sp-d16
+ 493              		.type	obqReleaseEmptyBufferI, %function
+ 494              	obqReleaseEmptyBufferI:
+ 495              		@ args = 0, pretend = 0, frame = 0
+ 496              		@ frame_needed = 0, uses_anonymous_args = 0
+ 497              		@ link register save eliminated.
+ 498 0000 8368     		ldr	r3, [r0, #8]
+ 499 0002 8269     		ldr	r2, [r0, #24]
+ 500 0004 0133     		adds	r3, r3, #1
+ 501 0006 8360     		str	r3, [r0, #8]
+ 502 0008 0369     		ldr	r3, [r0, #16]
+ 503 000a 1344     		add	r3, r3, r2
+ 504 000c 4269     		ldr	r2, [r0, #20]
+ 505 000e 0361     		str	r3, [r0, #16]
+ 506 0010 9342     		cmp	r3, r2
+ 507 0012 24BF     		itt	cs
+ 508 0014 036A     		ldrcs	r3, [r0, #32]
+ 509 0016 0361     		strcs	r3, [r0, #16]
+ 510 0018 0021     		movs	r1, #0
+ 511 001a FFF7FEBF 		b	chThdDequeueNextI
+ 512              		.size	obqReleaseEmptyBufferI, .-obqReleaseEmptyBufferI
+ 513              		.section	.text.obqGetEmptyBufferTimeoutS,"ax",%progbits
+ARM GAS  /tmp/ccNtNpVe.s 			page 10
+
+
+ 514              		.align	1
+ 515              		.global	obqGetEmptyBufferTimeoutS
+ 516              		.syntax unified
+ 517              		.thumb
+ 518              		.thumb_func
+ 519              		.fpu fpv4-sp-d16
+ 520              		.type	obqGetEmptyBufferTimeoutS, %function
+ 521              	obqGetEmptyBufferTimeoutS:
+ 522              		@ args = 0, pretend = 0, frame = 0
+ 523              		@ frame_needed = 0, uses_anonymous_args = 0
+ 524 0000 38B5     		push	{r3, r4, r5, lr}
+ 525 0002 0446     		mov	r4, r0
+ 526 0004 0D46     		mov	r5, r1
+ 527              	.L52:
+ 528 0006 A368     		ldr	r3, [r4, #8]
+ 529 0008 3BB1     		cbz	r3, .L54
+ 530 000a E368     		ldr	r3, [r4, #12]
+ 531 000c 1A1D     		adds	r2, r3, #4
+ 532 000e 6262     		str	r2, [r4, #36]
+ 533 0010 A269     		ldr	r2, [r4, #24]
+ 534 0012 1344     		add	r3, r3, r2
+ 535 0014 A362     		str	r3, [r4, #40]
+ 536 0016 0020     		movs	r0, #0
+ 537 0018 05E0     		b	.L51
+ 538              	.L54:
+ 539 001a 2946     		mov	r1, r5
+ 540 001c 2046     		mov	r0, r4
+ 541 001e FFF7FEFF 		bl	chThdEnqueueTimeoutS
+ 542 0022 0028     		cmp	r0, #0
+ 543 0024 EFDA     		bge	.L52
+ 544              	.L51:
+ 545 0026 38BD     		pop	{r3, r4, r5, pc}
+ 546              		.size	obqGetEmptyBufferTimeoutS, .-obqGetEmptyBufferTimeoutS
+ 547              		.section	.text.obqGetEmptyBufferTimeout,"ax",%progbits
+ 548              		.align	1
+ 549              		.global	obqGetEmptyBufferTimeout
+ 550              		.syntax unified
+ 551              		.thumb
+ 552              		.thumb_func
+ 553              		.fpu fpv4-sp-d16
+ 554              		.type	obqGetEmptyBufferTimeout, %function
+ 555              	obqGetEmptyBufferTimeout:
+ 556              		@ args = 0, pretend = 0, frame = 0
+ 557              		@ frame_needed = 0, uses_anonymous_args = 0
+ 558 0000 08B5     		push	{r3, lr}
+ 559 0002 2023     		movs	r3, #32
+ 560              		.syntax unified
+ 561              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 562 0004 83F31188 		MSR basepri, r3
+ 563              	@ 0 "" 2
+ 564              		.thumb
+ 565              		.syntax unified
+ 566 0008 FFF7FEFF 		bl	obqGetEmptyBufferTimeoutS
+ 567 000c 0023     		movs	r3, #0
+ 568              		.syntax unified
+ 569              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 570 000e 83F31188 		MSR basepri, r3
+ARM GAS  /tmp/ccNtNpVe.s 			page 11
+
+
+ 571              	@ 0 "" 2
+ 572              		.thumb
+ 573              		.syntax unified
+ 574 0012 08BD     		pop	{r3, pc}
+ 575              		.size	obqGetEmptyBufferTimeout, .-obqGetEmptyBufferTimeout
+ 576              		.section	.text.obqPostFullBufferS,"ax",%progbits
+ 577              		.align	1
+ 578              		.global	obqPostFullBufferS
+ 579              		.syntax unified
+ 580              		.thumb
+ 581              		.thumb_func
+ 582              		.fpu fpv4-sp-d16
+ 583              		.type	obqPostFullBufferS, %function
+ 584              	obqPostFullBufferS:
+ 585              		@ args = 0, pretend = 0, frame = 0
+ 586              		@ frame_needed = 0, uses_anonymous_args = 0
+ 587              		@ link register save eliminated.
+ 588 0000 C368     		ldr	r3, [r0, #12]
+ 589 0002 1960     		str	r1, [r3]
+ 590 0004 8268     		ldr	r2, [r0, #8]
+ 591 0006 013A     		subs	r2, r2, #1
+ 592 0008 8260     		str	r2, [r0, #8]
+ 593 000a 8269     		ldr	r2, [r0, #24]
+ 594 000c 1344     		add	r3, r3, r2
+ 595 000e 4269     		ldr	r2, [r0, #20]
+ 596 0010 C360     		str	r3, [r0, #12]
+ 597 0012 9342     		cmp	r3, r2
+ 598 0014 24BF     		itt	cs
+ 599 0016 036A     		ldrcs	r3, [r0, #32]
+ 600 0018 C360     		strcs	r3, [r0, #12]
+ 601 001a 0023     		movs	r3, #0
+ 602 001c 4362     		str	r3, [r0, #36]
+ 603 001e C36A     		ldr	r3, [r0, #44]
+ 604 0020 03B1     		cbz	r3, .L56
+ 605 0022 1847     		bx	r3	@ indirect register sibling call
+ 606              	.L56:
+ 607 0024 7047     		bx	lr
+ 608              		.size	obqPostFullBufferS, .-obqPostFullBufferS
+ 609              		.section	.text.obqPostFullBuffer,"ax",%progbits
+ 610              		.align	1
+ 611              		.global	obqPostFullBuffer
+ 612              		.syntax unified
+ 613              		.thumb
+ 614              		.thumb_func
+ 615              		.fpu fpv4-sp-d16
+ 616              		.type	obqPostFullBuffer, %function
+ 617              	obqPostFullBuffer:
+ 618              		@ args = 0, pretend = 0, frame = 0
+ 619              		@ frame_needed = 0, uses_anonymous_args = 0
+ 620 0000 08B5     		push	{r3, lr}
+ 621 0002 2023     		movs	r3, #32
+ 622              		.syntax unified
+ 623              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 624 0004 83F31188 		MSR basepri, r3
+ 625              	@ 0 "" 2
+ 626              		.thumb
+ 627              		.syntax unified
+ARM GAS  /tmp/ccNtNpVe.s 			page 12
+
+
+ 628 0008 FFF7FEFF 		bl	obqPostFullBufferS
+ 629 000c 0023     		movs	r3, #0
+ 630              		.syntax unified
+ 631              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 632 000e 83F31188 		MSR basepri, r3
+ 633              	@ 0 "" 2
+ 634              		.thumb
+ 635              		.syntax unified
+ 636 0012 08BD     		pop	{r3, pc}
+ 637              		.size	obqPostFullBuffer, .-obqPostFullBuffer
+ 638              		.section	.text.obqPutTimeout,"ax",%progbits
+ 639              		.align	1
+ 640              		.global	obqPutTimeout
+ 641              		.syntax unified
+ 642              		.thumb
+ 643              		.thumb_func
+ 644              		.fpu fpv4-sp-d16
+ 645              		.type	obqPutTimeout, %function
+ 646              	obqPutTimeout:
+ 647              		@ args = 0, pretend = 0, frame = 0
+ 648              		@ frame_needed = 0, uses_anonymous_args = 0
+ 649 0000 70B5     		push	{r4, r5, r6, lr}
+ 650 0002 2023     		movs	r3, #32
+ 651 0004 0446     		mov	r4, r0
+ 652 0006 0E46     		mov	r6, r1
+ 653              		.syntax unified
+ 654              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 655 0008 83F31188 		MSR basepri, r3
+ 656              	@ 0 "" 2
+ 657              		.thumb
+ 658              		.syntax unified
+ 659 000c 456A     		ldr	r5, [r0, #36]
+ 660 000e 35B9     		cbnz	r5, .L61
+ 661 0010 1146     		mov	r1, r2
+ 662 0012 FFF7FEFF 		bl	obqGetEmptyBufferTimeoutS
+ 663 0016 10B1     		cbz	r0, .L61
+ 664              		.syntax unified
+ 665              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 666 0018 85F31188 		MSR basepri, r5
+ 667              	@ 0 "" 2
+ 668              		.thumb
+ 669              		.syntax unified
+ 670              	.L60:
+ 671 001c 70BD     		pop	{r4, r5, r6, pc}
+ 672              	.L61:
+ 673 001e 636A     		ldr	r3, [r4, #36]
+ 674 0020 1E70     		strb	r6, [r3]
+ 675 0022 636A     		ldr	r3, [r4, #36]
+ 676 0024 A26A     		ldr	r2, [r4, #40]
+ 677 0026 0133     		adds	r3, r3, #1
+ 678 0028 9342     		cmp	r3, r2
+ 679 002a 6362     		str	r3, [r4, #36]
+ 680 002c 04D3     		bcc	.L63
+ 681 002e A169     		ldr	r1, [r4, #24]
+ 682 0030 2046     		mov	r0, r4
+ 683 0032 0439     		subs	r1, r1, #4
+ 684 0034 FFF7FEFF 		bl	obqPostFullBufferS
+ARM GAS  /tmp/ccNtNpVe.s 			page 13
+
+
+ 685              	.L63:
+ 686 0038 0020     		movs	r0, #0
+ 687              		.syntax unified
+ 688              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 689 003a 80F31188 		MSR basepri, r0
+ 690              	@ 0 "" 2
+ 691              		.thumb
+ 692              		.syntax unified
+ 693 003e EDE7     		b	.L60
+ 694              		.size	obqPutTimeout, .-obqPutTimeout
+ 695              		.section	.text.obqWriteTimeout,"ax",%progbits
+ 696              		.align	1
+ 697              		.global	obqWriteTimeout
+ 698              		.syntax unified
+ 699              		.thumb
+ 700              		.thumb_func
+ 701              		.fpu fpv4-sp-d16
+ 702              		.type	obqWriteTimeout, %function
+ 703              	obqWriteTimeout:
+ 704              		@ args = 0, pretend = 0, frame = 8
+ 705              		@ frame_needed = 0, uses_anonymous_args = 0
+ 706 0000 2DE9F74F 		push	{r0, r1, r2, r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 707 0004 1F46     		mov	r7, r3
+ 708 0006 0446     		mov	r4, r0
+ 709 0008 0D46     		mov	r5, r1
+ 710 000a 9146     		mov	r9, r2
+ 711 000c 2023     		movs	r3, #32
+ 712              		.syntax unified
+ 713              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 714 000e 83F31188 		MSR basepri, r3
+ 715              	@ 0 "" 2
+ 716              		.thumb
+ 717              		.syntax unified
+ 718 0012 2A4B     		ldr	r3, .L83
+ 719 0014 5A6A     		ldr	r2, [r3, #36]
+ 720 0016 0026     		movs	r6, #0
+ 721 0018 BA18     		adds	r2, r7, r2
+ 722 001a 0092     		str	r2, [sp]
+ 723 001c 07F1FF3A 		add	r10, r7, #-1
+ 724 0020 9846     		mov	r8, r3
+ 725 0022 B346     		mov	fp, r6
+ 726              	.L77:
+ 727 0024 636A     		ldr	r3, [r4, #36]
+ 728 0026 ABB9     		cbnz	r3, .L68
+ 729 0028 1AF1030F 		cmn	r10, #3
+ 730 002c 06D9     		bls	.L69
+ 731 002e 3946     		mov	r1, r7
+ 732              	.L71:
+ 733 0030 2046     		mov	r0, r4
+ 734 0032 FFF7FEFF 		bl	obqGetEmptyBufferTimeoutS
+ 735 0036 68B1     		cbz	r0, .L68
+ 736 0038 0023     		movs	r3, #0
+ 737 003a 05E0     		b	.L82
+ 738              	.L69:
+ 739 003c D8F82410 		ldr	r1, [r8, #36]
+ 740 0040 009A     		ldr	r2, [sp]
+ 741 0042 511A     		subs	r1, r2, r1
+ARM GAS  /tmp/ccNtNpVe.s 			page 14
+
+
+ 742 0044 8F42     		cmp	r7, r1
+ 743 0046 F3D2     		bcs	.L71
+ 744              	.L82:
+ 745              		.syntax unified
+ 746              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 747 0048 83F31188 		MSR basepri, r3
+ 748              	@ 0 "" 2
+ 749              		.thumb
+ 750              		.syntax unified
+ 751              	.L67:
+ 752 004c 3046     		mov	r0, r6
+ 753 004e 03B0     		add	sp, sp, #12
+ 754              		@ sp needed
+ 755 0050 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 756              	.L68:
+ 757 0054 D4E90903 		ldrd	r0, r3, [r4, #36]
+ 758 0058 A9EB0602 		sub	r2, r9, r6
+ 759 005c 1B1A     		subs	r3, r3, r0
+ 760 005e 9342     		cmp	r3, r2
+ 761 0060 28BF     		it	cs
+ 762 0062 1346     		movcs	r3, r2
+ 763 0064 402B     		cmp	r3, #64
+ 764 0066 1CD9     		bls	.L73
+ 765 0068 05F14003 		add	r3, r5, #64
+ 766              	.L74:
+ 767 006c 55F8042B 		ldr	r2, [r5], #4	@ unaligned
+ 768 0070 40F8042B 		str	r2, [r0], #4	@ unaligned
+ 769 0074 9D42     		cmp	r5, r3
+ 770 0076 F9D1     		bne	.L74
+ 771 0078 636A     		ldr	r3, [r4, #36]
+ 772 007a 4033     		adds	r3, r3, #64
+ 773 007c 6362     		str	r3, [r4, #36]
+ 774 007e 4036     		adds	r6, r6, #64
+ 775              	.L75:
+ 776 0080 D4E90923 		ldrd	r2, r3, [r4, #36]
+ 777 0084 9A42     		cmp	r2, r3
+ 778 0086 04D3     		bcc	.L76
+ 779 0088 A169     		ldr	r1, [r4, #24]
+ 780 008a 2046     		mov	r0, r4
+ 781 008c 0439     		subs	r1, r1, #4
+ 782 008e FFF7FEFF 		bl	obqPostFullBufferS
+ 783              	.L76:
+ 784              		.syntax unified
+ 785              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 786 0092 8BF31188 		MSR basepri, fp
+ 787              	@ 0 "" 2
+ 788              		.thumb
+ 789              		.syntax unified
+ 790 0096 4E45     		cmp	r6, r9
+ 791 0098 D8D2     		bcs	.L67
+ 792 009a 2023     		movs	r3, #32
+ 793              		.syntax unified
+ 794              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 795 009c 83F31188 		MSR basepri, r3
+ 796              	@ 0 "" 2
+ 797              		.thumb
+ 798              		.syntax unified
+ARM GAS  /tmp/ccNtNpVe.s 			page 15
+
+
+ 799 00a0 C0E7     		b	.L77
+ 800              	.L73:
+ 801 00a2 1A46     		mov	r2, r3
+ 802 00a4 2946     		mov	r1, r5
+ 803 00a6 0193     		str	r3, [sp, #4]
+ 804 00a8 FFF7FEFF 		bl	memcpy
+ 805 00ac 019B     		ldr	r3, [sp, #4]
+ 806 00ae 626A     		ldr	r2, [r4, #36]
+ 807 00b0 1A44     		add	r2, r2, r3
+ 808 00b2 1D44     		add	r5, r5, r3
+ 809 00b4 6262     		str	r2, [r4, #36]
+ 810 00b6 1E44     		add	r6, r6, r3
+ 811 00b8 E2E7     		b	.L75
+ 812              	.L84:
+ 813 00ba 00BF     		.align	2
+ 814              	.L83:
+ 815 00bc 000C0040 		.word	1073744896
+ 816              		.size	obqWriteTimeout, .-obqWriteTimeout
+ 817              		.section	.text.obqTryFlushI,"ax",%progbits
+ 818              		.align	1
+ 819              		.global	obqTryFlushI
+ 820              		.syntax unified
+ 821              		.thumb
+ 822              		.thumb_func
+ 823              		.fpu fpv4-sp-d16
+ 824              		.type	obqTryFlushI, %function
+ 825              	obqTryFlushI:
+ 826              		@ args = 0, pretend = 0, frame = 0
+ 827              		@ frame_needed = 0, uses_anonymous_args = 0
+ 828              		@ link register save eliminated.
+ 829 0000 D0E90323 		ldrd	r2, r3, [r0, #12]
+ 830 0004 9A42     		cmp	r2, r3
+ 831 0006 17D1     		bne	.L88
+ 832 0008 8368     		ldr	r3, [r0, #8]
+ 833 000a 9BB1     		cbz	r3, .L86
+ 834 000c 436A     		ldr	r3, [r0, #36]
+ 835 000e 8BB1     		cbz	r3, .L86
+ 836 0010 043B     		subs	r3, r3, #4
+ 837 0012 9B1A     		subs	r3, r3, r2
+ 838 0014 0ED0     		beq	.L86
+ 839 0016 1360     		str	r3, [r2]
+ 840 0018 8368     		ldr	r3, [r0, #8]
+ 841 001a 013B     		subs	r3, r3, #1
+ 842 001c 8360     		str	r3, [r0, #8]
+ 843 001e 8369     		ldr	r3, [r0, #24]
+ 844 0020 1A44     		add	r2, r2, r3
+ 845 0022 4369     		ldr	r3, [r0, #20]
+ 846 0024 C260     		str	r2, [r0, #12]
+ 847 0026 9A42     		cmp	r2, r3
+ 848 0028 24BF     		itt	cs
+ 849 002a 036A     		ldrcs	r3, [r0, #32]
+ 850 002c C360     		strcs	r3, [r0, #12]
+ 851 002e 0023     		movs	r3, #0
+ 852 0030 4362     		str	r3, [r0, #36]
+ 853 0032 0123     		movs	r3, #1
+ 854              	.L86:
+ 855 0034 1846     		mov	r0, r3
+ARM GAS  /tmp/ccNtNpVe.s 			page 16
+
+
+ 856 0036 7047     		bx	lr
+ 857              	.L88:
+ 858 0038 0023     		movs	r3, #0
+ 859 003a FBE7     		b	.L86
+ 860              		.size	obqTryFlushI, .-obqTryFlushI
+ 861              		.section	.text.obqFlush,"ax",%progbits
+ 862              		.align	1
+ 863              		.global	obqFlush
+ 864              		.syntax unified
+ 865              		.thumb
+ 866              		.thumb_func
+ 867              		.fpu fpv4-sp-d16
+ 868              		.type	obqFlush, %function
+ 869              	obqFlush:
+ 870              		@ args = 0, pretend = 0, frame = 0
+ 871              		@ frame_needed = 0, uses_anonymous_args = 0
+ 872 0000 08B5     		push	{r3, lr}
+ 873 0002 2022     		movs	r2, #32
+ 874              		.syntax unified
+ 875              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 876 0004 82F31188 		MSR basepri, r2
+ 877              	@ 0 "" 2
+ 878              		.thumb
+ 879              		.syntax unified
+ 880 0008 416A     		ldr	r1, [r0, #36]
+ 881 000a 29B1     		cbz	r1, .L93
+ 882 000c C368     		ldr	r3, [r0, #12]
+ 883 000e 0439     		subs	r1, r1, #4
+ 884 0010 C91A     		subs	r1, r1, r3
+ 885 0012 01D0     		beq	.L93
+ 886 0014 FFF7FEFF 		bl	obqPostFullBufferS
+ 887              	.L93:
+ 888 0018 0023     		movs	r3, #0
+ 889              		.syntax unified
+ 890              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 891 001a 83F31188 		MSR basepri, r3
+ 892              	@ 0 "" 2
+ 893              		.thumb
+ 894              		.syntax unified
+ 895 001e 08BD     		pop	{r3, pc}
+ 896              		.size	obqFlush, .-obqFlush
+ 897              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccNtNpVe.s 			page 17
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 hal_buffers.c
+     /tmp/ccNtNpVe.s:15     .text.ibqObjectInit:0000000000000000 $t
+     /tmp/ccNtNpVe.s:22     .text.ibqObjectInit:0000000000000000 ibqObjectInit
+     /tmp/ccNtNpVe.s:42     .text.ibqResetI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:49     .text.ibqResetI:0000000000000000 ibqResetI
+     /tmp/ccNtNpVe.s:62     .text.ibqGetEmptyBufferI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:69     .text.ibqGetEmptyBufferI:0000000000000000 ibqGetEmptyBufferI
+     /tmp/ccNtNpVe.s:86     .text.ibqPostFullBufferI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:93     .text.ibqPostFullBufferI:0000000000000000 ibqPostFullBufferI
+     /tmp/ccNtNpVe.s:114    .text.ibqGetFullBufferTimeoutS:0000000000000000 $t
+     /tmp/ccNtNpVe.s:121    .text.ibqGetFullBufferTimeoutS:0000000000000000 ibqGetFullBufferTimeoutS
+     /tmp/ccNtNpVe.s:148    .text.ibqGetFullBufferTimeout:0000000000000000 $t
+     /tmp/ccNtNpVe.s:155    .text.ibqGetFullBufferTimeout:0000000000000000 ibqGetFullBufferTimeout
+     /tmp/ccNtNpVe.s:177    .text.ibqReleaseEmptyBufferS:0000000000000000 $t
+     /tmp/ccNtNpVe.s:184    .text.ibqReleaseEmptyBufferS:0000000000000000 ibqReleaseEmptyBufferS
+     /tmp/ccNtNpVe.s:209    .text.ibqReleaseEmptyBuffer:0000000000000000 $t
+     /tmp/ccNtNpVe.s:216    .text.ibqReleaseEmptyBuffer:0000000000000000 ibqReleaseEmptyBuffer
+     /tmp/ccNtNpVe.s:238    .text.ibqGetTimeout:0000000000000000 $t
+     /tmp/ccNtNpVe.s:245    .text.ibqGetTimeout:0000000000000000 ibqGetTimeout
+     /tmp/ccNtNpVe.s:291    .text.ibqReadTimeout:0000000000000000 $t
+     /tmp/ccNtNpVe.s:298    .text.ibqReadTimeout:0000000000000000 ibqReadTimeout
+     /tmp/ccNtNpVe.s:410    .text.ibqReadTimeout:00000000000000bc $d
+     /tmp/ccNtNpVe.s:413    .text.obqObjectInit:0000000000000000 $t
+     /tmp/ccNtNpVe.s:420    .text.obqObjectInit:0000000000000000 obqObjectInit
+     /tmp/ccNtNpVe.s:440    .text.obqResetI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:447    .text.obqResetI:0000000000000000 obqResetI
+     /tmp/ccNtNpVe.s:461    .text.obqGetFullBufferI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:468    .text.obqGetFullBufferI:0000000000000000 obqGetFullBufferI
+     /tmp/ccNtNpVe.s:487    .text.obqReleaseEmptyBufferI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:494    .text.obqReleaseEmptyBufferI:0000000000000000 obqReleaseEmptyBufferI
+     /tmp/ccNtNpVe.s:514    .text.obqGetEmptyBufferTimeoutS:0000000000000000 $t
+     /tmp/ccNtNpVe.s:521    .text.obqGetEmptyBufferTimeoutS:0000000000000000 obqGetEmptyBufferTimeoutS
+     /tmp/ccNtNpVe.s:548    .text.obqGetEmptyBufferTimeout:0000000000000000 $t
+     /tmp/ccNtNpVe.s:555    .text.obqGetEmptyBufferTimeout:0000000000000000 obqGetEmptyBufferTimeout
+     /tmp/ccNtNpVe.s:577    .text.obqPostFullBufferS:0000000000000000 $t
+     /tmp/ccNtNpVe.s:584    .text.obqPostFullBufferS:0000000000000000 obqPostFullBufferS
+     /tmp/ccNtNpVe.s:610    .text.obqPostFullBuffer:0000000000000000 $t
+     /tmp/ccNtNpVe.s:617    .text.obqPostFullBuffer:0000000000000000 obqPostFullBuffer
+     /tmp/ccNtNpVe.s:639    .text.obqPutTimeout:0000000000000000 $t
+     /tmp/ccNtNpVe.s:646    .text.obqPutTimeout:0000000000000000 obqPutTimeout
+     /tmp/ccNtNpVe.s:696    .text.obqWriteTimeout:0000000000000000 $t
+     /tmp/ccNtNpVe.s:703    .text.obqWriteTimeout:0000000000000000 obqWriteTimeout
+     /tmp/ccNtNpVe.s:815    .text.obqWriteTimeout:00000000000000bc $d
+     /tmp/ccNtNpVe.s:818    .text.obqTryFlushI:0000000000000000 $t
+     /tmp/ccNtNpVe.s:825    .text.obqTryFlushI:0000000000000000 obqTryFlushI
+     /tmp/ccNtNpVe.s:862    .text.obqFlush:0000000000000000 $t
+     /tmp/ccNtNpVe.s:869    .text.obqFlush:0000000000000000 obqFlush
+
+UNDEFINED SYMBOLS
+chThdDequeueAllI
+chThdDequeueNextI
+chThdEnqueueTimeoutS
+memcpy

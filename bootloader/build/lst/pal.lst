@@ -1,0 +1,97 @@
+ARM GAS  /tmp/ccdShAm9.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"pal.c"
+  14              		.section	.text.palReadBus,"ax",%progbits
+  15              		.align	1
+  16              		.global	palReadBus
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	palReadBus, %function
+  22              	palReadBus:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 0368     		ldr	r3, [r0]
+  27 0002 8268     		ldr	r2, [r0, #8]
+  28 0004 1B69     		ldr	r3, [r3, #16]
+  29 0006 4068     		ldr	r0, [r0, #4]
+  30 0008 D340     		lsrs	r3, r3, r2
+  31 000a 1840     		ands	r0, r0, r3
+  32 000c 7047     		bx	lr
+  33              		.size	palReadBus, .-palReadBus
+  34              		.section	.text.palWriteBus,"ax",%progbits
+  35              		.align	1
+  36              		.global	palWriteBus
+  37              		.syntax unified
+  38              		.thumb
+  39              		.thumb_func
+  40              		.fpu fpv4-sp-d16
+  41              		.type	palWriteBus, %function
+  42              	palWriteBus:
+  43              		@ args = 0, pretend = 0, frame = 0
+  44              		@ frame_needed = 0, uses_anonymous_args = 0
+  45 0000 30B5     		push	{r4, r5, lr}
+  46 0002 D0E90142 		ldrd	r4, r2, [r0, #4]
+  47 0006 24EA0103 		bic	r3, r4, r1
+  48 000a 02F11005 		add	r5, r2, #16
+  49 000e 2140     		ands	r1, r1, r4
+  50 0010 0068     		ldr	r0, [r0]
+  51 0012 AB40     		lsls	r3, r3, r5
+  52 0014 9140     		lsls	r1, r1, r2
+  53 0016 1943     		orrs	r1, r1, r3
+  54 0018 8161     		str	r1, [r0, #24]
+  55 001a 30BD     		pop	{r4, r5, pc}
+  56              		.size	palWriteBus, .-palWriteBus
+  57              		.section	.text.palSetBusMode,"ax",%progbits
+ARM GAS  /tmp/ccdShAm9.s 			page 2
+
+
+  58              		.align	1
+  59              		.global	palSetBusMode
+  60              		.syntax unified
+  61              		.thumb
+  62              		.thumb_func
+  63              		.fpu fpv4-sp-d16
+  64              		.type	palSetBusMode, %function
+  65              	palSetBusMode:
+  66              		@ args = 0, pretend = 0, frame = 0
+  67              		@ frame_needed = 0, uses_anonymous_args = 0
+  68              		@ link register save eliminated.
+  69 0000 10B4     		push	{r4}
+  70 0002 D0E90143 		ldrd	r4, r3, [r0, #4]
+  71 0006 0A46     		mov	r2, r1
+  72 0008 0068     		ldr	r0, [r0]
+  73 000a 04FA03F1 		lsl	r1, r4, r3
+  74 000e 5DF8044B 		ldr	r4, [sp], #4
+  75 0012 FFF7FEBF 		b	_pal_lld_setgroupmode
+  76              		.size	palSetBusMode, .-palSetBusMode
+  77              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccdShAm9.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 pal.c
+     /tmp/ccdShAm9.s:15     .text.palReadBus:0000000000000000 $t
+     /tmp/ccdShAm9.s:22     .text.palReadBus:0000000000000000 palReadBus
+     /tmp/ccdShAm9.s:35     .text.palWriteBus:0000000000000000 $t
+     /tmp/ccdShAm9.s:42     .text.palWriteBus:0000000000000000 palWriteBus
+     /tmp/ccdShAm9.s:58     .text.palSetBusMode:0000000000000000 $t
+     /tmp/ccdShAm9.s:65     .text.palSetBusMode:0000000000000000 palSetBusMode
+
+UNDEFINED SYMBOLS
+_pal_lld_setgroupmode

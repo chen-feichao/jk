@@ -1,0 +1,5 @@
+uint8 devid
+
+float16[3] rate_gyro_latest                 # Latest sample, radian/second
+
+float16[3] accelerometer_latest             # Latest sample, meter/(second^2)

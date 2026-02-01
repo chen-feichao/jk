@@ -1,0 +1,253 @@
+ARM GAS  /tmp/cceLZqW1.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"ext_lld.c"
+  14              		.section	.text.ext_lld_init,"ax",%progbits
+  15              		.align	1
+  16              		.global	ext_lld_init
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	ext_lld_init, %function
+  22              	ext_lld_init:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 0148     		ldr	r0, .L2
+  27 0002 FFF7FEBF 		b	extObjectInit
+  28              	.L3:
+  29 0006 00BF     		.align	2
+  30              	.L2:
+  31 0008 00000000 		.word	.LANCHOR0
+  32              		.size	ext_lld_init, .-ext_lld_init
+  33              		.section	.text.ext_lld_stop,"ax",%progbits
+  34              		.align	1
+  35              		.global	ext_lld_stop
+  36              		.syntax unified
+  37              		.thumb
+  38              		.thumb_func
+  39              		.fpu fpv4-sp-d16
+  40              		.type	ext_lld_stop, %function
+  41              	ext_lld_stop:
+  42              		@ args = 0, pretend = 0, frame = 0
+  43              		@ frame_needed = 0, uses_anonymous_args = 0
+  44 0000 08B5     		push	{r3, lr}
+  45 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+  46 0004 022B     		cmp	r3, #2
+  47 0006 01D1     		bne	.L5
+  48 0008 FFF7FEFF 		bl	ext_lld_exti_irq_disable
+  49              	.L5:
+  50 000c 034B     		ldr	r3, .L6
+  51 000e 0022     		movs	r2, #0
+  52 0010 5A60     		str	r2, [r3, #4]
+  53 0012 1A60     		str	r2, [r3]
+  54 0014 4FF0FF32 		mov	r2, #-1
+  55 0018 5A61     		str	r2, [r3, #20]
+  56 001a 08BD     		pop	{r3, pc}
+  57              	.L7:
+ARM GAS  /tmp/cceLZqW1.s 			page 2
+
+
+  58              		.align	2
+  59              	.L6:
+  60 001c 003C0140 		.word	1073822720
+  61              		.size	ext_lld_stop, .-ext_lld_stop
+  62              		.section	.text.ext_lld_channel_enable,"ax",%progbits
+  63              		.align	1
+  64              		.global	ext_lld_channel_enable
+  65              		.syntax unified
+  66              		.thumb
+  67              		.thumb_func
+  68              		.fpu fpv4-sp-d16
+  69              		.type	ext_lld_channel_enable, %function
+  70              	ext_lld_channel_enable:
+  71              		@ args = 0, pretend = 0, frame = 0
+  72              		@ frame_needed = 0, uses_anonymous_args = 0
+  73 0000 01F01F03 		and	r3, r1, #31
+  74 0004 0122     		movs	r2, #1
+  75 0006 9A40     		lsls	r2, r2, r3
+  76 0008 4368     		ldr	r3, [r0, #4]
+  77 000a 0F29     		cmp	r1, #15
+  78 000c 70B5     		push	{r4, r5, r6, lr}
+  79 000e 03EBC104 		add	r4, r3, r1, lsl #3
+  80 0012 53F83150 		ldr	r5, [r3, r1, lsl #3]
+  81 0016 13D8     		bhi	.L9
+  82 0018 01F00300 		and	r0, r1, #3
+  83 001c 21F00301 		bic	r1, r1, #3
+  84 0020 01F18041 		add	r1, r1, #1073741824
+  85 0024 01F59C31 		add	r1, r1, #79872
+  86 0028 8000     		lsls	r0, r0, #2
+  87 002a 8B68     		ldr	r3, [r1, #8]
+  88 002c 0F26     		movs	r6, #15
+  89 002e 8640     		lsls	r6, r6, r0
+  90 0030 23EA0603 		bic	r3, r3, r6
+  91 0034 C5F30316 		ubfx	r6, r5, #4, #4
+  92 0038 06FA00F0 		lsl	r0, r6, r0
+  93 003c 0343     		orrs	r3, r3, r0
+  94 003e 8B60     		str	r3, [r1, #8]
+  95              	.L9:
+  96 0040 104B     		ldr	r3, .L18
+  97 0042 9868     		ldr	r0, [r3, #8]
+  98 0044 15F0010F 		tst	r5, #1
+  99 0048 6FEA0201 		mvn	r1, r2
+ 100 004c 14BF     		ite	ne
+ 101 004e 1043     		orrne	r0, r0, r2
+ 102 0050 0840     		andeq	r0, r0, r1
+ 103 0052 9860     		str	r0, [r3, #8]
+ 104 0054 D868     		ldr	r0, [r3, #12]
+ 105 0056 AD07     		lsls	r5, r5, #30
+ 106 0058 4CBF     		ite	mi
+ 107 005a 1043     		orrmi	r0, r0, r2
+ 108 005c 0840     		andpl	r0, r0, r1
+ 109 005e D860     		str	r0, [r3, #12]
+ 110 0060 6068     		ldr	r0, [r4, #4]
+ 111 0062 084B     		ldr	r3, .L18
+ 112 0064 30B1     		cbz	r0, .L14
+ 113 0066 1868     		ldr	r0, [r3]
+ 114 0068 0243     		orrs	r2, r2, r0
+ARM GAS  /tmp/cceLZqW1.s 			page 3
+
+
+ 115 006a 1A60     		str	r2, [r3]
+ 116 006c 5A68     		ldr	r2, [r3, #4]
+ 117 006e 1140     		ands	r1, r1, r2
+ 118 0070 5960     		str	r1, [r3, #4]
+ 119              	.L8:
+ 120 0072 70BD     		pop	{r4, r5, r6, pc}
+ 121              	.L14:
+ 122 0074 5868     		ldr	r0, [r3, #4]
+ 123 0076 0243     		orrs	r2, r2, r0
+ 124 0078 5A60     		str	r2, [r3, #4]
+ 125 007a 1A68     		ldr	r2, [r3]
+ 126 007c 1140     		ands	r1, r1, r2
+ 127 007e 1960     		str	r1, [r3]
+ 128 0080 F7E7     		b	.L8
+ 129              	.L19:
+ 130 0082 00BF     		.align	2
+ 131              	.L18:
+ 132 0084 003C0140 		.word	1073822720
+ 133              		.size	ext_lld_channel_enable, .-ext_lld_channel_enable
+ 134              		.section	.text.ext_lld_channel_disable,"ax",%progbits
+ 135              		.align	1
+ 136              		.global	ext_lld_channel_disable
+ 137              		.syntax unified
+ 138              		.thumb
+ 139              		.thumb_func
+ 140              		.fpu fpv4-sp-d16
+ 141              		.type	ext_lld_channel_disable, %function
+ 142              	ext_lld_channel_disable:
+ 143              		@ args = 0, pretend = 0, frame = 0
+ 144              		@ frame_needed = 0, uses_anonymous_args = 0
+ 145              		@ link register save eliminated.
+ 146 0000 0123     		movs	r3, #1
+ 147 0002 01F01F01 		and	r1, r1, #31
+ 148 0006 03FA01F1 		lsl	r1, r3, r1
+ 149 000a 084B     		ldr	r3, .L21
+ 150 000c 1868     		ldr	r0, [r3]
+ 151 000e CA43     		mvns	r2, r1
+ 152 0010 1040     		ands	r0, r0, r2
+ 153 0012 1860     		str	r0, [r3]
+ 154 0014 5868     		ldr	r0, [r3, #4]
+ 155 0016 1040     		ands	r0, r0, r2
+ 156 0018 5860     		str	r0, [r3, #4]
+ 157 001a 9868     		ldr	r0, [r3, #8]
+ 158 001c 1040     		ands	r0, r0, r2
+ 159 001e 9860     		str	r0, [r3, #8]
+ 160 0020 D868     		ldr	r0, [r3, #12]
+ 161 0022 0240     		ands	r2, r2, r0
+ 162 0024 DA60     		str	r2, [r3, #12]
+ 163 0026 5961     		str	r1, [r3, #20]
+ 164 0028 7047     		bx	lr
+ 165              	.L22:
+ 166 002a 00BF     		.align	2
+ 167              	.L21:
+ 168 002c 003C0140 		.word	1073822720
+ 169              		.size	ext_lld_channel_disable, .-ext_lld_channel_disable
+ 170              		.section	.text.ext_lld_start,"ax",%progbits
+ 171              		.align	1
+ARM GAS  /tmp/cceLZqW1.s 			page 4
+
+
+ 172              		.global	ext_lld_start
+ 173              		.syntax unified
+ 174              		.thumb
+ 175              		.thumb_func
+ 176              		.fpu fpv4-sp-d16
+ 177              		.type	ext_lld_start, %function
+ 178              	ext_lld_start:
+ 179              		@ args = 0, pretend = 0, frame = 0
+ 180              		@ frame_needed = 0, uses_anonymous_args = 0
+ 181 0000 38B5     		push	{r3, r4, r5, lr}
+ 182 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 183 0004 012B     		cmp	r3, #1
+ 184 0006 0546     		mov	r5, r0
+ 185 0008 01D1     		bne	.L24
+ 186 000a FFF7FEFF 		bl	ext_lld_exti_irq_enable
+ 187              	.L24:
+ 188 000e 0024     		movs	r4, #0
+ 189              	.L27:
+ 190 0010 6B68     		ldr	r3, [r5, #4]
+ 191 0012 53F83430 		ldr	r3, [r3, r4, lsl #3]
+ 192 0016 5B07     		lsls	r3, r3, #29
+ 193 0018 2146     		mov	r1, r4
+ 194 001a 2846     		mov	r0, r5
+ 195 001c 05D5     		bpl	.L25
+ 196 001e FFF7FEFF 		bl	ext_lld_channel_enable
+ 197              	.L26:
+ 198 0022 0134     		adds	r4, r4, #1
+ 199 0024 172C     		cmp	r4, #23
+ 200 0026 F3D1     		bne	.L27
+ 201 0028 38BD     		pop	{r3, r4, r5, pc}
+ 202              	.L25:
+ 203 002a FFF7FEFF 		bl	ext_lld_channel_disable
+ 204 002e F8E7     		b	.L26
+ 205              		.size	ext_lld_start, .-ext_lld_start
+ 206              		.global	EXTD1
+ 207              		.section	.bss.EXTD1,"aw",%nobits
+ 208              		.align	2
+ 209              		.set	.LANCHOR0,. + 0
+ 210              		.type	EXTD1, %object
+ 211              		.size	EXTD1, 8
+ 212              	EXTD1:
+ 213 0000 00000000 		.space	8
+ 213      00000000 
+ 214              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cceLZqW1.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 ext_lld.c
+     /tmp/cceLZqW1.s:15     .text.ext_lld_init:0000000000000000 $t
+     /tmp/cceLZqW1.s:22     .text.ext_lld_init:0000000000000000 ext_lld_init
+     /tmp/cceLZqW1.s:31     .text.ext_lld_init:0000000000000008 $d
+     /tmp/cceLZqW1.s:34     .text.ext_lld_stop:0000000000000000 $t
+     /tmp/cceLZqW1.s:41     .text.ext_lld_stop:0000000000000000 ext_lld_stop
+     /tmp/cceLZqW1.s:60     .text.ext_lld_stop:000000000000001c $d
+     /tmp/cceLZqW1.s:63     .text.ext_lld_channel_enable:0000000000000000 $t
+     /tmp/cceLZqW1.s:70     .text.ext_lld_channel_enable:0000000000000000 ext_lld_channel_enable
+     /tmp/cceLZqW1.s:132    .text.ext_lld_channel_enable:0000000000000084 $d
+     /tmp/cceLZqW1.s:135    .text.ext_lld_channel_disable:0000000000000000 $t
+     /tmp/cceLZqW1.s:142    .text.ext_lld_channel_disable:0000000000000000 ext_lld_channel_disable
+     /tmp/cceLZqW1.s:168    .text.ext_lld_channel_disable:000000000000002c $d
+     /tmp/cceLZqW1.s:171    .text.ext_lld_start:0000000000000000 $t
+     /tmp/cceLZqW1.s:178    .text.ext_lld_start:0000000000000000 ext_lld_start
+     /tmp/cceLZqW1.s:212    .bss.EXTD1:0000000000000000 EXTD1
+     /tmp/cceLZqW1.s:208    .bss.EXTD1:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+extObjectInit
+ext_lld_exti_irq_disable
+ext_lld_exti_irq_enable

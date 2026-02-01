@@ -1,0 +1,350 @@
+build/obj/usb.o: ../zubax_chibios/chibios/os/hal/src/usb.c \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/string.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/newlib.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_newlib_version.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/config.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/ieeefp.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/features.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/reent.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stddef.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_default_types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/lock.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/cdefs.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/xlocale.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/strings.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/string.h \
+ ../zubax_chibios/chibios/os/hal/include/hal.h \
+ ../zubax_chibios/chibios/os/hal/osal/rt/osal.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdint.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdint.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_intsup.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_stdint.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdbool.h \
+ ../zubax_chibios/chibios/os/rt/include/ch.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/compilers/GCC/chtypes.h \
+ src/sys/chconf.h ../zubax_chibios/chibios/os/rt/include/chlicense.h \
+ ../zubax_chibios/chibios/os/rt/include/chsystypes.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.h \
+ ../zubax_chibios/chibios/os/common/ports/ARMCMx/devices/STM32F4xx/cmparams.h \
+ src/sys/board.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f4xx.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f407xx.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cm4.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmInstr.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmSimd.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/system_stm32f4xx.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_timer.h \
+ ../zubax_chibios/chibios/os/hal/include/st.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.h \
+ src/sys/mcuconf.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_registry.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/stm32_tim.h \
+ ../zubax_chibios/chibios/os/rt/include/chdebug.h \
+ ../zubax_chibios/chibios/os/rt/include/chtm.h \
+ ../zubax_chibios/chibios/os/rt/include/chstats.h \
+ ../zubax_chibios/chibios/os/rt/include/chschd.h \
+ ../zubax_chibios/chibios/os/rt/include/chsys.h \
+ ../zubax_chibios/chibios/os/rt/include/chvt.h \
+ ../zubax_chibios/chibios/os/rt/include/chthreads.h \
+ ../zubax_chibios/chibios/os/rt/include/chregistry.h \
+ ../zubax_chibios/chibios/os/rt/include/chsem.h \
+ ../zubax_chibios/chibios/os/rt/include/chbsem.h \
+ ../zubax_chibios/chibios/os/rt/include/chmtx.h \
+ ../zubax_chibios/chibios/os/rt/include/chcond.h \
+ ../zubax_chibios/chibios/os/rt/include/chevents.h \
+ ../zubax_chibios/chibios/os/rt/include/chmsg.h \
+ ../zubax_chibios/chibios/os/rt/include/chmboxes.h \
+ ../zubax_chibios/chibios/os/rt/include/chmemcore.h \
+ ../zubax_chibios/chibios/os/rt/include/chheap.h \
+ ../zubax_chibios/chibios/os/rt/include/chmempools.h \
+ ../zubax_chibios/chibios/os/rt/include/chdynamic.h \
+ ../zubax_chibios/chibios/os/rt/include/chqueues.h \
+ ../zubax_chibios/chibios/os/rt/include/chstreams.h src/sys/halconf.h \
+ src/sys/mcuconf.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_registry.h \
+ ../zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.h \
+ ../zubax_chibios/chibios/os/hal/ports/common/ARMCMx/cache.h \
+ ../zubax_chibios/chibios/os/hal/ports/common/ARMCMx/mpu_v7m.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_isr.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_rcc.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_streams.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_channels.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_files.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_ioblock.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_mmcsd.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_buffers.h \
+ ../zubax_chibios/chibios/os/hal/include/hal_queues.h \
+ ../zubax_chibios/chibios/os/hal/include/pal.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/adc.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/can.h \
+ ../zubax_chibios/chibios/os/hal/include/dac.h \
+ ../zubax_chibios/chibios/os/hal/include/ext.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.h \
+ ../zubax_chibios/chibios/os/hal/include/gpt.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/i2c.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/i2s.h \
+ ../zubax_chibios/chibios/os/hal/include/icu.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/mac.h \
+ ../zubax_chibios/chibios/os/hal/include/mii.h \
+ ../zubax_chibios/chibios/os/hal/include/pwm.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/rtc.h \
+ ../zubax_chibios/chibios/os/hal/include/serial.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/sdc.h \
+ ../zubax_chibios/chibios/os/hal/include/spi.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.h \
+ ../zubax_chibios/chibios/os/hal/include/uart.h \
+ ../zubax_chibios/chibios/os/hal/include/usb.h \
+ ../zubax_chibios/chibios/os/hal/include/wdg.h \
+ ../zubax_chibios/chibios/os/hal/include/st.h \
+ ../zubax_chibios/chibios/os/hal/include/mmc_spi.h \
+ ../zubax_chibios/chibios/os/hal/include/serial_usb.h
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/string.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/newlib.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_newlib_version.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/config.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/ieeefp.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/features.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/reent.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stddef.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_default_types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/lock.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/cdefs.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/xlocale.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/strings.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/string.h:
+
+../zubax_chibios/chibios/os/hal/include/hal.h:
+
+../zubax_chibios/chibios/os/hal/osal/rt/osal.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdint.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdint.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_intsup.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_stdint.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdbool.h:
+
+../zubax_chibios/chibios/os/rt/include/ch.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/compilers/GCC/chtypes.h:
+
+src/sys/chconf.h:
+
+../zubax_chibios/chibios/os/rt/include/chlicense.h:
+
+../zubax_chibios/chibios/os/rt/include/chsystypes.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.h:
+
+../zubax_chibios/chibios/os/common/ports/ARMCMx/devices/STM32F4xx/cmparams.h:
+
+src/sys/board.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f4xx.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f407xx.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cm4.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmInstr.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmSimd.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/system_stm32f4xx.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_timer.h:
+
+../zubax_chibios/chibios/os/hal/include/st.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.h:
+
+src/sys/mcuconf.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_registry.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/stm32_tim.h:
+
+../zubax_chibios/chibios/os/rt/include/chdebug.h:
+
+../zubax_chibios/chibios/os/rt/include/chtm.h:
+
+../zubax_chibios/chibios/os/rt/include/chstats.h:
+
+../zubax_chibios/chibios/os/rt/include/chschd.h:
+
+../zubax_chibios/chibios/os/rt/include/chsys.h:
+
+../zubax_chibios/chibios/os/rt/include/chvt.h:
+
+../zubax_chibios/chibios/os/rt/include/chthreads.h:
+
+../zubax_chibios/chibios/os/rt/include/chregistry.h:
+
+../zubax_chibios/chibios/os/rt/include/chsem.h:
+
+../zubax_chibios/chibios/os/rt/include/chbsem.h:
+
+../zubax_chibios/chibios/os/rt/include/chmtx.h:
+
+../zubax_chibios/chibios/os/rt/include/chcond.h:
+
+../zubax_chibios/chibios/os/rt/include/chevents.h:
+
+../zubax_chibios/chibios/os/rt/include/chmsg.h:
+
+../zubax_chibios/chibios/os/rt/include/chmboxes.h:
+
+../zubax_chibios/chibios/os/rt/include/chmemcore.h:
+
+../zubax_chibios/chibios/os/rt/include/chheap.h:
+
+../zubax_chibios/chibios/os/rt/include/chmempools.h:
+
+../zubax_chibios/chibios/os/rt/include/chdynamic.h:
+
+../zubax_chibios/chibios/os/rt/include/chqueues.h:
+
+../zubax_chibios/chibios/os/rt/include/chstreams.h:
+
+src/sys/halconf.h:
+
+src/sys/mcuconf.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_registry.h:
+
+../zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.h:
+
+../zubax_chibios/chibios/os/hal/ports/common/ARMCMx/cache.h:
+
+../zubax_chibios/chibios/os/hal/ports/common/ARMCMx/mpu_v7m.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_isr.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_rcc.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_streams.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_channels.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_files.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_ioblock.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_mmcsd.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_buffers.h:
+
+../zubax_chibios/chibios/os/hal/include/hal_queues.h:
+
+../zubax_chibios/chibios/os/hal/include/pal.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/adc.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/can.h:
+
+../zubax_chibios/chibios/os/hal/include/dac.h:
+
+../zubax_chibios/chibios/os/hal/include/ext.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.h:
+
+../zubax_chibios/chibios/os/hal/include/gpt.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/i2c.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/i2s.h:
+
+../zubax_chibios/chibios/os/hal/include/icu.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/mac.h:
+
+../zubax_chibios/chibios/os/hal/include/mii.h:
+
+../zubax_chibios/chibios/os/hal/include/pwm.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/rtc.h:
+
+../zubax_chibios/chibios/os/hal/include/serial.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/sdc.h:
+
+../zubax_chibios/chibios/os/hal/include/spi.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.h:
+
+../zubax_chibios/chibios/os/hal/include/uart.h:
+
+../zubax_chibios/chibios/os/hal/include/usb.h:
+
+../zubax_chibios/chibios/os/hal/include/wdg.h:
+
+../zubax_chibios/chibios/os/hal/include/st.h:
+
+../zubax_chibios/chibios/os/hal/include/mmc_spi.h:
+
+../zubax_chibios/chibios/os/hal/include/serial_usb.h:

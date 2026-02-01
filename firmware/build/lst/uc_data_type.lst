@@ -1,0 +1,592 @@
+ARM GAS  /tmp/ccT7L37G.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"uc_data_type.cpp"
+  14              		.section	.text._ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE,"ax",%progbit
+  15              		.align	1
+  16              		.p2align 4,,15
+  17              		.global	_ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu fpv4-sp-d16
+  22              		.type	_ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE, %function
+  23              	_ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 28B1     		cbz	r0, .L7
+  28 0002 0128     		cmp	r0, #1
+  29 0004 4FF6FF70 		movw	r0, #65535
+  30 0008 18BF     		it	ne
+  31 000a 0020     		movne	r0, #0
+  32 000c 7047     		bx	lr
+  33              	.L7:
+  34 000e FF20     		movs	r0, #255
+  35 0010 7047     		bx	lr
+  36              		.size	_ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE, .-_ZN6uavcan10DataTyp
+  37 0012 00BF     		.section	.text._ZN6uavcan20DataTypeSignatureCRC6extendEy,"ax",%progbits
+  38              		.align	1
+  39              		.p2align 4,,15
+  40              		.global	_ZN6uavcan20DataTypeSignatureCRC6extendEy
+  41              		.syntax unified
+  42              		.thumb
+  43              		.thumb_func
+  44              		.fpu fpv4-sp-d16
+  45              		.type	_ZN6uavcan20DataTypeSignatureCRC6extendEy, %function
+  46              	_ZN6uavcan20DataTypeSignatureCRC6extendEy:
+  47              		@ args = 0, pretend = 0, frame = 0
+  48              		@ frame_needed = 0, uses_anonymous_args = 0
+  49              		@ link register save eliminated.
+  50 0000 4DF804BD 		push	{fp}
+  51 0004 6FEA020B 		mvn	fp, r2
+  52 0008 6FEA030C 		mvn	ip, r3
+  53 000c C0E900BC 		strd	fp, [r0]
+  54 0010 5DF804BB 		ldr	fp, [sp], #4
+  55 0014 7047     		bx	lr
+  56              		.size	_ZN6uavcan20DataTypeSignatureCRC6extendEy, .-_ZN6uavcan20DataTypeSignatureCRC6extendEy
+  57 0016 00BF     		.section	.text._ZN6uavcan20DataTypeSignatureCRC3addEh,"ax",%progbits
+ARM GAS  /tmp/ccT7L37G.s 			page 2
+
+
+  58              		.align	1
+  59              		.p2align 4,,15
+  60              		.global	_ZN6uavcan20DataTypeSignatureCRC3addEh
+  61              		.syntax unified
+  62              		.thumb
+  63              		.thumb_func
+  64              		.fpu fpv4-sp-d16
+  65              		.type	_ZN6uavcan20DataTypeSignatureCRC3addEh, %function
+  66              	_ZN6uavcan20DataTypeSignatureCRC3addEh:
+  67              		@ args = 0, pretend = 0, frame = 0
+  68              		@ frame_needed = 0, uses_anonymous_args = 0
+  69              		@ link register save eliminated.
+  70 0000 2DE9F008 		push	{r4, r5, r6, r7, fp}
+  71 0004 D0E90045 		ldrd	r4, [r0]
+  72 0008 0FA7     		adr	r7, .L15
+  73 000a D7E90067 		ldrd	r6, [r7]
+  74 000e 0B06     		lsls	r3, r1, #24
+  75 0010 0022     		movs	r2, #0
+  76 0012 82EA040B 		eor	fp, r2, r4
+  77 0016 83EA050C 		eor	ip, r3, r5
+  78 001a 0821     		movs	r1, #8
+  79              	.L12:
+  80 001c 5C46     		mov	r4, fp
+  81 001e 1BEB0B0B 		adds	fp, fp, fp
+  82 0022 6546     		mov	r5, ip
+  83 0024 4CEB0C0C 		adc	ip, ip, ip
+  84 0028 002C     		cmp	r4, #0
+  85 002a 75F10003 		sbcs	r3, r5, #0
+  86 002e BCBF     		itt	lt
+  87 0030 8BEA060B 		eorlt	fp, fp, r6
+  88 0034 8CEA070C 		eorlt	ip, ip, r7
+  89 0038 0139     		subs	r1, r1, #1
+  90 003a EFD1     		bne	.L12
+  91 003c C0E900BC 		strd	fp, [r0]
+  92 0040 BDE8F008 		pop	{r4, r5, r6, r7, fp}
+  93 0044 7047     		bx	lr
+  94              	.L16:
+  95 0046 00BF     		.align	3
+  96              	.L15:
+  97 0048 9336EAA9 		.word	-1444268397
+  98 004c EBE1F042 		.word	1123082731
+  99              		.size	_ZN6uavcan20DataTypeSignatureCRC3addEh, .-_ZN6uavcan20DataTypeSignatureCRC3addEh
+ 100              		.section	.text._ZN6uavcan20DataTypeSignatureCRC3addEPKhj,"ax",%progbits
+ 101              		.align	1
+ 102              		.p2align 4,,15
+ 103              		.global	_ZN6uavcan20DataTypeSignatureCRC3addEPKhj
+ 104              		.syntax unified
+ 105              		.thumb
+ 106              		.thumb_func
+ 107              		.fpu fpv4-sp-d16
+ 108              		.type	_ZN6uavcan20DataTypeSignatureCRC3addEPKhj, %function
+ 109              	_ZN6uavcan20DataTypeSignatureCRC3addEPKhj:
+ 110              		@ args = 0, pretend = 0, frame = 0
+ 111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 112 0000 01EB020C 		add	ip, r1, r2
+ 113 0004 6145     		cmp	r1, ip
+ 114 0006 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+ARM GAS  /tmp/ccT7L37G.s 			page 3
+
+
+ 115 000a 15A5     		adr	r5, .L25
+ 116 000c D5E90045 		ldrd	r4, [r5]
+ 117 0010 21D0     		beq	.L17
+ 118              	.L24:
+ 119 0012 11F8018B 		ldrb	r8, [r1], #1	@ zero_extendqisi2
+ 120 0016 D0E90023 		ldrd	r2, [r0]
+ 121 001a 4FEA0867 		lsl	r7, r8, #24
+ 122 001e 0026     		movs	r6, #0
+ 123 0020 82EA0608 		eor	r8, r2, r6
+ 124 0024 83EA0709 		eor	r9, r3, r7
+ 125 0028 4FF0080E 		mov	lr, #8
+ 126              	.L20:
+ 127 002c 4646     		mov	r6, r8
+ 128 002e 18EB0808 		adds	r8, r8, r8
+ 129 0032 4F46     		mov	r7, r9
+ 130 0034 49EB0909 		adc	r9, r9, r9
+ 131 0038 002E     		cmp	r6, #0
+ 132 003a 77F10003 		sbcs	r3, r7, #0
+ 133 003e BCBF     		itt	lt
+ 134 0040 88EA0408 		eorlt	r8, r8, r4
+ 135 0044 89EA0509 		eorlt	r9, r9, r5
+ 136 0048 BEF1010E 		subs	lr, lr, #1
+ 137 004c EED1     		bne	.L20
+ 138 004e 6145     		cmp	r1, ip
+ 139 0050 C0E90089 		strd	r8, [r0]
+ 140 0054 DDD1     		bne	.L24
+ 141              	.L17:
+ 142 0056 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 143              	.L26:
+ 144 005a 00BFAFF3 		.align	3
+ 144      0080
+ 145              	.L25:
+ 146 0060 9336EAA9 		.word	-1444268397
+ 147 0064 EBE1F042 		.word	1123082731
+ 148              		.size	_ZN6uavcan20DataTypeSignatureCRC3addEPKhj, .-_ZN6uavcan20DataTypeSignatureCRC3addEPKhj
+ 149              		.section	.text._ZN6uavcan17DataTypeSignature7mixin64Ey,"ax",%progbits
+ 150              		.align	1
+ 151              		.p2align 4,,15
+ 152              		.global	_ZN6uavcan17DataTypeSignature7mixin64Ey
+ 153              		.syntax unified
+ 154              		.thumb
+ 155              		.thumb_func
+ 156              		.fpu fpv4-sp-d16
+ 157              		.type	_ZN6uavcan17DataTypeSignature7mixin64Ey, %function
+ 158              	_ZN6uavcan17DataTypeSignature7mixin64Ey:
+ 159              		@ args = 0, pretend = 0, frame = 0
+ 160              		@ frame_needed = 0, uses_anonymous_args = 0
+ 161 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 162 0004 D0E90045 		ldrd	r4, [r0]
+ 163 0008 1FA7     		adr	r7, .L34
+ 164 000a D7E90067 		ldrd	r6, [r7]
+ 165 000e 6FEA040A 		mvn	r10, r4
+ 166 0012 6FEA050B 		mvn	fp, r5
+ 167 0016 4FF0000C 		mov	ip, #0
+ 168              	.L30:
+ 169 001a CCF12008 		rsb	r8, ip, #32
+ 170 001e 03FA08F8 		lsl	r8, r3, r8
+ARM GAS  /tmp/ccT7L37G.s 			page 4
+
+
+ 171 0022 22FA0CF1 		lsr	r1, r2, ip
+ 172 0026 ACF1200E 		sub	lr, ip, #32
+ 173 002a 41EA0801 		orr	r1, r1, r8
+ 174 002e 23FA0EFE 		lsr	lr, r3, lr
+ 175 0032 41EA0E01 		orr	r1, r1, lr
+ 176 0036 4FEA0169 		lsl	r9, r1, #24
+ 177 003a 4FF00008 		mov	r8, #0
+ 178 003e 8AEA080A 		eor	r10, r10, r8
+ 179 0042 8BEA090B 		eor	fp, fp, r9
+ 180 0046 0821     		movs	r1, #8
+ 181              	.L29:
+ 182 0048 D046     		mov	r8, r10
+ 183 004a 1AEB0A0A 		adds	r10, r10, r10
+ 184 004e D946     		mov	r9, fp
+ 185 0050 4BEB0B0B 		adc	fp, fp, fp
+ 186 0054 B8F1000F 		cmp	r8, #0
+ 187 0058 79F10004 		sbcs	r4, r9, #0
+ 188 005c BCBF     		itt	lt
+ 189 005e 8AEA060A 		eorlt	r10, r10, r6
+ 190 0062 8BEA070B 		eorlt	fp, fp, r7
+ 191 0066 0139     		subs	r1, r1, #1
+ 192 0068 EED1     		bne	.L29
+ 193 006a 0CF1080C 		add	ip, ip, #8
+ 194 006e BCF1400F 		cmp	ip, #64
+ 195 0072 D2D1     		bne	.L30
+ 196 0074 6FEA0A04 		mvn	r4, r10
+ 197 0078 6FEA0B05 		mvn	r5, fp
+ 198 007c C0E90045 		strd	r4, [r0]
+ 199 0080 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 200              	.L35:
+ 201 0084 AFF30080 		.align	3
+ 202              	.L34:
+ 203 0088 9336EAA9 		.word	-1444268397
+ 204 008c EBE1F042 		.word	1123082731
+ 205              		.size	_ZN6uavcan17DataTypeSignature7mixin64Ey, .-_ZN6uavcan17DataTypeSignature7mixin64Ey
+ 206              		.section	.text._ZN6uavcan17DataTypeSignature6extendES0_,"ax",%progbits
+ 207              		.align	1
+ 208              		.p2align 4,,15
+ 209              		.global	_ZN6uavcan17DataTypeSignature6extendES0_
+ 210              		.syntax unified
+ 211              		.thumb
+ 212              		.thumb_func
+ 213              		.fpu fpv4-sp-d16
+ 214              		.type	_ZN6uavcan17DataTypeSignature6extendES0_, %function
+ 215              	_ZN6uavcan17DataTypeSignature6extendES0_:
+ 216              		@ args = 0, pretend = 0, frame = 0
+ 217              		@ frame_needed = 0, uses_anonymous_args = 0
+ 218              		@ link register save eliminated.
+ 219 0000 2DE9F00F 		push	{r4, r5, r6, r7, r8, r9, r10, fp}
+ 220 0004 D0E90089 		ldrd	r8, [r0]
+ 221 0008 6FEA0804 		mvn	r4, r8
+ 222 000c 6FEA0905 		mvn	r5, r9
+ 223 0010 A246     		mov	r10, r4
+ 224 0012 AB46     		mov	fp, r5
+ 225 0014 0021     		movs	r1, #0
+ 226              	.L39:
+ 227 0016 C1F12007 		rsb	r7, r1, #32
+ARM GAS  /tmp/ccT7L37G.s 			page 5
+
+
+ 228 001a 03FA07F7 		lsl	r7, r3, r7
+ 229 001e 22FA01FC 		lsr	ip, r2, r1
+ 230 0022 A1F12006 		sub	r6, r1, #32
+ 231 0026 4CEA070C 		orr	ip, ip, r7
+ 232 002a 23FA06F6 		lsr	r6, r3, r6
+ 233 002e 4CEA060C 		orr	ip, ip, r6
+ 234 0032 4FEA0C67 		lsl	r7, ip, #24
+ 235 0036 5446     		mov	r4, r10
+ 236 0038 5D46     		mov	r5, fp
+ 237 003a 0026     		movs	r6, #0
+ 238 003c 7440     		eors	r4, r4, r6
+ 239 003e 7D40     		eors	r5, r5, r7
+ 240 0040 A246     		mov	r10, r4
+ 241 0042 AB46     		mov	fp, r5
+ 242 0044 4FF0080C 		mov	ip, #8
+ 243              	.L38:
+ 244 0048 1AEB0A04 		adds	r4, r10, r10
+ 245 004c 5646     		mov	r6, r10
+ 246 004e 5F46     		mov	r7, fp
+ 247 0050 4BEB0B05 		adc	r5, fp, fp
+ 248 0054 002E     		cmp	r6, #0
+ 249 0056 A246     		mov	r10, r4
+ 250 0058 77F10004 		sbcs	r4, r7, #0
+ 251 005c AB46     		mov	fp, r5
+ 252 005e 07DA     		bge	.L37
+ 253 0060 23A7     		adr	r7, .L48
+ 254 0062 D7E90067 		ldrd	r6, [r7]
+ 255 0066 5446     		mov	r4, r10
+ 256 0068 6640     		eors	r6, r6, r4
+ 257 006a 6F40     		eors	r7, r7, r5
+ 258 006c B246     		mov	r10, r6
+ 259 006e BB46     		mov	fp, r7
+ 260              	.L37:
+ 261 0070 BCF1010C 		subs	ip, ip, #1
+ 262 0074 E8D1     		bne	.L38
+ 263 0076 0831     		adds	r1, r1, #8
+ 264 0078 4029     		cmp	r1, #64
+ 265 007a CCD1     		bne	.L39
+ 266 007c 1CA3     		adr	r3, .L48
+ 267 007e D3E90023 		ldrd	r2, [r3]
+ 268              	.L42:
+ 269 0082 CCF12007 		rsb	r7, ip, #32
+ 270 0086 09FA07F7 		lsl	r7, r9, r7
+ 271 008a 28FA0CF1 		lsr	r1, r8, ip
+ 272 008e ACF12006 		sub	r6, ip, #32
+ 273 0092 3943     		orrs	r1, r1, r7
+ 274 0094 29FA06F6 		lsr	r6, r9, r6
+ 275 0098 3143     		orrs	r1, r1, r6
+ 276 009a 0F06     		lsls	r7, r1, #24
+ 277 009c 5446     		mov	r4, r10
+ 278 009e 5D46     		mov	r5, fp
+ 279 00a0 0026     		movs	r6, #0
+ 280 00a2 7440     		eors	r4, r4, r6
+ 281 00a4 7D40     		eors	r5, r5, r7
+ 282 00a6 A246     		mov	r10, r4
+ 283 00a8 AB46     		mov	fp, r5
+ 284 00aa 0821     		movs	r1, #8
+ARM GAS  /tmp/ccT7L37G.s 			page 6
+
+
+ 285              	.L41:
+ 286 00ac 1AEB0A04 		adds	r4, r10, r10
+ 287 00b0 5646     		mov	r6, r10
+ 288 00b2 5F46     		mov	r7, fp
+ 289 00b4 4BEB0B05 		adc	r5, fp, fp
+ 290 00b8 002E     		cmp	r6, #0
+ 291 00ba A246     		mov	r10, r4
+ 292 00bc 77F10004 		sbcs	r4, r7, #0
+ 293 00c0 AB46     		mov	fp, r5
+ 294 00c2 04DA     		bge	.L40
+ 295 00c4 5446     		mov	r4, r10
+ 296 00c6 5440     		eors	r4, r4, r2
+ 297 00c8 5D40     		eors	r5, r5, r3
+ 298 00ca A246     		mov	r10, r4
+ 299 00cc AB46     		mov	fp, r5
+ 300              	.L40:
+ 301 00ce 0139     		subs	r1, r1, #1
+ 302 00d0 ECD1     		bne	.L41
+ 303 00d2 0CF1080C 		add	ip, ip, #8
+ 304 00d6 BCF1400F 		cmp	ip, #64
+ 305 00da D2D1     		bne	.L42
+ 306 00dc 5446     		mov	r4, r10
+ 307 00de 5D46     		mov	r5, fp
+ 308 00e0 E443     		mvns	r4, r4
+ 309 00e2 ED43     		mvns	r5, r5
+ 310 00e4 C0E90045 		strd	r4, [r0]
+ 311 00e8 BDE8F00F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp}
+ 312 00ec 7047     		bx	lr
+ 313              	.L49:
+ 314 00ee 00BF     		.align	3
+ 315              	.L48:
+ 316 00f0 9336EAA9 		.word	-1444268397
+ 317 00f4 EBE1F042 		.word	1123082731
+ 318              		.size	_ZN6uavcan17DataTypeSignature6extendES0_, .-_ZN6uavcan17DataTypeSignature6extendES0_
+ 319              		.section	.text._ZNK6uavcan17DataTypeSignature13toTransferCRCEv,"ax",%progbits
+ 320              		.align	1
+ 321              		.p2align 4,,15
+ 322              		.global	_ZNK6uavcan17DataTypeSignature13toTransferCRCEv
+ 323              		.syntax unified
+ 324              		.thumb
+ 325              		.thumb_func
+ 326              		.fpu fpv4-sp-d16
+ 327              		.type	_ZNK6uavcan17DataTypeSignature13toTransferCRCEv, %function
+ 328              	_ZNK6uavcan17DataTypeSignature13toTransferCRCEv:
+ 329              		@ args = 0, pretend = 0, frame = 0
+ 330              		@ frame_needed = 0, uses_anonymous_args = 0
+ 331              		@ link register save eliminated.
+ 332 0000 F0B4     		push	{r4, r5, r6, r7}
+ 333 0002 0F4F     		ldr	r7, .L54
+ 334 0004 D0E90065 		ldrd	r6, r5, [r0]
+ 335 0008 0022     		movs	r2, #0
+ 336 000a 4FF6FF70 		movw	r0, #65535
+ 337              	.L51:
+ 338 000e C2F12004 		rsb	r4, r2, #32
+ 339 0012 26FA02F3 		lsr	r3, r6, r2
+ 340 0016 A2F12001 		sub	r1, r2, #32
+ 341 001a 05FA04F4 		lsl	r4, r5, r4
+ARM GAS  /tmp/ccT7L37G.s 			page 7
+
+
+ 342 001e 2343     		orrs	r3, r3, r4
+ 343 0020 25FA01F1 		lsr	r1, r5, r1
+ 344 0024 0B43     		orrs	r3, r3, r1
+ 345 0026 DBB2     		uxtb	r3, r3
+ 346 0028 83EA1023 		eor	r3, r3, r0, lsr #8
+ 347 002c 0832     		adds	r2, r2, #8
+ 348 002e 37F81330 		ldrh	r3, [r7, r3, lsl #1]
+ 349 0032 402A     		cmp	r2, #64
+ 350 0034 83EA0020 		eor	r0, r3, r0, lsl #8
+ 351 0038 80B2     		uxth	r0, r0
+ 352 003a E8D1     		bne	.L51
+ 353 003c F0BC     		pop	{r4, r5, r6, r7}
+ 354 003e 7047     		bx	lr
+ 355              	.L55:
+ 356              		.align	2
+ 357              	.L54:
+ 358 0040 00000000 		.word	_ZN6uavcan11TransferCRC5TableE
+ 359              		.size	_ZNK6uavcan17DataTypeSignature13toTransferCRCEv, .-_ZNK6uavcan17DataTypeSignature13toTransfe
+ 360              		.section	.text._ZNK6uavcan18DataTypeDescriptor7isValidEv,"ax",%progbits
+ 361              		.align	1
+ 362              		.p2align 4,,15
+ 363              		.global	_ZNK6uavcan18DataTypeDescriptor7isValidEv
+ 364              		.syntax unified
+ 365              		.thumb
+ 366              		.thumb_func
+ 367              		.fpu fpv4-sp-d16
+ 368              		.type	_ZNK6uavcan18DataTypeDescriptor7isValidEv, %function
+ 369              	_ZNK6uavcan18DataTypeDescriptor7isValidEv:
+ 370              		@ args = 0, pretend = 0, frame = 0
+ 371              		@ frame_needed = 0, uses_anonymous_args = 0
+ 372              		@ link register save eliminated.
+ 373 0000 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+ 374 0002 0269     		ldr	r2, [r0, #16]
+ 375 0004 5BB9     		cbnz	r3, .L64
+ 376 0006 FF23     		movs	r3, #255
+ 377              	.L57:
+ 378 0008 9A42     		cmp	r2, r3
+ 379 000a 06D8     		bhi	.L62
+ 380 000c 8068     		ldr	r0, [r0, #8]
+ 381 000e 28B1     		cbz	r0, .L59
+ 382 0010 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 383 0012 0030     		adds	r0, r0, #0
+ 384 0014 18BF     		it	ne
+ 385 0016 0120     		movne	r0, #1
+ 386 0018 7047     		bx	lr
+ 387              	.L62:
+ 388 001a 0020     		movs	r0, #0
+ 389              	.L59:
+ 390 001c 7047     		bx	lr
+ 391              	.L64:
+ 392 001e 012B     		cmp	r3, #1
+ 393 0020 4FF6FF73 		movw	r3, #65535
+ 394 0024 18BF     		it	ne
+ 395 0026 0023     		movne	r3, #0
+ 396 0028 EEE7     		b	.L57
+ 397              		.size	_ZNK6uavcan18DataTypeDescriptor7isValidEv, .-_ZNK6uavcan18DataTypeDescriptor7isValidEv
+ 398              		.section	.text._ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc,"ax",%progbits
+ARM GAS  /tmp/ccT7L37G.s 			page 8
+
+
+ 399              		.align	1
+ 400              		.p2align 4,,15
+ 401              		.global	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc
+ 402              		.syntax unified
+ 403              		.thumb
+ 404              		.thumb_func
+ 405              		.fpu fpv4-sp-d16
+ 406              		.type	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc, %function
+ 407              	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc:
+ 408              		@ args = 0, pretend = 0, frame = 0
+ 409              		@ frame_needed = 0, uses_anonymous_args = 0
+ 410 0000 08B5     		push	{r3, lr}
+ 411 0002 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+ 412 0004 8B42     		cmp	r3, r1
+ 413 0006 01D0     		beq	.L69
+ 414 0008 0020     		movs	r0, #0
+ 415 000a 08BD     		pop	{r3, pc}
+ 416              	.L69:
+ 417 000c 1146     		mov	r1, r2
+ 418 000e 8068     		ldr	r0, [r0, #8]
+ 419 0010 5022     		movs	r2, #80
+ 420 0012 FFF7FEFF 		bl	strncmp
+ 421 0016 B0FA80F0 		clz	r0, r0
+ 422 001a 4009     		lsrs	r0, r0, #5
+ 423 001c 08BD     		pop	{r3, pc}
+ 424              		.size	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc, .-_ZNK6uavcan18DataTypeDescript
+ 425 001e 00BF     		.section	.text._ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE,"ax",%prog
+ 426              		.align	1
+ 427              		.p2align 4,,15
+ 428              		.global	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE
+ 429              		.syntax unified
+ 430              		.thumb
+ 431              		.thumb_func
+ 432              		.fpu fpv4-sp-d16
+ 433              		.type	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE, %function
+ 434              	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE:
+ 435              		@ args = 0, pretend = 0, frame = 0
+ 436              		@ frame_needed = 0, uses_anonymous_args = 0
+ 437              		@ link register save eliminated.
+ 438 0000 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+ 439 0002 8B42     		cmp	r3, r1
+ 440 0004 01D0     		beq	.L73
+ 441 0006 0020     		movs	r0, #0
+ 442 0008 7047     		bx	lr
+ 443              	.L73:
+ 444 000a 0069     		ldr	r0, [r0, #16]
+ 445 000c 801A     		subs	r0, r0, r2
+ 446 000e B0FA80F0 		clz	r0, r0
+ 447 0012 4009     		lsrs	r0, r0, #5
+ 448 0014 7047     		bx	lr
+ 449              		.size	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE, .-_ZNK6uavcan18Dat
+ 450 0016 00BF     		.section	.text._ZNK6uavcan18DataTypeDescriptoreqERKS0_,"ax",%progbits
+ 451              		.align	1
+ 452              		.p2align 4,,15
+ 453              		.global	_ZNK6uavcan18DataTypeDescriptoreqERKS0_
+ 454              		.syntax unified
+ 455              		.thumb
+ARM GAS  /tmp/ccT7L37G.s 			page 9
+
+
+ 456              		.thumb_func
+ 457              		.fpu fpv4-sp-d16
+ 458              		.type	_ZNK6uavcan18DataTypeDescriptoreqERKS0_, %function
+ 459              	_ZNK6uavcan18DataTypeDescriptoreqERKS0_:
+ 460              		@ args = 0, pretend = 0, frame = 0
+ 461              		@ frame_needed = 0, uses_anonymous_args = 0
+ 462 0000 38B5     		push	{r3, r4, r5, lr}
+ 463 0002 027B     		ldrb	r2, [r0, #12]	@ zero_extendqisi2
+ 464 0004 0B7B     		ldrb	r3, [r1, #12]	@ zero_extendqisi2
+ 465 0006 9A42     		cmp	r2, r3
+ 466 0008 01D0     		beq	.L80
+ 467              	.L78:
+ 468 000a 0020     		movs	r0, #0
+ 469 000c 38BD     		pop	{r3, r4, r5, pc}
+ 470              	.L80:
+ 471 000e 0269     		ldr	r2, [r0, #16]
+ 472 0010 0B69     		ldr	r3, [r1, #16]
+ 473 0012 9A42     		cmp	r2, r3
+ 474 0014 F9D1     		bne	.L78
+ 475 0016 D1E90045 		ldrd	r4, [r1]
+ 476 001a D0E90023 		ldrd	r2, [r0]
+ 477 001e 9D42     		cmp	r5, r3
+ 478 0020 08BF     		it	eq
+ 479 0022 9442     		cmpeq	r4, r2
+ 480 0024 F1D1     		bne	.L78
+ 481 0026 8968     		ldr	r1, [r1, #8]
+ 482 0028 8068     		ldr	r0, [r0, #8]
+ 483 002a 5022     		movs	r2, #80
+ 484 002c FFF7FEFF 		bl	strncmp
+ 485 0030 B0FA80F0 		clz	r0, r0
+ 486 0034 4009     		lsrs	r0, r0, #5
+ 487 0036 38BD     		pop	{r3, r4, r5, pc}
+ 488              		.size	_ZNK6uavcan18DataTypeDescriptoreqERKS0_, .-_ZNK6uavcan18DataTypeDescriptoreqERKS0_
+ 489              		.global	_ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE
+ 490              		.global	_ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE
+ 491              		.global	_ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE
+ 492              		.global	_ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE
+ 493              		.section	.rodata._ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE,"a",%progbits
+ 494              		.align	1
+ 495              		.type	_ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE, %object
+ 496              		.size	_ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE, 2
+ 497              	_ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE:
+ 498 0000 FFFF     		.short	-1
+ 499              		.section	.rodata._ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE,"a",%progbits
+ 500              		.align	1
+ 501              		.type	_ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE, %object
+ 502              		.size	_ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE, 2
+ 503              	_ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE:
+ 504 0000 FF00     		.short	255
+ 505              		.section	.rodata._ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE,"a",%progbits
+ 506              		.align	1
+ 507              		.type	_ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE, %object
+ 508              		.size	_ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE, 2
+ 509              	_ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE:
+ 510 0000 FFFF     		.short	-1
+ 511              		.section	.rodata._ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE,"a",%progbits
+ 512              		.align	2
+ARM GAS  /tmp/ccT7L37G.s 			page 10
+
+
+ 513              		.type	_ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE, %object
+ 514              		.size	_ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE, 4
+ 515              	_ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE:
+ 516 0000 50000000 		.word	80
+ 517              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccT7L37G.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 uc_data_type.cpp
+     /tmp/ccT7L37G.s:15     .text._ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE:0000000000000000 $t
+     /tmp/ccT7L37G.s:23     .text._ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE:0000000000000000 _ZN6uavcan10DataTypeID26getMaxValueForDataTypeKindENS_12DataTypeKindE
+     /tmp/ccT7L37G.s:38     .text._ZN6uavcan20DataTypeSignatureCRC6extendEy:0000000000000000 $t
+     /tmp/ccT7L37G.s:46     .text._ZN6uavcan20DataTypeSignatureCRC6extendEy:0000000000000000 _ZN6uavcan20DataTypeSignatureCRC6extendEy
+     /tmp/ccT7L37G.s:58     .text._ZN6uavcan20DataTypeSignatureCRC3addEh:0000000000000000 $t
+     /tmp/ccT7L37G.s:66     .text._ZN6uavcan20DataTypeSignatureCRC3addEh:0000000000000000 _ZN6uavcan20DataTypeSignatureCRC3addEh
+     /tmp/ccT7L37G.s:97     .text._ZN6uavcan20DataTypeSignatureCRC3addEh:0000000000000048 $d
+     /tmp/ccT7L37G.s:101    .text._ZN6uavcan20DataTypeSignatureCRC3addEPKhj:0000000000000000 $t
+     /tmp/ccT7L37G.s:109    .text._ZN6uavcan20DataTypeSignatureCRC3addEPKhj:0000000000000000 _ZN6uavcan20DataTypeSignatureCRC3addEPKhj
+     /tmp/ccT7L37G.s:146    .text._ZN6uavcan20DataTypeSignatureCRC3addEPKhj:0000000000000060 $d
+     /tmp/ccT7L37G.s:150    .text._ZN6uavcan17DataTypeSignature7mixin64Ey:0000000000000000 $t
+     /tmp/ccT7L37G.s:158    .text._ZN6uavcan17DataTypeSignature7mixin64Ey:0000000000000000 _ZN6uavcan17DataTypeSignature7mixin64Ey
+     /tmp/ccT7L37G.s:203    .text._ZN6uavcan17DataTypeSignature7mixin64Ey:0000000000000088 $d
+     /tmp/ccT7L37G.s:207    .text._ZN6uavcan17DataTypeSignature6extendES0_:0000000000000000 $t
+     /tmp/ccT7L37G.s:215    .text._ZN6uavcan17DataTypeSignature6extendES0_:0000000000000000 _ZN6uavcan17DataTypeSignature6extendES0_
+     /tmp/ccT7L37G.s:316    .text._ZN6uavcan17DataTypeSignature6extendES0_:00000000000000f0 $d
+     /tmp/ccT7L37G.s:320    .text._ZNK6uavcan17DataTypeSignature13toTransferCRCEv:0000000000000000 $t
+     /tmp/ccT7L37G.s:328    .text._ZNK6uavcan17DataTypeSignature13toTransferCRCEv:0000000000000000 _ZNK6uavcan17DataTypeSignature13toTransferCRCEv
+     /tmp/ccT7L37G.s:358    .text._ZNK6uavcan17DataTypeSignature13toTransferCRCEv:0000000000000040 $d
+     /tmp/ccT7L37G.s:361    .text._ZNK6uavcan18DataTypeDescriptor7isValidEv:0000000000000000 $t
+     /tmp/ccT7L37G.s:369    .text._ZNK6uavcan18DataTypeDescriptor7isValidEv:0000000000000000 _ZNK6uavcan18DataTypeDescriptor7isValidEv
+     /tmp/ccT7L37G.s:399    .text._ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc:0000000000000000 $t
+     /tmp/ccT7L37G.s:407    .text._ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc:0000000000000000 _ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc
+     /tmp/ccT7L37G.s:426    .text._ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE:0000000000000000 $t
+     /tmp/ccT7L37G.s:434    .text._ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE:0000000000000000 _ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE
+     /tmp/ccT7L37G.s:451    .text._ZNK6uavcan18DataTypeDescriptoreqERKS0_:0000000000000000 $t
+     /tmp/ccT7L37G.s:459    .text._ZNK6uavcan18DataTypeDescriptoreqERKS0_:0000000000000000 _ZNK6uavcan18DataTypeDescriptoreqERKS0_
+     /tmp/ccT7L37G.s:515    .rodata._ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE:0000000000000000 _ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE
+     /tmp/ccT7L37G.s:509    .rodata._ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE:0000000000000000 _ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE
+     /tmp/ccT7L37G.s:497    .rodata._ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE:0000000000000000 _ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE
+     /tmp/ccT7L37G.s:503    .rodata._ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE:0000000000000000 _ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE
+     /tmp/ccT7L37G.s:494    .rodata._ZN6uavcan10DataTypeID25MaxMessageDataTypeIDValueE:0000000000000000 $d
+     /tmp/ccT7L37G.s:500    .rodata._ZN6uavcan10DataTypeID25MaxServiceDataTypeIDValueE:0000000000000000 $d
+     /tmp/ccT7L37G.s:506    .rodata._ZN6uavcan10DataTypeID26MaxPossibleDataTypeIDValueE:0000000000000000 $d
+     /tmp/ccT7L37G.s:512    .rodata._ZN6uavcan18DataTypeDescriptor14MaxFullNameLenE:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+_ZN6uavcan11TransferCRC5TableE
+strncmp

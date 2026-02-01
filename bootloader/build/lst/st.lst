@@ -1,0 +1,141 @@
+ARM GAS  /tmp/ccnN9eVg.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"st.c"
+  14              		.section	.text.stInit,"ax",%progbits
+  15              		.align	1
+  16              		.global	stInit
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	stInit, %function
+  22              	stInit:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 FFF7FEBF 		b	st_lld_init
+  27              		.size	stInit, .-stInit
+  28              		.section	.text.stStartAlarm,"ax",%progbits
+  29              		.align	1
+  30              		.global	stStartAlarm
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  34              		.fpu fpv4-sp-d16
+  35              		.type	stStartAlarm, %function
+  36              	stStartAlarm:
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 0, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 034B     		ldr	r3, .L3
+  41 0002 0022     		movs	r2, #0
+  42 0004 5863     		str	r0, [r3, #52]
+  43 0006 1A61     		str	r2, [r3, #16]
+  44 0008 0222     		movs	r2, #2
+  45 000a DA60     		str	r2, [r3, #12]
+  46 000c 7047     		bx	lr
+  47              	.L4:
+  48 000e 00BF     		.align	2
+  49              	.L3:
+  50 0010 000C0040 		.word	1073744896
+  51              		.size	stStartAlarm, .-stStartAlarm
+  52              		.section	.text.stStopAlarm,"ax",%progbits
+  53              		.align	1
+  54              		.global	stStopAlarm
+  55              		.syntax unified
+  56              		.thumb
+  57              		.thumb_func
+ARM GAS  /tmp/ccnN9eVg.s 			page 2
+
+
+  58              		.fpu fpv4-sp-d16
+  59              		.type	stStopAlarm, %function
+  60              	stStopAlarm:
+  61              		@ args = 0, pretend = 0, frame = 0
+  62              		@ frame_needed = 0, uses_anonymous_args = 0
+  63              		@ link register save eliminated.
+  64 0000 014B     		ldr	r3, .L6
+  65 0002 0022     		movs	r2, #0
+  66 0004 DA60     		str	r2, [r3, #12]
+  67 0006 7047     		bx	lr
+  68              	.L7:
+  69              		.align	2
+  70              	.L6:
+  71 0008 000C0040 		.word	1073744896
+  72              		.size	stStopAlarm, .-stStopAlarm
+  73              		.section	.text.stSetAlarm,"ax",%progbits
+  74              		.align	1
+  75              		.global	stSetAlarm
+  76              		.syntax unified
+  77              		.thumb
+  78              		.thumb_func
+  79              		.fpu fpv4-sp-d16
+  80              		.type	stSetAlarm, %function
+  81              	stSetAlarm:
+  82              		@ args = 0, pretend = 0, frame = 0
+  83              		@ frame_needed = 0, uses_anonymous_args = 0
+  84              		@ link register save eliminated.
+  85 0000 014B     		ldr	r3, .L9
+  86 0002 5863     		str	r0, [r3, #52]
+  87 0004 7047     		bx	lr
+  88              	.L10:
+  89 0006 00BF     		.align	2
+  90              	.L9:
+  91 0008 000C0040 		.word	1073744896
+  92              		.size	stSetAlarm, .-stSetAlarm
+  93              		.section	.text.stGetAlarm,"ax",%progbits
+  94              		.align	1
+  95              		.global	stGetAlarm
+  96              		.syntax unified
+  97              		.thumb
+  98              		.thumb_func
+  99              		.fpu fpv4-sp-d16
+ 100              		.type	stGetAlarm, %function
+ 101              	stGetAlarm:
+ 102              		@ args = 0, pretend = 0, frame = 0
+ 103              		@ frame_needed = 0, uses_anonymous_args = 0
+ 104              		@ link register save eliminated.
+ 105 0000 014B     		ldr	r3, .L12
+ 106 0002 586B     		ldr	r0, [r3, #52]
+ 107 0004 7047     		bx	lr
+ 108              	.L13:
+ 109 0006 00BF     		.align	2
+ 110              	.L12:
+ 111 0008 000C0040 		.word	1073744896
+ 112              		.size	stGetAlarm, .-stGetAlarm
+ 113              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccnN9eVg.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 st.c
+     /tmp/ccnN9eVg.s:15     .text.stInit:0000000000000000 $t
+     /tmp/ccnN9eVg.s:22     .text.stInit:0000000000000000 stInit
+     /tmp/ccnN9eVg.s:29     .text.stStartAlarm:0000000000000000 $t
+     /tmp/ccnN9eVg.s:36     .text.stStartAlarm:0000000000000000 stStartAlarm
+     /tmp/ccnN9eVg.s:50     .text.stStartAlarm:0000000000000010 $d
+     /tmp/ccnN9eVg.s:53     .text.stStopAlarm:0000000000000000 $t
+     /tmp/ccnN9eVg.s:60     .text.stStopAlarm:0000000000000000 stStopAlarm
+     /tmp/ccnN9eVg.s:71     .text.stStopAlarm:0000000000000008 $d
+     /tmp/ccnN9eVg.s:74     .text.stSetAlarm:0000000000000000 $t
+     /tmp/ccnN9eVg.s:81     .text.stSetAlarm:0000000000000000 stSetAlarm
+     /tmp/ccnN9eVg.s:91     .text.stSetAlarm:0000000000000008 $d
+     /tmp/ccnN9eVg.s:94     .text.stGetAlarm:0000000000000000 $t
+     /tmp/ccnN9eVg.s:101    .text.stGetAlarm:0000000000000000 stGetAlarm
+     /tmp/ccnN9eVg.s:111    .text.stGetAlarm:0000000000000008 $d
+
+UNDEFINED SYMBOLS
+st_lld_init

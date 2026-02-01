@@ -1,0 +1,201 @@
+ARM GAS  /tmp/ccyHsvQN.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"hal_lld.c"
+  14              		.section	.text.hal_lld_init,"ax",%progbits
+  15              		.align	1
+  16              		.global	hal_lld_init
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	hal_lld_init, %function
+  22              	hal_lld_init:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 154B     		ldr	r3, .L6
+  27 0002 0021     		movs	r1, #0
+  28 0004 1A69     		ldr	r2, [r3, #16]
+  29 0006 4FF0FF32 		mov	r2, #-1
+  30 000a 1A61     		str	r2, [r3, #16]
+  31 000c 1961     		str	r1, [r3, #16]
+  32 000e 5869     		ldr	r0, [r3, #20]
+  33 0010 5A61     		str	r2, [r3, #20]
+  34 0012 5961     		str	r1, [r3, #20]
+  35 0014 186A     		ldr	r0, [r3, #32]
+  36 0016 60F08050 		orn	r0, r0, #268435456
+  37 001a 1862     		str	r0, [r3, #32]
+  38 001c 1962     		str	r1, [r3, #32]
+  39 001e 586A     		ldr	r0, [r3, #36]
+  40 0020 5A62     		str	r2, [r3, #36]
+  41 0022 5962     		str	r1, [r3, #36]
+  42 0024 1A6C     		ldr	r2, [r3, #64]
+  43 0026 42F08052 		orr	r2, r2, #268435456
+  44 002a 1A64     		str	r2, [r3, #64]
+  45 002c 0B4A     		ldr	r2, .L6+4
+  46 002e 1068     		ldr	r0, [r2]
+  47 0030 40F48070 		orr	r0, r0, #256
+  48 0034 1060     		str	r0, [r2]
+  49 0036 186F     		ldr	r0, [r3, #112]
+  50 0038 00F44070 		and	r0, r0, #768
+  51 003c B0F5007F 		cmp	r0, #512
+  52 0040 1EBF     		ittt	ne
+  53 0042 4FF48030 		movne	r0, #65536
+  54 0046 1867     		strne	r0, [r3, #112]
+  55 0048 1967     		strne	r1, [r3, #112]
+  56 004a 5368     		ldr	r3, [r2, #4]
+  57 004c 23F40073 		bic	r3, r3, #512
+ARM GAS  /tmp/ccyHsvQN.s 			page 2
+
+
+  58 0050 5360     		str	r3, [r2, #4]
+  59 0052 FFF7FEBF 		b	dmaInit
+  60              	.L7:
+  61 0056 00BF     		.align	2
+  62              	.L6:
+  63 0058 00380240 		.word	1073887232
+  64 005c 00700040 		.word	1073770496
+  65              		.size	hal_lld_init, .-hal_lld_init
+  66              		.section	.text.stm32_clock_init,"ax",%progbits
+  67              		.align	1
+  68              		.global	stm32_clock_init
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  72              		.fpu fpv4-sp-d16
+  73              		.type	stm32_clock_init, %function
+  74              	stm32_clock_init:
+  75              		@ args = 0, pretend = 0, frame = 0
+  76              		@ frame_needed = 0, uses_anonymous_args = 0
+  77              		@ link register save eliminated.
+  78 0000 2A4B     		ldr	r3, .L28
+  79 0002 4FF08052 		mov	r2, #268435456
+  80 0006 1A64     		str	r2, [r3, #64]
+  81 0008 294A     		ldr	r2, .L28+4
+  82 000a 4FF44041 		mov	r1, #49152
+  83 000e 1160     		str	r1, [r2]
+  84 0010 1A68     		ldr	r2, [r3]
+  85 0012 42F00102 		orr	r2, r2, #1
+  86 0016 1A60     		str	r2, [r3]
+  87              	.L9:
+  88 0018 1A68     		ldr	r2, [r3]
+  89 001a 9207     		lsls	r2, r2, #30
+  90 001c FCD5     		bpl	.L9
+  91 001e 9A68     		ldr	r2, [r3, #8]
+  92 0020 22F00302 		bic	r2, r2, #3
+  93 0024 9A60     		str	r2, [r3, #8]
+  94 0026 9A68     		ldr	r2, [r3, #8]
+  95 0028 9A60     		str	r2, [r3, #8]
+  96 002a 204B     		ldr	r3, .L28
+  97 002c 1946     		mov	r1, r3
+  98              	.L10:
+  99 002e 9A68     		ldr	r2, [r3, #8]
+ 100 0030 12F00C02 		ands	r2, r2, #12
+ 101 0034 FBD1     		bne	.L10
+ 102 0036 1868     		ldr	r0, [r3]
+ 103 0038 00F0F900 		and	r0, r0, #249
+ 104 003c 1860     		str	r0, [r3]
+ 105 003e 9A60     		str	r2, [r3, #8]
+ 106 0040 1A68     		ldr	r2, [r3]
+ 107 0042 42F48032 		orr	r2, r2, #65536
+ 108 0046 1A60     		str	r2, [r3]
+ 109              	.L11:
+ 110 0048 0B68     		ldr	r3, [r1]
+ 111 004a 9B03     		lsls	r3, r3, #14
+ 112 004c FCD5     		bpl	.L11
+ 113 004e 4B6F     		ldr	r3, [r1, #116]
+ 114 0050 43F00103 		orr	r3, r3, #1
+ARM GAS  /tmp/ccyHsvQN.s 			page 3
+
+
+ 115 0054 4B67     		str	r3, [r1, #116]
+ 116 0056 154B     		ldr	r3, .L28
+ 117              	.L12:
+ 118 0058 5A6F     		ldr	r2, [r3, #116]
+ 119 005a 9007     		lsls	r0, r2, #30
+ 120 005c FCD5     		bpl	.L12
+ 121 005e 154A     		ldr	r2, .L28+8
+ 122 0060 5A60     		str	r2, [r3, #4]
+ 123 0062 1A68     		ldr	r2, [r3]
+ 124 0064 42F08072 		orr	r2, r2, #16777216
+ 125 0068 1A60     		str	r2, [r3]
+ 126 006a 114A     		ldr	r2, .L28+4
+ 127              	.L13:
+ 128 006c 5368     		ldr	r3, [r2, #4]
+ 129 006e 5904     		lsls	r1, r3, #17
+ 130 0070 FCD5     		bpl	.L13
+ 131 0072 0E4B     		ldr	r3, .L28
+ 132              	.L14:
+ 133 0074 1A68     		ldr	r2, [r3]
+ 134 0076 9201     		lsls	r2, r2, #6
+ 135 0078 FCD5     		bpl	.L14
+ 136 007a 0F4A     		ldr	r2, .L28+12
+ 137 007c 9A60     		str	r2, [r3, #8]
+ 138 007e 0F4A     		ldr	r2, .L28+16
+ 139 0080 40F20571 		movw	r1, #1797
+ 140 0084 1160     		str	r1, [r2]
+ 141 0086 9A68     		ldr	r2, [r3, #8]
+ 142 0088 42F00202 		orr	r2, r2, #2
+ 143 008c 9A60     		str	r2, [r3, #8]
+ 144 008e 074B     		ldr	r3, .L28
+ 145              	.L15:
+ 146 0090 9A68     		ldr	r2, [r3, #8]
+ 147 0092 02F00C02 		and	r2, r2, #12
+ 148 0096 082A     		cmp	r2, #8
+ 149 0098 FAD1     		bne	.L15
+ 150 009a 5A6C     		ldr	r2, [r3, #68]
+ 151 009c 42F48042 		orr	r2, r2, #16384
+ 152 00a0 5A64     		str	r2, [r3, #68]
+ 153 00a2 5A6E     		ldr	r2, [r3, #100]
+ 154 00a4 42F48042 		orr	r2, r2, #16384
+ 155 00a8 5A66     		str	r2, [r3, #100]
+ 156 00aa 7047     		bx	lr
+ 157              	.L29:
+ 158              		.align	2
+ 159              	.L28:
+ 160 00ac 00380240 		.word	1073887232
+ 161 00b0 00700040 		.word	1073770496
+ 162 00b4 08544007 		.word	121656328
+ 163 00b8 00948800 		.word	8950784
+ 164 00bc 003C0240 		.word	1073888256
+ 165              		.size	stm32_clock_init, .-stm32_clock_init
+ 166              		.global	SystemCoreClock
+ 167              		.section	.data.SystemCoreClock,"aw",%progbits
+ 168              		.align	2
+ 169              		.type	SystemCoreClock, %object
+ 170              		.size	SystemCoreClock, 4
+ 171              	SystemCoreClock:
+ARM GAS  /tmp/ccyHsvQN.s 			page 4
+
+
+ 172 0000 007A030A 		.word	168000000
+ 173              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccyHsvQN.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 hal_lld.c
+     /tmp/ccyHsvQN.s:15     .text.hal_lld_init:0000000000000000 $t
+     /tmp/ccyHsvQN.s:22     .text.hal_lld_init:0000000000000000 hal_lld_init
+     /tmp/ccyHsvQN.s:63     .text.hal_lld_init:0000000000000058 $d
+     /tmp/ccyHsvQN.s:67     .text.stm32_clock_init:0000000000000000 $t
+     /tmp/ccyHsvQN.s:74     .text.stm32_clock_init:0000000000000000 stm32_clock_init
+     /tmp/ccyHsvQN.s:160    .text.stm32_clock_init:00000000000000ac $d
+     /tmp/ccyHsvQN.s:171    .data.SystemCoreClock:0000000000000000 SystemCoreClock
+     /tmp/ccyHsvQN.s:168    .data.SystemCoreClock:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+dmaInit

@@ -1,0 +1,805 @@
+ARM GAS  /tmp/cckCX2Gw.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chthreads.c"
+  14              		.section	.text._thread_init,"ax",%progbits
+  15              		.align	1
+  16              		.global	_thread_init
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_thread_init, %function
+  22              	_thread_init:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 0022     		movs	r2, #0
+  27 0002 C0E90D22 		strd	r2, r2, [r0, #52]
+  28 0006 8261     		str	r2, [r0, #24]
+  29 0008 0222     		movs	r2, #2
+  30 000a 8283     		strh	r2, [r0, #28]	@ movhi
+  31 000c 0122     		movs	r2, #1
+  32 000e 8277     		strb	r2, [r0, #30]
+  33 0010 074A     		ldr	r2, .L2
+  34 0012 8160     		str	r1, [r0, #8]
+  35 0014 C163     		str	r1, [r0, #60]
+  36 0016 5169     		ldr	r1, [r2, #20]
+  37 0018 0261     		str	r2, [r0, #16]
+  38 001a 4161     		str	r1, [r0, #20]
+  39 001c 0861     		str	r0, [r1, #16]
+  40 001e 5061     		str	r0, [r2, #20]
+  41 0020 00F12402 		add	r2, r0, #36
+  42 0024 4262     		str	r2, [r0, #36]
+  43 0026 00F12802 		add	r2, r0, #40
+  44 002a C0E90A22 		strd	r2, r2, [r0, #40]
+  45 002e 7047     		bx	lr
+  46              	.L3:
+  47              		.align	2
+  48              	.L2:
+  49 0030 00000000 		.word	ch
+  50              		.size	_thread_init, .-_thread_init
+  51              		.section	.text.chThdCreateI,"ax",%progbits
+  52              		.align	1
+  53              		.global	chThdCreateI
+  54              		.syntax unified
+  55              		.thumb
+  56              		.thumb_func
+  57              		.fpu fpv4-sp-d16
+ARM GAS  /tmp/cckCX2Gw.s 			page 2
+
+
+  58              		.type	chThdCreateI, %function
+  59              	chThdCreateI:
+  60              		@ args = 4, pretend = 0, frame = 0
+  61              		@ frame_needed = 0, uses_anonymous_args = 0
+  62              		@ link register save eliminated.
+  63 0000 6439     		subs	r1, r1, #100
+  64 0002 0144     		add	r1, r1, r0
+  65 0004 10B4     		push	{r4}
+  66 0006 C160     		str	r1, [r0, #12]
+  67 0008 0B64     		str	r3, [r1, #64]
+  68 000a 019B     		ldr	r3, [sp, #4]
+  69 000c 4B64     		str	r3, [r1, #68]
+  70 000e 034B     		ldr	r3, .L5
+  71 0010 0B66     		str	r3, [r1, #96]
+  72 0012 5DF8044B 		ldr	r4, [sp], #4
+  73 0016 1146     		mov	r1, r2
+  74 0018 FFF7FEBF 		b	_thread_init
+  75              	.L6:
+  76              		.align	2
+  77              	.L5:
+  78 001c 00000000 		.word	_port_thread_start
+  79              		.size	chThdCreateI, .-chThdCreateI
+  80              		.section	.text.chThdCreateStatic,"ax",%progbits
+  81              		.align	1
+  82              		.global	chThdCreateStatic
+  83              		.syntax unified
+  84              		.thumb
+  85              		.thumb_func
+  86              		.fpu fpv4-sp-d16
+  87              		.type	chThdCreateStatic, %function
+  88              	chThdCreateStatic:
+  89              		@ args = 4, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91 0000 13B5     		push	{r0, r1, r4, lr}
+  92 0002 2024     		movs	r4, #32
+  93              		.syntax unified
+  94              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  95 0004 84F31188 		MSR basepri, r4
+  96              	@ 0 "" 2
+  97              		.thumb
+  98              		.syntax unified
+  99 0008 049C     		ldr	r4, [sp, #16]
+ 100 000a 0094     		str	r4, [sp]
+ 101 000c FFF7FEFF 		bl	chThdCreateI
+ 102 0010 0021     		movs	r1, #0
+ 103 0012 0446     		mov	r4, r0
+ 104 0014 FFF7FEFF 		bl	chSchWakeupS
+ 105 0018 0023     		movs	r3, #0
+ 106              		.syntax unified
+ 107              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 108 001a 83F31188 		MSR basepri, r3
+ 109              	@ 0 "" 2
+ 110              		.thumb
+ 111              		.syntax unified
+ 112 001e 2046     		mov	r0, r4
+ 113 0020 02B0     		add	sp, sp, #8
+ 114              		@ sp needed
+ARM GAS  /tmp/cckCX2Gw.s 			page 3
+
+
+ 115 0022 10BD     		pop	{r4, pc}
+ 116              		.size	chThdCreateStatic, .-chThdCreateStatic
+ 117              		.section	.text.chThdStart,"ax",%progbits
+ 118              		.align	1
+ 119              		.global	chThdStart
+ 120              		.syntax unified
+ 121              		.thumb
+ 122              		.thumb_func
+ 123              		.fpu fpv4-sp-d16
+ 124              		.type	chThdStart, %function
+ 125              	chThdStart:
+ 126              		@ args = 0, pretend = 0, frame = 0
+ 127              		@ frame_needed = 0, uses_anonymous_args = 0
+ 128 0000 08B5     		push	{r3, lr}
+ 129 0002 2023     		movs	r3, #32
+ 130              		.syntax unified
+ 131              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 132 0004 83F31188 		MSR basepri, r3
+ 133              	@ 0 "" 2
+ 134              		.thumb
+ 135              		.syntax unified
+ 136 0008 FFF7FEFF 		bl	chSchReadyI
+ 137 000c 0023     		movs	r3, #0
+ 138              		.syntax unified
+ 139              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 140 000e 83F31188 		MSR basepri, r3
+ 141              	@ 0 "" 2
+ 142              		.thumb
+ 143              		.syntax unified
+ 144 0012 08BD     		pop	{r3, pc}
+ 145              		.size	chThdStart, .-chThdStart
+ 146              		.section	.text.chThdSetPriority,"ax",%progbits
+ 147              		.align	1
+ 148              		.global	chThdSetPriority
+ 149              		.syntax unified
+ 150              		.thumb
+ 151              		.thumb_func
+ 152              		.fpu fpv4-sp-d16
+ 153              		.type	chThdSetPriority, %function
+ 154              	chThdSetPriority:
+ 155              		@ args = 0, pretend = 0, frame = 0
+ 156              		@ frame_needed = 0, uses_anonymous_args = 0
+ 157 0000 10B5     		push	{r4, lr}
+ 158 0002 2023     		movs	r3, #32
+ 159              		.syntax unified
+ 160              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 161 0004 83F31188 		MSR basepri, r3
+ 162              	@ 0 "" 2
+ 163              		.thumb
+ 164              		.syntax unified
+ 165 0008 084B     		ldr	r3, .L12
+ 166 000a 9B69     		ldr	r3, [r3, #24]
+ 167 000c DC6B     		ldr	r4, [r3, #60]
+ 168 000e 9968     		ldr	r1, [r3, #8]
+ 169 0010 A142     		cmp	r1, r4
+ 170 0012 01D0     		beq	.L10
+ 171 0014 8142     		cmp	r1, r0
+ARM GAS  /tmp/cckCX2Gw.s 			page 4
+
+
+ 172 0016 00D2     		bcs	.L11
+ 173              	.L10:
+ 174 0018 9860     		str	r0, [r3, #8]
+ 175              	.L11:
+ 176 001a D863     		str	r0, [r3, #60]
+ 177 001c FFF7FEFF 		bl	chSchRescheduleS
+ 178 0020 0023     		movs	r3, #0
+ 179              		.syntax unified
+ 180              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 181 0022 83F31188 		MSR basepri, r3
+ 182              	@ 0 "" 2
+ 183              		.thumb
+ 184              		.syntax unified
+ 185 0026 2046     		mov	r0, r4
+ 186 0028 10BD     		pop	{r4, pc}
+ 187              	.L13:
+ 188 002a 00BF     		.align	2
+ 189              	.L12:
+ 190 002c 00000000 		.word	ch
+ 191              		.size	chThdSetPriority, .-chThdSetPriority
+ 192              		.section	.text.chThdTerminate,"ax",%progbits
+ 193              		.align	1
+ 194              		.global	chThdTerminate
+ 195              		.syntax unified
+ 196              		.thumb
+ 197              		.thumb_func
+ 198              		.fpu fpv4-sp-d16
+ 199              		.type	chThdTerminate, %function
+ 200              	chThdTerminate:
+ 201              		@ args = 0, pretend = 0, frame = 0
+ 202              		@ frame_needed = 0, uses_anonymous_args = 0
+ 203              		@ link register save eliminated.
+ 204 0000 2023     		movs	r3, #32
+ 205              		.syntax unified
+ 206              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 207 0002 83F31188 		MSR basepri, r3
+ 208              	@ 0 "" 2
+ 209              		.thumb
+ 210              		.syntax unified
+ 211 0006 437F     		ldrb	r3, [r0, #29]	@ zero_extendqisi2
+ 212 0008 43F00403 		orr	r3, r3, #4
+ 213 000c 4377     		strb	r3, [r0, #29]
+ 214 000e 0023     		movs	r3, #0
+ 215              		.syntax unified
+ 216              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 217 0010 83F31188 		MSR basepri, r3
+ 218              	@ 0 "" 2
+ 219              		.thumb
+ 220              		.syntax unified
+ 221 0014 7047     		bx	lr
+ 222              		.size	chThdTerminate, .-chThdTerminate
+ 223              		.section	.text.chThdSleep,"ax",%progbits
+ 224              		.align	1
+ 225              		.global	chThdSleep
+ 226              		.syntax unified
+ 227              		.thumb
+ 228              		.thumb_func
+ARM GAS  /tmp/cckCX2Gw.s 			page 5
+
+
+ 229              		.fpu fpv4-sp-d16
+ 230              		.type	chThdSleep, %function
+ 231              	chThdSleep:
+ 232              		@ args = 0, pretend = 0, frame = 0
+ 233              		@ frame_needed = 0, uses_anonymous_args = 0
+ 234 0000 08B5     		push	{r3, lr}
+ 235 0002 0146     		mov	r1, r0
+ 236 0004 2023     		movs	r3, #32
+ 237              		.syntax unified
+ 238              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 239 0006 83F31188 		MSR basepri, r3
+ 240              	@ 0 "" 2
+ 241              		.thumb
+ 242              		.syntax unified
+ 243 000a 0820     		movs	r0, #8
+ 244 000c FFF7FEFF 		bl	chSchGoSleepTimeoutS
+ 245 0010 0023     		movs	r3, #0
+ 246              		.syntax unified
+ 247              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 248 0012 83F31188 		MSR basepri, r3
+ 249              	@ 0 "" 2
+ 250              		.thumb
+ 251              		.syntax unified
+ 252 0016 08BD     		pop	{r3, pc}
+ 253              		.size	chThdSleep, .-chThdSleep
+ 254              		.section	.text.chThdSleepUntil,"ax",%progbits
+ 255              		.align	1
+ 256              		.global	chThdSleepUntil
+ 257              		.syntax unified
+ 258              		.thumb
+ 259              		.thumb_func
+ 260              		.fpu fpv4-sp-d16
+ 261              		.type	chThdSleepUntil, %function
+ 262              	chThdSleepUntil:
+ 263              		@ args = 0, pretend = 0, frame = 0
+ 264              		@ frame_needed = 0, uses_anonymous_args = 0
+ 265 0000 08B5     		push	{r3, lr}
+ 266 0002 2023     		movs	r3, #32
+ 267              		.syntax unified
+ 268              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 269 0004 83F31188 		MSR basepri, r3
+ 270              	@ 0 "" 2
+ 271              		.thumb
+ 272              		.syntax unified
+ 273 0008 054B     		ldr	r3, .L21
+ 274 000a 596A     		ldr	r1, [r3, #36]
+ 275 000c 411A     		subs	r1, r0, r1
+ 276 000e 02D0     		beq	.L17
+ 277 0010 0820     		movs	r0, #8
+ 278 0012 FFF7FEFF 		bl	chSchGoSleepTimeoutS
+ 279              	.L17:
+ 280 0016 0023     		movs	r3, #0
+ 281              		.syntax unified
+ 282              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 283 0018 83F31188 		MSR basepri, r3
+ 284              	@ 0 "" 2
+ 285              		.thumb
+ARM GAS  /tmp/cckCX2Gw.s 			page 6
+
+
+ 286              		.syntax unified
+ 287 001c 08BD     		pop	{r3, pc}
+ 288              	.L22:
+ 289 001e 00BF     		.align	2
+ 290              	.L21:
+ 291 0020 000C0040 		.word	1073744896
+ 292              		.size	chThdSleepUntil, .-chThdSleepUntil
+ 293              		.section	.text.chThdSleepUntilWindowed,"ax",%progbits
+ 294              		.align	1
+ 295              		.global	chThdSleepUntilWindowed
+ 296              		.syntax unified
+ 297              		.thumb
+ 298              		.thumb_func
+ 299              		.fpu fpv4-sp-d16
+ 300              		.type	chThdSleepUntilWindowed, %function
+ 301              	chThdSleepUntilWindowed:
+ 302              		@ args = 0, pretend = 0, frame = 0
+ 303              		@ frame_needed = 0, uses_anonymous_args = 0
+ 304 0000 10B5     		push	{r4, lr}
+ 305 0002 2023     		movs	r3, #32
+ 306 0004 0C46     		mov	r4, r1
+ 307              		.syntax unified
+ 308              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 309 0006 83F31188 		MSR basepri, r3
+ 310              	@ 0 "" 2
+ 311              		.thumb
+ 312              		.syntax unified
+ 313 000a 074B     		ldr	r3, .L25
+ 314 000c 596A     		ldr	r1, [r3, #36]
+ 315 000e 0B1A     		subs	r3, r1, r0
+ 316 0010 201A     		subs	r0, r4, r0
+ 317 0012 8342     		cmp	r3, r0
+ 318 0014 03D2     		bcs	.L24
+ 319 0016 611A     		subs	r1, r4, r1
+ 320 0018 0820     		movs	r0, #8
+ 321 001a FFF7FEFF 		bl	chSchGoSleepTimeoutS
+ 322              	.L24:
+ 323 001e 0023     		movs	r3, #0
+ 324              		.syntax unified
+ 325              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 326 0020 83F31188 		MSR basepri, r3
+ 327              	@ 0 "" 2
+ 328              		.thumb
+ 329              		.syntax unified
+ 330 0024 2046     		mov	r0, r4
+ 331 0026 10BD     		pop	{r4, pc}
+ 332              	.L26:
+ 333              		.align	2
+ 334              	.L25:
+ 335 0028 000C0040 		.word	1073744896
+ 336              		.size	chThdSleepUntilWindowed, .-chThdSleepUntilWindowed
+ 337              		.section	.text.chThdYield,"ax",%progbits
+ 338              		.align	1
+ 339              		.global	chThdYield
+ 340              		.syntax unified
+ 341              		.thumb
+ 342              		.thumb_func
+ARM GAS  /tmp/cckCX2Gw.s 			page 7
+
+
+ 343              		.fpu fpv4-sp-d16
+ 344              		.type	chThdYield, %function
+ 345              	chThdYield:
+ 346              		@ args = 0, pretend = 0, frame = 0
+ 347              		@ frame_needed = 0, uses_anonymous_args = 0
+ 348 0000 08B5     		push	{r3, lr}
+ 349 0002 2023     		movs	r3, #32
+ 350              		.syntax unified
+ 351              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 352 0004 83F31188 		MSR basepri, r3
+ 353              	@ 0 "" 2
+ 354              		.thumb
+ 355              		.syntax unified
+ 356 0008 064B     		ldr	r3, .L29
+ 357 000a 1A68     		ldr	r2, [r3]
+ 358 000c 9B69     		ldr	r3, [r3, #24]
+ 359 000e 9268     		ldr	r2, [r2, #8]
+ 360 0010 9B68     		ldr	r3, [r3, #8]
+ 361 0012 9A42     		cmp	r2, r3
+ 362 0014 01D3     		bcc	.L28
+ 363 0016 FFF7FEFF 		bl	chSchDoRescheduleBehind
+ 364              	.L28:
+ 365 001a 0023     		movs	r3, #0
+ 366              		.syntax unified
+ 367              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 368 001c 83F31188 		MSR basepri, r3
+ 369              	@ 0 "" 2
+ 370              		.thumb
+ 371              		.syntax unified
+ 372 0020 08BD     		pop	{r3, pc}
+ 373              	.L30:
+ 374 0022 00BF     		.align	2
+ 375              	.L29:
+ 376 0024 00000000 		.word	ch
+ 377              		.size	chThdYield, .-chThdYield
+ 378              		.section	.text.chThdExitS,"ax",%progbits
+ 379              		.align	1
+ 380              		.global	chThdExitS
+ 381              		.syntax unified
+ 382              		.thumb
+ 383              		.thumb_func
+ 384              		.fpu fpv4-sp-d16
+ 385              		.type	chThdExitS, %function
+ 386              	chThdExitS:
+ 387              		@ args = 0, pretend = 0, frame = 0
+ 388              		@ frame_needed = 0, uses_anonymous_args = 0
+ 389 0000 38B5     		push	{r3, r4, r5, lr}
+ 390 0002 0E4B     		ldr	r3, .L35
+ 391 0004 9C69     		ldr	r4, [r3, #24]
+ 392 0006 2062     		str	r0, [r4, #32]
+ 393 0008 04F12405 		add	r5, r4, #36
+ 394              	.L32:
+ 395 000c 606A     		ldr	r0, [r4, #36]
+ 396 000e A842     		cmp	r0, r5
+ 397 0010 0ED1     		bne	.L33
+ 398 0012 637F     		ldrb	r3, [r4, #29]	@ zero_extendqisi2
+ 399 0014 9B07     		lsls	r3, r3, #30
+ARM GAS  /tmp/cckCX2Gw.s 			page 8
+
+
+ 400 0016 02BF     		ittt	eq
+ 401 0018 D4E90423 		ldrdeq	r2, r3, [r4, #16]
+ 402 001c 1A61     		streq	r2, [r3, #16]
+ 403 001e 2269     		ldreq	r2, [r4, #16]
+ 404 0020 4FF00F00 		mov	r0, #15
+ 405 0024 08BF     		it	eq
+ 406 0026 5361     		streq	r3, [r2, #20]
+ 407 0028 BDE83840 		pop	{r3, r4, r5, lr}
+ 408 002c FFF7FEBF 		b	chSchGoSleepS
+ 409              	.L33:
+ 410 0030 0368     		ldr	r3, [r0]
+ 411 0032 6362     		str	r3, [r4, #36]
+ 412 0034 FFF7FEFF 		bl	chSchReadyI
+ 413 0038 E8E7     		b	.L32
+ 414              	.L36:
+ 415 003a 00BF     		.align	2
+ 416              	.L35:
+ 417 003c 00000000 		.word	ch
+ 418              		.size	chThdExitS, .-chThdExitS
+ 419              		.section	.text.chThdExit,"ax",%progbits
+ 420              		.align	1
+ 421              		.global	chThdExit
+ 422              		.syntax unified
+ 423              		.thumb
+ 424              		.thumb_func
+ 425              		.fpu fpv4-sp-d16
+ 426              		.type	chThdExit, %function
+ 427              	chThdExit:
+ 428              		@ args = 0, pretend = 0, frame = 0
+ 429              		@ frame_needed = 0, uses_anonymous_args = 0
+ 430              		@ link register save eliminated.
+ 431 0000 2023     		movs	r3, #32
+ 432              		.syntax unified
+ 433              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 434 0002 83F31188 		MSR basepri, r3
+ 435              	@ 0 "" 2
+ 436              		.thumb
+ 437              		.syntax unified
+ 438 0006 FFF7FEBF 		b	chThdExitS
+ 439              		.size	chThdExit, .-chThdExit
+ 440              		.section	.text.chThdWait,"ax",%progbits
+ 441              		.align	1
+ 442              		.global	chThdWait
+ 443              		.syntax unified
+ 444              		.thumb
+ 445              		.thumb_func
+ 446              		.fpu fpv4-sp-d16
+ 447              		.type	chThdWait, %function
+ 448              	chThdWait:
+ 449              		@ args = 0, pretend = 0, frame = 0
+ 450              		@ frame_needed = 0, uses_anonymous_args = 0
+ 451 0000 38B5     		push	{r3, r4, r5, lr}
+ 452 0002 0446     		mov	r4, r0
+ 453 0004 2023     		movs	r3, #32
+ 454              		.syntax unified
+ 455              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 456 0006 83F31188 		MSR basepri, r3
+ARM GAS  /tmp/cckCX2Gw.s 			page 9
+
+
+ 457              	@ 0 "" 2
+ 458              		.thumb
+ 459              		.syntax unified
+ 460 000a 037F     		ldrb	r3, [r0, #28]	@ zero_extendqisi2
+ 461 000c 0F2B     		cmp	r3, #15
+ 462 000e 07D0     		beq	.L39
+ 463 0010 084B     		ldr	r3, .L43
+ 464 0012 426A     		ldr	r2, [r0, #36]
+ 465 0014 9B69     		ldr	r3, [r3, #24]
+ 466 0016 1A60     		str	r2, [r3]
+ 467 0018 4362     		str	r3, [r0, #36]
+ 468 001a 0920     		movs	r0, #9
+ 469 001c FFF7FEFF 		bl	chSchGoSleepS
+ 470              	.L39:
+ 471 0020 256A     		ldr	r5, [r4, #32]
+ 472 0022 0023     		movs	r3, #0
+ 473              		.syntax unified
+ 474              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 475 0024 83F31188 		MSR basepri, r3
+ 476              	@ 0 "" 2
+ 477              		.thumb
+ 478              		.syntax unified
+ 479 0028 2046     		mov	r0, r4
+ 480 002a FFF7FEFF 		bl	chThdRelease
+ 481 002e 2846     		mov	r0, r5
+ 482 0030 38BD     		pop	{r3, r4, r5, pc}
+ 483              	.L44:
+ 484 0032 00BF     		.align	2
+ 485              	.L43:
+ 486 0034 00000000 		.word	ch
+ 487              		.size	chThdWait, .-chThdWait
+ 488              		.section	.text.chThdSuspendS,"ax",%progbits
+ 489              		.align	1
+ 490              		.global	chThdSuspendS
+ 491              		.syntax unified
+ 492              		.thumb
+ 493              		.thumb_func
+ 494              		.fpu fpv4-sp-d16
+ 495              		.type	chThdSuspendS, %function
+ 496              	chThdSuspendS:
+ 497              		@ args = 0, pretend = 0, frame = 0
+ 498              		@ frame_needed = 0, uses_anonymous_args = 0
+ 499 0000 10B5     		push	{r4, lr}
+ 500 0002 054C     		ldr	r4, .L46
+ 501 0004 A369     		ldr	r3, [r4, #24]
+ 502 0006 0360     		str	r3, [r0]
+ 503 0008 1862     		str	r0, [r3, #32]
+ 504 000a 0320     		movs	r0, #3
+ 505 000c FFF7FEFF 		bl	chSchGoSleepS
+ 506 0010 A369     		ldr	r3, [r4, #24]
+ 507 0012 186A     		ldr	r0, [r3, #32]
+ 508 0014 10BD     		pop	{r4, pc}
+ 509              	.L47:
+ 510 0016 00BF     		.align	2
+ 511              	.L46:
+ 512 0018 00000000 		.word	ch
+ 513              		.size	chThdSuspendS, .-chThdSuspendS
+ARM GAS  /tmp/cckCX2Gw.s 			page 10
+
+
+ 514              		.section	.text.chThdSuspendTimeoutS,"ax",%progbits
+ 515              		.align	1
+ 516              		.global	chThdSuspendTimeoutS
+ 517              		.syntax unified
+ 518              		.thumb
+ 519              		.thumb_func
+ 520              		.fpu fpv4-sp-d16
+ 521              		.type	chThdSuspendTimeoutS, %function
+ 522              	chThdSuspendTimeoutS:
+ 523              		@ args = 0, pretend = 0, frame = 0
+ 524              		@ frame_needed = 0, uses_anonymous_args = 0
+ 525              		@ link register save eliminated.
+ 526 0000 054B     		ldr	r3, .L50
+ 527 0002 9B69     		ldr	r3, [r3, #24]
+ 528 0004 21B1     		cbz	r1, .L49
+ 529 0006 0360     		str	r3, [r0]
+ 530 0008 1862     		str	r0, [r3, #32]
+ 531 000a 0320     		movs	r0, #3
+ 532 000c FFF7FEBF 		b	chSchGoSleepTimeoutS
+ 533              	.L49:
+ 534 0010 4FF0FF30 		mov	r0, #-1
+ 535 0014 7047     		bx	lr
+ 536              	.L51:
+ 537 0016 00BF     		.align	2
+ 538              	.L50:
+ 539 0018 00000000 		.word	ch
+ 540              		.size	chThdSuspendTimeoutS, .-chThdSuspendTimeoutS
+ 541              		.section	.text.chThdResumeI,"ax",%progbits
+ 542              		.align	1
+ 543              		.global	chThdResumeI
+ 544              		.syntax unified
+ 545              		.thumb
+ 546              		.thumb_func
+ 547              		.fpu fpv4-sp-d16
+ 548              		.type	chThdResumeI, %function
+ 549              	chThdResumeI:
+ 550              		@ args = 0, pretend = 0, frame = 0
+ 551              		@ frame_needed = 0, uses_anonymous_args = 0
+ 552              		@ link register save eliminated.
+ 553 0000 0368     		ldr	r3, [r0]
+ 554 0002 2BB1     		cbz	r3, .L52
+ 555 0004 0022     		movs	r2, #0
+ 556 0006 0260     		str	r2, [r0]
+ 557 0008 1962     		str	r1, [r3, #32]
+ 558 000a 1846     		mov	r0, r3
+ 559 000c FFF7FEBF 		b	chSchReadyI
+ 560              	.L52:
+ 561 0010 7047     		bx	lr
+ 562              		.size	chThdResumeI, .-chThdResumeI
+ 563              		.section	.text.chThdResumeS,"ax",%progbits
+ 564              		.align	1
+ 565              		.global	chThdResumeS
+ 566              		.syntax unified
+ 567              		.thumb
+ 568              		.thumb_func
+ 569              		.fpu fpv4-sp-d16
+ 570              		.type	chThdResumeS, %function
+ARM GAS  /tmp/cckCX2Gw.s 			page 11
+
+
+ 571              	chThdResumeS:
+ 572              		@ args = 0, pretend = 0, frame = 0
+ 573              		@ frame_needed = 0, uses_anonymous_args = 0
+ 574              		@ link register save eliminated.
+ 575 0000 0368     		ldr	r3, [r0]
+ 576 0002 23B1     		cbz	r3, .L54
+ 577 0004 0022     		movs	r2, #0
+ 578 0006 0260     		str	r2, [r0]
+ 579 0008 1846     		mov	r0, r3
+ 580 000a FFF7FEBF 		b	chSchWakeupS
+ 581              	.L54:
+ 582 000e 7047     		bx	lr
+ 583              		.size	chThdResumeS, .-chThdResumeS
+ 584              		.section	.text.chThdResume,"ax",%progbits
+ 585              		.align	1
+ 586              		.global	chThdResume
+ 587              		.syntax unified
+ 588              		.thumb
+ 589              		.thumb_func
+ 590              		.fpu fpv4-sp-d16
+ 591              		.type	chThdResume, %function
+ 592              	chThdResume:
+ 593              		@ args = 0, pretend = 0, frame = 0
+ 594              		@ frame_needed = 0, uses_anonymous_args = 0
+ 595 0000 08B5     		push	{r3, lr}
+ 596 0002 2023     		movs	r3, #32
+ 597              		.syntax unified
+ 598              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 599 0004 83F31188 		MSR basepri, r3
+ 600              	@ 0 "" 2
+ 601              		.thumb
+ 602              		.syntax unified
+ 603 0008 FFF7FEFF 		bl	chThdResumeS
+ 604 000c 0023     		movs	r3, #0
+ 605              		.syntax unified
+ 606              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 607 000e 83F31188 		MSR basepri, r3
+ 608              	@ 0 "" 2
+ 609              		.thumb
+ 610              		.syntax unified
+ 611 0012 08BD     		pop	{r3, pc}
+ 612              		.size	chThdResume, .-chThdResume
+ 613              		.section	.text.chThdEnqueueTimeoutS,"ax",%progbits
+ 614              		.align	1
+ 615              		.global	chThdEnqueueTimeoutS
+ 616              		.syntax unified
+ 617              		.thumb
+ 618              		.thumb_func
+ 619              		.fpu fpv4-sp-d16
+ 620              		.type	chThdEnqueueTimeoutS, %function
+ 621              	chThdEnqueueTimeoutS:
+ 622              		@ args = 0, pretend = 0, frame = 0
+ 623              		@ frame_needed = 0, uses_anonymous_args = 0
+ 624              		@ link register save eliminated.
+ 625 0000 49B1     		cbz	r1, .L58
+ 626 0002 064B     		ldr	r3, .L59
+ 627 0004 4268     		ldr	r2, [r0, #4]
+ARM GAS  /tmp/cckCX2Gw.s 			page 12
+
+
+ 628 0006 9B69     		ldr	r3, [r3, #24]
+ 629 0008 1860     		str	r0, [r3]
+ 630 000a 5A60     		str	r2, [r3, #4]
+ 631 000c 1360     		str	r3, [r2]
+ 632 000e 4360     		str	r3, [r0, #4]
+ 633 0010 0420     		movs	r0, #4
+ 634 0012 FFF7FEBF 		b	chSchGoSleepTimeoutS
+ 635              	.L58:
+ 636 0016 4FF0FF30 		mov	r0, #-1
+ 637 001a 7047     		bx	lr
+ 638              	.L60:
+ 639              		.align	2
+ 640              	.L59:
+ 641 001c 00000000 		.word	ch
+ 642              		.size	chThdEnqueueTimeoutS, .-chThdEnqueueTimeoutS
+ 643              		.section	.text.chThdDequeueNextI,"ax",%progbits
+ 644              		.align	1
+ 645              		.global	chThdDequeueNextI
+ 646              		.syntax unified
+ 647              		.thumb
+ 648              		.thumb_func
+ 649              		.fpu fpv4-sp-d16
+ 650              		.type	chThdDequeueNextI, %function
+ 651              	chThdDequeueNextI:
+ 652              		@ args = 0, pretend = 0, frame = 0
+ 653              		@ frame_needed = 0, uses_anonymous_args = 0
+ 654              		@ link register save eliminated.
+ 655 0000 0368     		ldr	r3, [r0]
+ 656 0002 9842     		cmp	r0, r3
+ 657 0004 06D0     		beq	.L61
+ 658 0006 1A68     		ldr	r2, [r3]
+ 659 0008 0260     		str	r2, [r0]
+ 660 000a 5060     		str	r0, [r2, #4]
+ 661 000c 1962     		str	r1, [r3, #32]
+ 662 000e 1846     		mov	r0, r3
+ 663 0010 FFF7FEBF 		b	chSchReadyI
+ 664              	.L61:
+ 665 0014 7047     		bx	lr
+ 666              		.size	chThdDequeueNextI, .-chThdDequeueNextI
+ 667              		.section	.text.chThdDequeueAllI,"ax",%progbits
+ 668              		.align	1
+ 669              		.global	chThdDequeueAllI
+ 670              		.syntax unified
+ 671              		.thumb
+ 672              		.thumb_func
+ 673              		.fpu fpv4-sp-d16
+ 674              		.type	chThdDequeueAllI, %function
+ 675              	chThdDequeueAllI:
+ 676              		@ args = 0, pretend = 0, frame = 0
+ 677              		@ frame_needed = 0, uses_anonymous_args = 0
+ 678 0000 38B5     		push	{r3, r4, r5, lr}
+ 679 0002 0446     		mov	r4, r0
+ 680 0004 0D46     		mov	r5, r1
+ 681              	.L64:
+ 682 0006 2068     		ldr	r0, [r4]
+ 683 0008 8442     		cmp	r4, r0
+ 684 000a 00D1     		bne	.L65
+ARM GAS  /tmp/cckCX2Gw.s 			page 13
+
+
+ 685 000c 38BD     		pop	{r3, r4, r5, pc}
+ 686              	.L65:
+ 687 000e 0368     		ldr	r3, [r0]
+ 688 0010 2360     		str	r3, [r4]
+ 689 0012 5C60     		str	r4, [r3, #4]
+ 690 0014 0562     		str	r5, [r0, #32]
+ 691 0016 FFF7FEFF 		bl	chSchReadyI
+ 692 001a F4E7     		b	.L64
+ 693              		.size	chThdDequeueAllI, .-chThdDequeueAllI
+ 694              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cckCX2Gw.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chthreads.c
+     /tmp/cckCX2Gw.s:15     .text._thread_init:0000000000000000 $t
+     /tmp/cckCX2Gw.s:22     .text._thread_init:0000000000000000 _thread_init
+     /tmp/cckCX2Gw.s:49     .text._thread_init:0000000000000030 $d
+     /tmp/cckCX2Gw.s:52     .text.chThdCreateI:0000000000000000 $t
+     /tmp/cckCX2Gw.s:59     .text.chThdCreateI:0000000000000000 chThdCreateI
+     /tmp/cckCX2Gw.s:78     .text.chThdCreateI:000000000000001c $d
+     /tmp/cckCX2Gw.s:81     .text.chThdCreateStatic:0000000000000000 $t
+     /tmp/cckCX2Gw.s:88     .text.chThdCreateStatic:0000000000000000 chThdCreateStatic
+     /tmp/cckCX2Gw.s:118    .text.chThdStart:0000000000000000 $t
+     /tmp/cckCX2Gw.s:125    .text.chThdStart:0000000000000000 chThdStart
+     /tmp/cckCX2Gw.s:147    .text.chThdSetPriority:0000000000000000 $t
+     /tmp/cckCX2Gw.s:154    .text.chThdSetPriority:0000000000000000 chThdSetPriority
+     /tmp/cckCX2Gw.s:190    .text.chThdSetPriority:000000000000002c $d
+     /tmp/cckCX2Gw.s:193    .text.chThdTerminate:0000000000000000 $t
+     /tmp/cckCX2Gw.s:200    .text.chThdTerminate:0000000000000000 chThdTerminate
+     /tmp/cckCX2Gw.s:224    .text.chThdSleep:0000000000000000 $t
+     /tmp/cckCX2Gw.s:231    .text.chThdSleep:0000000000000000 chThdSleep
+     /tmp/cckCX2Gw.s:255    .text.chThdSleepUntil:0000000000000000 $t
+     /tmp/cckCX2Gw.s:262    .text.chThdSleepUntil:0000000000000000 chThdSleepUntil
+     /tmp/cckCX2Gw.s:291    .text.chThdSleepUntil:0000000000000020 $d
+     /tmp/cckCX2Gw.s:294    .text.chThdSleepUntilWindowed:0000000000000000 $t
+     /tmp/cckCX2Gw.s:301    .text.chThdSleepUntilWindowed:0000000000000000 chThdSleepUntilWindowed
+     /tmp/cckCX2Gw.s:335    .text.chThdSleepUntilWindowed:0000000000000028 $d
+     /tmp/cckCX2Gw.s:338    .text.chThdYield:0000000000000000 $t
+     /tmp/cckCX2Gw.s:345    .text.chThdYield:0000000000000000 chThdYield
+     /tmp/cckCX2Gw.s:376    .text.chThdYield:0000000000000024 $d
+     /tmp/cckCX2Gw.s:379    .text.chThdExitS:0000000000000000 $t
+     /tmp/cckCX2Gw.s:386    .text.chThdExitS:0000000000000000 chThdExitS
+     /tmp/cckCX2Gw.s:417    .text.chThdExitS:000000000000003c $d
+     /tmp/cckCX2Gw.s:420    .text.chThdExit:0000000000000000 $t
+     /tmp/cckCX2Gw.s:427    .text.chThdExit:0000000000000000 chThdExit
+     /tmp/cckCX2Gw.s:441    .text.chThdWait:0000000000000000 $t
+     /tmp/cckCX2Gw.s:448    .text.chThdWait:0000000000000000 chThdWait
+     /tmp/cckCX2Gw.s:486    .text.chThdWait:0000000000000034 $d
+     /tmp/cckCX2Gw.s:489    .text.chThdSuspendS:0000000000000000 $t
+     /tmp/cckCX2Gw.s:496    .text.chThdSuspendS:0000000000000000 chThdSuspendS
+     /tmp/cckCX2Gw.s:512    .text.chThdSuspendS:0000000000000018 $d
+     /tmp/cckCX2Gw.s:515    .text.chThdSuspendTimeoutS:0000000000000000 $t
+     /tmp/cckCX2Gw.s:522    .text.chThdSuspendTimeoutS:0000000000000000 chThdSuspendTimeoutS
+     /tmp/cckCX2Gw.s:539    .text.chThdSuspendTimeoutS:0000000000000018 $d
+     /tmp/cckCX2Gw.s:542    .text.chThdResumeI:0000000000000000 $t
+     /tmp/cckCX2Gw.s:549    .text.chThdResumeI:0000000000000000 chThdResumeI
+     /tmp/cckCX2Gw.s:564    .text.chThdResumeS:0000000000000000 $t
+     /tmp/cckCX2Gw.s:571    .text.chThdResumeS:0000000000000000 chThdResumeS
+     /tmp/cckCX2Gw.s:585    .text.chThdResume:0000000000000000 $t
+     /tmp/cckCX2Gw.s:592    .text.chThdResume:0000000000000000 chThdResume
+     /tmp/cckCX2Gw.s:614    .text.chThdEnqueueTimeoutS:0000000000000000 $t
+     /tmp/cckCX2Gw.s:621    .text.chThdEnqueueTimeoutS:0000000000000000 chThdEnqueueTimeoutS
+     /tmp/cckCX2Gw.s:641    .text.chThdEnqueueTimeoutS:000000000000001c $d
+     /tmp/cckCX2Gw.s:644    .text.chThdDequeueNextI:0000000000000000 $t
+     /tmp/cckCX2Gw.s:651    .text.chThdDequeueNextI:0000000000000000 chThdDequeueNextI
+     /tmp/cckCX2Gw.s:668    .text.chThdDequeueAllI:0000000000000000 $t
+     /tmp/cckCX2Gw.s:675    .text.chThdDequeueAllI:0000000000000000 chThdDequeueAllI
+
+UNDEFINED SYMBOLS
+ARM GAS  /tmp/cckCX2Gw.s 			page 15
+
+
+ch
+_port_thread_start
+chSchWakeupS
+chSchReadyI
+chSchRescheduleS
+chSchGoSleepTimeoutS
+chSchDoRescheduleBehind
+chSchGoSleepS
+chThdRelease

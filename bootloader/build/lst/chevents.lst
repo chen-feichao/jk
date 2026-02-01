@@ -1,0 +1,806 @@
+ARM GAS  /tmp/ccIR94HT.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chevents.c"
+  14              		.section	.text.chEvtRegisterMaskWithFlags,"ax",%progbits
+  15              		.align	1
+  16              		.global	chEvtRegisterMaskWithFlags
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	chEvtRegisterMaskWithFlags, %function
+  22              	chEvtRegisterMaskWithFlags:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 10B5     		push	{r4, lr}
+  26 0002 2024     		movs	r4, #32
+  27              		.syntax unified
+  28              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  29 0004 84F31188 		MSR basepri, r4
+  30              	@ 0 "" 2
+  31              		.thumb
+  32              		.syntax unified
+  33 0008 0468     		ldr	r4, [r0]
+  34 000a 0C60     		str	r4, [r1]
+  35 000c 0160     		str	r1, [r0]
+  36 000e 0548     		ldr	r0, .L2
+  37 0010 8069     		ldr	r0, [r0, #24]
+  38 0012 C1E90102 		strd	r0, r2, [r1, #4]
+  39 0016 0022     		movs	r2, #0
+  40 0018 C1E90323 		strd	r2, r3, [r1, #12]
+  41              		.syntax unified
+  42              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  43 001c 82F31188 		MSR basepri, r2
+  44              	@ 0 "" 2
+  45              		.thumb
+  46              		.syntax unified
+  47 0020 10BD     		pop	{r4, pc}
+  48              	.L3:
+  49 0022 00BF     		.align	2
+  50              	.L2:
+  51 0024 00000000 		.word	ch
+  52              		.size	chEvtRegisterMaskWithFlags, .-chEvtRegisterMaskWithFlags
+  53              		.section	.text.chEvtUnregister,"ax",%progbits
+  54              		.align	1
+  55              		.global	chEvtUnregister
+  56              		.syntax unified
+  57              		.thumb
+ARM GAS  /tmp/ccIR94HT.s 			page 2
+
+
+  58              		.thumb_func
+  59              		.fpu fpv4-sp-d16
+  60              		.type	chEvtUnregister, %function
+  61              	chEvtUnregister:
+  62              		@ args = 0, pretend = 0, frame = 0
+  63              		@ frame_needed = 0, uses_anonymous_args = 0
+  64              		@ link register save eliminated.
+  65 0000 2023     		movs	r3, #32
+  66              		.syntax unified
+  67              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  68 0002 83F31188 		MSR basepri, r3
+  69              	@ 0 "" 2
+  70              		.thumb
+  71              		.syntax unified
+  72 0006 0246     		mov	r2, r0
+  73              	.L5:
+  74 0008 1368     		ldr	r3, [r2]
+  75 000a 8342     		cmp	r3, r0
+  76 000c 03D0     		beq	.L6
+  77 000e 8B42     		cmp	r3, r1
+  78 0010 05D1     		bne	.L8
+  79 0012 0B68     		ldr	r3, [r1]
+  80 0014 1360     		str	r3, [r2]
+  81              	.L6:
+  82 0016 0023     		movs	r3, #0
+  83              		.syntax unified
+  84              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  85 0018 83F31188 		MSR basepri, r3
+  86              	@ 0 "" 2
+  87              		.thumb
+  88              		.syntax unified
+  89 001c 7047     		bx	lr
+  90              	.L8:
+  91 001e 1A46     		mov	r2, r3
+  92 0020 F2E7     		b	.L5
+  93              		.size	chEvtUnregister, .-chEvtUnregister
+  94              		.section	.text.chEvtGetAndClearEvents,"ax",%progbits
+  95              		.align	1
+  96              		.global	chEvtGetAndClearEvents
+  97              		.syntax unified
+  98              		.thumb
+  99              		.thumb_func
+ 100              		.fpu fpv4-sp-d16
+ 101              		.type	chEvtGetAndClearEvents, %function
+ 102              	chEvtGetAndClearEvents:
+ 103              		@ args = 0, pretend = 0, frame = 0
+ 104              		@ frame_needed = 0, uses_anonymous_args = 0
+ 105              		@ link register save eliminated.
+ 106 0000 2023     		movs	r3, #32
+ 107              		.syntax unified
+ 108              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 109 0002 83F31188 		MSR basepri, r3
+ 110              	@ 0 "" 2
+ 111              		.thumb
+ 112              		.syntax unified
+ 113 0006 054B     		ldr	r3, .L10
+ 114 0008 9A69     		ldr	r2, [r3, #24]
+ARM GAS  /tmp/ccIR94HT.s 			page 3
+
+
+ 115 000a 536B     		ldr	r3, [r2, #52]
+ 116 000c 23EA0001 		bic	r1, r3, r0
+ 117 0010 5163     		str	r1, [r2, #52]
+ 118 0012 0022     		movs	r2, #0
+ 119              		.syntax unified
+ 120              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 121 0014 82F31188 		MSR basepri, r2
+ 122              	@ 0 "" 2
+ 123              		.thumb
+ 124              		.syntax unified
+ 125 0018 1840     		ands	r0, r0, r3
+ 126 001a 7047     		bx	lr
+ 127              	.L11:
+ 128              		.align	2
+ 129              	.L10:
+ 130 001c 00000000 		.word	ch
+ 131              		.size	chEvtGetAndClearEvents, .-chEvtGetAndClearEvents
+ 132              		.section	.text.chEvtAddEvents,"ax",%progbits
+ 133              		.align	1
+ 134              		.global	chEvtAddEvents
+ 135              		.syntax unified
+ 136              		.thumb
+ 137              		.thumb_func
+ 138              		.fpu fpv4-sp-d16
+ 139              		.type	chEvtAddEvents, %function
+ 140              	chEvtAddEvents:
+ 141              		@ args = 0, pretend = 0, frame = 0
+ 142              		@ frame_needed = 0, uses_anonymous_args = 0
+ 143              		@ link register save eliminated.
+ 144 0000 2023     		movs	r3, #32
+ 145              		.syntax unified
+ 146              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 147 0002 83F31188 		MSR basepri, r3
+ 148              	@ 0 "" 2
+ 149              		.thumb
+ 150              		.syntax unified
+ 151 0006 044B     		ldr	r3, .L13
+ 152 0008 9B69     		ldr	r3, [r3, #24]
+ 153 000a 5A6B     		ldr	r2, [r3, #52]
+ 154 000c 1043     		orrs	r0, r0, r2
+ 155 000e 5863     		str	r0, [r3, #52]
+ 156 0010 0023     		movs	r3, #0
+ 157              		.syntax unified
+ 158              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 159 0012 83F31188 		MSR basepri, r3
+ 160              	@ 0 "" 2
+ 161              		.thumb
+ 162              		.syntax unified
+ 163 0016 7047     		bx	lr
+ 164              	.L14:
+ 165              		.align	2
+ 166              	.L13:
+ 167 0018 00000000 		.word	ch
+ 168              		.size	chEvtAddEvents, .-chEvtAddEvents
+ 169              		.section	.text.chEvtGetAndClearFlags,"ax",%progbits
+ 170              		.align	1
+ 171              		.global	chEvtGetAndClearFlags
+ARM GAS  /tmp/ccIR94HT.s 			page 4
+
+
+ 172              		.syntax unified
+ 173              		.thumb
+ 174              		.thumb_func
+ 175              		.fpu fpv4-sp-d16
+ 176              		.type	chEvtGetAndClearFlags, %function
+ 177              	chEvtGetAndClearFlags:
+ 178              		@ args = 0, pretend = 0, frame = 0
+ 179              		@ frame_needed = 0, uses_anonymous_args = 0
+ 180              		@ link register save eliminated.
+ 181 0000 0246     		mov	r2, r0
+ 182 0002 2023     		movs	r3, #32
+ 183              		.syntax unified
+ 184              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 185 0004 83F31188 		MSR basepri, r3
+ 186              	@ 0 "" 2
+ 187              		.thumb
+ 188              		.syntax unified
+ 189 0008 0023     		movs	r3, #0
+ 190 000a C068     		ldr	r0, [r0, #12]
+ 191 000c D360     		str	r3, [r2, #12]
+ 192              		.syntax unified
+ 193              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 194 000e 83F31188 		MSR basepri, r3
+ 195              	@ 0 "" 2
+ 196              		.thumb
+ 197              		.syntax unified
+ 198 0012 7047     		bx	lr
+ 199              		.size	chEvtGetAndClearFlags, .-chEvtGetAndClearFlags
+ 200              		.section	.text.chEvtSignalI,"ax",%progbits
+ 201              		.align	1
+ 202              		.global	chEvtSignalI
+ 203              		.syntax unified
+ 204              		.thumb
+ 205              		.thumb_func
+ 206              		.fpu fpv4-sp-d16
+ 207              		.type	chEvtSignalI, %function
+ 208              	chEvtSignalI:
+ 209              		@ args = 0, pretend = 0, frame = 0
+ 210              		@ frame_needed = 0, uses_anonymous_args = 0
+ 211              		@ link register save eliminated.
+ 212 0000 436B     		ldr	r3, [r0, #52]
+ 213 0002 1943     		orrs	r1, r1, r3
+ 214 0004 037F     		ldrb	r3, [r0, #28]	@ zero_extendqisi2
+ 215 0006 4163     		str	r1, [r0, #52]
+ 216 0008 0A2B     		cmp	r3, #10
+ 217 000a 03D1     		bne	.L17
+ 218 000c 036A     		ldr	r3, [r0, #32]
+ 219 000e 1942     		tst	r1, r3
+ 220 0010 05D1     		bne	.L18
+ 221 0012 7047     		bx	lr
+ 222              	.L17:
+ 223 0014 0B2B     		cmp	r3, #11
+ 224 0016 06D1     		bne	.L16
+ 225 0018 036A     		ldr	r3, [r0, #32]
+ 226 001a 8B43     		bics	r3, r3, r1
+ 227 001c 03D1     		bne	.L16
+ 228              	.L18:
+ARM GAS  /tmp/ccIR94HT.s 			page 5
+
+
+ 229 001e 0023     		movs	r3, #0
+ 230 0020 0362     		str	r3, [r0, #32]
+ 231 0022 FFF7FEBF 		b	chSchReadyI
+ 232              	.L16:
+ 233 0026 7047     		bx	lr
+ 234              		.size	chEvtSignalI, .-chEvtSignalI
+ 235              		.section	.text.chEvtBroadcastFlagsI,"ax",%progbits
+ 236              		.align	1
+ 237              		.global	chEvtBroadcastFlagsI
+ 238              		.syntax unified
+ 239              		.thumb
+ 240              		.thumb_func
+ 241              		.fpu fpv4-sp-d16
+ 242              		.type	chEvtBroadcastFlagsI, %function
+ 243              	chEvtBroadcastFlagsI:
+ 244              		@ args = 0, pretend = 0, frame = 0
+ 245              		@ frame_needed = 0, uses_anonymous_args = 0
+ 246 0000 70B5     		push	{r4, r5, r6, lr}
+ 247 0002 0468     		ldr	r4, [r0]
+ 248 0004 0546     		mov	r5, r0
+ 249 0006 0E46     		mov	r6, r1
+ 250              	.L21:
+ 251 0008 AC42     		cmp	r4, r5
+ 252 000a 00D1     		bne	.L24
+ 253 000c 70BD     		pop	{r4, r5, r6, pc}
+ 254              	.L24:
+ 255 000e E368     		ldr	r3, [r4, #12]
+ 256 0010 3343     		orrs	r3, r3, r6
+ 257 0012 E360     		str	r3, [r4, #12]
+ 258 0014 16B1     		cbz	r6, .L22
+ 259 0016 2269     		ldr	r2, [r4, #16]
+ 260 0018 1342     		tst	r3, r2
+ 261 001a 03D0     		beq	.L23
+ 262              	.L22:
+ 263 001c D4E90101 		ldrd	r0, r1, [r4, #4]
+ 264 0020 FFF7FEFF 		bl	chEvtSignalI
+ 265              	.L23:
+ 266 0024 2468     		ldr	r4, [r4]
+ 267 0026 EFE7     		b	.L21
+ 268              		.size	chEvtBroadcastFlagsI, .-chEvtBroadcastFlagsI
+ 269              		.section	.text.chEvtSignal,"ax",%progbits
+ 270              		.align	1
+ 271              		.global	chEvtSignal
+ 272              		.syntax unified
+ 273              		.thumb
+ 274              		.thumb_func
+ 275              		.fpu fpv4-sp-d16
+ 276              		.type	chEvtSignal, %function
+ 277              	chEvtSignal:
+ 278              		@ args = 0, pretend = 0, frame = 0
+ 279              		@ frame_needed = 0, uses_anonymous_args = 0
+ 280 0000 08B5     		push	{r3, lr}
+ 281 0002 2023     		movs	r3, #32
+ 282              		.syntax unified
+ 283              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 284 0004 83F31188 		MSR basepri, r3
+ 285              	@ 0 "" 2
+ARM GAS  /tmp/ccIR94HT.s 			page 6
+
+
+ 286              		.thumb
+ 287              		.syntax unified
+ 288 0008 FFF7FEFF 		bl	chEvtSignalI
+ 289 000c FFF7FEFF 		bl	chSchRescheduleS
+ 290 0010 0023     		movs	r3, #0
+ 291              		.syntax unified
+ 292              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 293 0012 83F31188 		MSR basepri, r3
+ 294              	@ 0 "" 2
+ 295              		.thumb
+ 296              		.syntax unified
+ 297 0016 08BD     		pop	{r3, pc}
+ 298              		.size	chEvtSignal, .-chEvtSignal
+ 299              		.section	.text.chEvtBroadcastFlags,"ax",%progbits
+ 300              		.align	1
+ 301              		.global	chEvtBroadcastFlags
+ 302              		.syntax unified
+ 303              		.thumb
+ 304              		.thumb_func
+ 305              		.fpu fpv4-sp-d16
+ 306              		.type	chEvtBroadcastFlags, %function
+ 307              	chEvtBroadcastFlags:
+ 308              		@ args = 0, pretend = 0, frame = 0
+ 309              		@ frame_needed = 0, uses_anonymous_args = 0
+ 310 0000 08B5     		push	{r3, lr}
+ 311 0002 2023     		movs	r3, #32
+ 312              		.syntax unified
+ 313              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 314 0004 83F31188 		MSR basepri, r3
+ 315              	@ 0 "" 2
+ 316              		.thumb
+ 317              		.syntax unified
+ 318 0008 FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 319 000c FFF7FEFF 		bl	chSchRescheduleS
+ 320 0010 0023     		movs	r3, #0
+ 321              		.syntax unified
+ 322              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 323 0012 83F31188 		MSR basepri, r3
+ 324              	@ 0 "" 2
+ 325              		.thumb
+ 326              		.syntax unified
+ 327 0016 08BD     		pop	{r3, pc}
+ 328              		.size	chEvtBroadcastFlags, .-chEvtBroadcastFlags
+ 329              		.section	.text.chEvtGetAndClearFlagsI,"ax",%progbits
+ 330              		.align	1
+ 331              		.global	chEvtGetAndClearFlagsI
+ 332              		.syntax unified
+ 333              		.thumb
+ 334              		.thumb_func
+ 335              		.fpu fpv4-sp-d16
+ 336              		.type	chEvtGetAndClearFlagsI, %function
+ 337              	chEvtGetAndClearFlagsI:
+ 338              		@ args = 0, pretend = 0, frame = 0
+ 339              		@ frame_needed = 0, uses_anonymous_args = 0
+ 340              		@ link register save eliminated.
+ 341 0000 0346     		mov	r3, r0
+ 342 0002 0022     		movs	r2, #0
+ARM GAS  /tmp/ccIR94HT.s 			page 7
+
+
+ 343 0004 C068     		ldr	r0, [r0, #12]
+ 344 0006 DA60     		str	r2, [r3, #12]
+ 345 0008 7047     		bx	lr
+ 346              		.size	chEvtGetAndClearFlagsI, .-chEvtGetAndClearFlagsI
+ 347              		.section	.text.chEvtDispatch,"ax",%progbits
+ 348              		.align	1
+ 349              		.global	chEvtDispatch
+ 350              		.syntax unified
+ 351              		.thumb
+ 352              		.thumb_func
+ 353              		.fpu fpv4-sp-d16
+ 354              		.type	chEvtDispatch, %function
+ 355              	chEvtDispatch:
+ 356              		@ args = 0, pretend = 0, frame = 0
+ 357              		@ frame_needed = 0, uses_anonymous_args = 0
+ 358 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 359 0002 0646     		mov	r6, r0
+ 360 0004 0D46     		mov	r5, r1
+ 361 0006 0024     		movs	r4, #0
+ 362 0008 0127     		movs	r7, #1
+ 363              	.L35:
+ 364 000a 05B9     		cbnz	r5, .L37
+ 365 000c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 366              	.L37:
+ 367 000e 25FA04F3 		lsr	r3, r5, r4
+ 368 0012 DB07     		lsls	r3, r3, #31
+ 369 0014 07D5     		bpl	.L36
+ 370 0016 07FA04F3 		lsl	r3, r7, r4
+ 371 001a 25EA0305 		bic	r5, r5, r3
+ 372 001e 2046     		mov	r0, r4
+ 373 0020 56F82430 		ldr	r3, [r6, r4, lsl #2]
+ 374 0024 9847     		blx	r3
+ 375              	.L36:
+ 376 0026 0134     		adds	r4, r4, #1
+ 377 0028 EFE7     		b	.L35
+ 378              		.size	chEvtDispatch, .-chEvtDispatch
+ 379              		.section	.text.chEvtWaitOne,"ax",%progbits
+ 380              		.align	1
+ 381              		.global	chEvtWaitOne
+ 382              		.syntax unified
+ 383              		.thumb
+ 384              		.thumb_func
+ 385              		.fpu fpv4-sp-d16
+ 386              		.type	chEvtWaitOne, %function
+ 387              	chEvtWaitOne:
+ 388              		@ args = 0, pretend = 0, frame = 0
+ 389              		@ frame_needed = 0, uses_anonymous_args = 0
+ 390 0000 38B5     		push	{r3, r4, r5, lr}
+ 391 0002 0C4B     		ldr	r3, .L43
+ 392 0004 0546     		mov	r5, r0
+ 393 0006 9C69     		ldr	r4, [r3, #24]
+ 394 0008 2023     		movs	r3, #32
+ 395              		.syntax unified
+ 396              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 397 000a 83F31188 		MSR basepri, r3
+ 398              	@ 0 "" 2
+ 399              		.thumb
+ARM GAS  /tmp/ccIR94HT.s 			page 8
+
+
+ 400              		.syntax unified
+ 401 000e 606B     		ldr	r0, [r4, #52]
+ 402 0010 2840     		ands	r0, r5, r0
+ 403 0012 05D1     		bne	.L42
+ 404 0014 0A20     		movs	r0, #10
+ 405 0016 2562     		str	r5, [r4, #32]
+ 406 0018 FFF7FEFF 		bl	chSchGoSleepS
+ 407 001c 606B     		ldr	r0, [r4, #52]
+ 408 001e 2840     		ands	r0, r0, r5
+ 409              	.L42:
+ 410 0020 4342     		negs	r3, r0
+ 411 0022 1840     		ands	r0, r0, r3
+ 412 0024 636B     		ldr	r3, [r4, #52]
+ 413 0026 23EA0003 		bic	r3, r3, r0
+ 414 002a 6363     		str	r3, [r4, #52]
+ 415 002c 0023     		movs	r3, #0
+ 416              		.syntax unified
+ 417              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 418 002e 83F31188 		MSR basepri, r3
+ 419              	@ 0 "" 2
+ 420              		.thumb
+ 421              		.syntax unified
+ 422 0032 38BD     		pop	{r3, r4, r5, pc}
+ 423              	.L44:
+ 424              		.align	2
+ 425              	.L43:
+ 426 0034 00000000 		.word	ch
+ 427              		.size	chEvtWaitOne, .-chEvtWaitOne
+ 428              		.section	.text.chEvtWaitAny,"ax",%progbits
+ 429              		.align	1
+ 430              		.global	chEvtWaitAny
+ 431              		.syntax unified
+ 432              		.thumb
+ 433              		.thumb_func
+ 434              		.fpu fpv4-sp-d16
+ 435              		.type	chEvtWaitAny, %function
+ 436              	chEvtWaitAny:
+ 437              		@ args = 0, pretend = 0, frame = 0
+ 438              		@ frame_needed = 0, uses_anonymous_args = 0
+ 439 0000 38B5     		push	{r3, r4, r5, lr}
+ 440 0002 0B4B     		ldr	r3, .L47
+ 441 0004 0546     		mov	r5, r0
+ 442 0006 9C69     		ldr	r4, [r3, #24]
+ 443 0008 2023     		movs	r3, #32
+ 444              		.syntax unified
+ 445              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 446 000a 83F31188 		MSR basepri, r3
+ 447              	@ 0 "" 2
+ 448              		.thumb
+ 449              		.syntax unified
+ 450 000e 606B     		ldr	r0, [r4, #52]
+ 451 0010 2840     		ands	r0, r5, r0
+ 452 0012 05D1     		bne	.L46
+ 453 0014 0A20     		movs	r0, #10
+ 454 0016 2562     		str	r5, [r4, #32]
+ 455 0018 FFF7FEFF 		bl	chSchGoSleepS
+ 456 001c 606B     		ldr	r0, [r4, #52]
+ARM GAS  /tmp/ccIR94HT.s 			page 9
+
+
+ 457 001e 2840     		ands	r0, r0, r5
+ 458              	.L46:
+ 459 0020 636B     		ldr	r3, [r4, #52]
+ 460 0022 23EA0003 		bic	r3, r3, r0
+ 461 0026 6363     		str	r3, [r4, #52]
+ 462 0028 0023     		movs	r3, #0
+ 463              		.syntax unified
+ 464              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 465 002a 83F31188 		MSR basepri, r3
+ 466              	@ 0 "" 2
+ 467              		.thumb
+ 468              		.syntax unified
+ 469 002e 38BD     		pop	{r3, r4, r5, pc}
+ 470              	.L48:
+ 471              		.align	2
+ 472              	.L47:
+ 473 0030 00000000 		.word	ch
+ 474              		.size	chEvtWaitAny, .-chEvtWaitAny
+ 475              		.section	.text.chEvtWaitAll,"ax",%progbits
+ 476              		.align	1
+ 477              		.global	chEvtWaitAll
+ 478              		.syntax unified
+ 479              		.thumb
+ 480              		.thumb_func
+ 481              		.fpu fpv4-sp-d16
+ 482              		.type	chEvtWaitAll, %function
+ 483              	chEvtWaitAll:
+ 484              		@ args = 0, pretend = 0, frame = 0
+ 485              		@ frame_needed = 0, uses_anonymous_args = 0
+ 486 0000 38B5     		push	{r3, r4, r5, lr}
+ 487 0002 0B4B     		ldr	r3, .L51
+ 488 0004 0446     		mov	r4, r0
+ 489 0006 9D69     		ldr	r5, [r3, #24]
+ 490 0008 2023     		movs	r3, #32
+ 491              		.syntax unified
+ 492              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 493 000a 83F31188 		MSR basepri, r3
+ 494              	@ 0 "" 2
+ 495              		.thumb
+ 496              		.syntax unified
+ 497 000e 6B6B     		ldr	r3, [r5, #52]
+ 498 0010 30EA0303 		bics	r3, r0, r3
+ 499 0014 03D0     		beq	.L50
+ 500 0016 2862     		str	r0, [r5, #32]
+ 501 0018 0B20     		movs	r0, #11
+ 502 001a FFF7FEFF 		bl	chSchGoSleepS
+ 503              	.L50:
+ 504 001e 6B6B     		ldr	r3, [r5, #52]
+ 505 0020 23EA0403 		bic	r3, r3, r4
+ 506 0024 6B63     		str	r3, [r5, #52]
+ 507 0026 0023     		movs	r3, #0
+ 508              		.syntax unified
+ 509              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 510 0028 83F31188 		MSR basepri, r3
+ 511              	@ 0 "" 2
+ 512              		.thumb
+ 513              		.syntax unified
+ARM GAS  /tmp/ccIR94HT.s 			page 10
+
+
+ 514 002c 2046     		mov	r0, r4
+ 515 002e 38BD     		pop	{r3, r4, r5, pc}
+ 516              	.L52:
+ 517              		.align	2
+ 518              	.L51:
+ 519 0030 00000000 		.word	ch
+ 520              		.size	chEvtWaitAll, .-chEvtWaitAll
+ 521              		.section	.text.chEvtWaitOneTimeout,"ax",%progbits
+ 522              		.align	1
+ 523              		.global	chEvtWaitOneTimeout
+ 524              		.syntax unified
+ 525              		.thumb
+ 526              		.thumb_func
+ 527              		.fpu fpv4-sp-d16
+ 528              		.type	chEvtWaitOneTimeout, %function
+ 529              	chEvtWaitOneTimeout:
+ 530              		@ args = 0, pretend = 0, frame = 0
+ 531              		@ frame_needed = 0, uses_anonymous_args = 0
+ 532 0000 104A     		ldr	r2, .L59
+ 533 0002 70B5     		push	{r4, r5, r6, lr}
+ 534 0004 9569     		ldr	r5, [r2, #24]
+ 535 0006 0646     		mov	r6, r0
+ 536 0008 2022     		movs	r2, #32
+ 537              		.syntax unified
+ 538              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 539 000a 82F31188 		MSR basepri, r2
+ 540              	@ 0 "" 2
+ 541              		.thumb
+ 542              		.syntax unified
+ 543 000e 6C6B     		ldr	r4, [r5, #52]
+ 544 0010 0440     		ands	r4, r0, r4
+ 545 0012 0CD1     		bne	.L54
+ 546 0014 19B9     		cbnz	r1, .L55
+ 547              	.L58:
+ 548              		.syntax unified
+ 549              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 550 0016 84F31188 		MSR basepri, r4
+ 551              	@ 0 "" 2
+ 552              		.thumb
+ 553              		.syntax unified
+ 554              	.L53:
+ 555 001a 2046     		mov	r0, r4
+ 556 001c 70BD     		pop	{r4, r5, r6, pc}
+ 557              	.L55:
+ 558 001e 2862     		str	r0, [r5, #32]
+ 559 0020 0A20     		movs	r0, #10
+ 560 0022 FFF7FEFF 		bl	chSchGoSleepTimeoutS
+ 561 0026 0028     		cmp	r0, #0
+ 562 0028 F5DB     		blt	.L58
+ 563 002a 6C6B     		ldr	r4, [r5, #52]
+ 564 002c 3440     		ands	r4, r4, r6
+ 565              	.L54:
+ 566 002e 6342     		negs	r3, r4
+ 567 0030 1C40     		ands	r4, r4, r3
+ 568 0032 6B6B     		ldr	r3, [r5, #52]
+ 569 0034 23EA0403 		bic	r3, r3, r4
+ 570 0038 6B63     		str	r3, [r5, #52]
+ARM GAS  /tmp/ccIR94HT.s 			page 11
+
+
+ 571 003a 0023     		movs	r3, #0
+ 572              		.syntax unified
+ 573              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 574 003c 83F31188 		MSR basepri, r3
+ 575              	@ 0 "" 2
+ 576              		.thumb
+ 577              		.syntax unified
+ 578 0040 EBE7     		b	.L53
+ 579              	.L60:
+ 580 0042 00BF     		.align	2
+ 581              	.L59:
+ 582 0044 00000000 		.word	ch
+ 583              		.size	chEvtWaitOneTimeout, .-chEvtWaitOneTimeout
+ 584              		.section	.text.chEvtWaitAnyTimeout,"ax",%progbits
+ 585              		.align	1
+ 586              		.global	chEvtWaitAnyTimeout
+ 587              		.syntax unified
+ 588              		.thumb
+ 589              		.thumb_func
+ 590              		.fpu fpv4-sp-d16
+ 591              		.type	chEvtWaitAnyTimeout, %function
+ 592              	chEvtWaitAnyTimeout:
+ 593              		@ args = 0, pretend = 0, frame = 0
+ 594              		@ frame_needed = 0, uses_anonymous_args = 0
+ 595 0000 0F4A     		ldr	r2, .L67
+ 596 0002 70B5     		push	{r4, r5, r6, lr}
+ 597 0004 9569     		ldr	r5, [r2, #24]
+ 598 0006 0646     		mov	r6, r0
+ 599 0008 2022     		movs	r2, #32
+ 600              		.syntax unified
+ 601              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 602 000a 82F31188 		MSR basepri, r2
+ 603              	@ 0 "" 2
+ 604              		.thumb
+ 605              		.syntax unified
+ 606 000e 6C6B     		ldr	r4, [r5, #52]
+ 607 0010 0440     		ands	r4, r0, r4
+ 608 0012 0CD1     		bne	.L62
+ 609 0014 19B9     		cbnz	r1, .L63
+ 610              	.L66:
+ 611              		.syntax unified
+ 612              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 613 0016 84F31188 		MSR basepri, r4
+ 614              	@ 0 "" 2
+ 615              		.thumb
+ 616              		.syntax unified
+ 617              	.L61:
+ 618 001a 2046     		mov	r0, r4
+ 619 001c 70BD     		pop	{r4, r5, r6, pc}
+ 620              	.L63:
+ 621 001e 2862     		str	r0, [r5, #32]
+ 622 0020 0A20     		movs	r0, #10
+ 623 0022 FFF7FEFF 		bl	chSchGoSleepTimeoutS
+ 624 0026 0028     		cmp	r0, #0
+ 625 0028 F5DB     		blt	.L66
+ 626 002a 6C6B     		ldr	r4, [r5, #52]
+ 627 002c 3440     		ands	r4, r4, r6
+ARM GAS  /tmp/ccIR94HT.s 			page 12
+
+
+ 628              	.L62:
+ 629 002e 6B6B     		ldr	r3, [r5, #52]
+ 630 0030 23EA0403 		bic	r3, r3, r4
+ 631 0034 6B63     		str	r3, [r5, #52]
+ 632 0036 0023     		movs	r3, #0
+ 633              		.syntax unified
+ 634              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 635 0038 83F31188 		MSR basepri, r3
+ 636              	@ 0 "" 2
+ 637              		.thumb
+ 638              		.syntax unified
+ 639 003c EDE7     		b	.L61
+ 640              	.L68:
+ 641 003e 00BF     		.align	2
+ 642              	.L67:
+ 643 0040 00000000 		.word	ch
+ 644              		.size	chEvtWaitAnyTimeout, .-chEvtWaitAnyTimeout
+ 645              		.section	.text.chEvtWaitAllTimeout,"ax",%progbits
+ 646              		.align	1
+ 647              		.global	chEvtWaitAllTimeout
+ 648              		.syntax unified
+ 649              		.thumb
+ 650              		.thumb_func
+ 651              		.fpu fpv4-sp-d16
+ 652              		.type	chEvtWaitAllTimeout, %function
+ 653              	chEvtWaitAllTimeout:
+ 654              		@ args = 0, pretend = 0, frame = 0
+ 655              		@ frame_needed = 0, uses_anonymous_args = 0
+ 656 0000 114A     		ldr	r2, .L73
+ 657 0002 38B5     		push	{r3, r4, r5, lr}
+ 658 0004 9569     		ldr	r5, [r2, #24]
+ 659 0006 0446     		mov	r4, r0
+ 660 0008 2022     		movs	r2, #32
+ 661              		.syntax unified
+ 662              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 663 000a 82F31188 		MSR basepri, r2
+ 664              	@ 0 "" 2
+ 665              		.thumb
+ 666              		.syntax unified
+ 667 000e 6A6B     		ldr	r2, [r5, #52]
+ 668 0010 30EA0202 		bics	r2, r0, r2
+ 669 0014 0FD0     		beq	.L70
+ 670 0016 21B9     		cbnz	r1, .L71
+ 671              		.syntax unified
+ 672              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 673 0018 81F31188 		MSR basepri, r1
+ 674              	@ 0 "" 2
+ 675              		.thumb
+ 676              		.syntax unified
+ 677 001c 0C46     		mov	r4, r1
+ 678              	.L72:
+ 679 001e 2046     		mov	r0, r4
+ 680 0020 38BD     		pop	{r3, r4, r5, pc}
+ 681              	.L71:
+ 682 0022 2862     		str	r0, [r5, #32]
+ 683 0024 0B20     		movs	r0, #11
+ 684 0026 FFF7FEFF 		bl	chSchGoSleepTimeoutS
+ARM GAS  /tmp/ccIR94HT.s 			page 13
+
+
+ 685 002a 0028     		cmp	r0, #0
+ 686 002c 03DA     		bge	.L70
+ 687 002e 0024     		movs	r4, #0
+ 688              		.syntax unified
+ 689              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 690 0030 84F31188 		MSR basepri, r4
+ 691              	@ 0 "" 2
+ 692              		.thumb
+ 693              		.syntax unified
+ 694 0034 F3E7     		b	.L72
+ 695              	.L70:
+ 696 0036 6B6B     		ldr	r3, [r5, #52]
+ 697 0038 23EA0403 		bic	r3, r3, r4
+ 698 003c 6B63     		str	r3, [r5, #52]
+ 699 003e 0023     		movs	r3, #0
+ 700              		.syntax unified
+ 701              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 702 0040 83F31188 		MSR basepri, r3
+ 703              	@ 0 "" 2
+ 704              		.thumb
+ 705              		.syntax unified
+ 706 0044 EBE7     		b	.L72
+ 707              	.L74:
+ 708 0046 00BF     		.align	2
+ 709              	.L73:
+ 710 0048 00000000 		.word	ch
+ 711              		.size	chEvtWaitAllTimeout, .-chEvtWaitAllTimeout
+ 712              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccIR94HT.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chevents.c
+     /tmp/ccIR94HT.s:15     .text.chEvtRegisterMaskWithFlags:0000000000000000 $t
+     /tmp/ccIR94HT.s:22     .text.chEvtRegisterMaskWithFlags:0000000000000000 chEvtRegisterMaskWithFlags
+     /tmp/ccIR94HT.s:51     .text.chEvtRegisterMaskWithFlags:0000000000000024 $d
+     /tmp/ccIR94HT.s:54     .text.chEvtUnregister:0000000000000000 $t
+     /tmp/ccIR94HT.s:61     .text.chEvtUnregister:0000000000000000 chEvtUnregister
+     /tmp/ccIR94HT.s:95     .text.chEvtGetAndClearEvents:0000000000000000 $t
+     /tmp/ccIR94HT.s:102    .text.chEvtGetAndClearEvents:0000000000000000 chEvtGetAndClearEvents
+     /tmp/ccIR94HT.s:130    .text.chEvtGetAndClearEvents:000000000000001c $d
+     /tmp/ccIR94HT.s:133    .text.chEvtAddEvents:0000000000000000 $t
+     /tmp/ccIR94HT.s:140    .text.chEvtAddEvents:0000000000000000 chEvtAddEvents
+     /tmp/ccIR94HT.s:167    .text.chEvtAddEvents:0000000000000018 $d
+     /tmp/ccIR94HT.s:170    .text.chEvtGetAndClearFlags:0000000000000000 $t
+     /tmp/ccIR94HT.s:177    .text.chEvtGetAndClearFlags:0000000000000000 chEvtGetAndClearFlags
+     /tmp/ccIR94HT.s:201    .text.chEvtSignalI:0000000000000000 $t
+     /tmp/ccIR94HT.s:208    .text.chEvtSignalI:0000000000000000 chEvtSignalI
+     /tmp/ccIR94HT.s:236    .text.chEvtBroadcastFlagsI:0000000000000000 $t
+     /tmp/ccIR94HT.s:243    .text.chEvtBroadcastFlagsI:0000000000000000 chEvtBroadcastFlagsI
+     /tmp/ccIR94HT.s:270    .text.chEvtSignal:0000000000000000 $t
+     /tmp/ccIR94HT.s:277    .text.chEvtSignal:0000000000000000 chEvtSignal
+     /tmp/ccIR94HT.s:300    .text.chEvtBroadcastFlags:0000000000000000 $t
+     /tmp/ccIR94HT.s:307    .text.chEvtBroadcastFlags:0000000000000000 chEvtBroadcastFlags
+     /tmp/ccIR94HT.s:330    .text.chEvtGetAndClearFlagsI:0000000000000000 $t
+     /tmp/ccIR94HT.s:337    .text.chEvtGetAndClearFlagsI:0000000000000000 chEvtGetAndClearFlagsI
+     /tmp/ccIR94HT.s:348    .text.chEvtDispatch:0000000000000000 $t
+     /tmp/ccIR94HT.s:355    .text.chEvtDispatch:0000000000000000 chEvtDispatch
+     /tmp/ccIR94HT.s:380    .text.chEvtWaitOne:0000000000000000 $t
+     /tmp/ccIR94HT.s:387    .text.chEvtWaitOne:0000000000000000 chEvtWaitOne
+     /tmp/ccIR94HT.s:426    .text.chEvtWaitOne:0000000000000034 $d
+     /tmp/ccIR94HT.s:429    .text.chEvtWaitAny:0000000000000000 $t
+     /tmp/ccIR94HT.s:436    .text.chEvtWaitAny:0000000000000000 chEvtWaitAny
+     /tmp/ccIR94HT.s:473    .text.chEvtWaitAny:0000000000000030 $d
+     /tmp/ccIR94HT.s:476    .text.chEvtWaitAll:0000000000000000 $t
+     /tmp/ccIR94HT.s:483    .text.chEvtWaitAll:0000000000000000 chEvtWaitAll
+     /tmp/ccIR94HT.s:519    .text.chEvtWaitAll:0000000000000030 $d
+     /tmp/ccIR94HT.s:522    .text.chEvtWaitOneTimeout:0000000000000000 $t
+     /tmp/ccIR94HT.s:529    .text.chEvtWaitOneTimeout:0000000000000000 chEvtWaitOneTimeout
+     /tmp/ccIR94HT.s:582    .text.chEvtWaitOneTimeout:0000000000000044 $d
+     /tmp/ccIR94HT.s:585    .text.chEvtWaitAnyTimeout:0000000000000000 $t
+     /tmp/ccIR94HT.s:592    .text.chEvtWaitAnyTimeout:0000000000000000 chEvtWaitAnyTimeout
+     /tmp/ccIR94HT.s:643    .text.chEvtWaitAnyTimeout:0000000000000040 $d
+     /tmp/ccIR94HT.s:646    .text.chEvtWaitAllTimeout:0000000000000000 $t
+     /tmp/ccIR94HT.s:653    .text.chEvtWaitAllTimeout:0000000000000000 chEvtWaitAllTimeout
+     /tmp/ccIR94HT.s:710    .text.chEvtWaitAllTimeout:0000000000000048 $d
+
+UNDEFINED SYMBOLS
+ch
+chSchReadyI
+chSchRescheduleS
+chSchGoSleepS
+chSchGoSleepTimeoutS

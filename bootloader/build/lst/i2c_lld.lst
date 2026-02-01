@@ -1,0 +1,898 @@
+ARM GAS  /tmp/ccUGuoCc.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"i2c_lld.c"
+  14              		.section	.text.i2c_lld_serve_tx_end_irq,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	i2c_lld_serve_tx_end_irq, %function
+  21              	i2c_lld_serve_tx_end_irq:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24 0000 11F00C0F 		tst	r1, #12
+  25 0004 38B5     		push	{r3, r4, r5, lr}
+  26 0006 0546     		mov	r5, r0
+  27 0008 846B     		ldr	r4, [r0, #56]
+  28 000a 02D0     		beq	.L2
+  29 000c 0A48     		ldr	r0, .L8
+  30 000e FFF7FEFF 		bl	chSysHalt
+  31              	.L2:
+  32 0012 6B6B     		ldr	r3, [r5, #52]
+  33 0014 1A68     		ldr	r2, [r3]
+  34 0016 1168     		ldr	r1, [r2]
+  35 0018 21F01F01 		bic	r1, r1, #31
+  36 001c 1160     		str	r1, [r2]
+  37              	.L3:
+  38 001e 1168     		ldr	r1, [r2]
+  39 0020 C907     		lsls	r1, r1, #31
+  40 0022 FCD4     		bmi	.L3
+  41 0024 197A     		ldrb	r1, [r3, #8]	@ zero_extendqisi2
+  42 0026 5A68     		ldr	r2, [r3, #4]
+  43 0028 3D23     		movs	r3, #61
+  44 002a 8B40     		lsls	r3, r3, r1
+  45 002c 1360     		str	r3, [r2]
+  46 002e 6368     		ldr	r3, [r4, #4]
+  47 0030 43F40073 		orr	r3, r3, #512
+  48 0034 6360     		str	r3, [r4, #4]
+  49 0036 38BD     		pop	{r3, r4, r5, pc}
+  50              	.L9:
+  51              		.align	2
+  52              	.L8:
+  53 0038 00000000 		.word	.LC0
+  54              		.size	i2c_lld_serve_tx_end_irq, .-i2c_lld_serve_tx_end_irq
+  55              		.section	.text.i2c_lld_serve_rx_end_irq,"ax",%progbits
+  56              		.align	1
+  57              		.syntax unified
+ARM GAS  /tmp/ccUGuoCc.s 			page 2
+
+
+  58              		.thumb
+  59              		.thumb_func
+  60              		.fpu fpv4-sp-d16
+  61              		.type	i2c_lld_serve_rx_end_irq, %function
+  62              	i2c_lld_serve_rx_end_irq:
+  63              		@ args = 0, pretend = 0, frame = 0
+  64              		@ frame_needed = 0, uses_anonymous_args = 0
+  65 0000 11F00C0F 		tst	r1, #12
+  66 0004 70B5     		push	{r4, r5, r6, lr}
+  67 0006 0646     		mov	r6, r0
+  68 0008 846B     		ldr	r4, [r0, #56]
+  69 000a 02D0     		beq	.L11
+  70 000c 1348     		ldr	r0, .L17
+  71 000e FFF7FEFF 		bl	chSysHalt
+  72              	.L11:
+  73 0012 336B     		ldr	r3, [r6, #48]
+  74 0014 1A68     		ldr	r2, [r3]
+  75 0016 1168     		ldr	r1, [r2]
+  76 0018 21F01F01 		bic	r1, r1, #31
+  77 001c 1160     		str	r1, [r2]
+  78              	.L12:
+  79 001e 1568     		ldr	r5, [r2]
+  80 0020 15F00105 		ands	r5, r5, #1
+  81 0024 FBD1     		bne	.L12
+  82 0026 197A     		ldrb	r1, [r3, #8]	@ zero_extendqisi2
+  83 0028 5A68     		ldr	r2, [r3, #4]
+  84 002a 3D23     		movs	r3, #61
+  85 002c 8B40     		lsls	r3, r3, r1
+  86 002e 1360     		str	r3, [r2]
+  87 0030 6368     		ldr	r3, [r4, #4]
+  88 0032 23F48053 		bic	r3, r3, #4096
+  89 0036 6360     		str	r3, [r4, #4]
+  90 0038 2368     		ldr	r3, [r4]
+  91 003a 23F48063 		bic	r3, r3, #1024
+  92 003e 2360     		str	r3, [r4]
+  93 0040 2368     		ldr	r3, [r4]
+  94 0042 43F40073 		orr	r3, r3, #512
+  95 0046 2360     		str	r3, [r4]
+  96 0048 2023     		movs	r3, #32
+  97              		.syntax unified
+  98              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  99 004a 83F31188 		MSR basepri, r3
+ 100              	@ 0 "" 2
+ 101              		.thumb
+ 102              		.syntax unified
+ 103 004e 2946     		mov	r1, r5
+ 104 0050 F018     		adds	r0, r6, r3
+ 105 0052 FFF7FEFF 		bl	chThdResumeI
+ 106              		.syntax unified
+ 107              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 108 0056 85F31188 		MSR basepri, r5
+ 109              	@ 0 "" 2
+ 110              		.thumb
+ 111              		.syntax unified
+ 112 005a 70BD     		pop	{r4, r5, r6, pc}
+ 113              	.L18:
+ 114              		.align	2
+ARM GAS  /tmp/ccUGuoCc.s 			page 3
+
+
+ 115              	.L17:
+ 116 005c 00000000 		.word	.LC0
+ 117              		.size	i2c_lld_serve_rx_end_irq, .-i2c_lld_serve_rx_end_irq
+ 118              		.section	.text.VectorBC,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	VectorBC
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu fpv4-sp-d16
+ 125              		.type	VectorBC, %function
+ 126              	VectorBC:
+ 127              		@ args = 0, pretend = 0, frame = 0
+ 128              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129 0000 3848     		ldr	r0, .L34
+ 130 0002 394A     		ldr	r2, .L34+4
+ 131 0004 70B5     		push	{r4, r5, r6, lr}
+ 132 0006 846B     		ldr	r4, [r0, #56]
+ 133 0008 A369     		ldr	r3, [r4, #24]
+ 134 000a 6569     		ldr	r5, [r4, #20]
+ 135 000c 45EA0343 		orr	r3, r5, r3, lsl #16
+ 136 0010 23F07F43 		bic	r3, r3, #-16777216
+ 137 0014 9342     		cmp	r3, r2
+ 138 0016 2ED0     		beq	.L21
+ 139 0018 0AD8     		bhi	.L22
+ 140 001a 073A     		subs	r2, r2, #7
+ 141 001c 9342     		cmp	r3, r2
+ 142 001e 1ED0     		beq	.L23
+ 143 0020 0132     		adds	r2, r2, #1
+ 144 0022 9342     		cmp	r3, r2
+ 145 0024 2BD0     		beq	.L24
+ 146              	.L20:
+ 147 0026 15F00A0F 		tst	r5, #10
+ 148 002a 18BF     		it	ne
+ 149 002c A369     		ldrne	r3, [r4, #24]
+ 150 002e 12E0     		b	.L29
+ 151              	.L22:
+ 152 0030 2E4A     		ldr	r2, .L34+8
+ 153 0032 9342     		cmp	r3, r2
+ 154 0034 39D0     		beq	.L25
+ 155 0036 0232     		adds	r2, r2, #2
+ 156 0038 9342     		cmp	r3, r2
+ 157 003a F4D1     		bne	.L20
+ 158 003c 036B     		ldr	r3, [r0, #48]
+ 159 003e 1B68     		ldr	r3, [r3]
+ 160 0040 5E68     		ldr	r6, [r3, #4]
+ 161 0042 002E     		cmp	r6, #0
+ 162 0044 3CD0     		beq	.L28
+ 163 0046 838C     		ldrh	r3, [r0, #36]
+ 164 0048 43F00103 		orr	r3, r3, #1
+ 165 004c 8384     		strh	r3, [r0, #36]	@ movhi
+ 166 004e 2368     		ldr	r3, [r4]
+ 167 0050 43F4A063 		orr	r3, r3, #1280
+ 168 0054 2360     		str	r3, [r4]
+ 169              	.L29:
+ 170 0056 BDE87040 		pop	{r4, r5, r6, lr}
+ 171 005a FFF7FEBF 		b	_port_irq_epilogue
+ARM GAS  /tmp/ccUGuoCc.s 			page 4
+
+
+ 172              	.L23:
+ 173 005e 838C     		ldrh	r3, [r0, #36]
+ 174 0060 1A0A     		lsrs	r2, r3, #8
+ 175 0062 06D0     		beq	.L33
+ 176 0064 03F00103 		and	r3, r3, #1
+ 177 0068 43F0F003 		orr	r3, r3, #240
+ 178 006c 02F00602 		and	r2, r2, #6
+ 179 0070 1343     		orrs	r3, r3, r2
+ 180              	.L33:
+ 181 0072 2361     		str	r3, [r4, #16]
+ 182 0074 D7E7     		b	.L20
+ 183              	.L21:
+ 184 0076 838C     		ldrh	r3, [r0, #36]
+ 185 0078 C3F34703 		ubfx	r3, r3, #1, #8
+ 186 007c F9E7     		b	.L33
+ 187              	.L24:
+ 188 007e 6368     		ldr	r3, [r4, #4]
+ 189 0080 23F40073 		bic	r3, r3, #512
+ 190 0084 6360     		str	r3, [r4, #4]
+ 191 0086 036B     		ldr	r3, [r0, #48]
+ 192 0088 1B68     		ldr	r3, [r3]
+ 193 008a 1A68     		ldr	r2, [r3]
+ 194 008c 42F00102 		orr	r2, r2, #1
+ 195 0090 1A60     		str	r2, [r3]
+ 196 0092 6268     		ldr	r2, [r4, #4]
+ 197 0094 42F48052 		orr	r2, r2, #4096
+ 198 0098 6260     		str	r2, [r4, #4]
+ 199 009a 5B68     		ldr	r3, [r3, #4]
+ 200 009c 012B     		cmp	r3, #1
+ 201 009e C2D8     		bhi	.L20
+ 202 00a0 2368     		ldr	r3, [r4]
+ 203 00a2 23F48063 		bic	r3, r3, #1024
+ 204 00a6 2360     		str	r3, [r4]
+ 205 00a8 BDE7     		b	.L20
+ 206              	.L25:
+ 207 00aa 6368     		ldr	r3, [r4, #4]
+ 208 00ac 23F40073 		bic	r3, r3, #512
+ 209 00b0 6360     		str	r3, [r4, #4]
+ 210 00b2 436B     		ldr	r3, [r0, #52]
+ 211 00b4 1A68     		ldr	r2, [r3]
+ 212 00b6 1368     		ldr	r3, [r2]
+ 213 00b8 43F00103 		orr	r3, r3, #1
+ 214 00bc 1360     		str	r3, [r2]
+ 215 00be B2E7     		b	.L20
+ 216              	.L28:
+ 217 00c0 6368     		ldr	r3, [r4, #4]
+ 218 00c2 23F40073 		bic	r3, r3, #512
+ 219 00c6 6360     		str	r3, [r4, #4]
+ 220 00c8 2368     		ldr	r3, [r4]
+ 221 00ca 43F40073 		orr	r3, r3, #512
+ 222 00ce 2360     		str	r3, [r4]
+ 223 00d0 2023     		movs	r3, #32
+ 224              		.syntax unified
+ 225              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 226 00d2 83F31188 		MSR basepri, r3
+ 227              	@ 0 "" 2
+ 228              		.thumb
+ARM GAS  /tmp/ccUGuoCc.s 			page 5
+
+
+ 229              		.syntax unified
+ 230 00d6 3146     		mov	r1, r6
+ 231 00d8 1844     		add	r0, r0, r3
+ 232 00da FFF7FEFF 		bl	chThdResumeI
+ 233              		.syntax unified
+ 234              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 235 00de 86F31188 		MSR basepri, r6
+ 236              	@ 0 "" 2
+ 237              		.thumb
+ 238              		.syntax unified
+ 239 00e2 A0E7     		b	.L20
+ 240              	.L35:
+ 241              		.align	2
+ 242              	.L34:
+ 243 00e4 00000000 		.word	.LANCHOR0
+ 244 00e8 08000300 		.word	196616
+ 245 00ec 82000700 		.word	458882
+ 246              		.size	VectorBC, .-VectorBC
+ 247              		.section	.text.VectorC0,"ax",%progbits
+ 248              		.align	1
+ 249              		.global	VectorC0
+ 250              		.syntax unified
+ 251              		.thumb
+ 252              		.thumb_func
+ 253              		.fpu fpv4-sp-d16
+ 254              		.type	VectorC0, %function
+ 255              	VectorC0:
+ 256              		@ args = 0, pretend = 0, frame = 0
+ 257              		@ frame_needed = 0, uses_anonymous_args = 0
+ 258 0000 334B     		ldr	r3, .L69
+ 259 0002 996B     		ldr	r1, [r3, #56]
+ 260 0004 4869     		ldr	r0, [r1, #20]
+ 261 0006 70B5     		push	{r4, r5, r6, lr}
+ 262 0008 00F45F44 		and	r4, r0, #57088
+ 263 000c E443     		mvns	r4, r4
+ 264 000e 4C61     		str	r4, [r1, #20]
+ 265 0010 5C6B     		ldr	r4, [r3, #52]
+ 266 0012 2568     		ldr	r5, [r4]
+ 267 0014 2E68     		ldr	r6, [r5]
+ 268 0016 26F01F06 		bic	r6, r6, #31
+ 269 001a 82B2     		uxth	r2, r0
+ 270 001c 2E60     		str	r6, [r5]
+ 271              	.L37:
+ 272 001e 2E68     		ldr	r6, [r5]
+ 273 0020 F607     		lsls	r6, r6, #31
+ 274 0022 FCD4     		bmi	.L37
+ 275 0024 267A     		ldrb	r6, [r4, #8]	@ zero_extendqisi2
+ 276 0026 6568     		ldr	r5, [r4, #4]
+ 277 0028 3D24     		movs	r4, #61
+ 278 002a B440     		lsls	r4, r4, r6
+ 279 002c 2C60     		str	r4, [r5]
+ 280 002e 1C6B     		ldr	r4, [r3, #48]
+ 281 0030 2568     		ldr	r5, [r4]
+ 282 0032 2E68     		ldr	r6, [r5]
+ 283 0034 26F01F06 		bic	r6, r6, #31
+ 284 0038 2E60     		str	r6, [r5]
+ 285              	.L38:
+ARM GAS  /tmp/ccUGuoCc.s 			page 6
+
+
+ 286 003a 2E68     		ldr	r6, [r5]
+ 287 003c F607     		lsls	r6, r6, #31
+ 288 003e FCD4     		bmi	.L38
+ 289 0040 267A     		ldrb	r6, [r4, #8]	@ zero_extendqisi2
+ 290 0042 6568     		ldr	r5, [r4, #4]
+ 291 0044 3D24     		movs	r4, #61
+ 292 0046 B440     		lsls	r4, r4, r6
+ 293 0048 2C60     		str	r4, [r5]
+ 294 004a 12F48074 		ands	r4, r2, #256
+ 295 004e 18BF     		it	ne
+ 296 0050 0124     		movne	r4, #1
+ 297 0052 9C60     		str	r4, [r3, #8]
+ 298 0054 9405     		lsls	r4, r2, #22
+ 299 0056 42BF     		ittt	mi
+ 300 0058 9C68     		ldrmi	r4, [r3, #8]
+ 301 005a 44F00204 		orrmi	r4, r4, #2
+ 302 005e 9C60     		strmi	r4, [r3, #8]
+ 303 0060 5605     		lsls	r6, r2, #21
+ 304 0062 0BD5     		bpl	.L42
+ 305 0064 4D68     		ldr	r5, [r1, #4]
+ 306 0066 9C68     		ldr	r4, [r3, #8]
+ 307 0068 25F40075 		bic	r5, r5, #512
+ 308 006c 4D60     		str	r5, [r1, #4]
+ 309 006e 0D68     		ldr	r5, [r1]
+ 310 0070 44F00404 		orr	r4, r4, #4
+ 311 0074 45F40075 		orr	r5, r5, #512
+ 312 0078 0D60     		str	r5, [r1]
+ 313 007a 9C60     		str	r4, [r3, #8]
+ 314              	.L42:
+ 315 007c 1505     		lsls	r5, r2, #20
+ 316 007e 42BF     		ittt	mi
+ 317 0080 9968     		ldrmi	r1, [r3, #8]
+ 318 0082 41F00801 		orrmi	r1, r1, #8
+ 319 0086 9960     		strmi	r1, [r3, #8]
+ 320 0088 5404     		lsls	r4, r2, #17
+ 321 008a 42BF     		ittt	mi
+ 322 008c 9968     		ldrmi	r1, [r3, #8]
+ 323 008e 41F02001 		orrmi	r1, r1, #32
+ 324 0092 9960     		strmi	r1, [r3, #8]
+ 325 0094 D104     		lsls	r1, r2, #19
+ 326 0096 42BF     		ittt	mi
+ 327 0098 9A68     		ldrmi	r2, [r3, #8]
+ 328 009a 42F01002 		orrmi	r2, r2, #16
+ 329 009e 9A60     		strmi	r2, [r3, #8]
+ 330 00a0 0204     		lsls	r2, r0, #16
+ 331 00a2 42BF     		ittt	mi
+ 332 00a4 9A68     		ldrmi	r2, [r3, #8]
+ 333 00a6 42F04002 		orrmi	r2, r2, #64
+ 334 00aa 9A60     		strmi	r2, [r3, #8]
+ 335 00ac 9B68     		ldr	r3, [r3, #8]
+ 336 00ae 53B1     		cbz	r3, .L47
+ 337 00b0 2023     		movs	r3, #32
+ 338              		.syntax unified
+ 339              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 340 00b2 83F31188 		MSR basepri, r3
+ 341              	@ 0 "" 2
+ 342              		.thumb
+ARM GAS  /tmp/ccUGuoCc.s 			page 7
+
+
+ 343              		.syntax unified
+ 344 00b6 6FF00101 		mvn	r1, #1
+ 345 00ba 0648     		ldr	r0, .L69+4
+ 346 00bc FFF7FEFF 		bl	chThdResumeI
+ 347 00c0 0023     		movs	r3, #0
+ 348              		.syntax unified
+ 349              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 350 00c2 83F31188 		MSR basepri, r3
+ 351              	@ 0 "" 2
+ 352              		.thumb
+ 353              		.syntax unified
+ 354              	.L47:
+ 355 00c6 BDE87040 		pop	{r4, r5, r6, lr}
+ 356 00ca FFF7FEBF 		b	_port_irq_epilogue
+ 357              	.L70:
+ 358 00ce 00BF     		.align	2
+ 359              	.L69:
+ 360 00d0 00000000 		.word	.LANCHOR0
+ 361 00d4 20000000 		.word	.LANCHOR0+32
+ 362              		.size	VectorC0, .-VectorC0
+ 363              		.section	.text.i2c_lld_init,"ax",%progbits
+ 364              		.align	1
+ 365              		.global	i2c_lld_init
+ 366              		.syntax unified
+ 367              		.thumb
+ 368              		.thumb_func
+ 369              		.fpu fpv4-sp-d16
+ 370              		.type	i2c_lld_init, %function
+ 371              	i2c_lld_init:
+ 372              		@ args = 0, pretend = 0, frame = 0
+ 373              		@ frame_needed = 0, uses_anonymous_args = 0
+ 374 0000 10B5     		push	{r4, lr}
+ 375 0002 064C     		ldr	r4, .L72
+ 376 0004 2046     		mov	r0, r4
+ 377 0006 FFF7FEFF 		bl	i2cObjectInit
+ 378 000a 0023     		movs	r3, #0
+ 379 000c 2362     		str	r3, [r4, #32]
+ 380 000e 044B     		ldr	r3, .L72+4
+ 381 0010 A363     		str	r3, [r4, #56]
+ 382 0012 044B     		ldr	r3, .L72+8
+ 383 0014 2363     		str	r3, [r4, #48]
+ 384 0016 4833     		adds	r3, r3, #72
+ 385 0018 6363     		str	r3, [r4, #52]
+ 386 001a 10BD     		pop	{r4, pc}
+ 387              	.L73:
+ 388              		.align	2
+ 389              	.L72:
+ 390 001c 00000000 		.word	.LANCHOR0
+ 391 0020 00540040 		.word	1073763328
+ 392 0024 00000000 		.word	_stm32_dma_streams
+ 393              		.size	i2c_lld_init, .-i2c_lld_init
+ 394              		.section	.text.i2c_lld_start,"ax",%progbits
+ 395              		.align	1
+ 396              		.global	i2c_lld_start
+ 397              		.syntax unified
+ 398              		.thumb
+ 399              		.thumb_func
+ARM GAS  /tmp/ccUGuoCc.s 			page 8
+
+
+ 400              		.fpu fpv4-sp-d16
+ 401              		.type	i2c_lld_start, %function
+ 402              	i2c_lld_start:
+ 403              		@ args = 0, pretend = 0, frame = 0
+ 404              		@ frame_needed = 0, uses_anonymous_args = 0
+ 405 0000 40F21643 		movw	r3, #1046
+ 406 0004 40F25642 		movw	r2, #1110
+ 407 0008 70B5     		push	{r4, r5, r6, lr}
+ 408 000a C0E90A32 		strd	r3, r2, [r0, #40]
+ 409 000e 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 410 0010 856B     		ldr	r5, [r0, #56]
+ 411 0012 012B     		cmp	r3, #1
+ 412 0014 0446     		mov	r4, r0
+ 413 0016 28D1     		bne	.L75
+ 414 0018 454B     		ldr	r3, .L87
+ 415 001a 9842     		cmp	r0, r3
+ 416 001c 25D1     		bne	.L75
+ 417 001e 454E     		ldr	r6, .L87+4
+ 418 0020 454A     		ldr	r2, .L87+8
+ 419 0022 336A     		ldr	r3, [r6, #32]
+ 420 0024 43F40013 		orr	r3, r3, #2097152
+ 421 0028 3362     		str	r3, [r6, #32]
+ 422 002a 0023     		movs	r3, #0
+ 423 002c 3362     		str	r3, [r6, #32]
+ 424 002e 0521     		movs	r1, #5
+ 425 0030 0346     		mov	r3, r0
+ 426 0032 006B     		ldr	r0, [r0, #48]
+ 427 0034 FFF7FEFF 		bl	dmaStreamAllocate
+ 428 0038 404A     		ldr	r2, .L87+12
+ 429 003a 606B     		ldr	r0, [r4, #52]
+ 430 003c 2346     		mov	r3, r4
+ 431 003e 0521     		movs	r1, #5
+ 432 0040 FFF7FEFF 		bl	dmaStreamAllocate
+ 433 0044 336C     		ldr	r3, [r6, #64]
+ 434 0046 43F40013 		orr	r3, r3, #2097152
+ 435 004a 3364     		str	r3, [r6, #64]
+ 436 004c 0521     		movs	r1, #5
+ 437 004e 1F20     		movs	r0, #31
+ 438 0050 FFF7FEFF 		bl	nvicEnableVector
+ 439 0054 0521     		movs	r1, #5
+ 440 0056 2020     		movs	r0, #32
+ 441 0058 FFF7FEFF 		bl	nvicEnableVector
+ 442 005c A26A     		ldr	r2, [r4, #40]
+ 443 005e 3849     		ldr	r1, .L87+16
+ 444 0060 E36A     		ldr	r3, [r4, #44]
+ 445 0062 0A43     		orrs	r2, r2, r1
+ 446 0064 0B43     		orrs	r3, r3, r1
+ 447 0066 A262     		str	r2, [r4, #40]
+ 448 0068 E362     		str	r3, [r4, #44]
+ 449              	.L75:
+ 450 006a 236B     		ldr	r3, [r4, #48]
+ 451 006c A16B     		ldr	r1, [r4, #56]
+ 452 006e 1A68     		ldr	r2, [r3]
+ 453 0070 6068     		ldr	r0, [r4, #4]
+ 454 0072 05F11003 		add	r3, r5, #16
+ 455 0076 9360     		str	r3, [r2, #8]
+ 456 0078 626B     		ldr	r2, [r4, #52]
+ARM GAS  /tmp/ccUGuoCc.s 			page 9
+
+
+ 457 007a 067A     		ldrb	r6, [r0, #8]	@ zero_extendqisi2
+ 458 007c 1268     		ldr	r2, [r2]
+ 459 007e 9360     		str	r3, [r2, #8]
+ 460 0080 4FF40043 		mov	r3, #32768
+ 461 0084 2B60     		str	r3, [r5]
+ 462 0086 4FF41062 		mov	r2, #2304
+ 463 008a 0023     		movs	r3, #0
+ 464 008c 2B60     		str	r3, [r5]
+ 465 008e 6A60     		str	r2, [r5, #4]
+ 466 0090 4C68     		ldr	r4, [r1, #4]
+ 467 0092 4268     		ldr	r2, [r0, #4]
+ 468 0094 24F03F04 		bic	r4, r4, #63
+ 469 0098 2404     		lsls	r4, r4, #16
+ 470 009a 240C     		lsrs	r4, r4, #16
+ 471 009c 4C60     		str	r4, [r1, #4]
+ 472 009e 4C68     		ldr	r4, [r1, #4]
+ 473 00a0 44F02A04 		orr	r4, r4, #42
+ 474 00a4 4C60     		str	r4, [r1, #4]
+ 475 00a6 274C     		ldr	r4, .L87+20
+ 476 00a8 A242     		cmp	r2, r4
+ 477 00aa 1ADC     		bgt	.L76
+ 478 00ac 5200     		lsls	r2, r2, #1
+ 479 00ae 264B     		ldr	r3, .L87+24
+ 480 00b0 93FBF2F3 		sdiv	r3, r3, r2
+ 481 00b4 2B22     		movs	r2, #43
+ 482 00b6 C3F30B03 		ubfx	r3, r3, #0, #12
+ 483              	.L86:
+ 484 00ba 0A62     		str	r2, [r1, #32]
+ 485              	.L77:
+ 486 00bc CB61     		str	r3, [r1, #28]
+ 487 00be 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 488 00c0 0B68     		ldr	r3, [r1]
+ 489 00c2 022A     		cmp	r2, #2
+ 490 00c4 9BB2     		uxth	r3, r3
+ 491 00c6 2AD0     		beq	.L81
+ 492 00c8 032A     		cmp	r2, #3
+ 493 00ca 2ED0     		beq	.L82
+ 494 00cc 012A     		cmp	r2, #1
+ 495 00ce 02D1     		bne	.L80
+ 496 00d0 23F00A03 		bic	r3, r3, #10
+ 497 00d4 9BB2     		uxth	r3, r3
+ 498              	.L80:
+ 499 00d6 0B60     		str	r3, [r1]
+ 500 00d8 2B68     		ldr	r3, [r5]
+ 501 00da 43F00103 		orr	r3, r3, #1
+ 502 00de 2B60     		str	r3, [r5]
+ 503 00e0 70BD     		pop	{r4, r5, r6, pc}
+ 504              	.L76:
+ 505 00e2 1A4C     		ldr	r4, .L87+28
+ 506 00e4 A242     		cmp	r2, r4
+ 507 00e6 E9DC     		bgt	.L77
+ 508 00e8 022E     		cmp	r6, #2
+ 509 00ea 0AD1     		bne	.L78
+ 510 00ec 02EB4204 		add	r4, r2, r2, lsl #1
+ 511 00f0 154A     		ldr	r2, .L87+24
+ 512 00f2 92FBF4F2 		sdiv	r2, r2, r4
+ 513 00f6 92B2     		uxth	r2, r2
+ARM GAS  /tmp/ccUGuoCc.s 			page 10
+
+
+ 514              	.L79:
+ 515 00f8 1A43     		orrs	r2, r2, r3
+ 516 00fa 42F40043 		orr	r3, r2, #32768
+ 517 00fe 0D22     		movs	r2, #13
+ 518 0100 DBE7     		b	.L86
+ 519              	.L78:
+ 520 0102 032E     		cmp	r6, #3
+ 521 0104 01BF     		itttt	eq
+ 522 0106 1923     		moveq	r3, #25
+ 523 0108 5343     		muleq	r3, r3, r2
+ 524 010a 0F4A     		ldreq	r2, .L87+24
+ 525 010c 92FBF3F2 		sdiveq	r2, r2, r3
+ 526 0110 12BF     		itee	ne
+ 527 0112 40F6FF72 		movwne	r2, #4095
+ 528 0116 92B2     		uxtheq	r2, r2
+ 529 0118 4FF48043 		moveq	r3, #16384
+ 530 011c ECE7     		b	.L79
+ 531              	.L81:
+ 532 011e 23F00803 		bic	r3, r3, #8
+ 533 0122 9BB2     		uxth	r3, r3
+ 534 0124 43F00203 		orr	r3, r3, #2
+ 535 0128 D5E7     		b	.L80
+ 536              	.L82:
+ 537 012a 43F00A03 		orr	r3, r3, #10
+ 538 012e D2E7     		b	.L80
+ 539              	.L88:
+ 540              		.align	2
+ 541              	.L87:
+ 542 0130 00000000 		.word	.LANCHOR0
+ 543 0134 00380240 		.word	1073887232
+ 544 0138 00000000 		.word	i2c_lld_serve_rx_end_irq
+ 545 013c 00000000 		.word	i2c_lld_serve_tx_end_irq
+ 546 0140 00000302 		.word	33751040
+ 547 0144 A0860100 		.word	100000
+ 548 0148 80DE8002 		.word	42000000
+ 549 014c 801A0600 		.word	400000
+ 550              		.size	i2c_lld_start, .-i2c_lld_start
+ 551              		.section	.text.i2c_lld_stop,"ax",%progbits
+ 552              		.align	1
+ 553              		.global	i2c_lld_stop
+ 554              		.syntax unified
+ 555              		.thumb
+ 556              		.thumb_func
+ 557              		.fpu fpv4-sp-d16
+ 558              		.type	i2c_lld_stop, %function
+ 559              	i2c_lld_stop:
+ 560              		@ args = 0, pretend = 0, frame = 0
+ 561              		@ frame_needed = 0, uses_anonymous_args = 0
+ 562 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 563 0002 012B     		cmp	r3, #1
+ 564 0004 10B5     		push	{r4, lr}
+ 565 0006 0446     		mov	r4, r0
+ 566 0008 36D0     		beq	.L89
+ 567 000a 836B     		ldr	r3, [r0, #56]
+ 568 000c 406B     		ldr	r0, [r0, #52]
+ 569 000e 4FF40042 		mov	r2, #32768
+ 570 0012 1A60     		str	r2, [r3]
+ARM GAS  /tmp/ccUGuoCc.s 			page 11
+
+
+ 571 0014 0022     		movs	r2, #0
+ 572 0016 1A60     		str	r2, [r3]
+ 573 0018 5A60     		str	r2, [r3, #4]
+ 574 001a 5A61     		str	r2, [r3, #20]
+ 575 001c 0368     		ldr	r3, [r0]
+ 576 001e 1A68     		ldr	r2, [r3]
+ 577 0020 22F01F02 		bic	r2, r2, #31
+ 578 0024 1A60     		str	r2, [r3]
+ 579              	.L92:
+ 580 0026 1A68     		ldr	r2, [r3]
+ 581 0028 D207     		lsls	r2, r2, #31
+ 582 002a FCD4     		bmi	.L92
+ 583 002c 017A     		ldrb	r1, [r0, #8]	@ zero_extendqisi2
+ 584 002e 4268     		ldr	r2, [r0, #4]
+ 585 0030 3D23     		movs	r3, #61
+ 586 0032 8B40     		lsls	r3, r3, r1
+ 587 0034 1360     		str	r3, [r2]
+ 588 0036 236B     		ldr	r3, [r4, #48]
+ 589 0038 1A68     		ldr	r2, [r3]
+ 590 003a 1168     		ldr	r1, [r2]
+ 591 003c 21F01F01 		bic	r1, r1, #31
+ 592 0040 1160     		str	r1, [r2]
+ 593              	.L93:
+ 594 0042 1168     		ldr	r1, [r2]
+ 595 0044 C907     		lsls	r1, r1, #31
+ 596 0046 FCD4     		bmi	.L93
+ 597 0048 197A     		ldrb	r1, [r3, #8]	@ zero_extendqisi2
+ 598 004a 5A68     		ldr	r2, [r3, #4]
+ 599 004c 3D23     		movs	r3, #61
+ 600 004e 8B40     		lsls	r3, r3, r1
+ 601 0050 1360     		str	r3, [r2]
+ 602 0052 FFF7FEFF 		bl	dmaStreamRelease
+ 603 0056 206B     		ldr	r0, [r4, #48]
+ 604 0058 FFF7FEFF 		bl	dmaStreamRelease
+ 605 005c 074B     		ldr	r3, .L97
+ 606 005e 9C42     		cmp	r4, r3
+ 607 0060 0AD1     		bne	.L89
+ 608 0062 1F20     		movs	r0, #31
+ 609 0064 FFF7FEFF 		bl	nvicDisableVector
+ 610 0068 2020     		movs	r0, #32
+ 611 006a FFF7FEFF 		bl	nvicDisableVector
+ 612 006e 044A     		ldr	r2, .L97+4
+ 613 0070 136C     		ldr	r3, [r2, #64]
+ 614 0072 23F40013 		bic	r3, r3, #2097152
+ 615 0076 1364     		str	r3, [r2, #64]
+ 616              	.L89:
+ 617 0078 10BD     		pop	{r4, pc}
+ 618              	.L98:
+ 619 007a 00BF     		.align	2
+ 620              	.L97:
+ 621 007c 00000000 		.word	.LANCHOR0
+ 622 0080 00380240 		.word	1073887232
+ 623              		.size	i2c_lld_stop, .-i2c_lld_stop
+ 624              		.section	.text.i2c_lld_master_receive_timeout,"ax",%progbits
+ 625              		.align	1
+ 626              		.global	i2c_lld_master_receive_timeout
+ 627              		.syntax unified
+ARM GAS  /tmp/ccUGuoCc.s 			page 12
+
+
+ 628              		.thumb
+ 629              		.thumb_func
+ 630              		.fpu fpv4-sp-d16
+ 631              		.type	i2c_lld_master_receive_timeout, %function
+ 632              	i2c_lld_master_receive_timeout:
+ 633              		@ args = 4, pretend = 0, frame = 0
+ 634              		@ frame_needed = 0, uses_anonymous_args = 0
+ 635              		@ link register save eliminated.
+ 636 0000 4900     		lsls	r1, r1, #1
+ 637 0002 F0B4     		push	{r4, r5, r6, r7}
+ 638 0004 41F00101 		orr	r1, r1, #1
+ 639 0008 0025     		movs	r5, #0
+ 640 000a 049E     		ldr	r6, [sp, #16]
+ 641 000c 846B     		ldr	r4, [r0, #56]
+ 642 000e 8560     		str	r5, [r0, #8]
+ 643 0010 8184     		strh	r1, [r0, #36]	@ movhi
+ 644              		.syntax unified
+ 645              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 646 0012 85F31188 		MSR basepri, r5
+ 647              	@ 0 "" 2
+ 648              		.thumb
+ 649              		.syntax unified
+ 650 0016 016B     		ldr	r1, [r0, #48]
+ 651 0018 876A     		ldr	r7, [r0, #40]
+ 652 001a 0968     		ldr	r1, [r1]
+ 653 001c 0F60     		str	r7, [r1]
+ 654 001e CA60     		str	r2, [r1, #12]
+ 655 0020 4B60     		str	r3, [r1, #4]
+ 656 0022 124B     		ldr	r3, .L104
+ 657 0024 596A     		ldr	r1, [r3, #36]
+ 658 0026 2027     		movs	r7, #32
+ 659              	.L103:
+ 660              		.syntax unified
+ 661              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 662 0028 87F31188 		MSR basepri, r7
+ 663              	@ 0 "" 2
+ 664              		.thumb
+ 665              		.syntax unified
+ 666 002c A269     		ldr	r2, [r4, #24]
+ 667 002e 9207     		lsls	r2, r2, #30
+ 668 0030 02D4     		bmi	.L100
+ 669 0032 2268     		ldr	r2, [r4]
+ 670 0034 9205     		lsls	r2, r2, #22
+ 671 0036 07D5     		bpl	.L101
+ 672              	.L100:
+ 673 0038 5A6A     		ldr	r2, [r3, #36]
+ 674 003a 521A     		subs	r2, r2, r1
+ 675 003c B2F5FA7F 		cmp	r2, #500
+ 676 0040 0FD2     		bcs	.L102
+ 677              		.syntax unified
+ 678              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 679 0042 85F31188 		MSR basepri, r5
+ 680              	@ 0 "" 2
+ 681              		.thumb
+ 682              		.syntax unified
+ 683 0046 EFE7     		b	.L103
+ 684              	.L101:
+ARM GAS  /tmp/ccUGuoCc.s 			page 13
+
+
+ 685 0048 6368     		ldr	r3, [r4, #4]
+ 686 004a 43F40073 		orr	r3, r3, #512
+ 687 004e 6360     		str	r3, [r4, #4]
+ 688 0050 2368     		ldr	r3, [r4]
+ 689 0052 43F4A063 		orr	r3, r3, #1280
+ 690 0056 2360     		str	r3, [r4]
+ 691 0058 3146     		mov	r1, r6
+ 692 005a 2030     		adds	r0, r0, #32
+ 693 005c F0BC     		pop	{r4, r5, r6, r7}
+ 694 005e FFF7FEBF 		b	chThdSuspendTimeoutS
+ 695              	.L102:
+ 696 0062 4FF0FF30 		mov	r0, #-1
+ 697 0066 F0BC     		pop	{r4, r5, r6, r7}
+ 698 0068 7047     		bx	lr
+ 699              	.L105:
+ 700 006a 00BF     		.align	2
+ 701              	.L104:
+ 702 006c 000C0040 		.word	1073744896
+ 703              		.size	i2c_lld_master_receive_timeout, .-i2c_lld_master_receive_timeout
+ 704              		.section	.text.i2c_lld_master_transmit_timeout,"ax",%progbits
+ 705              		.align	1
+ 706              		.global	i2c_lld_master_transmit_timeout
+ 707              		.syntax unified
+ 708              		.thumb
+ 709              		.thumb_func
+ 710              		.fpu fpv4-sp-d16
+ 711              		.type	i2c_lld_master_transmit_timeout, %function
+ 712              	i2c_lld_master_transmit_timeout:
+ 713              		@ args = 12, pretend = 0, frame = 0
+ 714              		@ frame_needed = 0, uses_anonymous_args = 0
+ 715 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 716 0002 4900     		lsls	r1, r1, #1
+ 717 0004 0025     		movs	r5, #0
+ 718 0006 9446     		mov	ip, r2
+ 719 0008 9E46     		mov	lr, r3
+ 720 000a DDE90527 		ldrd	r2, r7, [sp, #20]
+ 721 000e 079E     		ldr	r6, [sp, #28]
+ 722 0010 846B     		ldr	r4, [r0, #56]
+ 723 0012 8560     		str	r5, [r0, #8]
+ 724 0014 8184     		strh	r1, [r0, #36]	@ movhi
+ 725              		.syntax unified
+ 726              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 727 0016 85F31188 		MSR basepri, r5
+ 728              	@ 0 "" 2
+ 729              		.thumb
+ 730              		.syntax unified
+ 731 001a 416B     		ldr	r1, [r0, #52]
+ 732 001c C36A     		ldr	r3, [r0, #44]
+ 733 001e 0968     		ldr	r1, [r1]
+ 734 0020 0B60     		str	r3, [r1]
+ 735 0022 036B     		ldr	r3, [r0, #48]
+ 736 0024 C1F80CC0 		str	ip, [r1, #12]
+ 737 0028 1B68     		ldr	r3, [r3]
+ 738 002a C1F804E0 		str	lr, [r1, #4]
+ 739 002e 816A     		ldr	r1, [r0, #40]
+ 740 0030 1960     		str	r1, [r3]
+ 741 0032 DA60     		str	r2, [r3, #12]
+ARM GAS  /tmp/ccUGuoCc.s 			page 14
+
+
+ 742 0034 5F60     		str	r7, [r3, #4]
+ 743 0036 124B     		ldr	r3, .L111
+ 744 0038 596A     		ldr	r1, [r3, #36]
+ 745 003a 2027     		movs	r7, #32
+ 746              	.L110:
+ 747              		.syntax unified
+ 748              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 749 003c 87F31188 		MSR basepri, r7
+ 750              	@ 0 "" 2
+ 751              		.thumb
+ 752              		.syntax unified
+ 753 0040 A269     		ldr	r2, [r4, #24]
+ 754 0042 9207     		lsls	r2, r2, #30
+ 755 0044 02D4     		bmi	.L107
+ 756 0046 2268     		ldr	r2, [r4]
+ 757 0048 9205     		lsls	r2, r2, #22
+ 758 004a 07D5     		bpl	.L108
+ 759              	.L107:
+ 760 004c 5A6A     		ldr	r2, [r3, #36]
+ 761 004e 521A     		subs	r2, r2, r1
+ 762 0050 B2F5FA7F 		cmp	r2, #500
+ 763 0054 10D2     		bcs	.L109
+ 764              		.syntax unified
+ 765              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 766 0056 85F31188 		MSR basepri, r5
+ 767              	@ 0 "" 2
+ 768              		.thumb
+ 769              		.syntax unified
+ 770 005a EFE7     		b	.L110
+ 771              	.L108:
+ 772 005c 6368     		ldr	r3, [r4, #4]
+ 773 005e 43F40073 		orr	r3, r3, #512
+ 774 0062 6360     		str	r3, [r4, #4]
+ 775 0064 2368     		ldr	r3, [r4]
+ 776 0066 43F48073 		orr	r3, r3, #256
+ 777 006a 2360     		str	r3, [r4]
+ 778 006c 3146     		mov	r1, r6
+ 779 006e 2030     		adds	r0, r0, #32
+ 780 0070 BDE8F040 		pop	{r4, r5, r6, r7, lr}
+ 781 0074 FFF7FEBF 		b	chThdSuspendTimeoutS
+ 782              	.L109:
+ 783 0078 4FF0FF30 		mov	r0, #-1
+ 784 007c F0BD     		pop	{r4, r5, r6, r7, pc}
+ 785              	.L112:
+ 786 007e 00BF     		.align	2
+ 787              	.L111:
+ 788 0080 000C0040 		.word	1073744896
+ 789              		.size	i2c_lld_master_transmit_timeout, .-i2c_lld_master_transmit_timeout
+ 790              		.global	I2CD1
+ 791              		.section	.bss.I2CD1,"aw",%nobits
+ 792              		.align	2
+ 793              		.set	.LANCHOR0,. + 0
+ 794              		.type	I2CD1, %object
+ 795              		.size	I2CD1, 60
+ 796              	I2CD1:
+ 797 0000 00000000 		.space	60
+ 797      00000000 
+ARM GAS  /tmp/ccUGuoCc.s 			page 15
+
+
+ 797      00000000 
+ 797      00000000 
+ 797      00000000 
+ 798              		.section	.rodata.i2c_lld_serve_tx_end_irq.str1.1,"aMS",%progbits,1
+ 799              	.LC0:
+ 800 0000 444D4120 		.ascii	"DMA failure\000"
+ 800      6661696C 
+ 800      75726500 
+ 801              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccUGuoCc.s 			page 16
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 i2c_lld.c
+     /tmp/ccUGuoCc.s:15     .text.i2c_lld_serve_tx_end_irq:0000000000000000 $t
+     /tmp/ccUGuoCc.s:21     .text.i2c_lld_serve_tx_end_irq:0000000000000000 i2c_lld_serve_tx_end_irq
+     /tmp/ccUGuoCc.s:53     .text.i2c_lld_serve_tx_end_irq:0000000000000038 $d
+     /tmp/ccUGuoCc.s:56     .text.i2c_lld_serve_rx_end_irq:0000000000000000 $t
+     /tmp/ccUGuoCc.s:62     .text.i2c_lld_serve_rx_end_irq:0000000000000000 i2c_lld_serve_rx_end_irq
+     /tmp/ccUGuoCc.s:116    .text.i2c_lld_serve_rx_end_irq:000000000000005c $d
+     /tmp/ccUGuoCc.s:119    .text.VectorBC:0000000000000000 $t
+     /tmp/ccUGuoCc.s:126    .text.VectorBC:0000000000000000 VectorBC
+     /tmp/ccUGuoCc.s:243    .text.VectorBC:00000000000000e4 $d
+     /tmp/ccUGuoCc.s:248    .text.VectorC0:0000000000000000 $t
+     /tmp/ccUGuoCc.s:255    .text.VectorC0:0000000000000000 VectorC0
+     /tmp/ccUGuoCc.s:360    .text.VectorC0:00000000000000d0 $d
+     /tmp/ccUGuoCc.s:364    .text.i2c_lld_init:0000000000000000 $t
+     /tmp/ccUGuoCc.s:371    .text.i2c_lld_init:0000000000000000 i2c_lld_init
+     /tmp/ccUGuoCc.s:390    .text.i2c_lld_init:000000000000001c $d
+     /tmp/ccUGuoCc.s:395    .text.i2c_lld_start:0000000000000000 $t
+     /tmp/ccUGuoCc.s:402    .text.i2c_lld_start:0000000000000000 i2c_lld_start
+     /tmp/ccUGuoCc.s:542    .text.i2c_lld_start:0000000000000130 $d
+     /tmp/ccUGuoCc.s:552    .text.i2c_lld_stop:0000000000000000 $t
+     /tmp/ccUGuoCc.s:559    .text.i2c_lld_stop:0000000000000000 i2c_lld_stop
+     /tmp/ccUGuoCc.s:621    .text.i2c_lld_stop:000000000000007c $d
+     /tmp/ccUGuoCc.s:625    .text.i2c_lld_master_receive_timeout:0000000000000000 $t
+     /tmp/ccUGuoCc.s:632    .text.i2c_lld_master_receive_timeout:0000000000000000 i2c_lld_master_receive_timeout
+     /tmp/ccUGuoCc.s:702    .text.i2c_lld_master_receive_timeout:000000000000006c $d
+     /tmp/ccUGuoCc.s:705    .text.i2c_lld_master_transmit_timeout:0000000000000000 $t
+     /tmp/ccUGuoCc.s:712    .text.i2c_lld_master_transmit_timeout:0000000000000000 i2c_lld_master_transmit_timeout
+     /tmp/ccUGuoCc.s:788    .text.i2c_lld_master_transmit_timeout:0000000000000080 $d
+     /tmp/ccUGuoCc.s:796    .bss.I2CD1:0000000000000000 I2CD1
+     /tmp/ccUGuoCc.s:792    .bss.I2CD1:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+chSysHalt
+chThdResumeI
+_port_irq_epilogue
+i2cObjectInit
+_stm32_dma_streams
+dmaStreamAllocate
+nvicEnableVector
+dmaStreamRelease
+nvicDisableVector
+chThdSuspendTimeoutS

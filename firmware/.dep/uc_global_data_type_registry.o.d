@@ -1,0 +1,212 @@
+build/obj/uc_global_data_type_registry.o: \
+ ../UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/node/global_data_type_registry.hpp \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cassert \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/arm-none-eabi/thumb/v7e-m/fpv4-sp/hard/bits/c++config.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/arm-none-eabi/thumb/v7e-m/fpv4-sp/hard/bits/os_defines.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/arm-none-eabi/thumb/v7e-m/fpv4-sp/hard/bits/cpu_defines.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/assert.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/newlib.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_newlib_version.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/config.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/ieeefp.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/features.h \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/error.hpp \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/build_config.hpp \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/std.hpp \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdarg \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdarg.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstddef \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stddef.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdint \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdint.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdint.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_default_types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_intsup.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_stdint.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdio \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdio.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/cdefs.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/reent.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/lock.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/endian.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_endian.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/select.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_sigset.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_timeval.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/timespec.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_timespec.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_pthreadtypes.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/sched.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/types.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/stdio.h \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/data_type.hpp \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstring \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/string.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/xlocale.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/strings.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/string.h \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/transport/transfer.hpp \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/util/templates.hpp \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/climits \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include-fixed/limits.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include-fixed/syslimits.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/limits.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cmath \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/bits/cpp_type_traits.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/ext/type_traits.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/math.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/bits/std_abs.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdlib.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/stdlib.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/alloca.h \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cfloat \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/float.h \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/util/linked_list.hpp \
+ /home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdlib \
+ ../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/debug.hpp
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/node/global_data_type_registry.hpp:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cassert:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/arm-none-eabi/thumb/v7e-m/fpv4-sp/hard/bits/c++config.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/arm-none-eabi/thumb/v7e-m/fpv4-sp/hard/bits/os_defines.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/arm-none-eabi/thumb/v7e-m/fpv4-sp/hard/bits/cpu_defines.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/assert.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/newlib.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_newlib_version.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/config.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/ieeefp.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/features.h:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/error.hpp:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/build_config.hpp:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/std.hpp:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdarg:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdarg.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstddef:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stddef.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdint:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdint.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdint.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_default_types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_intsup.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_stdint.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdio:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdio.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/cdefs.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/reent.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_ansi.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/lock.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/endian.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_endian.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/select.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_sigset.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_timeval.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/timespec.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_timespec.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_pthreadtypes.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/sched.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/types.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/stdio.h:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/data_type.hpp:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstring:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/string.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/xlocale.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/strings.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/string.h:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/transport/transfer.hpp:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/util/templates.hpp:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/climits:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include-fixed/limits.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include-fixed/syslimits.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/limits.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cmath:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/bits/cpp_type_traits.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/ext/type_traits.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/math.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/bits/std_abs.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdlib.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/stdlib.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/alloca.h:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cfloat:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/float.h:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/util/linked_list.hpp:
+
+/home/cfc/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/c++/7.2.1/cstdlib:
+
+../UA_UAVCAN/libuavcan/libuavcan/include/uavcan/debug.hpp:

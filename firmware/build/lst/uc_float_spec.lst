@@ -1,0 +1,115 @@
+ARM GAS  /tmp/cc8EA2KR.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"uc_float_spec.cpp"
+  14              		.section	.text._ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf,"ax",%progbits
+  15              		.align	1
+  16              		.p2align 4,,15
+  17              		.global	_ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu fpv4-sp-d16
+  22              		.type	_ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf, %function
+  23              	_ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 10EE103A 		vmov	r3, s0	@ int
+  28 0004 23F00042 		bic	r2, r3, #-2147483648
+  29 0008 B2F1FF4F 		cmp	r2, #2139095040
+  30 000c 0AD3     		bcc	.L2
+  31 000e 4FEA1343 		lsr	r3, r3, #16
+  32 0012 47F6FF70 		movw	r0, #32767
+  33 0016 03F40043 		and	r3, r3, #32768
+  34 001a 08BF     		it	eq
+  35 001c 4FF4F840 		moveq	r0, #31744
+  36 0020 1843     		orrs	r0, r0, r3
+  37 0022 7047     		bx	lr
+  38              	.L2:
+  39 0024 0B48     		ldr	r0, .L8
+  40 0026 DFED0C7A 		vldr.32	s15, .L8+4
+  41 002a 1840     		ands	r0, r0, r3
+  42 002c 07EE100A 		vmov	s14, r0
+  43 0030 67EE277A 		vmul.f32	s15, s14, s15
+  44 0034 1B0C     		lsrs	r3, r3, #16
+  45 0036 17EE900A 		vmov	r0, s15
+  46 003a 00F58050 		add	r0, r0, #4096
+  47 003e B0F1786F 		cmp	r0, #260046848
+  48 0042 94BF     		ite	ls
+  49 0044 C0F34F30 		ubfxls	r0, r0, #13, #16
+  50 0048 4FF4F840 		movhi	r0, #31744
+  51 004c 03F40043 		and	r3, r3, #32768
+  52 0050 1843     		orrs	r0, r0, r3
+  53 0052 7047     		bx	lr
+  54              	.L9:
+  55              		.align	2
+  56              	.L8:
+  57 0054 00F0FF7F 		.word	2147479552
+ARM GAS  /tmp/cc8EA2KR.s 			page 2
+
+
+  58 0058 00008007 		.word	125829120
+  59              		.size	_ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf, .-_ZN6uavcan16IEEE754Converter16nativeIeee
+  60              		.section	.text._ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt,"ax",%progbits
+  61              		.align	1
+  62              		.p2align 4,,15
+  63              		.global	_ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt
+  64              		.syntax unified
+  65              		.thumb
+  66              		.thumb_func
+  67              		.fpu fpv4-sp-d16
+  68              		.type	_ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt, %function
+  69              	_ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt:
+  70              		@ args = 0, pretend = 0, frame = 0
+  71              		@ frame_needed = 0, uses_anonymous_args = 0
+  72              		@ link register save eliminated.
+  73 0000 0D4B     		ldr	r3, .L14
+  74 0002 DFED0E7A 		vldr.32	s15, .L14+4
+  75 0006 9FED0E7A 		vldr.32	s14, .L14+8
+  76 000a 03EA4033 		and	r3, r3, r0, lsl #13
+  77 000e 06EE903A 		vmov	s13, r3
+  78 0012 66EEA77A 		vmul.f32	s15, s13, s15
+  79 0016 0004     		lsls	r0, r0, #16
+  80 0018 17EE903A 		vmov	r3, s15	@ int
+  81 001c F4EEC77A 		vcmpe.f32	s15, s14
+  82 0020 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  83 0024 A8BF     		it	ge
+  84 0026 43F0FF43 		orrge	r3, r3, #2139095040
+  85 002a 00F00040 		and	r0, r0, #-2147483648
+  86 002e 1843     		orrs	r0, r0, r3
+  87 0030 00EE100A 		vmov	s0, r0
+  88 0034 7047     		bx	lr
+  89              	.L15:
+  90 0036 00BF     		.align	2
+  91              	.L14:
+  92 0038 00E0FF0F 		.word	268427264
+  93 003c 00008077 		.word	2004877312
+  94 0040 00008047 		.word	1199570944
+  95              		.size	_ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt, .-_ZN6uavcan16IEEE754Converter16halfToNati
+  96              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cc8EA2KR.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 uc_float_spec.cpp
+     /tmp/cc8EA2KR.s:15     .text._ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf:0000000000000000 $t
+     /tmp/cc8EA2KR.s:23     .text._ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf:0000000000000000 _ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf
+     /tmp/cc8EA2KR.s:57     .text._ZN6uavcan16IEEE754Converter16nativeIeeeToHalfEf:0000000000000054 $d
+     /tmp/cc8EA2KR.s:61     .text._ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt:0000000000000000 $t
+     /tmp/cc8EA2KR.s:69     .text._ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt:0000000000000000 _ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt
+     /tmp/cc8EA2KR.s:92     .text._ZN6uavcan16IEEE754Converter16halfToNativeIeeeEt:0000000000000038 $d
+
+NO UNDEFINED SYMBOLS

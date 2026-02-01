@@ -1,0 +1,523 @@
+ARM GAS  /tmp/ccI98RsI.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"uc_global_data_type_registry.cpp"
+  14              		.section	.text._ZN6uavcan22GlobalDataTypeRegistryD2Ev,"axG",%progbits,_ZN6uavcan22GlobalDataTypeRe
+  15              		.align	1
+  16              		.p2align 4,,15
+  17              		.weak	_ZN6uavcan22GlobalDataTypeRegistryD2Ev
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu fpv4-sp-d16
+  22              		.type	_ZN6uavcan22GlobalDataTypeRegistryD2Ev, %function
+  23              	_ZN6uavcan22GlobalDataTypeRegistryD2Ev:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 7047     		bx	lr
+  28              		.size	_ZN6uavcan22GlobalDataTypeRegistryD2Ev, .-_ZN6uavcan22GlobalDataTypeRegistryD2Ev
+  29              		.weak	_ZN6uavcan22GlobalDataTypeRegistryD1Ev
+  30              		.thumb_set _ZN6uavcan22GlobalDataTypeRegistryD1Ev,_ZN6uavcan22GlobalDataTypeRegistryD2Ev
+  31 0002 00BF     		.section	.text._ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE,"ax",%progbits
+  32              		.align	1
+  33              		.p2align 4,,15
+  34              		.global	_ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE
+  35              		.syntax unified
+  36              		.thumb
+  37              		.thumb_func
+  38              		.fpu fpv4-sp-d16
+  39              		.type	_ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE, %function
+  40              	_ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE:
+  41              		@ args = 0, pretend = 0, frame = 0
+  42              		@ frame_needed = 0, uses_anonymous_args = 0
+  43              		@ link register save eliminated.
+  44 0000 0129     		cmp	r1, #1
+  45 0002 02D0     		beq	.L7
+  46 0004 19B9     		cbnz	r1, .L6
+  47 0006 0830     		adds	r0, r0, #8
+  48 0008 7047     		bx	lr
+  49              	.L7:
+  50 000a 0430     		adds	r0, r0, #4
+  51 000c 7047     		bx	lr
+  52              	.L6:
+  53 000e 0020     		movs	r0, #0
+  54 0010 7047     		bx	lr
+  55              		.size	_ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE, .-_ZNK6uavcan22GlobalDat
+  56 0012 00BF     		.section	.text._ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE,"ax",%progbits
+  57              		.align	1
+ARM GAS  /tmp/ccI98RsI.s 			page 2
+
+
+  58              		.p2align 4,,15
+  59              		.global	_ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE
+  60              		.syntax unified
+  61              		.thumb
+  62              		.thumb_func
+  63              		.fpu fpv4-sp-d16
+  64              		.type	_ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE, %function
+  65              	_ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE:
+  66              		@ args = 0, pretend = 0, frame = 0
+  67              		@ frame_needed = 0, uses_anonymous_args = 0
+  68 0000 0029     		cmp	r1, #0
+  69 0002 3DD0     		beq	.L20
+  70 0004 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  71 0006 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+  72 0008 002B     		cmp	r3, #0
+  73 000a 32D1     		bne	.L21
+  74 000c 0D46     		mov	r5, r1
+  75 000e 097D     		ldrb	r1, [r1, #20]	@ zero_extendqisi2
+  76 0010 0129     		cmp	r1, #1
+  77 0012 33D0     		beq	.L49
+  78 0014 0029     		cmp	r1, #0
+  79 0016 35D1     		bne	.L22
+  80 0018 00F10807 		add	r7, r0, #8
+  81              	.L11:
+  82 001c 3C68     		ldr	r4, [r7]
+  83 001e 1CB3     		cbz	r4, .L14
+  84 0020 A542     		cmp	r5, r4
+  85 0022 1DD0     		beq	.L50
+  86 0024 2246     		mov	r2, r4
+  87 0026 02E0     		b	.L13
+  88              	.L52:
+  89 0028 9D42     		cmp	r5, r3
+  90 002a 2DD0     		beq	.L51
+  91 002c 1A46     		mov	r2, r3
+  92              	.L13:
+  93 002e 1368     		ldr	r3, [r2]
+  94 0030 002B     		cmp	r3, #0
+  95 0032 F9D1     		bne	.L52
+  96              	.L17:
+  97 0034 2046     		mov	r0, r4
+  98 0036 2A69     		ldr	r2, [r5, #16]
+  99 0038 50F8086B 		ldr	r6, [r0], #8
+ 100 003c FFF7FEFF 		bl	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc
+ 101 0040 50B1     		cbz	r0, .L18
+ 102 0042 3A68     		ldr	r2, [r7]
+ 103 0044 42B1     		cbz	r2, .L18
+ 104 0046 9442     		cmp	r4, r2
+ 105 0048 03D1     		bne	.L19
+ 106 004a 0FE0     		b	.L53
+ 107              	.L55:
+ 108 004c 9C42     		cmp	r4, r3
+ 109 004e 12D0     		beq	.L54
+ 110 0050 1A46     		mov	r2, r3
+ 111              	.L19:
+ 112 0052 1368     		ldr	r3, [r2]
+ 113 0054 002B     		cmp	r3, #0
+ 114 0056 F9D1     		bne	.L55
+ARM GAS  /tmp/ccI98RsI.s 			page 3
+
+
+ 115              	.L18:
+ 116 0058 36B1     		cbz	r6, .L14
+ 117 005a 297D     		ldrb	r1, [r5, #20]	@ zero_extendqisi2
+ 118 005c 3446     		mov	r4, r6
+ 119 005e E9E7     		b	.L17
+ 120              	.L50:
+ 121 0060 2C68     		ldr	r4, [r5]
+ 122 0062 3C60     		str	r4, [r7]
+ 123 0064 002C     		cmp	r4, #0
+ 124 0066 E5D1     		bne	.L17
+ 125              	.L14:
+ 126 0068 0020     		movs	r0, #0
+ 127 006a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 128              	.L53:
+ 129 006c 2368     		ldr	r3, [r4]
+ 130 006e 3B60     		str	r3, [r7]
+ 131 0070 F2E7     		b	.L18
+ 132              	.L21:
+ 133 0072 0320     		movs	r0, #3
+ 134 0074 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 135              	.L54:
+ 136 0076 2368     		ldr	r3, [r4]
+ 137 0078 1360     		str	r3, [r2]
+ 138 007a EDE7     		b	.L18
+ 139              	.L49:
+ 140 007c 071D     		adds	r7, r0, #4
+ 141 007e CDE7     		b	.L11
+ 142              	.L20:
+ 143 0080 0220     		movs	r0, #2
+ 144 0082 7047     		bx	lr
+ 145              	.L22:
+ 146 0084 0220     		movs	r0, #2
+ 147 0086 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 148              	.L51:
+ 149 0088 2B68     		ldr	r3, [r5]
+ 150 008a 1360     		str	r3, [r2]
+ 151 008c D2E7     		b	.L17
+ 152              		.size	_ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE, .-_ZN6uavcan22GlobalDataTypeRegistry
+ 153 008e 00BF     		.section	.text._ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE,"ax",%progbits
+ 154              		.align	1
+ 155              		.p2align 4,,15
+ 156              		.global	_ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE
+ 157              		.syntax unified
+ 158              		.thumb
+ 159              		.thumb_func
+ 160              		.fpu fpv4-sp-d16
+ 161              		.type	_ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE, %function
+ 162              	_ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE:
+ 163              		@ args = 0, pretend = 0, frame = 0
+ 164              		@ frame_needed = 0, uses_anonymous_args = 0
+ 165 0000 79B3     		cbz	r1, .L102
+ 166 0002 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+ 167 0006 0646     		mov	r6, r0
+ 168 0008 01F10800 		add	r0, r1, #8
+ 169 000c 0D46     		mov	r5, r1
+ 170 000e FFF7FEFF 		bl	_ZNK6uavcan18DataTypeDescriptor7isValidEv
+ 171 0012 18B3     		cbz	r0, .L59
+ARM GAS  /tmp/ccI98RsI.s 			page 4
+
+
+ 172 0014 337B     		ldrb	r3, [r6, #12]	@ zero_extendqisi2
+ 173 0016 33BB     		cbnz	r3, .L74
+ 174 0018 2B7D     		ldrb	r3, [r5, #20]	@ zero_extendqisi2
+ 175 001a 012B     		cmp	r3, #1
+ 176 001c 26D0     		beq	.L103
+ 177 001e EBB9     		cbnz	r3, .L59
+ 178 0020 0836     		adds	r6, r6, #8
+ 179              	.L61:
+ 180 0022 D6F80090 		ldr	r9, [r6]
+ 181 0026 AF69     		ldr	r7, [r5, #24]
+ 182 0028 B9F1000F 		cmp	r9, #0
+ 183 002c 2CD0     		beq	.L62
+ 184 002e D9F818A0 		ldr	r10, [r9, #24]
+ 185 0032 BA45     		cmp	r10, r7
+ 186 0034 0FD0     		beq	.L77
+ 187 0036 D5F81080 		ldr	r8, [r5, #16]
+ 188 003a 4C46     		mov	r4, r9
+ 189 003c 04E0     		b	.L63
+ 190              	.L105:
+ 191 003e 2468     		ldr	r4, [r4]
+ 192 0040 B4B1     		cbz	r4, .L104
+ 193 0042 A369     		ldr	r3, [r4, #24]
+ 194 0044 BB42     		cmp	r3, r7
+ 195 0046 06D0     		beq	.L77
+ 196              	.L63:
+ 197 0048 5022     		movs	r2, #80
+ 198 004a 4146     		mov	r1, r8
+ 199 004c 2069     		ldr	r0, [r4, #16]
+ 200 004e FFF7FEFF 		bl	strncmp
+ 201 0052 0028     		cmp	r0, #0
+ 202 0054 F3D1     		bne	.L105
+ 203              	.L77:
+ 204 0056 0120     		movs	r0, #1
+ 205 0058 BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 206              	.L59:
+ 207 005c 0220     		movs	r0, #2
+ 208              	.L96:
+ 209 005e BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 210              	.L102:
+ 211 0062 0220     		movs	r0, #2
+ 212 0064 7047     		bx	lr
+ 213              	.L74:
+ 214 0066 0320     		movs	r0, #3
+ 215 0068 BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 216              	.L103:
+ 217 006c 0436     		adds	r6, r6, #4
+ 218 006e D8E7     		b	.L61
+ 219              	.L104:
+ 220 0070 4D45     		cmp	r5, r9
+ 221 0072 1AD0     		beq	.L72
+ 222 0074 4A46     		mov	r2, r9
+ 223 0076 02E0     		b	.L68
+ 224              	.L107:
+ 225 0078 9D42     		cmp	r5, r3
+ 226 007a 20D0     		beq	.L106
+ 227 007c 1A46     		mov	r2, r3
+ 228              	.L68:
+ARM GAS  /tmp/ccI98RsI.s 			page 5
+
+
+ 229 007e 1368     		ldr	r3, [r2]
+ 230 0080 002B     		cmp	r3, #0
+ 231 0082 F9D1     		bne	.L107
+ 232              	.L73:
+ 233 0084 5745     		cmp	r7, r10
+ 234 0086 08D2     		bcs	.L69
+ 235              	.L62:
+ 236 0088 C5F80090 		str	r9, [r5]
+ 237 008c 3560     		str	r5, [r6]
+ 238              	.L70:
+ 239 008e 0020     		movs	r0, #0
+ 240 0090 E5E7     		b	.L96
+ 241              	.L108:
+ 242 0092 9A69     		ldr	r2, [r3, #24]
+ 243 0094 BA42     		cmp	r2, r7
+ 244 0096 04D8     		bhi	.L71
+ 245 0098 9946     		mov	r9, r3
+ 246              	.L69:
+ 247 009a D9F80030 		ldr	r3, [r9]
+ 248 009e 002B     		cmp	r3, #0
+ 249 00a0 F7D1     		bne	.L108
+ 250              	.L71:
+ 251 00a2 2B60     		str	r3, [r5]
+ 252 00a4 C9F80050 		str	r5, [r9]
+ 253 00a8 F1E7     		b	.L70
+ 254              	.L72:
+ 255 00aa D5F80090 		ldr	r9, [r5]
+ 256 00ae C6F80090 		str	r9, [r6]
+ 257 00b2 B9F1000F 		cmp	r9, #0
+ 258 00b6 E7D0     		beq	.L62
+ 259 00b8 D9F818A0 		ldr	r10, [r9, #24]
+ 260 00bc E2E7     		b	.L73
+ 261              	.L106:
+ 262 00be 2B68     		ldr	r3, [r5]
+ 263 00c0 1360     		str	r3, [r2]
+ 264 00c2 DFE7     		b	.L73
+ 265              		.size	_ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE, .-_ZN6uavcan22GlobalDataTypeReg
+ 266              		.section	.text._ZN6uavcan22GlobalDataTypeRegistry8instanceEv,"ax",%progbits
+ 267              		.align	1
+ 268              		.p2align 4,,15
+ 269              		.global	_ZN6uavcan22GlobalDataTypeRegistry8instanceEv
+ 270              		.syntax unified
+ 271              		.thumb
+ 272              		.thumb_func
+ 273              		.fpu fpv4-sp-d16
+ 274              		.type	_ZN6uavcan22GlobalDataTypeRegistry8instanceEv, %function
+ 275              	_ZN6uavcan22GlobalDataTypeRegistry8instanceEv:
+ 276              		@ args = 0, pretend = 0, frame = 0
+ 277              		@ frame_needed = 0, uses_anonymous_args = 0
+ 278 0000 38B5     		push	{r3, r4, r5, lr}
+ 279 0002 094C     		ldr	r4, .L112
+ 280 0004 2368     		ldr	r3, [r4]
+ 281 0006 13F00103 		ands	r3, r3, #1
+ 282 000a 0AD1     		bne	.L110
+ 283 000c 074D     		ldr	r5, .L112+4
+ 284 000e 084A     		ldr	r2, .L112+8
+ 285 0010 6B60     		str	r3, [r5, #4]
+ARM GAS  /tmp/ccI98RsI.s 			page 6
+
+
+ 286 0012 AB60     		str	r3, [r5, #8]
+ 287 0014 2B73     		strb	r3, [r5, #12]
+ 288 0016 0749     		ldr	r1, .L112+12
+ 289 0018 0123     		movs	r3, #1
+ 290 001a 2846     		mov	r0, r5
+ 291 001c 2360     		str	r3, [r4]
+ 292 001e FFF7FEFF 		bl	__aeabi_atexit
+ 293              	.L110:
+ 294 0022 0248     		ldr	r0, .L112+4
+ 295 0024 38BD     		pop	{r3, r4, r5, pc}
+ 296              	.L113:
+ 297 0026 00BF     		.align	2
+ 298              	.L112:
+ 299 0028 00000000 		.word	.LANCHOR0
+ 300 002c 00000000 		.word	.LANCHOR1
+ 301 0030 00000000 		.word	__dso_handle
+ 302 0034 00000000 		.word	_ZN6uavcan22GlobalDataTypeRegistryD1Ev
+ 303              		.size	_ZN6uavcan22GlobalDataTypeRegistry8instanceEv, .-_ZN6uavcan22GlobalDataTypeRegistry8instance
+ 304              		.section	.text._ZN6uavcan22GlobalDataTypeRegistry6freezeEv,"ax",%progbits
+ 305              		.align	1
+ 306              		.p2align 4,,15
+ 307              		.global	_ZN6uavcan22GlobalDataTypeRegistry6freezeEv
+ 308              		.syntax unified
+ 309              		.thumb
+ 310              		.thumb_func
+ 311              		.fpu fpv4-sp-d16
+ 312              		.type	_ZN6uavcan22GlobalDataTypeRegistry6freezeEv, %function
+ 313              	_ZN6uavcan22GlobalDataTypeRegistry6freezeEv:
+ 314              		@ args = 0, pretend = 0, frame = 0
+ 315              		@ frame_needed = 0, uses_anonymous_args = 0
+ 316              		@ link register save eliminated.
+ 317 0000 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+ 318 0002 0BB9     		cbnz	r3, .L114
+ 319 0004 0123     		movs	r3, #1
+ 320 0006 0373     		strb	r3, [r0, #12]
+ 321              	.L114:
+ 322 0008 7047     		bx	lr
+ 323              		.size	_ZN6uavcan22GlobalDataTypeRegistry6freezeEv, .-_ZN6uavcan22GlobalDataTypeRegistry6freezeEv
+ 324 000a 00BF     		.section	.text._ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc,"ax",%progbits
+ 325              		.align	1
+ 326              		.p2align 4,,15
+ 327              		.global	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc
+ 328              		.syntax unified
+ 329              		.thumb
+ 330              		.thumb_func
+ 331              		.fpu fpv4-sp-d16
+ 332              		.type	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc, %function
+ 333              	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc:
+ 334              		@ args = 0, pretend = 0, frame = 0
+ 335              		@ frame_needed = 0, uses_anonymous_args = 0
+ 336 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 337 0002 AAB1     		cbz	r2, .L117
+ 338 0004 0129     		cmp	r1, #1
+ 339 0006 16D0     		beq	.L130
+ 340 0008 91B9     		cbnz	r1, .L117
+ 341 000a 0830     		adds	r0, r0, #8
+ 342              	.L119:
+ARM GAS  /tmp/ccI98RsI.s 			page 7
+
+
+ 343 000c 0468     		ldr	r4, [r0]
+ 344 000e 1746     		mov	r7, r2
+ 345 0010 0E46     		mov	r6, r1
+ 346 0012 14B9     		cbnz	r4, .L121
+ 347 0014 0CE0     		b	.L117
+ 348              	.L131:
+ 349 0016 2468     		ldr	r4, [r4]
+ 350 0018 54B1     		cbz	r4, .L117
+ 351              	.L121:
+ 352 001a 04F10805 		add	r5, r4, #8
+ 353 001e 2846     		mov	r0, r5
+ 354 0020 3A46     		mov	r2, r7
+ 355 0022 3146     		mov	r1, r6
+ 356 0024 FFF7FEFF 		bl	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc
+ 357 0028 0028     		cmp	r0, #0
+ 358 002a F4D0     		beq	.L131
+ 359 002c 2846     		mov	r0, r5
+ 360 002e F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 361              	.L117:
+ 362 0030 0025     		movs	r5, #0
+ 363 0032 2846     		mov	r0, r5
+ 364 0034 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 365              	.L130:
+ 366 0036 0430     		adds	r0, r0, #4
+ 367 0038 E8E7     		b	.L119
+ 368              		.size	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc, .-_ZNK6uavcan22GlobalDataTyp
+ 369 003a 00BF     		.section	.text._ZNK6uavcan22GlobalDataTypeRegistry4findEPKc,"ax",%progbits
+ 370              		.align	1
+ 371              		.p2align 4,,15
+ 372              		.global	_ZNK6uavcan22GlobalDataTypeRegistry4findEPKc
+ 373              		.syntax unified
+ 374              		.thumb
+ 375              		.thumb_func
+ 376              		.fpu fpv4-sp-d16
+ 377              		.type	_ZNK6uavcan22GlobalDataTypeRegistry4findEPKc, %function
+ 378              	_ZNK6uavcan22GlobalDataTypeRegistry4findEPKc:
+ 379              		@ args = 0, pretend = 0, frame = 0
+ 380              		@ frame_needed = 0, uses_anonymous_args = 0
+ 381 0000 38B5     		push	{r3, r4, r5, lr}
+ 382 0002 0A46     		mov	r2, r1
+ 383 0004 0C46     		mov	r4, r1
+ 384 0006 0121     		movs	r1, #1
+ 385 0008 0546     		mov	r5, r0
+ 386 000a FFF7FEFF 		bl	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc
+ 387 000e 00B1     		cbz	r0, .L135
+ 388 0010 38BD     		pop	{r3, r4, r5, pc}
+ 389              	.L135:
+ 390 0012 0146     		mov	r1, r0
+ 391 0014 2246     		mov	r2, r4
+ 392 0016 2846     		mov	r0, r5
+ 393 0018 BDE83840 		pop	{r3, r4, r5, lr}
+ 394 001c FFF7FEBF 		b	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc
+ 395              		.size	_ZNK6uavcan22GlobalDataTypeRegistry4findEPKc, .-_ZNK6uavcan22GlobalDataTypeRegistry4findEPKc
+ 396              		.section	.text._ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE,"ax",%p
+ 397              		.align	1
+ 398              		.p2align 4,,15
+ 399              		.global	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE
+ARM GAS  /tmp/ccI98RsI.s 			page 8
+
+
+ 400              		.syntax unified
+ 401              		.thumb
+ 402              		.thumb_func
+ 403              		.fpu fpv4-sp-d16
+ 404              		.type	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE, %function
+ 405              	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE:
+ 406              		@ args = 0, pretend = 0, frame = 0
+ 407              		@ frame_needed = 0, uses_anonymous_args = 0
+ 408 0000 0129     		cmp	r1, #1
+ 409 0002 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 410 0004 16D0     		beq	.L147
+ 411 0006 91B9     		cbnz	r1, .L139
+ 412 0008 0830     		adds	r0, r0, #8
+ 413              	.L138:
+ 414 000a 0468     		ldr	r4, [r0]
+ 415 000c 1746     		mov	r7, r2
+ 416 000e 0E46     		mov	r6, r1
+ 417 0010 14B9     		cbnz	r4, .L141
+ 418 0012 0CE0     		b	.L139
+ 419              	.L148:
+ 420 0014 2468     		ldr	r4, [r4]
+ 421 0016 54B1     		cbz	r4, .L139
+ 422              	.L141:
+ 423 0018 04F10805 		add	r5, r4, #8
+ 424 001c 2846     		mov	r0, r5
+ 425 001e 3A46     		mov	r2, r7
+ 426 0020 3146     		mov	r1, r6
+ 427 0022 FFF7FEFF 		bl	_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE
+ 428 0026 0028     		cmp	r0, #0
+ 429 0028 F4D0     		beq	.L148
+ 430 002a 2846     		mov	r0, r5
+ 431 002c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 432              	.L139:
+ 433 002e 0025     		movs	r5, #0
+ 434 0030 2846     		mov	r0, r5
+ 435 0032 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 436              	.L147:
+ 437 0034 0430     		adds	r0, r0, #4
+ 438 0036 E8E7     		b	.L138
+ 439              		.size	_ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE, .-_ZNK6uavcan22
+ 440              		.section	.bss._ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton,"aw",%nobits
+ 441              		.align	2
+ 442              		.set	.LANCHOR0,. + 0
+ 443              		.type	_ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton, %object
+ 444              		.size	_ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton, 4
+ 445              	_ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton:
+ 446 0000 00000000 		.space	4
+ 447              		.section	.bss._ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton,"aw",%nobits
+ 448              		.align	2
+ 449              		.set	.LANCHOR1,. + 0
+ 450              		.type	_ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton, %object
+ 451              		.size	_ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton, 16
+ 452              	_ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton:
+ 453 0000 00000000 		.space	16
+ 453      00000000 
+ 453      00000000 
+ 453      00000000 
+ARM GAS  /tmp/ccI98RsI.s 			page 9
+
+
+ 454              		.hidden	__dso_handle
+ 455              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccI98RsI.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 uc_global_data_type_registry.cpp
+     /tmp/ccI98RsI.s:15     .text._ZN6uavcan22GlobalDataTypeRegistryD2Ev:0000000000000000 $t
+     /tmp/ccI98RsI.s:23     .text._ZN6uavcan22GlobalDataTypeRegistryD2Ev:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistryD2Ev
+     /tmp/ccI98RsI.s:23     .text._ZN6uavcan22GlobalDataTypeRegistryD2Ev:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistryD1Ev
+     /tmp/ccI98RsI.s:32     .text._ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE:0000000000000000 $t
+     /tmp/ccI98RsI.s:40     .text._ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE:0000000000000000 _ZNK6uavcan22GlobalDataTypeRegistry10selectListENS_12DataTypeKindE
+     /tmp/ccI98RsI.s:57     .text._ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE:0000000000000000 $t
+     /tmp/ccI98RsI.s:65     .text._ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistry6removeEPNS0_5EntryE
+     /tmp/ccI98RsI.s:154    .text._ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE:0000000000000000 $t
+     /tmp/ccI98RsI.s:162    .text._ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistry10registImplEPNS0_5EntryE
+     /tmp/ccI98RsI.s:267    .text._ZN6uavcan22GlobalDataTypeRegistry8instanceEv:0000000000000000 $t
+     /tmp/ccI98RsI.s:275    .text._ZN6uavcan22GlobalDataTypeRegistry8instanceEv:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistry8instanceEv
+     /tmp/ccI98RsI.s:299    .text._ZN6uavcan22GlobalDataTypeRegistry8instanceEv:0000000000000028 $d
+     /tmp/ccI98RsI.s:305    .text._ZN6uavcan22GlobalDataTypeRegistry6freezeEv:0000000000000000 $t
+     /tmp/ccI98RsI.s:313    .text._ZN6uavcan22GlobalDataTypeRegistry6freezeEv:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistry6freezeEv
+     /tmp/ccI98RsI.s:325    .text._ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc:0000000000000000 $t
+     /tmp/ccI98RsI.s:333    .text._ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc:0000000000000000 _ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindEPKc
+     /tmp/ccI98RsI.s:370    .text._ZNK6uavcan22GlobalDataTypeRegistry4findEPKc:0000000000000000 $t
+     /tmp/ccI98RsI.s:378    .text._ZNK6uavcan22GlobalDataTypeRegistry4findEPKc:0000000000000000 _ZNK6uavcan22GlobalDataTypeRegistry4findEPKc
+     /tmp/ccI98RsI.s:397    .text._ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE:0000000000000000 $t
+     /tmp/ccI98RsI.s:405    .text._ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE:0000000000000000 _ZNK6uavcan22GlobalDataTypeRegistry4findENS_12DataTypeKindENS_10DataTypeIDE
+     /tmp/ccI98RsI.s:441    .bss._ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton:0000000000000000 $d
+     /tmp/ccI98RsI.s:445    .bss._ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton:0000000000000000 _ZGVZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton
+     /tmp/ccI98RsI.s:448    .bss._ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton:0000000000000000 $d
+     /tmp/ccI98RsI.s:452    .bss._ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton:0000000000000000 _ZZN6uavcan22GlobalDataTypeRegistry8instanceEvE9singleton
+                           .group:0000000000000000 _ZN6uavcan22GlobalDataTypeRegistryD5Ev
+
+UNDEFINED SYMBOLS
+_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindEPKc
+_ZNK6uavcan18DataTypeDescriptor7isValidEv
+strncmp
+__aeabi_atexit
+__dso_handle
+_ZNK6uavcan18DataTypeDescriptor5matchENS_12DataTypeKindENS_10DataTypeIDE

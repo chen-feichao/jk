@@ -1,0 +1,928 @@
+ARM GAS  /tmp/ccm7ZdNx.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"serial_lld.c"
+  14              		.section	.text.notify1,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	notify1, %function
+  21              	notify1:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 024A     		ldr	r2, .L2
+  26 0002 D368     		ldr	r3, [r2, #12]
+  27 0004 43F08003 		orr	r3, r3, #128
+  28 0008 D360     		str	r3, [r2, #12]
+  29 000a 7047     		bx	lr
+  30              	.L3:
+  31              		.align	2
+  32              	.L2:
+  33 000c 00100140 		.word	1073811456
+  34              		.size	notify1, .-notify1
+  35              		.section	.text.notify2,"ax",%progbits
+  36              		.align	1
+  37              		.syntax unified
+  38              		.thumb
+  39              		.thumb_func
+  40              		.fpu fpv4-sp-d16
+  41              		.type	notify2, %function
+  42              	notify2:
+  43              		@ args = 0, pretend = 0, frame = 0
+  44              		@ frame_needed = 0, uses_anonymous_args = 0
+  45              		@ link register save eliminated.
+  46 0000 024A     		ldr	r2, .L5
+  47 0002 D368     		ldr	r3, [r2, #12]
+  48 0004 43F08003 		orr	r3, r3, #128
+  49 0008 D360     		str	r3, [r2, #12]
+  50 000a 7047     		bx	lr
+  51              	.L6:
+  52              		.align	2
+  53              	.L5:
+  54 000c 00440040 		.word	1073759232
+  55              		.size	notify2, .-notify2
+  56              		.section	.text.notify3,"ax",%progbits
+  57              		.align	1
+ARM GAS  /tmp/ccm7ZdNx.s 			page 2
+
+
+  58              		.syntax unified
+  59              		.thumb
+  60              		.thumb_func
+  61              		.fpu fpv4-sp-d16
+  62              		.type	notify3, %function
+  63              	notify3:
+  64              		@ args = 0, pretend = 0, frame = 0
+  65              		@ frame_needed = 0, uses_anonymous_args = 0
+  66              		@ link register save eliminated.
+  67 0000 024A     		ldr	r2, .L8
+  68 0002 D368     		ldr	r3, [r2, #12]
+  69 0004 43F08003 		orr	r3, r3, #128
+  70 0008 D360     		str	r3, [r2, #12]
+  71 000a 7047     		bx	lr
+  72              	.L9:
+  73              		.align	2
+  74              	.L8:
+  75 000c 00480040 		.word	1073760256
+  76              		.size	notify3, .-notify3
+  77              		.section	.text.notify4,"ax",%progbits
+  78              		.align	1
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  82              		.fpu fpv4-sp-d16
+  83              		.type	notify4, %function
+  84              	notify4:
+  85              		@ args = 0, pretend = 0, frame = 0
+  86              		@ frame_needed = 0, uses_anonymous_args = 0
+  87              		@ link register save eliminated.
+  88 0000 024A     		ldr	r2, .L11
+  89 0002 D368     		ldr	r3, [r2, #12]
+  90 0004 43F08003 		orr	r3, r3, #128
+  91 0008 D360     		str	r3, [r2, #12]
+  92 000a 7047     		bx	lr
+  93              	.L12:
+  94              		.align	2
+  95              	.L11:
+  96 000c 004C0040 		.word	1073761280
+  97              		.size	notify4, .-notify4
+  98              		.section	.text.notify5,"ax",%progbits
+  99              		.align	1
+ 100              		.syntax unified
+ 101              		.thumb
+ 102              		.thumb_func
+ 103              		.fpu fpv4-sp-d16
+ 104              		.type	notify5, %function
+ 105              	notify5:
+ 106              		@ args = 0, pretend = 0, frame = 0
+ 107              		@ frame_needed = 0, uses_anonymous_args = 0
+ 108              		@ link register save eliminated.
+ 109 0000 024A     		ldr	r2, .L14
+ 110 0002 D368     		ldr	r3, [r2, #12]
+ 111 0004 43F08003 		orr	r3, r3, #128
+ 112 0008 D360     		str	r3, [r2, #12]
+ 113 000a 7047     		bx	lr
+ 114              	.L15:
+ARM GAS  /tmp/ccm7ZdNx.s 			page 3
+
+
+ 115              		.align	2
+ 116              	.L14:
+ 117 000c 00500040 		.word	1073762304
+ 118              		.size	notify5, .-notify5
+ 119              		.section	.text.notify6,"ax",%progbits
+ 120              		.align	1
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu fpv4-sp-d16
+ 125              		.type	notify6, %function
+ 126              	notify6:
+ 127              		@ args = 0, pretend = 0, frame = 0
+ 128              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129              		@ link register save eliminated.
+ 130 0000 024A     		ldr	r2, .L17
+ 131 0002 D368     		ldr	r3, [r2, #12]
+ 132 0004 43F08003 		orr	r3, r3, #128
+ 133 0008 D360     		str	r3, [r2, #12]
+ 134 000a 7047     		bx	lr
+ 135              	.L18:
+ 136              		.align	2
+ 137              	.L17:
+ 138 000c 00140140 		.word	1073812480
+ 139              		.size	notify6, .-notify6
+ 140              		.section	.text.serve_interrupt,"ax",%progbits
+ 141              		.align	1
+ 142              		.syntax unified
+ 143              		.thumb
+ 144              		.thumb_func
+ 145              		.fpu fpv4-sp-d16
+ 146              		.type	serve_interrupt, %function
+ 147              	serve_interrupt:
+ 148              		@ args = 0, pretend = 0, frame = 0
+ 149              		@ frame_needed = 0, uses_anonymous_args = 0
+ 150 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 151 0004 466F     		ldr	r6, [r0, #116]
+ 152 0006 F768     		ldr	r7, [r6, #12]
+ 153 0008 3368     		ldr	r3, [r6]
+ 154 000a DA05     		lsls	r2, r3, #23
+ 155 000c 0546     		mov	r5, r0
+ 156 000e 9CB2     		uxth	r4, r3
+ 157 0010 0DD5     		bpl	.L20
+ 158 0012 2023     		movs	r3, #32
+ 159              		.syntax unified
+ 160              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 161 0014 83F31188 		MSR basepri, r3
+ 162              	@ 0 "" 2
+ 163              		.thumb
+ 164              		.syntax unified
+ 165 0018 4FF40071 		mov	r1, #512
+ 166 001c 0430     		adds	r0, r0, #4
+ 167 001e FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 168 0022 6FF48073 		mvn	r3, #256
+ 169 0026 3360     		str	r3, [r6]
+ 170 0028 0023     		movs	r3, #0
+ 171              		.syntax unified
+ARM GAS  /tmp/ccm7ZdNx.s 			page 4
+
+
+ 172              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 173 002a 83F31188 		MSR basepri, r3
+ 174              	@ 0 "" 2
+ 175              		.thumb
+ 176              		.syntax unified
+ 177              	.L20:
+ 178 002e 2023     		movs	r3, #32
+ 179              		.syntax unified
+ 180              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 181 0030 83F31188 		MSR basepri, r3
+ 182              	@ 0 "" 2
+ 183              		.thumb
+ 184              		.syntax unified
+ 185 0034 05F10408 		add	r8, r5, #4
+ 186              	.L21:
+ 187 0038 14F02F03 		ands	r3, r4, #47
+ 188 003c 37D1     		bne	.L28
+ 189              		.syntax unified
+ 190              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 191 003e 83F31188 		MSR basepri, r3
+ 192              	@ 0 "" 2
+ 193              		.thumb
+ 194              		.syntax unified
+ 195 0042 3906     		lsls	r1, r7, #24
+ 196 0044 17D5     		bpl	.L29
+ 197 0046 2206     		lsls	r2, r4, #24
+ 198 0048 15D5     		bpl	.L29
+ 199 004a 2023     		movs	r3, #32
+ 200              		.syntax unified
+ 201              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 202 004c 83F31188 		MSR basepri, r3
+ 203              	@ 0 "" 2
+ 204              		.thumb
+ 205              		.syntax unified
+ 206 0050 05F13000 		add	r0, r5, #48
+ 207 0054 FFF7FEFF 		bl	oqGetI
+ 208 0058 0028     		cmp	r0, #0
+ 209 005a 48DA     		bge	.L30
+ 210 005c 0821     		movs	r1, #8
+ 211 005e 281D     		adds	r0, r5, #4
+ 212 0060 FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 213 0064 4FF63F73 		movw	r3, #65343
+ 214 0068 3B40     		ands	r3, r3, r7
+ 215 006a 43F04003 		orr	r3, r3, #64
+ 216 006e F360     		str	r3, [r6, #12]
+ 217              	.L31:
+ 218 0070 0023     		movs	r3, #0
+ 219              		.syntax unified
+ 220              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 221 0072 83F31188 		MSR basepri, r3
+ 222              	@ 0 "" 2
+ 223              		.thumb
+ 224              		.syntax unified
+ 225              	.L29:
+ 226 0076 6306     		lsls	r3, r4, #25
+ 227 0078 17D5     		bpl	.L19
+ 228 007a 2023     		movs	r3, #32
+ARM GAS  /tmp/ccm7ZdNx.s 			page 5
+
+
+ 229              		.syntax unified
+ 230              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 231 007c 83F31188 		MSR basepri, r3
+ 232              	@ 0 "" 2
+ 233              		.thumb
+ 234              		.syntax unified
+ 235 0080 D5E91123 		ldrd	r2, r3, [r5, #68]
+ 236 0084 9A42     		cmp	r2, r3
+ 237 0086 05D1     		bne	.L33
+ 238 0088 AB6B     		ldr	r3, [r5, #56]
+ 239 008a 1BB1     		cbz	r3, .L33
+ 240 008c 1021     		movs	r1, #16
+ 241 008e 281D     		adds	r0, r5, #4
+ 242 0090 FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 243              	.L33:
+ 244 0094 27F04007 		bic	r7, r7, #64
+ 245 0098 3F04     		lsls	r7, r7, #16
+ 246 009a 3F0C     		lsrs	r7, r7, #16
+ 247 009c 6FF04003 		mvn	r3, #64
+ 248 00a0 F760     		str	r7, [r6, #12]
+ 249 00a2 3360     		str	r3, [r6]
+ 250 00a4 0023     		movs	r3, #0
+ 251              		.syntax unified
+ 252              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 253 00a6 83F31188 		MSR basepri, r3
+ 254              	@ 0 "" 2
+ 255              		.thumb
+ 256              		.syntax unified
+ 257              	.L19:
+ 258 00aa BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 259              	.L28:
+ 260 00ae 2307     		lsls	r3, r4, #28
+ 261 00b0 13D0     		beq	.L22
+ 262 00b2 14F0080F 		tst	r4, #8
+ 263 00b6 0CBF     		ite	eq
+ 264 00b8 0021     		moveq	r1, #0
+ 265 00ba 8021     		movne	r1, #128
+ 266 00bc E007     		lsls	r0, r4, #31
+ 267 00be 48BF     		it	mi
+ 268 00c0 41F02001 		orrmi	r1, r1, #32
+ 269 00c4 A207     		lsls	r2, r4, #30
+ 270 00c6 48BF     		it	mi
+ 271 00c8 41F04001 		orrmi	r1, r1, #64
+ 272 00cc 6307     		lsls	r3, r4, #29
+ 273 00ce 48BF     		it	mi
+ 274 00d0 41F48071 		orrmi	r1, r1, #256
+ 275 00d4 4046     		mov	r0, r8
+ 276 00d6 FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 277              	.L22:
+ 278 00da A006     		lsls	r0, r4, #26
+ 279 00dc 7168     		ldr	r1, [r6, #4]
+ 280 00de 03D5     		bpl	.L27
+ 281 00e0 C9B2     		uxtb	r1, r1
+ 282 00e2 2846     		mov	r0, r5
+ 283 00e4 FFF7FEFF 		bl	sdIncomingDataI
+ 284              	.L27:
+ 285 00e8 3468     		ldr	r4, [r6]
+ARM GAS  /tmp/ccm7ZdNx.s 			page 6
+
+
+ 286 00ea A4B2     		uxth	r4, r4
+ 287 00ec A4E7     		b	.L21
+ 288              	.L30:
+ 289 00ee 7060     		str	r0, [r6, #4]
+ 290 00f0 BEE7     		b	.L31
+ 291              		.size	serve_interrupt, .-serve_interrupt
+ 292              		.section	.text.VectorD4,"ax",%progbits
+ 293              		.align	1
+ 294              		.global	VectorD4
+ 295              		.syntax unified
+ 296              		.thumb
+ 297              		.thumb_func
+ 298              		.fpu fpv4-sp-d16
+ 299              		.type	VectorD4, %function
+ 300              	VectorD4:
+ 301              		@ args = 0, pretend = 0, frame = 0
+ 302              		@ frame_needed = 0, uses_anonymous_args = 0
+ 303 0000 08B5     		push	{r3, lr}
+ 304 0002 0348     		ldr	r0, .L66
+ 305 0004 FFF7FEFF 		bl	serve_interrupt
+ 306 0008 BDE80840 		pop	{r3, lr}
+ 307 000c FFF7FEBF 		b	_port_irq_epilogue
+ 308              	.L67:
+ 309              		.align	2
+ 310              	.L66:
+ 311 0010 00000000 		.word	.LANCHOR0
+ 312              		.size	VectorD4, .-VectorD4
+ 313              		.section	.text.VectorD8,"ax",%progbits
+ 314              		.align	1
+ 315              		.global	VectorD8
+ 316              		.syntax unified
+ 317              		.thumb
+ 318              		.thumb_func
+ 319              		.fpu fpv4-sp-d16
+ 320              		.type	VectorD8, %function
+ 321              	VectorD8:
+ 322              		@ args = 0, pretend = 0, frame = 0
+ 323              		@ frame_needed = 0, uses_anonymous_args = 0
+ 324 0000 08B5     		push	{r3, lr}
+ 325 0002 0348     		ldr	r0, .L69
+ 326 0004 FFF7FEFF 		bl	serve_interrupt
+ 327 0008 BDE80840 		pop	{r3, lr}
+ 328 000c FFF7FEBF 		b	_port_irq_epilogue
+ 329              	.L70:
+ 330              		.align	2
+ 331              	.L69:
+ 332 0010 00000000 		.word	.LANCHOR1
+ 333              		.size	VectorD8, .-VectorD8
+ 334              		.section	.text.VectorDC,"ax",%progbits
+ 335              		.align	1
+ 336              		.global	VectorDC
+ 337              		.syntax unified
+ 338              		.thumb
+ 339              		.thumb_func
+ 340              		.fpu fpv4-sp-d16
+ 341              		.type	VectorDC, %function
+ 342              	VectorDC:
+ARM GAS  /tmp/ccm7ZdNx.s 			page 7
+
+
+ 343              		@ args = 0, pretend = 0, frame = 0
+ 344              		@ frame_needed = 0, uses_anonymous_args = 0
+ 345 0000 08B5     		push	{r3, lr}
+ 346 0002 0348     		ldr	r0, .L72
+ 347 0004 FFF7FEFF 		bl	serve_interrupt
+ 348 0008 BDE80840 		pop	{r3, lr}
+ 349 000c FFF7FEBF 		b	_port_irq_epilogue
+ 350              	.L73:
+ 351              		.align	2
+ 352              	.L72:
+ 353 0010 00000000 		.word	.LANCHOR2
+ 354              		.size	VectorDC, .-VectorDC
+ 355              		.section	.text.Vector110,"ax",%progbits
+ 356              		.align	1
+ 357              		.global	Vector110
+ 358              		.syntax unified
+ 359              		.thumb
+ 360              		.thumb_func
+ 361              		.fpu fpv4-sp-d16
+ 362              		.type	Vector110, %function
+ 363              	Vector110:
+ 364              		@ args = 0, pretend = 0, frame = 0
+ 365              		@ frame_needed = 0, uses_anonymous_args = 0
+ 366 0000 08B5     		push	{r3, lr}
+ 367 0002 0348     		ldr	r0, .L75
+ 368 0004 FFF7FEFF 		bl	serve_interrupt
+ 369 0008 BDE80840 		pop	{r3, lr}
+ 370 000c FFF7FEBF 		b	_port_irq_epilogue
+ 371              	.L76:
+ 372              		.align	2
+ 373              	.L75:
+ 374 0010 00000000 		.word	.LANCHOR3
+ 375              		.size	Vector110, .-Vector110
+ 376              		.section	.text.Vector114,"ax",%progbits
+ 377              		.align	1
+ 378              		.global	Vector114
+ 379              		.syntax unified
+ 380              		.thumb
+ 381              		.thumb_func
+ 382              		.fpu fpv4-sp-d16
+ 383              		.type	Vector114, %function
+ 384              	Vector114:
+ 385              		@ args = 0, pretend = 0, frame = 0
+ 386              		@ frame_needed = 0, uses_anonymous_args = 0
+ 387 0000 08B5     		push	{r3, lr}
+ 388 0002 0348     		ldr	r0, .L78
+ 389 0004 FFF7FEFF 		bl	serve_interrupt
+ 390 0008 BDE80840 		pop	{r3, lr}
+ 391 000c FFF7FEBF 		b	_port_irq_epilogue
+ 392              	.L79:
+ 393              		.align	2
+ 394              	.L78:
+ 395 0010 00000000 		.word	.LANCHOR4
+ 396              		.size	Vector114, .-Vector114
+ 397              		.section	.text.Vector15C,"ax",%progbits
+ 398              		.align	1
+ 399              		.global	Vector15C
+ARM GAS  /tmp/ccm7ZdNx.s 			page 8
+
+
+ 400              		.syntax unified
+ 401              		.thumb
+ 402              		.thumb_func
+ 403              		.fpu fpv4-sp-d16
+ 404              		.type	Vector15C, %function
+ 405              	Vector15C:
+ 406              		@ args = 0, pretend = 0, frame = 0
+ 407              		@ frame_needed = 0, uses_anonymous_args = 0
+ 408 0000 08B5     		push	{r3, lr}
+ 409 0002 0348     		ldr	r0, .L81
+ 410 0004 FFF7FEFF 		bl	serve_interrupt
+ 411 0008 BDE80840 		pop	{r3, lr}
+ 412 000c FFF7FEBF 		b	_port_irq_epilogue
+ 413              	.L82:
+ 414              		.align	2
+ 415              	.L81:
+ 416 0010 00000000 		.word	.LANCHOR5
+ 417              		.size	Vector15C, .-Vector15C
+ 418              		.section	.text.sd_lld_init,"ax",%progbits
+ 419              		.align	1
+ 420              		.global	sd_lld_init
+ 421              		.syntax unified
+ 422              		.thumb
+ 423              		.thumb_func
+ 424              		.fpu fpv4-sp-d16
+ 425              		.type	sd_lld_init, %function
+ 426              	sd_lld_init:
+ 427              		@ args = 0, pretend = 0, frame = 0
+ 428              		@ frame_needed = 0, uses_anonymous_args = 0
+ 429 0000 10B5     		push	{r4, lr}
+ 430 0002 184C     		ldr	r4, .L84
+ 431 0004 184A     		ldr	r2, .L84+4
+ 432 0006 2046     		mov	r0, r4
+ 433 0008 0021     		movs	r1, #0
+ 434 000a FFF7FEFF 		bl	sdObjectInit
+ 435 000e 174B     		ldr	r3, .L84+8
+ 436 0010 6367     		str	r3, [r4, #116]
+ 437 0012 174C     		ldr	r4, .L84+12
+ 438 0014 174A     		ldr	r2, .L84+16
+ 439 0016 2046     		mov	r0, r4
+ 440 0018 0021     		movs	r1, #0
+ 441 001a FFF7FEFF 		bl	sdObjectInit
+ 442 001e 164B     		ldr	r3, .L84+20
+ 443 0020 6367     		str	r3, [r4, #116]
+ 444 0022 164C     		ldr	r4, .L84+24
+ 445 0024 164A     		ldr	r2, .L84+28
+ 446 0026 2046     		mov	r0, r4
+ 447 0028 0021     		movs	r1, #0
+ 448 002a FFF7FEFF 		bl	sdObjectInit
+ 449 002e 154B     		ldr	r3, .L84+32
+ 450 0030 6367     		str	r3, [r4, #116]
+ 451 0032 154C     		ldr	r4, .L84+36
+ 452 0034 154A     		ldr	r2, .L84+40
+ 453 0036 2046     		mov	r0, r4
+ 454 0038 0021     		movs	r1, #0
+ 455 003a FFF7FEFF 		bl	sdObjectInit
+ 456 003e 144B     		ldr	r3, .L84+44
+ARM GAS  /tmp/ccm7ZdNx.s 			page 9
+
+
+ 457 0040 6367     		str	r3, [r4, #116]
+ 458 0042 144C     		ldr	r4, .L84+48
+ 459 0044 144A     		ldr	r2, .L84+52
+ 460 0046 2046     		mov	r0, r4
+ 461 0048 0021     		movs	r1, #0
+ 462 004a FFF7FEFF 		bl	sdObjectInit
+ 463 004e 134B     		ldr	r3, .L84+56
+ 464 0050 6367     		str	r3, [r4, #116]
+ 465 0052 134C     		ldr	r4, .L84+60
+ 466 0054 134A     		ldr	r2, .L84+64
+ 467 0056 0021     		movs	r1, #0
+ 468 0058 2046     		mov	r0, r4
+ 469 005a FFF7FEFF 		bl	sdObjectInit
+ 470 005e 124B     		ldr	r3, .L84+68
+ 471 0060 6367     		str	r3, [r4, #116]
+ 472 0062 10BD     		pop	{r4, pc}
+ 473              	.L85:
+ 474              		.align	2
+ 475              	.L84:
+ 476 0064 00000000 		.word	.LANCHOR0
+ 477 0068 00000000 		.word	notify1
+ 478 006c 00100140 		.word	1073811456
+ 479 0070 00000000 		.word	.LANCHOR1
+ 480 0074 00000000 		.word	notify2
+ 481 0078 00440040 		.word	1073759232
+ 482 007c 00000000 		.word	.LANCHOR2
+ 483 0080 00000000 		.word	notify3
+ 484 0084 00480040 		.word	1073760256
+ 485 0088 00000000 		.word	.LANCHOR3
+ 486 008c 00000000 		.word	notify4
+ 487 0090 004C0040 		.word	1073761280
+ 488 0094 00000000 		.word	.LANCHOR4
+ 489 0098 00000000 		.word	notify5
+ 490 009c 00500040 		.word	1073762304
+ 491 00a0 00000000 		.word	.LANCHOR5
+ 492 00a4 00000000 		.word	notify6
+ 493 00a8 00140140 		.word	1073812480
+ 494              		.size	sd_lld_init, .-sd_lld_init
+ 495              		.section	.text.sd_lld_start,"ax",%progbits
+ 496              		.align	1
+ 497              		.global	sd_lld_start
+ 498              		.syntax unified
+ 499              		.thumb
+ 500              		.thumb_func
+ 501              		.fpu fpv4-sp-d16
+ 502              		.type	sd_lld_start, %function
+ 503              	sd_lld_start:
+ 504              		@ args = 0, pretend = 0, frame = 0
+ 505              		@ frame_needed = 0, uses_anonymous_args = 0
+ 506 0000 38B5     		push	{r3, r4, r5, lr}
+ 507 0002 374D     		ldr	r5, .L103
+ 508 0004 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 509 0006 0029     		cmp	r1, #0
+ 510 0008 18BF     		it	ne
+ 511 000a 0D46     		movne	r5, r1
+ 512 000c 012B     		cmp	r3, #1
+ 513 000e 0446     		mov	r4, r0
+ARM GAS  /tmp/ccm7ZdNx.s 			page 10
+
+
+ 514 0010 2DD1     		bne	.L89
+ 515 0012 344B     		ldr	r3, .L103+4
+ 516 0014 9842     		cmp	r0, r3
+ 517 0016 13D1     		bne	.L90
+ 518 0018 334A     		ldr	r2, .L103+8
+ 519 001a 536C     		ldr	r3, [r2, #68]
+ 520 001c 43F01003 		orr	r3, r3, #16
+ 521 0020 5364     		str	r3, [r2, #68]
+ 522 0022 0C21     		movs	r1, #12
+ 523 0024 2520     		movs	r0, #37
+ 524              	.L100:
+ 525 0026 FFF7FEFF 		bl	nvicEnableVector
+ 526              	.L91:
+ 527 002a 304B     		ldr	r3, .L103+12
+ 528 002c 9C42     		cmp	r4, r3
+ 529 002e 1ED1     		bne	.L89
+ 530 0030 2D4A     		ldr	r2, .L103+8
+ 531 0032 536C     		ldr	r3, [r2, #68]
+ 532 0034 43F02003 		orr	r3, r3, #32
+ 533 0038 5364     		str	r3, [r2, #68]
+ 534 003a 0C21     		movs	r1, #12
+ 535 003c 4720     		movs	r0, #71
+ 536 003e 14E0     		b	.L101
+ 537              	.L90:
+ 538 0040 2B4B     		ldr	r3, .L103+16
+ 539 0042 9842     		cmp	r0, r3
+ 540 0044 07D1     		bne	.L92
+ 541 0046 284A     		ldr	r2, .L103+8
+ 542 0048 136C     		ldr	r3, [r2, #64]
+ 543 004a 43F40033 		orr	r3, r3, #131072
+ 544 004e 1364     		str	r3, [r2, #64]
+ 545 0050 0C21     		movs	r1, #12
+ 546 0052 2620     		movs	r0, #38
+ 547 0054 E7E7     		b	.L100
+ 548              	.L92:
+ 549 0056 274B     		ldr	r3, .L103+20
+ 550 0058 9842     		cmp	r0, r3
+ 551 005a 28D1     		bne	.L93
+ 552 005c 224A     		ldr	r2, .L103+8
+ 553 005e 136C     		ldr	r3, [r2, #64]
+ 554 0060 43F48023 		orr	r3, r3, #262144
+ 555 0064 1364     		str	r3, [r2, #64]
+ 556 0066 0C21     		movs	r1, #12
+ 557 0068 2720     		movs	r0, #39
+ 558              	.L101:
+ 559 006a FFF7FEFF 		bl	nvicEnableVector
+ 560              	.L89:
+ 561 006e 636F     		ldr	r3, [r4, #116]
+ 562 0070 214A     		ldr	r2, .L103+24
+ 563 0072 2968     		ldr	r1, [r5]
+ 564 0074 9342     		cmp	r3, r2
+ 565 0076 03D0     		beq	.L96
+ 566 0078 02F58062 		add	r2, r2, #1024
+ 567 007c 9342     		cmp	r3, r2
+ 568 007e 2CD1     		bne	.L97
+ 569              	.L96:
+ 570 0080 1E4A     		ldr	r2, .L103+28
+ARM GAS  /tmp/ccm7ZdNx.s 			page 11
+
+
+ 571              	.L102:
+ 572 0082 B2FBF1F2 		udiv	r2, r2, r1
+ 573 0086 9A60     		str	r2, [r3, #8]
+ 574 0088 EA88     		ldrh	r2, [r5, #6]
+ 575 008a 42F04002 		orr	r2, r2, #64
+ 576 008e 1A61     		str	r2, [r3, #16]
+ 577 0090 2A89     		ldrh	r2, [r5, #8]
+ 578 0092 42F00102 		orr	r2, r2, #1
+ 579 0096 5A61     		str	r2, [r3, #20]
+ 580 0098 AA88     		ldrh	r2, [r5, #4]
+ 581 009a 42F40452 		orr	r2, r2, #8448
+ 582 009e 42F02C02 		orr	r2, r2, #44
+ 583 00a2 DA60     		str	r2, [r3, #12]
+ 584 00a4 0022     		movs	r2, #0
+ 585 00a6 1A60     		str	r2, [r3]
+ 586 00a8 1A68     		ldr	r2, [r3]
+ 587 00aa 5B68     		ldr	r3, [r3, #4]
+ 588 00ac 38BD     		pop	{r3, r4, r5, pc}
+ 589              	.L93:
+ 590 00ae 144B     		ldr	r3, .L103+32
+ 591 00b0 9842     		cmp	r0, r3
+ 592 00b2 07D1     		bne	.L95
+ 593 00b4 0C4A     		ldr	r2, .L103+8
+ 594 00b6 136C     		ldr	r3, [r2, #64]
+ 595 00b8 43F40023 		orr	r3, r3, #524288
+ 596 00bc 1364     		str	r3, [r2, #64]
+ 597 00be 0C21     		movs	r1, #12
+ 598 00c0 3420     		movs	r0, #52
+ 599 00c2 D2E7     		b	.L101
+ 600              	.L95:
+ 601 00c4 0F4B     		ldr	r3, .L103+36
+ 602 00c6 9842     		cmp	r0, r3
+ 603 00c8 AFD1     		bne	.L91
+ 604 00ca 074A     		ldr	r2, .L103+8
+ 605 00cc 136C     		ldr	r3, [r2, #64]
+ 606 00ce 43F48013 		orr	r3, r3, #1048576
+ 607 00d2 1364     		str	r3, [r2, #64]
+ 608 00d4 0C21     		movs	r1, #12
+ 609 00d6 3520     		movs	r0, #53
+ 610 00d8 C7E7     		b	.L101
+ 611              	.L97:
+ 612 00da 0B4A     		ldr	r2, .L103+40
+ 613 00dc D1E7     		b	.L102
+ 614              	.L104:
+ 615 00de 00BF     		.align	2
+ 616              	.L103:
+ 617 00e0 00000000 		.word	.LANCHOR6
+ 618 00e4 00000000 		.word	.LANCHOR0
+ 619 00e8 00380240 		.word	1073887232
+ 620 00ec 00000000 		.word	.LANCHOR5
+ 621 00f0 00000000 		.word	.LANCHOR1
+ 622 00f4 00000000 		.word	.LANCHOR2
+ 623 00f8 00100140 		.word	1073811456
+ 624 00fc 00BD0105 		.word	84000000
+ 625 0100 00000000 		.word	.LANCHOR3
+ 626 0104 00000000 		.word	.LANCHOR4
+ 627 0108 80DE8002 		.word	42000000
+ARM GAS  /tmp/ccm7ZdNx.s 			page 12
+
+
+ 628              		.size	sd_lld_start, .-sd_lld_start
+ 629              		.section	.text.sd_lld_stop,"ax",%progbits
+ 630              		.align	1
+ 631              		.global	sd_lld_stop
+ 632              		.syntax unified
+ 633              		.thumb
+ 634              		.thumb_func
+ 635              		.fpu fpv4-sp-d16
+ 636              		.type	sd_lld_stop, %function
+ 637              	sd_lld_stop:
+ 638              		@ args = 0, pretend = 0, frame = 0
+ 639              		@ frame_needed = 0, uses_anonymous_args = 0
+ 640              		@ link register save eliminated.
+ 641 0000 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 642 0002 022B     		cmp	r3, #2
+ 643 0004 41D1     		bne	.L105
+ 644 0006 436F     		ldr	r3, [r0, #116]
+ 645 0008 0022     		movs	r2, #0
+ 646 000a DA60     		str	r2, [r3, #12]
+ 647 000c 1A61     		str	r2, [r3, #16]
+ 648 000e 5A61     		str	r2, [r3, #20]
+ 649 0010 1E4B     		ldr	r3, .L115
+ 650 0012 9842     		cmp	r0, r3
+ 651 0014 07D1     		bne	.L108
+ 652 0016 1E4A     		ldr	r2, .L115+4
+ 653 0018 536C     		ldr	r3, [r2, #68]
+ 654 001a 23F01003 		bic	r3, r3, #16
+ 655 001e 5364     		str	r3, [r2, #68]
+ 656 0020 2520     		movs	r0, #37
+ 657              	.L114:
+ 658 0022 FFF7FEBF 		b	nvicDisableVector
+ 659              	.L108:
+ 660 0026 1B4B     		ldr	r3, .L115+8
+ 661 0028 9842     		cmp	r0, r3
+ 662 002a 06D1     		bne	.L109
+ 663 002c 184A     		ldr	r2, .L115+4
+ 664 002e 136C     		ldr	r3, [r2, #64]
+ 665 0030 23F40033 		bic	r3, r3, #131072
+ 666 0034 1364     		str	r3, [r2, #64]
+ 667 0036 2620     		movs	r0, #38
+ 668 0038 F3E7     		b	.L114
+ 669              	.L109:
+ 670 003a 174B     		ldr	r3, .L115+12
+ 671 003c 9842     		cmp	r0, r3
+ 672 003e 06D1     		bne	.L110
+ 673 0040 134A     		ldr	r2, .L115+4
+ 674 0042 136C     		ldr	r3, [r2, #64]
+ 675 0044 23F48023 		bic	r3, r3, #262144
+ 676 0048 1364     		str	r3, [r2, #64]
+ 677 004a 2720     		movs	r0, #39
+ 678 004c E9E7     		b	.L114
+ 679              	.L110:
+ 680 004e 134B     		ldr	r3, .L115+16
+ 681 0050 9842     		cmp	r0, r3
+ 682 0052 06D1     		bne	.L111
+ 683 0054 0E4A     		ldr	r2, .L115+4
+ 684 0056 136C     		ldr	r3, [r2, #64]
+ARM GAS  /tmp/ccm7ZdNx.s 			page 13
+
+
+ 685 0058 23F40023 		bic	r3, r3, #524288
+ 686 005c 1364     		str	r3, [r2, #64]
+ 687 005e 3420     		movs	r0, #52
+ 688 0060 DFE7     		b	.L114
+ 689              	.L111:
+ 690 0062 0F4B     		ldr	r3, .L115+20
+ 691 0064 9842     		cmp	r0, r3
+ 692 0066 06D1     		bne	.L112
+ 693 0068 094A     		ldr	r2, .L115+4
+ 694 006a 136C     		ldr	r3, [r2, #64]
+ 695 006c 23F48013 		bic	r3, r3, #1048576
+ 696 0070 1364     		str	r3, [r2, #64]
+ 697 0072 3520     		movs	r0, #53
+ 698 0074 D5E7     		b	.L114
+ 699              	.L112:
+ 700 0076 0B4B     		ldr	r3, .L115+24
+ 701 0078 9842     		cmp	r0, r3
+ 702 007a 06D1     		bne	.L105
+ 703 007c 044A     		ldr	r2, .L115+4
+ 704 007e 536C     		ldr	r3, [r2, #68]
+ 705 0080 23F02003 		bic	r3, r3, #32
+ 706 0084 5364     		str	r3, [r2, #68]
+ 707 0086 4720     		movs	r0, #71
+ 708 0088 CBE7     		b	.L114
+ 709              	.L105:
+ 710 008a 7047     		bx	lr
+ 711              	.L116:
+ 712              		.align	2
+ 713              	.L115:
+ 714 008c 00000000 		.word	.LANCHOR0
+ 715 0090 00380240 		.word	1073887232
+ 716 0094 00000000 		.word	.LANCHOR1
+ 717 0098 00000000 		.word	.LANCHOR2
+ 718 009c 00000000 		.word	.LANCHOR3
+ 719 00a0 00000000 		.word	.LANCHOR4
+ 720 00a4 00000000 		.word	.LANCHOR5
+ 721              		.size	sd_lld_stop, .-sd_lld_stop
+ 722              		.global	SD6
+ 723              		.global	SD5
+ 724              		.global	SD4
+ 725              		.global	SD3
+ 726              		.global	SD2
+ 727              		.global	SD1
+ 728              		.section	.bss.SD1,"aw",%nobits
+ 729              		.align	2
+ 730              		.set	.LANCHOR0,. + 0
+ 731              		.type	SD1, %object
+ 732              		.size	SD1, 120
+ 733              	SD1:
+ 734 0000 00000000 		.space	120
+ 734      00000000 
+ 734      00000000 
+ 734      00000000 
+ 734      00000000 
+ 735              		.section	.bss.SD2,"aw",%nobits
+ 736              		.align	2
+ 737              		.set	.LANCHOR1,. + 0
+ARM GAS  /tmp/ccm7ZdNx.s 			page 14
+
+
+ 738              		.type	SD2, %object
+ 739              		.size	SD2, 120
+ 740              	SD2:
+ 741 0000 00000000 		.space	120
+ 741      00000000 
+ 741      00000000 
+ 741      00000000 
+ 741      00000000 
+ 742              		.section	.bss.SD3,"aw",%nobits
+ 743              		.align	2
+ 744              		.set	.LANCHOR2,. + 0
+ 745              		.type	SD3, %object
+ 746              		.size	SD3, 120
+ 747              	SD3:
+ 748 0000 00000000 		.space	120
+ 748      00000000 
+ 748      00000000 
+ 748      00000000 
+ 748      00000000 
+ 749              		.section	.bss.SD4,"aw",%nobits
+ 750              		.align	2
+ 751              		.set	.LANCHOR3,. + 0
+ 752              		.type	SD4, %object
+ 753              		.size	SD4, 120
+ 754              	SD4:
+ 755 0000 00000000 		.space	120
+ 755      00000000 
+ 755      00000000 
+ 755      00000000 
+ 755      00000000 
+ 756              		.section	.bss.SD5,"aw",%nobits
+ 757              		.align	2
+ 758              		.set	.LANCHOR4,. + 0
+ 759              		.type	SD5, %object
+ 760              		.size	SD5, 120
+ 761              	SD5:
+ 762 0000 00000000 		.space	120
+ 762      00000000 
+ 762      00000000 
+ 762      00000000 
+ 762      00000000 
+ 763              		.section	.bss.SD6,"aw",%nobits
+ 764              		.align	2
+ 765              		.set	.LANCHOR5,. + 0
+ 766              		.type	SD6, %object
+ 767              		.size	SD6, 120
+ 768              	SD6:
+ 769 0000 00000000 		.space	120
+ 769      00000000 
+ 769      00000000 
+ 769      00000000 
+ 769      00000000 
+ 770              		.section	.rodata.default_config,"a",%progbits
+ 771              		.align	2
+ 772              		.set	.LANCHOR6,. + 0
+ 773              		.type	default_config, %object
+ 774              		.size	default_config, 12
+ARM GAS  /tmp/ccm7ZdNx.s 			page 15
+
+
+ 775              	default_config:
+ 776 0000 00C20100 		.word	115200
+ 777 0004 0000     		.short	0
+ 778 0006 0040     		.short	16384
+ 779 0008 0000     		.short	0
+ 780 000a 0000     		.space	2
+ 781              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccm7ZdNx.s 			page 16
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 serial_lld.c
+     /tmp/ccm7ZdNx.s:15     .text.notify1:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:21     .text.notify1:0000000000000000 notify1
+     /tmp/ccm7ZdNx.s:33     .text.notify1:000000000000000c $d
+     /tmp/ccm7ZdNx.s:36     .text.notify2:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:42     .text.notify2:0000000000000000 notify2
+     /tmp/ccm7ZdNx.s:54     .text.notify2:000000000000000c $d
+     /tmp/ccm7ZdNx.s:57     .text.notify3:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:63     .text.notify3:0000000000000000 notify3
+     /tmp/ccm7ZdNx.s:75     .text.notify3:000000000000000c $d
+     /tmp/ccm7ZdNx.s:78     .text.notify4:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:84     .text.notify4:0000000000000000 notify4
+     /tmp/ccm7ZdNx.s:96     .text.notify4:000000000000000c $d
+     /tmp/ccm7ZdNx.s:99     .text.notify5:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:105    .text.notify5:0000000000000000 notify5
+     /tmp/ccm7ZdNx.s:117    .text.notify5:000000000000000c $d
+     /tmp/ccm7ZdNx.s:120    .text.notify6:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:126    .text.notify6:0000000000000000 notify6
+     /tmp/ccm7ZdNx.s:138    .text.notify6:000000000000000c $d
+     /tmp/ccm7ZdNx.s:141    .text.serve_interrupt:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:147    .text.serve_interrupt:0000000000000000 serve_interrupt
+     /tmp/ccm7ZdNx.s:293    .text.VectorD4:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:300    .text.VectorD4:0000000000000000 VectorD4
+     /tmp/ccm7ZdNx.s:311    .text.VectorD4:0000000000000010 $d
+     /tmp/ccm7ZdNx.s:314    .text.VectorD8:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:321    .text.VectorD8:0000000000000000 VectorD8
+     /tmp/ccm7ZdNx.s:332    .text.VectorD8:0000000000000010 $d
+     /tmp/ccm7ZdNx.s:335    .text.VectorDC:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:342    .text.VectorDC:0000000000000000 VectorDC
+     /tmp/ccm7ZdNx.s:353    .text.VectorDC:0000000000000010 $d
+     /tmp/ccm7ZdNx.s:356    .text.Vector110:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:363    .text.Vector110:0000000000000000 Vector110
+     /tmp/ccm7ZdNx.s:374    .text.Vector110:0000000000000010 $d
+     /tmp/ccm7ZdNx.s:377    .text.Vector114:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:384    .text.Vector114:0000000000000000 Vector114
+     /tmp/ccm7ZdNx.s:395    .text.Vector114:0000000000000010 $d
+     /tmp/ccm7ZdNx.s:398    .text.Vector15C:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:405    .text.Vector15C:0000000000000000 Vector15C
+     /tmp/ccm7ZdNx.s:416    .text.Vector15C:0000000000000010 $d
+     /tmp/ccm7ZdNx.s:419    .text.sd_lld_init:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:426    .text.sd_lld_init:0000000000000000 sd_lld_init
+     /tmp/ccm7ZdNx.s:476    .text.sd_lld_init:0000000000000064 $d
+     /tmp/ccm7ZdNx.s:496    .text.sd_lld_start:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:503    .text.sd_lld_start:0000000000000000 sd_lld_start
+     /tmp/ccm7ZdNx.s:617    .text.sd_lld_start:00000000000000e0 $d
+     /tmp/ccm7ZdNx.s:630    .text.sd_lld_stop:0000000000000000 $t
+     /tmp/ccm7ZdNx.s:637    .text.sd_lld_stop:0000000000000000 sd_lld_stop
+     /tmp/ccm7ZdNx.s:714    .text.sd_lld_stop:000000000000008c $d
+     /tmp/ccm7ZdNx.s:768    .bss.SD6:0000000000000000 SD6
+     /tmp/ccm7ZdNx.s:761    .bss.SD5:0000000000000000 SD5
+     /tmp/ccm7ZdNx.s:754    .bss.SD4:0000000000000000 SD4
+     /tmp/ccm7ZdNx.s:747    .bss.SD3:0000000000000000 SD3
+     /tmp/ccm7ZdNx.s:740    .bss.SD2:0000000000000000 SD2
+     /tmp/ccm7ZdNx.s:733    .bss.SD1:0000000000000000 SD1
+     /tmp/ccm7ZdNx.s:729    .bss.SD1:0000000000000000 $d
+     /tmp/ccm7ZdNx.s:736    .bss.SD2:0000000000000000 $d
+ARM GAS  /tmp/ccm7ZdNx.s 			page 17
+
+
+     /tmp/ccm7ZdNx.s:743    .bss.SD3:0000000000000000 $d
+     /tmp/ccm7ZdNx.s:750    .bss.SD4:0000000000000000 $d
+     /tmp/ccm7ZdNx.s:757    .bss.SD5:0000000000000000 $d
+     /tmp/ccm7ZdNx.s:764    .bss.SD6:0000000000000000 $d
+     /tmp/ccm7ZdNx.s:771    .rodata.default_config:0000000000000000 $d
+     /tmp/ccm7ZdNx.s:775    .rodata.default_config:0000000000000000 default_config
+
+UNDEFINED SYMBOLS
+chEvtBroadcastFlagsI
+oqGetI
+sdIncomingDataI
+_port_irq_epilogue
+sdObjectInit
+nvicEnableVector
+nvicDisableVector

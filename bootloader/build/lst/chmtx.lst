@@ -1,0 +1,502 @@
+ARM GAS  /tmp/cck4bPNg.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chmtx.c"
+  14              		.section	.text.queue_prio_insert,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	queue_prio_insert, %function
+  21              	queue_prio_insert:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24 0000 10B5     		push	{r4, lr}
+  25 0002 0B46     		mov	r3, r1
+  26              	.L3:
+  27 0004 1B68     		ldr	r3, [r3]
+  28 0006 9942     		cmp	r1, r3
+  29 0008 03D0     		beq	.L2
+  30 000a 9C68     		ldr	r4, [r3, #8]
+  31 000c 8268     		ldr	r2, [r0, #8]
+  32 000e 9442     		cmp	r4, r2
+  33 0010 F8D2     		bcs	.L3
+  34              	.L2:
+  35 0012 5A68     		ldr	r2, [r3, #4]
+  36 0014 0360     		str	r3, [r0]
+  37 0016 4260     		str	r2, [r0, #4]
+  38 0018 1060     		str	r0, [r2]
+  39 001a 5860     		str	r0, [r3, #4]
+  40 001c 10BD     		pop	{r4, pc}
+  41              		.size	queue_prio_insert, .-queue_prio_insert
+  42              		.section	.text.chMtxObjectInit,"ax",%progbits
+  43              		.align	1
+  44              		.global	chMtxObjectInit
+  45              		.syntax unified
+  46              		.thumb
+  47              		.thumb_func
+  48              		.fpu fpv4-sp-d16
+  49              		.type	chMtxObjectInit, %function
+  50              	chMtxObjectInit:
+  51              		@ args = 0, pretend = 0, frame = 0
+  52              		@ frame_needed = 0, uses_anonymous_args = 0
+  53              		@ link register save eliminated.
+  54 0000 0023     		movs	r3, #0
+  55 0002 C0E90000 		strd	r0, r0, [r0]
+  56 0006 8360     		str	r3, [r0, #8]
+  57 0008 0361     		str	r3, [r0, #16]
+ARM GAS  /tmp/cck4bPNg.s 			page 2
+
+
+  58 000a 7047     		bx	lr
+  59              		.size	chMtxObjectInit, .-chMtxObjectInit
+  60              		.section	.text.chMtxLockS,"ax",%progbits
+  61              		.align	1
+  62              		.global	chMtxLockS
+  63              		.syntax unified
+  64              		.thumb
+  65              		.thumb_func
+  66              		.fpu fpv4-sp-d16
+  67              		.type	chMtxLockS, %function
+  68              	chMtxLockS:
+  69              		@ args = 0, pretend = 0, frame = 0
+  70              		@ frame_needed = 0, uses_anonymous_args = 0
+  71 0000 70B5     		push	{r4, r5, r6, lr}
+  72 0002 234B     		ldr	r3, .L17
+  73 0004 8468     		ldr	r4, [r0, #8]
+  74 0006 9E69     		ldr	r6, [r3, #24]
+  75 0008 0546     		mov	r5, r0
+  76 000a 002C     		cmp	r4, #0
+  77 000c 37D0     		beq	.L8
+  78 000e B442     		cmp	r4, r6
+  79 0010 0ED1     		bne	.L9
+  80 0012 0369     		ldr	r3, [r0, #16]
+  81 0014 0133     		adds	r3, r3, #1
+  82 0016 0361     		str	r3, [r0, #16]
+  83              	.L7:
+  84 0018 70BD     		pop	{r4, r5, r6, pc}
+  85              	.L12:
+  86 001a D4E90023 		ldrd	r2, r3, [r4]
+  87 001e 1A60     		str	r2, [r3]
+  88 0020 2268     		ldr	r2, [r4]
+  89 0022 216A     		ldr	r1, [r4, #32]
+  90 0024 5360     		str	r3, [r2, #4]
+  91 0026 2046     		mov	r0, r4
+  92 0028 FFF7FEFF 		bl	queue_prio_insert
+  93 002c 236A     		ldr	r3, [r4, #32]
+  94 002e 9C68     		ldr	r4, [r3, #8]
+  95              	.L9:
+  96 0030 B368     		ldr	r3, [r6, #8]
+  97 0032 A268     		ldr	r2, [r4, #8]
+  98 0034 9A42     		cmp	r2, r3
+  99 0036 18D2     		bcs	.L11
+ 100 0038 A360     		str	r3, [r4, #8]
+ 101 003a 237F     		ldrb	r3, [r4, #28]	@ zero_extendqisi2
+ 102 003c 062B     		cmp	r3, #6
+ 103 003e ECD0     		beq	.L12
+ 104 0040 072B     		cmp	r3, #7
+ 105 0042 09D0     		beq	.L13
+ 106 0044 8BB9     		cbnz	r3, .L11
+ 107 0046 D4E90023 		ldrd	r2, r3, [r4]
+ 108 004a 1A60     		str	r2, [r3]
+ 109 004c 2268     		ldr	r2, [r4]
+ 110 004e 2046     		mov	r0, r4
+ 111 0050 5360     		str	r3, [r2, #4]
+ 112 0052 FFF7FEFF 		bl	chSchReadyI
+ 113 0056 08E0     		b	.L11
+ 114              	.L13:
+ARM GAS  /tmp/cck4bPNg.s 			page 3
+
+
+ 115 0058 D4E90023 		ldrd	r2, r3, [r4]
+ 116 005c 1A60     		str	r2, [r3]
+ 117 005e 2268     		ldr	r2, [r4]
+ 118 0060 216A     		ldr	r1, [r4, #32]
+ 119 0062 5360     		str	r3, [r2, #4]
+ 120 0064 2046     		mov	r0, r4
+ 121 0066 FFF7FEFF 		bl	queue_prio_insert
+ 122              	.L11:
+ 123 006a 3046     		mov	r0, r6
+ 124 006c 2946     		mov	r1, r5
+ 125 006e FFF7FEFF 		bl	queue_prio_insert
+ 126 0072 3562     		str	r5, [r6, #32]
+ 127 0074 0620     		movs	r0, #6
+ 128 0076 BDE87040 		pop	{r4, r5, r6, lr}
+ 129 007a FFF7FEBF 		b	chSchGoSleepS
+ 130              	.L8:
+ 131 007e 0369     		ldr	r3, [r0, #16]
+ 132 0080 8660     		str	r6, [r0, #8]
+ 133 0082 0133     		adds	r3, r3, #1
+ 134 0084 0361     		str	r3, [r0, #16]
+ 135 0086 B36B     		ldr	r3, [r6, #56]
+ 136 0088 C360     		str	r3, [r0, #12]
+ 137 008a B063     		str	r0, [r6, #56]
+ 138 008c C4E7     		b	.L7
+ 139              	.L18:
+ 140 008e 00BF     		.align	2
+ 141              	.L17:
+ 142 0090 00000000 		.word	ch
+ 143              		.size	chMtxLockS, .-chMtxLockS
+ 144              		.section	.text.chMtxLock,"ax",%progbits
+ 145              		.align	1
+ 146              		.global	chMtxLock
+ 147              		.syntax unified
+ 148              		.thumb
+ 149              		.thumb_func
+ 150              		.fpu fpv4-sp-d16
+ 151              		.type	chMtxLock, %function
+ 152              	chMtxLock:
+ 153              		@ args = 0, pretend = 0, frame = 0
+ 154              		@ frame_needed = 0, uses_anonymous_args = 0
+ 155 0000 08B5     		push	{r3, lr}
+ 156 0002 2023     		movs	r3, #32
+ 157              		.syntax unified
+ 158              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 159 0004 83F31188 		MSR basepri, r3
+ 160              	@ 0 "" 2
+ 161              		.thumb
+ 162              		.syntax unified
+ 163 0008 FFF7FEFF 		bl	chMtxLockS
+ 164 000c 0023     		movs	r3, #0
+ 165              		.syntax unified
+ 166              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 167 000e 83F31188 		MSR basepri, r3
+ 168              	@ 0 "" 2
+ 169              		.thumb
+ 170              		.syntax unified
+ 171 0012 08BD     		pop	{r3, pc}
+ARM GAS  /tmp/cck4bPNg.s 			page 4
+
+
+ 172              		.size	chMtxLock, .-chMtxLock
+ 173              		.section	.text.chMtxTryLockS,"ax",%progbits
+ 174              		.align	1
+ 175              		.global	chMtxTryLockS
+ 176              		.syntax unified
+ 177              		.thumb
+ 178              		.thumb_func
+ 179              		.fpu fpv4-sp-d16
+ 180              		.type	chMtxTryLockS, %function
+ 181              	chMtxTryLockS:
+ 182              		@ args = 0, pretend = 0, frame = 0
+ 183              		@ frame_needed = 0, uses_anonymous_args = 0
+ 184              		@ link register save eliminated.
+ 185 0000 0A4B     		ldr	r3, .L25
+ 186 0002 8268     		ldr	r2, [r0, #8]
+ 187 0004 9B69     		ldr	r3, [r3, #24]
+ 188 0006 32B1     		cbz	r2, .L21
+ 189 0008 9A42     		cmp	r2, r3
+ 190 000a 0CD1     		bne	.L23
+ 191 000c 0369     		ldr	r3, [r0, #16]
+ 192 000e 0133     		adds	r3, r3, #1
+ 193 0010 0361     		str	r3, [r0, #16]
+ 194              	.L24:
+ 195 0012 0120     		movs	r0, #1
+ 196 0014 7047     		bx	lr
+ 197              	.L21:
+ 198 0016 0269     		ldr	r2, [r0, #16]
+ 199 0018 8360     		str	r3, [r0, #8]
+ 200 001a 0132     		adds	r2, r2, #1
+ 201 001c 0261     		str	r2, [r0, #16]
+ 202 001e 9A6B     		ldr	r2, [r3, #56]
+ 203 0020 C260     		str	r2, [r0, #12]
+ 204 0022 9863     		str	r0, [r3, #56]
+ 205 0024 F5E7     		b	.L24
+ 206              	.L23:
+ 207 0026 0020     		movs	r0, #0
+ 208 0028 7047     		bx	lr
+ 209              	.L26:
+ 210 002a 00BF     		.align	2
+ 211              	.L25:
+ 212 002c 00000000 		.word	ch
+ 213              		.size	chMtxTryLockS, .-chMtxTryLockS
+ 214              		.section	.text.chMtxTryLock,"ax",%progbits
+ 215              		.align	1
+ 216              		.global	chMtxTryLock
+ 217              		.syntax unified
+ 218              		.thumb
+ 219              		.thumb_func
+ 220              		.fpu fpv4-sp-d16
+ 221              		.type	chMtxTryLock, %function
+ 222              	chMtxTryLock:
+ 223              		@ args = 0, pretend = 0, frame = 0
+ 224              		@ frame_needed = 0, uses_anonymous_args = 0
+ 225 0000 08B5     		push	{r3, lr}
+ 226 0002 2023     		movs	r3, #32
+ 227              		.syntax unified
+ 228              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ARM GAS  /tmp/cck4bPNg.s 			page 5
+
+
+ 229 0004 83F31188 		MSR basepri, r3
+ 230              	@ 0 "" 2
+ 231              		.thumb
+ 232              		.syntax unified
+ 233 0008 FFF7FEFF 		bl	chMtxTryLockS
+ 234 000c 0023     		movs	r3, #0
+ 235              		.syntax unified
+ 236              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 237 000e 83F31188 		MSR basepri, r3
+ 238              	@ 0 "" 2
+ 239              		.thumb
+ 240              		.syntax unified
+ 241 0012 08BD     		pop	{r3, pc}
+ 242              		.size	chMtxTryLock, .-chMtxTryLock
+ 243              		.section	.text.chMtxUnlock,"ax",%progbits
+ 244              		.align	1
+ 245              		.global	chMtxUnlock
+ 246              		.syntax unified
+ 247              		.thumb
+ 248              		.thumb_func
+ 249              		.fpu fpv4-sp-d16
+ 250              		.type	chMtxUnlock, %function
+ 251              	chMtxUnlock:
+ 252              		@ args = 0, pretend = 0, frame = 0
+ 253              		@ frame_needed = 0, uses_anonymous_args = 0
+ 254 0000 174A     		ldr	r2, .L34
+ 255 0002 38B5     		push	{r3, r4, r5, lr}
+ 256 0004 9469     		ldr	r4, [r2, #24]
+ 257 0006 0346     		mov	r3, r0
+ 258 0008 2022     		movs	r2, #32
+ 259              		.syntax unified
+ 260              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 261 000a 82F31188 		MSR basepri, r2
+ 262              	@ 0 "" 2
+ 263              		.thumb
+ 264              		.syntax unified
+ 265 000e 0169     		ldr	r1, [r0, #16]
+ 266 0010 0139     		subs	r1, r1, #1
+ 267 0012 0161     		str	r1, [r0, #16]
+ 268 0014 A1B9     		cbnz	r1, .L29
+ 269 0016 C268     		ldr	r2, [r0, #12]
+ 270 0018 0068     		ldr	r0, [r0]
+ 271 001a A263     		str	r2, [r4, #56]
+ 272 001c 9842     		cmp	r0, r3
+ 273 001e 1CD0     		beq	.L30
+ 274 0020 E16B     		ldr	r1, [r4, #60]
+ 275              	.L31:
+ 276 0022 8AB9     		cbnz	r2, .L33
+ 277 0024 0122     		movs	r2, #1
+ 278 0026 A160     		str	r1, [r4, #8]
+ 279 0028 1A61     		str	r2, [r3, #16]
+ 280 002a 0268     		ldr	r2, [r0]
+ 281 002c 1A60     		str	r2, [r3]
+ 282 002e 5360     		str	r3, [r2, #4]
+ 283 0030 826B     		ldr	r2, [r0, #56]
+ 284 0032 9860     		str	r0, [r3, #8]
+ 285 0034 DA60     		str	r2, [r3, #12]
+ARM GAS  /tmp/cck4bPNg.s 			page 6
+
+
+ 286 0036 8363     		str	r3, [r0, #56]
+ 287 0038 FFF7FEFF 		bl	chSchReadyI
+ 288 003c FFF7FEFF 		bl	chSchRescheduleS
+ 289              	.L29:
+ 290 0040 0023     		movs	r3, #0
+ 291              		.syntax unified
+ 292              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 293 0042 83F31188 		MSR basepri, r3
+ 294              	@ 0 "" 2
+ 295              		.thumb
+ 296              		.syntax unified
+ 297 0046 38BD     		pop	{r3, r4, r5, pc}
+ 298              	.L33:
+ 299 0048 1568     		ldr	r5, [r2]
+ 300 004a AA42     		cmp	r2, r5
+ 301 004c 03D0     		beq	.L32
+ 302 004e AD68     		ldr	r5, [r5, #8]
+ 303 0050 A942     		cmp	r1, r5
+ 304 0052 38BF     		it	cc
+ 305 0054 2946     		movcc	r1, r5
+ 306              	.L32:
+ 307 0056 D268     		ldr	r2, [r2, #12]
+ 308 0058 E3E7     		b	.L31
+ 309              	.L30:
+ 310 005a 8160     		str	r1, [r0, #8]
+ 311 005c F0E7     		b	.L29
+ 312              	.L35:
+ 313 005e 00BF     		.align	2
+ 314              	.L34:
+ 315 0060 00000000 		.word	ch
+ 316              		.size	chMtxUnlock, .-chMtxUnlock
+ 317              		.section	.text.chMtxUnlockS,"ax",%progbits
+ 318              		.align	1
+ 319              		.global	chMtxUnlockS
+ 320              		.syntax unified
+ 321              		.thumb
+ 322              		.thumb_func
+ 323              		.fpu fpv4-sp-d16
+ 324              		.type	chMtxUnlockS, %function
+ 325              	chMtxUnlockS:
+ 326              		@ args = 0, pretend = 0, frame = 0
+ 327              		@ frame_needed = 0, uses_anonymous_args = 0
+ 328              		@ link register save eliminated.
+ 329 0000 0169     		ldr	r1, [r0, #16]
+ 330 0002 134A     		ldr	r2, .L42
+ 331 0004 0139     		subs	r1, r1, #1
+ 332 0006 30B4     		push	{r4, r5}
+ 333 0008 0346     		mov	r3, r0
+ 334 000a 9469     		ldr	r4, [r2, #24]
+ 335 000c 0161     		str	r1, [r0, #16]
+ 336 000e E9B9     		cbnz	r1, .L36
+ 337 0010 C268     		ldr	r2, [r0, #12]
+ 338 0012 0068     		ldr	r0, [r0]
+ 339 0014 A263     		str	r2, [r4, #56]
+ 340 0016 9842     		cmp	r0, r3
+ 341 0018 17D0     		beq	.L38
+ 342 001a E16B     		ldr	r1, [r4, #60]
+ARM GAS  /tmp/cck4bPNg.s 			page 7
+
+
+ 343              	.L39:
+ 344 001c 62B9     		cbnz	r2, .L41
+ 345 001e 0122     		movs	r2, #1
+ 346 0020 A160     		str	r1, [r4, #8]
+ 347 0022 1A61     		str	r2, [r3, #16]
+ 348 0024 0268     		ldr	r2, [r0]
+ 349 0026 1A60     		str	r2, [r3]
+ 350 0028 5360     		str	r3, [r2, #4]
+ 351 002a 826B     		ldr	r2, [r0, #56]
+ 352 002c 9860     		str	r0, [r3, #8]
+ 353 002e DA60     		str	r2, [r3, #12]
+ 354 0030 30BC     		pop	{r4, r5}
+ 355 0032 8363     		str	r3, [r0, #56]
+ 356 0034 FFF7FEBF 		b	chSchReadyI
+ 357              	.L41:
+ 358 0038 1568     		ldr	r5, [r2]
+ 359 003a AA42     		cmp	r2, r5
+ 360 003c 03D0     		beq	.L40
+ 361 003e AD68     		ldr	r5, [r5, #8]
+ 362 0040 A942     		cmp	r1, r5
+ 363 0042 38BF     		it	cc
+ 364 0044 2946     		movcc	r1, r5
+ 365              	.L40:
+ 366 0046 D268     		ldr	r2, [r2, #12]
+ 367 0048 E8E7     		b	.L39
+ 368              	.L38:
+ 369 004a 8160     		str	r1, [r0, #8]
+ 370              	.L36:
+ 371 004c 30BC     		pop	{r4, r5}
+ 372 004e 7047     		bx	lr
+ 373              	.L43:
+ 374              		.align	2
+ 375              	.L42:
+ 376 0050 00000000 		.word	ch
+ 377              		.size	chMtxUnlockS, .-chMtxUnlockS
+ 378              		.section	.text.chMtxUnlockAll,"ax",%progbits
+ 379              		.align	1
+ 380              		.global	chMtxUnlockAll
+ 381              		.syntax unified
+ 382              		.thumb
+ 383              		.thumb_func
+ 384              		.fpu fpv4-sp-d16
+ 385              		.type	chMtxUnlockAll, %function
+ 386              	chMtxUnlockAll:
+ 387              		@ args = 0, pretend = 0, frame = 0
+ 388              		@ frame_needed = 0, uses_anonymous_args = 0
+ 389 0000 134B     		ldr	r3, .L53
+ 390 0002 70B5     		push	{r4, r5, r6, lr}
+ 391 0004 9C69     		ldr	r4, [r3, #24]
+ 392 0006 2023     		movs	r3, #32
+ 393              		.syntax unified
+ 394              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 395 0008 83F31188 		MSR basepri, r3
+ 396              	@ 0 "" 2
+ 397              		.thumb
+ 398              		.syntax unified
+ 399 000c A36B     		ldr	r3, [r4, #56]
+ARM GAS  /tmp/cck4bPNg.s 			page 8
+
+
+ 400 000e C3B1     		cbz	r3, .L45
+ 401 0010 0025     		movs	r5, #0
+ 402 0012 0126     		movs	r6, #1
+ 403              	.L48:
+ 404 0014 A36B     		ldr	r3, [r4, #56]
+ 405 0016 1868     		ldr	r0, [r3]
+ 406 0018 DA68     		ldr	r2, [r3, #12]
+ 407 001a A263     		str	r2, [r4, #56]
+ 408 001c 8342     		cmp	r3, r0
+ 409 001e 14D0     		beq	.L46
+ 410 0020 0268     		ldr	r2, [r0]
+ 411 0022 1A60     		str	r2, [r3]
+ 412 0024 1E61     		str	r6, [r3, #16]
+ 413 0026 5360     		str	r3, [r2, #4]
+ 414 0028 826B     		ldr	r2, [r0, #56]
+ 415 002a 9860     		str	r0, [r3, #8]
+ 416 002c DA60     		str	r2, [r3, #12]
+ 417 002e 8363     		str	r3, [r0, #56]
+ 418 0030 FFF7FEFF 		bl	chSchReadyI
+ 419              	.L47:
+ 420 0034 A36B     		ldr	r3, [r4, #56]
+ 421 0036 002B     		cmp	r3, #0
+ 422 0038 ECD1     		bne	.L48
+ 423 003a E36B     		ldr	r3, [r4, #60]
+ 424 003c A360     		str	r3, [r4, #8]
+ 425 003e FFF7FEFF 		bl	chSchRescheduleS
+ 426              	.L45:
+ 427 0042 0023     		movs	r3, #0
+ 428              		.syntax unified
+ 429              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 430 0044 83F31188 		MSR basepri, r3
+ 431              	@ 0 "" 2
+ 432              		.thumb
+ 433              		.syntax unified
+ 434 0048 70BD     		pop	{r4, r5, r6, pc}
+ 435              	.L46:
+ 436 004a 1D61     		str	r5, [r3, #16]
+ 437 004c 9D60     		str	r5, [r3, #8]
+ 438 004e F1E7     		b	.L47
+ 439              	.L54:
+ 440              		.align	2
+ 441              	.L53:
+ 442 0050 00000000 		.word	ch
+ 443              		.size	chMtxUnlockAll, .-chMtxUnlockAll
+ 444              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cck4bPNg.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chmtx.c
+     /tmp/cck4bPNg.s:15     .text.queue_prio_insert:0000000000000000 $t
+     /tmp/cck4bPNg.s:21     .text.queue_prio_insert:0000000000000000 queue_prio_insert
+     /tmp/cck4bPNg.s:43     .text.chMtxObjectInit:0000000000000000 $t
+     /tmp/cck4bPNg.s:50     .text.chMtxObjectInit:0000000000000000 chMtxObjectInit
+     /tmp/cck4bPNg.s:61     .text.chMtxLockS:0000000000000000 $t
+     /tmp/cck4bPNg.s:68     .text.chMtxLockS:0000000000000000 chMtxLockS
+     /tmp/cck4bPNg.s:142    .text.chMtxLockS:0000000000000090 $d
+     /tmp/cck4bPNg.s:145    .text.chMtxLock:0000000000000000 $t
+     /tmp/cck4bPNg.s:152    .text.chMtxLock:0000000000000000 chMtxLock
+     /tmp/cck4bPNg.s:174    .text.chMtxTryLockS:0000000000000000 $t
+     /tmp/cck4bPNg.s:181    .text.chMtxTryLockS:0000000000000000 chMtxTryLockS
+     /tmp/cck4bPNg.s:212    .text.chMtxTryLockS:000000000000002c $d
+     /tmp/cck4bPNg.s:215    .text.chMtxTryLock:0000000000000000 $t
+     /tmp/cck4bPNg.s:222    .text.chMtxTryLock:0000000000000000 chMtxTryLock
+     /tmp/cck4bPNg.s:244    .text.chMtxUnlock:0000000000000000 $t
+     /tmp/cck4bPNg.s:251    .text.chMtxUnlock:0000000000000000 chMtxUnlock
+     /tmp/cck4bPNg.s:315    .text.chMtxUnlock:0000000000000060 $d
+     /tmp/cck4bPNg.s:318    .text.chMtxUnlockS:0000000000000000 $t
+     /tmp/cck4bPNg.s:325    .text.chMtxUnlockS:0000000000000000 chMtxUnlockS
+     /tmp/cck4bPNg.s:376    .text.chMtxUnlockS:0000000000000050 $d
+     /tmp/cck4bPNg.s:379    .text.chMtxUnlockAll:0000000000000000 $t
+     /tmp/cck4bPNg.s:386    .text.chMtxUnlockAll:0000000000000000 chMtxUnlockAll
+     /tmp/cck4bPNg.s:442    .text.chMtxUnlockAll:0000000000000050 $d
+
+UNDEFINED SYMBOLS
+chSchReadyI
+chSchGoSleepS
+ch
+chSchRescheduleS

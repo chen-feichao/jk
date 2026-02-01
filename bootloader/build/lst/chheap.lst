@@ -1,0 +1,293 @@
+ARM GAS  /tmp/ccHAjwPo.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chheap.c"
+  14              		.section	.text._heap_init,"ax",%progbits
+  15              		.align	1
+  16              		.global	_heap_init
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_heap_init, %function
+  22              	_heap_init:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 0448     		ldr	r0, .L2
+  27 0002 054B     		ldr	r3, .L2+4
+  28 0004 0360     		str	r3, [r0]
+  29 0006 0023     		movs	r3, #0
+  30 0008 C0E90233 		strd	r3, r3, [r0, #8]
+  31 000c 1030     		adds	r0, r0, #16
+  32 000e FFF7FEBF 		b	chMtxObjectInit
+  33              	.L3:
+  34 0012 00BF     		.align	2
+  35              	.L2:
+  36 0014 00000000 		.word	.LANCHOR0
+  37 0018 00000000 		.word	chCoreAlloc
+  38              		.size	_heap_init, .-_heap_init
+  39              		.section	.text.chHeapObjectInit,"ax",%progbits
+  40              		.align	1
+  41              		.global	chHeapObjectInit
+  42              		.syntax unified
+  43              		.thumb
+  44              		.thumb_func
+  45              		.fpu fpv4-sp-d16
+  46              		.type	chHeapObjectInit, %function
+  47              	chHeapObjectInit:
+  48              		@ args = 0, pretend = 0, frame = 0
+  49              		@ frame_needed = 0, uses_anonymous_args = 0
+  50              		@ link register save eliminated.
+  51 0000 0023     		movs	r3, #0
+  52 0002 083A     		subs	r2, r2, #8
+  53 0004 0360     		str	r3, [r0]
+  54 0006 C0E90213 		strd	r1, r3, [r0, #8]
+  55 000a 0B60     		str	r3, [r1]
+  56 000c 4A60     		str	r2, [r1, #4]
+  57 000e 1030     		adds	r0, r0, #16
+ARM GAS  /tmp/ccHAjwPo.s 			page 2
+
+
+  58 0010 FFF7FEBF 		b	chMtxObjectInit
+  59              		.size	chHeapObjectInit, .-chHeapObjectInit
+  60              		.section	.text.chHeapAlloc,"ax",%progbits
+  61              		.align	1
+  62              		.global	chHeapAlloc
+  63              		.syntax unified
+  64              		.thumb
+  65              		.thumb_func
+  66              		.fpu fpv4-sp-d16
+  67              		.type	chHeapAlloc, %function
+  68              	chHeapAlloc:
+  69              		@ args = 0, pretend = 0, frame = 0
+  70              		@ frame_needed = 0, uses_anonymous_args = 0
+  71 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  72 0002 204D     		ldr	r5, .L19
+  73 0004 0028     		cmp	r0, #0
+  74 0006 18BF     		it	ne
+  75 0008 0546     		movne	r5, r0
+  76 000a 05F11007 		add	r7, r5, #16
+  77 000e 0731     		adds	r1, r1, #7
+  78 0010 3846     		mov	r0, r7
+  79 0012 21F00704 		bic	r4, r1, #7
+  80 0016 05F10806 		add	r6, r5, #8
+  81 001a FFF7FEFF 		bl	chMtxLock
+  82              	.L7:
+  83 001e 3068     		ldr	r0, [r6]
+  84 0020 30B9     		cbnz	r0, .L11
+  85 0022 3846     		mov	r0, r7
+  86 0024 FFF7FEFF 		bl	chMtxUnlock
+  87 0028 2B68     		ldr	r3, [r5]
+  88 002a 0BBB     		cbnz	r3, .L12
+  89              	.L13:
+  90 002c 0024     		movs	r4, #0
+  91 002e 1BE0     		b	.L5
+  92              	.L11:
+  93 0030 4368     		ldr	r3, [r0, #4]
+  94 0032 A342     		cmp	r3, r4
+  95 0034 1AD3     		bcc	.L15
+  96 0036 04F10802 		add	r2, r4, #8
+  97 003a 9342     		cmp	r3, r2
+  98 003c 24BF     		itt	cs
+  99 003e 8118     		addcs	r1, r0, r2
+ 100 0040 1B1B     		subcs	r3, r3, r4
+ 101 0042 D0F800C0 		ldr	ip, [r0]
+ 102 0046 21BF     		itttt	cs
+ 103 0048 40F802C0 		strcs	ip, [r0, r2]
+ 104 004c 083B     		subcs	r3, r3, #8
+ 105 004e 4B60     		strcs	r3, [r1, #4]
+ 106 0050 3160     		strcs	r1, [r6]
+ 107 0052 28BF     		it	cs
+ 108 0054 4460     		strcs	r4, [r0, #4]
+ 109 0056 0446     		mov	r4, r0
+ 110 0058 38BF     		it	cc
+ 111 005a C6F800C0 		strcc	ip, [r6]
+ 112 005e 3846     		mov	r0, r7
+ 113 0060 44F8085B 		str	r5, [r4], #8
+ 114 0064 FFF7FEFF 		bl	chMtxUnlock
+ARM GAS  /tmp/ccHAjwPo.s 			page 3
+
+
+ 115              	.L5:
+ 116 0068 2046     		mov	r0, r4
+ 117 006a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 118              	.L15:
+ 119 006c 0646     		mov	r6, r0
+ 120 006e D6E7     		b	.L7
+ 121              	.L12:
+ 122 0070 04F10800 		add	r0, r4, #8
+ 123 0074 9847     		blx	r3
+ 124 0076 0028     		cmp	r0, #0
+ 125 0078 D8D0     		beq	.L13
+ 126 007a C0E90054 		strd	r5, r4, [r0]
+ 127 007e 00F10804 		add	r4, r0, #8
+ 128 0082 F1E7     		b	.L5
+ 129              	.L20:
+ 130              		.align	2
+ 131              	.L19:
+ 132 0084 00000000 		.word	.LANCHOR0
+ 133              		.size	chHeapAlloc, .-chHeapAlloc
+ 134              		.section	.text.chHeapFree,"ax",%progbits
+ 135              		.align	1
+ 136              		.global	chHeapFree
+ 137              		.syntax unified
+ 138              		.thumb
+ 139              		.thumb_func
+ 140              		.fpu fpv4-sp-d16
+ 141              		.type	chHeapFree, %function
+ 142              	chHeapFree:
+ 143              		@ args = 0, pretend = 0, frame = 0
+ 144              		@ frame_needed = 0, uses_anonymous_args = 0
+ 145 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 146 0002 50F8085C 		ldr	r5, [r0, #-8]
+ 147 0006 05F10807 		add	r7, r5, #8
+ 148 000a 1035     		adds	r5, r5, #16
+ 149 000c 0446     		mov	r4, r0
+ 150 000e A0F10806 		sub	r6, r0, #8
+ 151 0012 2846     		mov	r0, r5
+ 152 0014 FFF7FEFF 		bl	chMtxLock
+ 153 0018 3B46     		mov	r3, r7
+ 154              	.L27:
+ 155 001a BB42     		cmp	r3, r7
+ 156 001c 1A68     		ldr	r2, [r3]
+ 157 001e 01D0     		beq	.L22
+ 158 0020 B342     		cmp	r3, r6
+ 159 0022 28D2     		bcs	.L23
+ 160              	.L22:
+ 161 0024 0AB1     		cbz	r2, .L24
+ 162 0026 B242     		cmp	r2, r6
+ 163 0028 25D9     		bls	.L23
+ 164              	.L24:
+ 165 002a 44F8082C 		str	r2, [r4, #-8]
+ 166 002e 1E60     		str	r6, [r3]
+ 167 0030 54F8042C 		ldr	r2, [r4, #-4]
+ 168 0034 54F8081C 		ldr	r1, [r4, #-8]
+ 169 0038 A018     		adds	r0, r4, r2
+ 170 003a 8842     		cmp	r0, r1
+ 171 003c 08D1     		bne	.L25
+ARM GAS  /tmp/ccHAjwPo.s 			page 4
+
+
+ 172 003e 4168     		ldr	r1, [r0, #4]
+ 173 0040 02F10807 		add	r7, r2, #8
+ 174 0044 3944     		add	r1, r1, r7
+ 175 0046 A258     		ldr	r2, [r4, r2]
+ 176 0048 44F8041C 		str	r1, [r4, #-4]
+ 177 004c 44F8082C 		str	r2, [r4, #-8]
+ 178              	.L25:
+ 179 0050 5868     		ldr	r0, [r3, #4]
+ 180 0052 00F10801 		add	r1, r0, #8
+ 181 0056 1944     		add	r1, r1, r3
+ 182 0058 8E42     		cmp	r6, r1
+ 183 005a 07D1     		bne	.L26
+ 184 005c 54F8042C 		ldr	r2, [r4, #-4]
+ 185 0060 0832     		adds	r2, r2, #8
+ 186 0062 0244     		add	r2, r2, r0
+ 187 0064 5A60     		str	r2, [r3, #4]
+ 188 0066 54F8082C 		ldr	r2, [r4, #-8]
+ 189 006a 1A60     		str	r2, [r3]
+ 190              	.L26:
+ 191 006c 2846     		mov	r0, r5
+ 192 006e BDE8F840 		pop	{r3, r4, r5, r6, r7, lr}
+ 193 0072 FFF7FEBF 		b	chMtxUnlock
+ 194              	.L23:
+ 195 0076 1346     		mov	r3, r2
+ 196 0078 CFE7     		b	.L27
+ 197              		.size	chHeapFree, .-chHeapFree
+ 198              		.section	.text.chHeapStatus,"ax",%progbits
+ 199              		.align	1
+ 200              		.global	chHeapStatus
+ 201              		.syntax unified
+ 202              		.thumb
+ 203              		.thumb_func
+ 204              		.fpu fpv4-sp-d16
+ 205              		.type	chHeapStatus, %function
+ 206              	chHeapStatus:
+ 207              		@ args = 0, pretend = 0, frame = 0
+ 208              		@ frame_needed = 0, uses_anonymous_args = 0
+ 209 0000 70B5     		push	{r4, r5, r6, lr}
+ 210 0002 0D4C     		ldr	r4, .L39
+ 211 0004 0028     		cmp	r0, #0
+ 212 0006 18BF     		it	ne
+ 213 0008 0446     		movne	r4, r0
+ 214 000a 04F11005 		add	r5, r4, #16
+ 215 000e 2846     		mov	r0, r5
+ 216 0010 0E46     		mov	r6, r1
+ 217 0012 FFF7FEFF 		bl	chMtxLock
+ 218 0016 0023     		movs	r3, #0
+ 219 0018 04F10800 		add	r0, r4, #8
+ 220 001c 1C46     		mov	r4, r3
+ 221              	.L33:
+ 222 001e 0068     		ldr	r0, [r0]
+ 223 0020 30B9     		cbnz	r0, .L34
+ 224 0022 06B1     		cbz	r6, .L35
+ 225 0024 3360     		str	r3, [r6]
+ 226              	.L35:
+ 227 0026 2846     		mov	r0, r5
+ 228 0028 FFF7FEFF 		bl	chMtxUnlock
+ARM GAS  /tmp/ccHAjwPo.s 			page 5
+
+
+ 229 002c 2046     		mov	r0, r4
+ 230 002e 70BD     		pop	{r4, r5, r6, pc}
+ 231              	.L34:
+ 232 0030 4268     		ldr	r2, [r0, #4]
+ 233 0032 0134     		adds	r4, r4, #1
+ 234 0034 1344     		add	r3, r3, r2
+ 235 0036 F2E7     		b	.L33
+ 236              	.L40:
+ 237              		.align	2
+ 238              	.L39:
+ 239 0038 00000000 		.word	.LANCHOR0
+ 240              		.size	chHeapStatus, .-chHeapStatus
+ 241              		.section	.bss.default_heap,"aw",%nobits
+ 242              		.align	3
+ 243              		.set	.LANCHOR0,. + 0
+ 244              		.type	default_heap, %object
+ 245              		.size	default_heap, 40
+ 246              	default_heap:
+ 247 0000 00000000 		.space	40
+ 247      00000000 
+ 247      00000000 
+ 247      00000000 
+ 247      00000000 
+ 248              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccHAjwPo.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chheap.c
+     /tmp/ccHAjwPo.s:15     .text._heap_init:0000000000000000 $t
+     /tmp/ccHAjwPo.s:22     .text._heap_init:0000000000000000 _heap_init
+     /tmp/ccHAjwPo.s:36     .text._heap_init:0000000000000014 $d
+     /tmp/ccHAjwPo.s:40     .text.chHeapObjectInit:0000000000000000 $t
+     /tmp/ccHAjwPo.s:47     .text.chHeapObjectInit:0000000000000000 chHeapObjectInit
+     /tmp/ccHAjwPo.s:61     .text.chHeapAlloc:0000000000000000 $t
+     /tmp/ccHAjwPo.s:68     .text.chHeapAlloc:0000000000000000 chHeapAlloc
+     /tmp/ccHAjwPo.s:132    .text.chHeapAlloc:0000000000000084 $d
+     /tmp/ccHAjwPo.s:135    .text.chHeapFree:0000000000000000 $t
+     /tmp/ccHAjwPo.s:142    .text.chHeapFree:0000000000000000 chHeapFree
+     /tmp/ccHAjwPo.s:199    .text.chHeapStatus:0000000000000000 $t
+     /tmp/ccHAjwPo.s:206    .text.chHeapStatus:0000000000000000 chHeapStatus
+     /tmp/ccHAjwPo.s:239    .text.chHeapStatus:0000000000000038 $d
+     /tmp/ccHAjwPo.s:242    .bss.default_heap:0000000000000000 $d
+     /tmp/ccHAjwPo.s:246    .bss.default_heap:0000000000000000 default_heap
+
+UNDEFINED SYMBOLS
+chMtxObjectInit
+chCoreAlloc
+chMtxLock
+chMtxUnlock

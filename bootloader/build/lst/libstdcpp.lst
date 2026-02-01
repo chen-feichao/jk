@@ -1,0 +1,673 @@
+ARM GAS  /tmp/ccA06nYS.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"libstdcpp.cpp"
+  14              		.section	.text._Znwj,"ax",%progbits
+  15              		.align	1
+  16              		.global	_Znwj
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_Znwj, %function
+  22              	_Znwj:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 FFF7FEBF 		b	chCoreAlloc
+  27              		.size	_Znwj, .-_Znwj
+  28              		.section	.text._Znaj,"ax",%progbits
+  29              		.align	1
+  30              		.global	_Znaj
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  34              		.fpu fpv4-sp-d16
+  35              		.type	_Znaj, %function
+  36              	_Znaj:
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 0, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 FFF7FEBF 		b	chCoreAlloc
+  41              		.size	_Znaj, .-_Znaj
+  42              		.section	.text._ZdlPv,"ax",%progbits
+  43              		.align	1
+  44              		.global	_ZdlPv
+  45              		.syntax unified
+  46              		.thumb
+  47              		.thumb_func
+  48              		.fpu fpv4-sp-d16
+  49              		.type	_ZdlPv, %function
+  50              	_ZdlPv:
+  51              		@ args = 0, pretend = 0, frame = 0
+  52              		@ frame_needed = 0, uses_anonymous_args = 0
+  53              		@ link register save eliminated.
+  54 0000 0148     		ldr	r0, .L4
+  55 0002 FFF7FEBF 		b	chSysHalt
+  56              	.L5:
+  57 0006 00BF     		.align	2
+ARM GAS  /tmp/ccA06nYS.s 			page 2
+
+
+  58              	.L4:
+  59 0008 00000000 		.word	.LC0
+  60              		.size	_ZdlPv, .-_ZdlPv
+  61              		.section	.text._ZdaPv,"ax",%progbits
+  62              		.align	1
+  63              		.global	_ZdaPv
+  64              		.syntax unified
+  65              		.thumb
+  66              		.thumb_func
+  67              		.fpu fpv4-sp-d16
+  68              		.type	_ZdaPv, %function
+  69              	_ZdaPv:
+  70              		@ args = 0, pretend = 0, frame = 0
+  71              		@ frame_needed = 0, uses_anonymous_args = 0
+  72              		@ link register save eliminated.
+  73 0000 0148     		ldr	r0, .L7
+  74 0002 FFF7FEBF 		b	chSysHalt
+  75              	.L8:
+  76 0006 00BF     		.align	2
+  77              	.L7:
+  78 0008 00000000 		.word	.LC0
+  79              		.size	_ZdaPv, .-_ZdaPv
+  80              		.section	.text._ZdlPvj,"ax",%progbits
+  81              		.align	1
+  82              		.global	_ZdlPvj
+  83              		.syntax unified
+  84              		.thumb
+  85              		.thumb_func
+  86              		.fpu fpv4-sp-d16
+  87              		.type	_ZdlPvj, %function
+  88              	_ZdlPvj:
+  89              		@ args = 0, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91              		@ link register save eliminated.
+  92 0000 0148     		ldr	r0, .L10
+  93 0002 FFF7FEBF 		b	chSysHalt
+  94              	.L11:
+  95 0006 00BF     		.align	2
+  96              	.L10:
+  97 0008 00000000 		.word	.LC0
+  98              		.size	_ZdlPvj, .-_ZdlPvj
+  99              		.section	.text._ZdaPvj,"ax",%progbits
+ 100              		.align	1
+ 101              		.global	_ZdaPvj
+ 102              		.syntax unified
+ 103              		.thumb
+ 104              		.thumb_func
+ 105              		.fpu fpv4-sp-d16
+ 106              		.type	_ZdaPvj, %function
+ 107              	_ZdaPvj:
+ 108              		@ args = 0, pretend = 0, frame = 0
+ 109              		@ frame_needed = 0, uses_anonymous_args = 0
+ 110              		@ link register save eliminated.
+ 111 0000 0148     		ldr	r0, .L13
+ 112 0002 FFF7FEBF 		b	chSysHalt
+ 113              	.L14:
+ 114 0006 00BF     		.align	2
+ARM GAS  /tmp/ccA06nYS.s 			page 3
+
+
+ 115              	.L13:
+ 116 0008 00000000 		.word	.LC0
+ 117              		.size	_ZdaPvj, .-_ZdaPvj
+ 118              		.section	.text._ZSt21__throw_bad_exceptionv,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	_ZSt21__throw_bad_exceptionv
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu fpv4-sp-d16
+ 125              		.type	_ZSt21__throw_bad_exceptionv, %function
+ 126              	_ZSt21__throw_bad_exceptionv:
+ 127              		@ args = 0, pretend = 0, frame = 0
+ 128              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129              		@ link register save eliminated.
+ 130 0000 0148     		ldr	r0, .L16
+ 131 0002 FFF7FEBF 		b	chSysHalt
+ 132              	.L17:
+ 133 0006 00BF     		.align	2
+ 134              	.L16:
+ 135 0008 00000000 		.word	.LC1
+ 136              		.size	_ZSt21__throw_bad_exceptionv, .-_ZSt21__throw_bad_exceptionv
+ 137              		.section	.text._ZSt17__throw_bad_allocv,"ax",%progbits
+ 138              		.align	1
+ 139              		.global	_ZSt17__throw_bad_allocv
+ 140              		.syntax unified
+ 141              		.thumb
+ 142              		.thumb_func
+ 143              		.fpu fpv4-sp-d16
+ 144              		.type	_ZSt17__throw_bad_allocv, %function
+ 145              	_ZSt17__throw_bad_allocv:
+ 146              		@ args = 0, pretend = 0, frame = 0
+ 147              		@ frame_needed = 0, uses_anonymous_args = 0
+ 148              		@ link register save eliminated.
+ 149 0000 FFF7FEBF 		b	_ZSt21__throw_bad_exceptionv
+ 150              		.size	_ZSt17__throw_bad_allocv, .-_ZSt17__throw_bad_allocv
+ 151              		.section	.text._ZSt16__throw_bad_castv,"ax",%progbits
+ 152              		.align	1
+ 153              		.global	_ZSt16__throw_bad_castv
+ 154              		.syntax unified
+ 155              		.thumb
+ 156              		.thumb_func
+ 157              		.fpu fpv4-sp-d16
+ 158              		.type	_ZSt16__throw_bad_castv, %function
+ 159              	_ZSt16__throw_bad_castv:
+ 160              		@ args = 0, pretend = 0, frame = 0
+ 161              		@ frame_needed = 0, uses_anonymous_args = 0
+ 162              		@ link register save eliminated.
+ 163 0000 FFF7FEBF 		b	_ZSt21__throw_bad_exceptionv
+ 164              		.size	_ZSt16__throw_bad_castv, .-_ZSt16__throw_bad_castv
+ 165              		.section	.text._ZSt18__throw_bad_typeidv,"ax",%progbits
+ 166              		.align	1
+ 167              		.global	_ZSt18__throw_bad_typeidv
+ 168              		.syntax unified
+ 169              		.thumb
+ 170              		.thumb_func
+ 171              		.fpu fpv4-sp-d16
+ARM GAS  /tmp/ccA06nYS.s 			page 4
+
+
+ 172              		.type	_ZSt18__throw_bad_typeidv, %function
+ 173              	_ZSt18__throw_bad_typeidv:
+ 174              		@ args = 0, pretend = 0, frame = 0
+ 175              		@ frame_needed = 0, uses_anonymous_args = 0
+ 176              		@ link register save eliminated.
+ 177 0000 FFF7FEBF 		b	_ZSt21__throw_bad_exceptionv
+ 178              		.size	_ZSt18__throw_bad_typeidv, .-_ZSt18__throw_bad_typeidv
+ 179              		.section	.text._ZSt19__throw_logic_errorPKc,"ax",%progbits
+ 180              		.align	1
+ 181              		.global	_ZSt19__throw_logic_errorPKc
+ 182              		.syntax unified
+ 183              		.thumb
+ 184              		.thumb_func
+ 185              		.fpu fpv4-sp-d16
+ 186              		.type	_ZSt19__throw_logic_errorPKc, %function
+ 187              	_ZSt19__throw_logic_errorPKc:
+ 188              		@ args = 0, pretend = 0, frame = 0
+ 189              		@ frame_needed = 0, uses_anonymous_args = 0
+ 190              		@ link register save eliminated.
+ 191 0000 0148     		ldr	r0, .L22
+ 192 0002 FFF7FEBF 		b	chSysHalt
+ 193              	.L23:
+ 194 0006 00BF     		.align	2
+ 195              	.L22:
+ 196 0008 00000000 		.word	.LC1
+ 197              		.size	_ZSt19__throw_logic_errorPKc, .-_ZSt19__throw_logic_errorPKc
+ 198              		.section	.text._ZSt20__throw_domain_errorPKc,"ax",%progbits
+ 199              		.align	1
+ 200              		.global	_ZSt20__throw_domain_errorPKc
+ 201              		.syntax unified
+ 202              		.thumb
+ 203              		.thumb_func
+ 204              		.fpu fpv4-sp-d16
+ 205              		.type	_ZSt20__throw_domain_errorPKc, %function
+ 206              	_ZSt20__throw_domain_errorPKc:
+ 207              		@ args = 0, pretend = 0, frame = 0
+ 208              		@ frame_needed = 0, uses_anonymous_args = 0
+ 209              		@ link register save eliminated.
+ 210 0000 0148     		ldr	r0, .L25
+ 211 0002 FFF7FEBF 		b	chSysHalt
+ 212              	.L26:
+ 213 0006 00BF     		.align	2
+ 214              	.L25:
+ 215 0008 00000000 		.word	.LC1
+ 216              		.size	_ZSt20__throw_domain_errorPKc, .-_ZSt20__throw_domain_errorPKc
+ 217              		.section	.text._ZSt24__throw_invalid_argumentPKc,"ax",%progbits
+ 218              		.align	1
+ 219              		.global	_ZSt24__throw_invalid_argumentPKc
+ 220              		.syntax unified
+ 221              		.thumb
+ 222              		.thumb_func
+ 223              		.fpu fpv4-sp-d16
+ 224              		.type	_ZSt24__throw_invalid_argumentPKc, %function
+ 225              	_ZSt24__throw_invalid_argumentPKc:
+ 226              		@ args = 0, pretend = 0, frame = 0
+ 227              		@ frame_needed = 0, uses_anonymous_args = 0
+ 228              		@ link register save eliminated.
+ARM GAS  /tmp/ccA06nYS.s 			page 5
+
+
+ 229 0000 0148     		ldr	r0, .L28
+ 230 0002 FFF7FEBF 		b	chSysHalt
+ 231              	.L29:
+ 232 0006 00BF     		.align	2
+ 233              	.L28:
+ 234 0008 00000000 		.word	.LC1
+ 235              		.size	_ZSt24__throw_invalid_argumentPKc, .-_ZSt24__throw_invalid_argumentPKc
+ 236              		.section	.text._ZSt20__throw_length_errorPKc,"ax",%progbits
+ 237              		.align	1
+ 238              		.global	_ZSt20__throw_length_errorPKc
+ 239              		.syntax unified
+ 240              		.thumb
+ 241              		.thumb_func
+ 242              		.fpu fpv4-sp-d16
+ 243              		.type	_ZSt20__throw_length_errorPKc, %function
+ 244              	_ZSt20__throw_length_errorPKc:
+ 245              		@ args = 0, pretend = 0, frame = 0
+ 246              		@ frame_needed = 0, uses_anonymous_args = 0
+ 247              		@ link register save eliminated.
+ 248 0000 0148     		ldr	r0, .L31
+ 249 0002 FFF7FEBF 		b	chSysHalt
+ 250              	.L32:
+ 251 0006 00BF     		.align	2
+ 252              	.L31:
+ 253 0008 00000000 		.word	.LC1
+ 254              		.size	_ZSt20__throw_length_errorPKc, .-_ZSt20__throw_length_errorPKc
+ 255              		.section	.text._ZSt20__throw_out_of_rangePKc,"ax",%progbits
+ 256              		.align	1
+ 257              		.global	_ZSt20__throw_out_of_rangePKc
+ 258              		.syntax unified
+ 259              		.thumb
+ 260              		.thumb_func
+ 261              		.fpu fpv4-sp-d16
+ 262              		.type	_ZSt20__throw_out_of_rangePKc, %function
+ 263              	_ZSt20__throw_out_of_rangePKc:
+ 264              		@ args = 0, pretend = 0, frame = 0
+ 265              		@ frame_needed = 0, uses_anonymous_args = 0
+ 266              		@ link register save eliminated.
+ 267 0000 0148     		ldr	r0, .L34
+ 268 0002 FFF7FEBF 		b	chSysHalt
+ 269              	.L35:
+ 270 0006 00BF     		.align	2
+ 271              	.L34:
+ 272 0008 00000000 		.word	.LC1
+ 273              		.size	_ZSt20__throw_out_of_rangePKc, .-_ZSt20__throw_out_of_rangePKc
+ 274              		.section	.text._ZSt24__throw_out_of_range_fmtPKcz,"ax",%progbits
+ 275              		.align	1
+ 276              		.global	_ZSt24__throw_out_of_range_fmtPKcz
+ 277              		.syntax unified
+ 278              		.thumb
+ 279              		.thumb_func
+ 280              		.fpu fpv4-sp-d16
+ 281              		.type	_ZSt24__throw_out_of_range_fmtPKcz, %function
+ 282              	_ZSt24__throw_out_of_range_fmtPKcz:
+ 283              		@ args = 4, pretend = 16, frame = 0
+ 284              		@ frame_needed = 0, uses_anonymous_args = 1
+ 285 0000 0FB4     		push	{r0, r1, r2, r3}
+ARM GAS  /tmp/ccA06nYS.s 			page 6
+
+
+ 286 0002 08B5     		push	{r3, lr}
+ 287 0004 0348     		ldr	r0, .L37
+ 288 0006 FFF7FEFF 		bl	chSysHalt
+ 289 000a BDE80840 		pop	{r3, lr}
+ 290 000e 04B0     		add	sp, sp, #16
+ 291 0010 7047     		bx	lr
+ 292              	.L38:
+ 293 0012 00BF     		.align	2
+ 294              	.L37:
+ 295 0014 00000000 		.word	.LC1
+ 296              		.size	_ZSt24__throw_out_of_range_fmtPKcz, .-_ZSt24__throw_out_of_range_fmtPKcz
+ 297              		.section	.text._ZSt21__throw_runtime_errorPKc,"ax",%progbits
+ 298              		.align	1
+ 299              		.global	_ZSt21__throw_runtime_errorPKc
+ 300              		.syntax unified
+ 301              		.thumb
+ 302              		.thumb_func
+ 303              		.fpu fpv4-sp-d16
+ 304              		.type	_ZSt21__throw_runtime_errorPKc, %function
+ 305              	_ZSt21__throw_runtime_errorPKc:
+ 306              		@ args = 0, pretend = 0, frame = 0
+ 307              		@ frame_needed = 0, uses_anonymous_args = 0
+ 308              		@ link register save eliminated.
+ 309 0000 0148     		ldr	r0, .L40
+ 310 0002 FFF7FEBF 		b	chSysHalt
+ 311              	.L41:
+ 312 0006 00BF     		.align	2
+ 313              	.L40:
+ 314 0008 00000000 		.word	.LC1
+ 315              		.size	_ZSt21__throw_runtime_errorPKc, .-_ZSt21__throw_runtime_errorPKc
+ 316              		.section	.text._ZSt19__throw_range_errorPKc,"ax",%progbits
+ 317              		.align	1
+ 318              		.global	_ZSt19__throw_range_errorPKc
+ 319              		.syntax unified
+ 320              		.thumb
+ 321              		.thumb_func
+ 322              		.fpu fpv4-sp-d16
+ 323              		.type	_ZSt19__throw_range_errorPKc, %function
+ 324              	_ZSt19__throw_range_errorPKc:
+ 325              		@ args = 0, pretend = 0, frame = 0
+ 326              		@ frame_needed = 0, uses_anonymous_args = 0
+ 327              		@ link register save eliminated.
+ 328 0000 0148     		ldr	r0, .L43
+ 329 0002 FFF7FEBF 		b	chSysHalt
+ 330              	.L44:
+ 331 0006 00BF     		.align	2
+ 332              	.L43:
+ 333 0008 00000000 		.word	.LC1
+ 334              		.size	_ZSt19__throw_range_errorPKc, .-_ZSt19__throw_range_errorPKc
+ 335              		.section	.text._ZSt22__throw_overflow_errorPKc,"ax",%progbits
+ 336              		.align	1
+ 337              		.global	_ZSt22__throw_overflow_errorPKc
+ 338              		.syntax unified
+ 339              		.thumb
+ 340              		.thumb_func
+ 341              		.fpu fpv4-sp-d16
+ 342              		.type	_ZSt22__throw_overflow_errorPKc, %function
+ARM GAS  /tmp/ccA06nYS.s 			page 7
+
+
+ 343              	_ZSt22__throw_overflow_errorPKc:
+ 344              		@ args = 0, pretend = 0, frame = 0
+ 345              		@ frame_needed = 0, uses_anonymous_args = 0
+ 346              		@ link register save eliminated.
+ 347 0000 0148     		ldr	r0, .L46
+ 348 0002 FFF7FEBF 		b	chSysHalt
+ 349              	.L47:
+ 350 0006 00BF     		.align	2
+ 351              	.L46:
+ 352 0008 00000000 		.word	.LC1
+ 353              		.size	_ZSt22__throw_overflow_errorPKc, .-_ZSt22__throw_overflow_errorPKc
+ 354              		.section	.text._ZSt23__throw_underflow_errorPKc,"ax",%progbits
+ 355              		.align	1
+ 356              		.global	_ZSt23__throw_underflow_errorPKc
+ 357              		.syntax unified
+ 358              		.thumb
+ 359              		.thumb_func
+ 360              		.fpu fpv4-sp-d16
+ 361              		.type	_ZSt23__throw_underflow_errorPKc, %function
+ 362              	_ZSt23__throw_underflow_errorPKc:
+ 363              		@ args = 0, pretend = 0, frame = 0
+ 364              		@ frame_needed = 0, uses_anonymous_args = 0
+ 365              		@ link register save eliminated.
+ 366 0000 0148     		ldr	r0, .L49
+ 367 0002 FFF7FEBF 		b	chSysHalt
+ 368              	.L50:
+ 369 0006 00BF     		.align	2
+ 370              	.L49:
+ 371 0008 00000000 		.word	.LC1
+ 372              		.size	_ZSt23__throw_underflow_errorPKc, .-_ZSt23__throw_underflow_errorPKc
+ 373              		.section	.text._ZSt19__throw_ios_failurePKc,"ax",%progbits
+ 374              		.align	1
+ 375              		.global	_ZSt19__throw_ios_failurePKc
+ 376              		.syntax unified
+ 377              		.thumb
+ 378              		.thumb_func
+ 379              		.fpu fpv4-sp-d16
+ 380              		.type	_ZSt19__throw_ios_failurePKc, %function
+ 381              	_ZSt19__throw_ios_failurePKc:
+ 382              		@ args = 0, pretend = 0, frame = 0
+ 383              		@ frame_needed = 0, uses_anonymous_args = 0
+ 384              		@ link register save eliminated.
+ 385 0000 0148     		ldr	r0, .L52
+ 386 0002 FFF7FEBF 		b	chSysHalt
+ 387              	.L53:
+ 388 0006 00BF     		.align	2
+ 389              	.L52:
+ 390 0008 00000000 		.word	.LC1
+ 391              		.size	_ZSt19__throw_ios_failurePKc, .-_ZSt19__throw_ios_failurePKc
+ 392              		.section	.text._ZSt20__throw_system_errori,"ax",%progbits
+ 393              		.align	1
+ 394              		.global	_ZSt20__throw_system_errori
+ 395              		.syntax unified
+ 396              		.thumb
+ 397              		.thumb_func
+ 398              		.fpu fpv4-sp-d16
+ 399              		.type	_ZSt20__throw_system_errori, %function
+ARM GAS  /tmp/ccA06nYS.s 			page 8
+
+
+ 400              	_ZSt20__throw_system_errori:
+ 401              		@ args = 0, pretend = 0, frame = 0
+ 402              		@ frame_needed = 0, uses_anonymous_args = 0
+ 403              		@ link register save eliminated.
+ 404 0000 0148     		ldr	r0, .L55
+ 405 0002 FFF7FEBF 		b	chSysHalt
+ 406              	.L56:
+ 407 0006 00BF     		.align	2
+ 408              	.L55:
+ 409 0008 00000000 		.word	.LC1
+ 410              		.size	_ZSt20__throw_system_errori, .-_ZSt20__throw_system_errori
+ 411              		.section	.text._ZSt20__throw_future_errori,"ax",%progbits
+ 412              		.align	1
+ 413              		.global	_ZSt20__throw_future_errori
+ 414              		.syntax unified
+ 415              		.thumb
+ 416              		.thumb_func
+ 417              		.fpu fpv4-sp-d16
+ 418              		.type	_ZSt20__throw_future_errori, %function
+ 419              	_ZSt20__throw_future_errori:
+ 420              		@ args = 0, pretend = 0, frame = 0
+ 421              		@ frame_needed = 0, uses_anonymous_args = 0
+ 422              		@ link register save eliminated.
+ 423 0000 0148     		ldr	r0, .L58
+ 424 0002 FFF7FEBF 		b	chSysHalt
+ 425              	.L59:
+ 426 0006 00BF     		.align	2
+ 427              	.L58:
+ 428 0008 00000000 		.word	.LC1
+ 429              		.size	_ZSt20__throw_future_errori, .-_ZSt20__throw_future_errori
+ 430              		.section	.text._ZSt25__throw_bad_function_callv,"ax",%progbits
+ 431              		.align	1
+ 432              		.global	_ZSt25__throw_bad_function_callv
+ 433              		.syntax unified
+ 434              		.thumb
+ 435              		.thumb_func
+ 436              		.fpu fpv4-sp-d16
+ 437              		.type	_ZSt25__throw_bad_function_callv, %function
+ 438              	_ZSt25__throw_bad_function_callv:
+ 439              		@ args = 0, pretend = 0, frame = 0
+ 440              		@ frame_needed = 0, uses_anonymous_args = 0
+ 441              		@ link register save eliminated.
+ 442 0000 FFF7FEBF 		b	_ZSt21__throw_bad_exceptionv
+ 443              		.size	_ZSt25__throw_bad_function_callv, .-_ZSt25__throw_bad_function_callv
+ 444              		.section	.text._ZN9__gnu_cxx27__verbose_terminate_handlerEv,"ax",%progbits
+ 445              		.align	1
+ 446              		.global	_ZN9__gnu_cxx27__verbose_terminate_handlerEv
+ 447              		.syntax unified
+ 448              		.thumb
+ 449              		.thumb_func
+ 450              		.fpu fpv4-sp-d16
+ 451              		.type	_ZN9__gnu_cxx27__verbose_terminate_handlerEv, %function
+ 452              	_ZN9__gnu_cxx27__verbose_terminate_handlerEv:
+ 453              		@ args = 0, pretend = 0, frame = 0
+ 454              		@ frame_needed = 0, uses_anonymous_args = 0
+ 455              		@ link register save eliminated.
+ 456 0000 0148     		ldr	r0, .L62
+ARM GAS  /tmp/ccA06nYS.s 			page 9
+
+
+ 457 0002 FFF7FEBF 		b	chSysHalt
+ 458              	.L63:
+ 459 0006 00BF     		.align	2
+ 460              	.L62:
+ 461 0008 00000000 		.word	.LC2
+ 462              		.size	_ZN9__gnu_cxx27__verbose_terminate_handlerEv, .-_ZN9__gnu_cxx27__verbose_terminate_handlerEv
+ 463              		.section	.text.__aeabi_atexit,"ax",%progbits
+ 464              		.align	1
+ 465              		.global	__aeabi_atexit
+ 466              		.syntax unified
+ 467              		.thumb
+ 468              		.thumb_func
+ 469              		.fpu fpv4-sp-d16
+ 470              		.type	__aeabi_atexit, %function
+ 471              	__aeabi_atexit:
+ 472              		@ args = 0, pretend = 0, frame = 0
+ 473              		@ frame_needed = 0, uses_anonymous_args = 0
+ 474              		@ link register save eliminated.
+ 475 0000 0020     		movs	r0, #0
+ 476 0002 7047     		bx	lr
+ 477              		.size	__aeabi_atexit, .-__aeabi_atexit
+ 478              		.section	.text.__cxa_atexit,"ax",%progbits
+ 479              		.align	1
+ 480              		.global	__cxa_atexit
+ 481              		.syntax unified
+ 482              		.thumb
+ 483              		.thumb_func
+ 484              		.fpu fpv4-sp-d16
+ 485              		.type	__cxa_atexit, %function
+ 486              	__cxa_atexit:
+ 487              		@ args = 0, pretend = 0, frame = 0
+ 488              		@ frame_needed = 0, uses_anonymous_args = 0
+ 489              		@ link register save eliminated.
+ 490 0000 7047     		bx	lr
+ 491              		.size	__cxa_atexit, .-__cxa_atexit
+ 492              		.section	.text.__cxa_guard_acquire,"ax",%progbits
+ 493              		.align	1
+ 494              		.global	__cxa_guard_acquire
+ 495              		.syntax unified
+ 496              		.thumb
+ 497              		.thumb_func
+ 498              		.fpu fpv4-sp-d16
+ 499              		.type	__cxa_guard_acquire, %function
+ 500              	__cxa_guard_acquire:
+ 501              		@ args = 0, pretend = 0, frame = 0
+ 502              		@ frame_needed = 0, uses_anonymous_args = 0
+ 503              		@ link register save eliminated.
+ 504 0000 0068     		ldr	r0, [r0]
+ 505 0002 B0FA80F0 		clz	r0, r0
+ 506 0006 4009     		lsrs	r0, r0, #5
+ 507 0008 7047     		bx	lr
+ 508              		.size	__cxa_guard_acquire, .-__cxa_guard_acquire
+ 509              		.section	.text.__cxa_guard_release,"ax",%progbits
+ 510              		.align	1
+ 511              		.global	__cxa_guard_release
+ 512              		.syntax unified
+ 513              		.thumb
+ARM GAS  /tmp/ccA06nYS.s 			page 10
+
+
+ 514              		.thumb_func
+ 515              		.fpu fpv4-sp-d16
+ 516              		.type	__cxa_guard_release, %function
+ 517              	__cxa_guard_release:
+ 518              		@ args = 0, pretend = 0, frame = 0
+ 519              		@ frame_needed = 0, uses_anonymous_args = 0
+ 520              		@ link register save eliminated.
+ 521 0000 0123     		movs	r3, #1
+ 522 0002 0360     		str	r3, [r0]
+ 523 0004 7047     		bx	lr
+ 524              		.size	__cxa_guard_release, .-__cxa_guard_release
+ 525              		.section	.text.__cxa_guard_abort,"ax",%progbits
+ 526              		.align	1
+ 527              		.global	__cxa_guard_abort
+ 528              		.syntax unified
+ 529              		.thumb
+ 530              		.thumb_func
+ 531              		.fpu fpv4-sp-d16
+ 532              		.type	__cxa_guard_abort, %function
+ 533              	__cxa_guard_abort:
+ 534              		@ args = 0, pretend = 0, frame = 0
+ 535              		@ frame_needed = 0, uses_anonymous_args = 0
+ 536              		@ link register save eliminated.
+ 537 0000 7047     		bx	lr
+ 538              		.size	__cxa_guard_abort, .-__cxa_guard_abort
+ 539              		.section	.rodata._ZN9__gnu_cxx27__verbose_terminate_handlerEv.str1.1,"aMS",%progbits,1
+ 540              	.LC2:
+ 541 0000 7465726D 		.ascii	"terminate\000"
+ 541      696E6174 
+ 541      6500
+ 542              		.section	.rodata._ZSt21__throw_bad_exceptionv.str1.1,"aMS",%progbits,1
+ 543              	.LC1:
+ 544 0000 7468726F 		.ascii	"throw\000"
+ 544      7700
+ 545              		.section	.rodata._ZdlPv.str1.1,"aMS",%progbits,1
+ 546              	.LC0:
+ 547 0000 64656C65 		.ascii	"delete\000"
+ 547      746500
+ 548              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccA06nYS.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 libstdcpp.cpp
+     /tmp/ccA06nYS.s:15     .text._Znwj:0000000000000000 $t
+     /tmp/ccA06nYS.s:22     .text._Znwj:0000000000000000 _Znwj
+     /tmp/ccA06nYS.s:29     .text._Znaj:0000000000000000 $t
+     /tmp/ccA06nYS.s:36     .text._Znaj:0000000000000000 _Znaj
+     /tmp/ccA06nYS.s:43     .text._ZdlPv:0000000000000000 $t
+     /tmp/ccA06nYS.s:50     .text._ZdlPv:0000000000000000 _ZdlPv
+     /tmp/ccA06nYS.s:59     .text._ZdlPv:0000000000000008 $d
+     /tmp/ccA06nYS.s:62     .text._ZdaPv:0000000000000000 $t
+     /tmp/ccA06nYS.s:69     .text._ZdaPv:0000000000000000 _ZdaPv
+     /tmp/ccA06nYS.s:78     .text._ZdaPv:0000000000000008 $d
+     /tmp/ccA06nYS.s:81     .text._ZdlPvj:0000000000000000 $t
+     /tmp/ccA06nYS.s:88     .text._ZdlPvj:0000000000000000 _ZdlPvj
+     /tmp/ccA06nYS.s:97     .text._ZdlPvj:0000000000000008 $d
+     /tmp/ccA06nYS.s:100    .text._ZdaPvj:0000000000000000 $t
+     /tmp/ccA06nYS.s:107    .text._ZdaPvj:0000000000000000 _ZdaPvj
+     /tmp/ccA06nYS.s:116    .text._ZdaPvj:0000000000000008 $d
+     /tmp/ccA06nYS.s:119    .text._ZSt21__throw_bad_exceptionv:0000000000000000 $t
+     /tmp/ccA06nYS.s:126    .text._ZSt21__throw_bad_exceptionv:0000000000000000 _ZSt21__throw_bad_exceptionv
+     /tmp/ccA06nYS.s:135    .text._ZSt21__throw_bad_exceptionv:0000000000000008 $d
+     /tmp/ccA06nYS.s:138    .text._ZSt17__throw_bad_allocv:0000000000000000 $t
+     /tmp/ccA06nYS.s:145    .text._ZSt17__throw_bad_allocv:0000000000000000 _ZSt17__throw_bad_allocv
+     /tmp/ccA06nYS.s:152    .text._ZSt16__throw_bad_castv:0000000000000000 $t
+     /tmp/ccA06nYS.s:159    .text._ZSt16__throw_bad_castv:0000000000000000 _ZSt16__throw_bad_castv
+     /tmp/ccA06nYS.s:166    .text._ZSt18__throw_bad_typeidv:0000000000000000 $t
+     /tmp/ccA06nYS.s:173    .text._ZSt18__throw_bad_typeidv:0000000000000000 _ZSt18__throw_bad_typeidv
+     /tmp/ccA06nYS.s:180    .text._ZSt19__throw_logic_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:187    .text._ZSt19__throw_logic_errorPKc:0000000000000000 _ZSt19__throw_logic_errorPKc
+     /tmp/ccA06nYS.s:196    .text._ZSt19__throw_logic_errorPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:199    .text._ZSt20__throw_domain_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:206    .text._ZSt20__throw_domain_errorPKc:0000000000000000 _ZSt20__throw_domain_errorPKc
+     /tmp/ccA06nYS.s:215    .text._ZSt20__throw_domain_errorPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:218    .text._ZSt24__throw_invalid_argumentPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:225    .text._ZSt24__throw_invalid_argumentPKc:0000000000000000 _ZSt24__throw_invalid_argumentPKc
+     /tmp/ccA06nYS.s:234    .text._ZSt24__throw_invalid_argumentPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:237    .text._ZSt20__throw_length_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:244    .text._ZSt20__throw_length_errorPKc:0000000000000000 _ZSt20__throw_length_errorPKc
+     /tmp/ccA06nYS.s:253    .text._ZSt20__throw_length_errorPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:256    .text._ZSt20__throw_out_of_rangePKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:263    .text._ZSt20__throw_out_of_rangePKc:0000000000000000 _ZSt20__throw_out_of_rangePKc
+     /tmp/ccA06nYS.s:272    .text._ZSt20__throw_out_of_rangePKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:275    .text._ZSt24__throw_out_of_range_fmtPKcz:0000000000000000 $t
+     /tmp/ccA06nYS.s:282    .text._ZSt24__throw_out_of_range_fmtPKcz:0000000000000000 _ZSt24__throw_out_of_range_fmtPKcz
+     /tmp/ccA06nYS.s:295    .text._ZSt24__throw_out_of_range_fmtPKcz:0000000000000014 $d
+     /tmp/ccA06nYS.s:298    .text._ZSt21__throw_runtime_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:305    .text._ZSt21__throw_runtime_errorPKc:0000000000000000 _ZSt21__throw_runtime_errorPKc
+     /tmp/ccA06nYS.s:314    .text._ZSt21__throw_runtime_errorPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:317    .text._ZSt19__throw_range_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:324    .text._ZSt19__throw_range_errorPKc:0000000000000000 _ZSt19__throw_range_errorPKc
+     /tmp/ccA06nYS.s:333    .text._ZSt19__throw_range_errorPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:336    .text._ZSt22__throw_overflow_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:343    .text._ZSt22__throw_overflow_errorPKc:0000000000000000 _ZSt22__throw_overflow_errorPKc
+     /tmp/ccA06nYS.s:352    .text._ZSt22__throw_overflow_errorPKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:355    .text._ZSt23__throw_underflow_errorPKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:362    .text._ZSt23__throw_underflow_errorPKc:0000000000000000 _ZSt23__throw_underflow_errorPKc
+     /tmp/ccA06nYS.s:371    .text._ZSt23__throw_underflow_errorPKc:0000000000000008 $d
+ARM GAS  /tmp/ccA06nYS.s 			page 12
+
+
+     /tmp/ccA06nYS.s:374    .text._ZSt19__throw_ios_failurePKc:0000000000000000 $t
+     /tmp/ccA06nYS.s:381    .text._ZSt19__throw_ios_failurePKc:0000000000000000 _ZSt19__throw_ios_failurePKc
+     /tmp/ccA06nYS.s:390    .text._ZSt19__throw_ios_failurePKc:0000000000000008 $d
+     /tmp/ccA06nYS.s:393    .text._ZSt20__throw_system_errori:0000000000000000 $t
+     /tmp/ccA06nYS.s:400    .text._ZSt20__throw_system_errori:0000000000000000 _ZSt20__throw_system_errori
+     /tmp/ccA06nYS.s:409    .text._ZSt20__throw_system_errori:0000000000000008 $d
+     /tmp/ccA06nYS.s:412    .text._ZSt20__throw_future_errori:0000000000000000 $t
+     /tmp/ccA06nYS.s:419    .text._ZSt20__throw_future_errori:0000000000000000 _ZSt20__throw_future_errori
+     /tmp/ccA06nYS.s:428    .text._ZSt20__throw_future_errori:0000000000000008 $d
+     /tmp/ccA06nYS.s:431    .text._ZSt25__throw_bad_function_callv:0000000000000000 $t
+     /tmp/ccA06nYS.s:438    .text._ZSt25__throw_bad_function_callv:0000000000000000 _ZSt25__throw_bad_function_callv
+     /tmp/ccA06nYS.s:445    .text._ZN9__gnu_cxx27__verbose_terminate_handlerEv:0000000000000000 $t
+     /tmp/ccA06nYS.s:452    .text._ZN9__gnu_cxx27__verbose_terminate_handlerEv:0000000000000000 _ZN9__gnu_cxx27__verbose_terminate_handlerEv
+     /tmp/ccA06nYS.s:461    .text._ZN9__gnu_cxx27__verbose_terminate_handlerEv:0000000000000008 $d
+     /tmp/ccA06nYS.s:464    .text.__aeabi_atexit:0000000000000000 $t
+     /tmp/ccA06nYS.s:471    .text.__aeabi_atexit:0000000000000000 __aeabi_atexit
+     /tmp/ccA06nYS.s:479    .text.__cxa_atexit:0000000000000000 $t
+     /tmp/ccA06nYS.s:486    .text.__cxa_atexit:0000000000000000 __cxa_atexit
+     /tmp/ccA06nYS.s:493    .text.__cxa_guard_acquire:0000000000000000 $t
+     /tmp/ccA06nYS.s:500    .text.__cxa_guard_acquire:0000000000000000 __cxa_guard_acquire
+     /tmp/ccA06nYS.s:510    .text.__cxa_guard_release:0000000000000000 $t
+     /tmp/ccA06nYS.s:517    .text.__cxa_guard_release:0000000000000000 __cxa_guard_release
+     /tmp/ccA06nYS.s:526    .text.__cxa_guard_abort:0000000000000000 $t
+     /tmp/ccA06nYS.s:533    .text.__cxa_guard_abort:0000000000000000 __cxa_guard_abort
+
+UNDEFINED SYMBOLS
+chCoreAlloc
+chSysHalt

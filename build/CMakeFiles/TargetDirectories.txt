@@ -1,0 +1,8 @@
+/home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles/rebuild_cache.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles/edit_cache.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles/bootloader_binary.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/rebuild_cache.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/edit_cache.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/binaries.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/generate_dsdl.dir
+/home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/UAT.ExpressCabinet.dir

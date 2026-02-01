@@ -1,0 +1,231 @@
+ARM GAS  /tmp/ccRR9kh4.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"ext.c"
+  14              		.section	.text.extInit,"ax",%progbits
+  15              		.align	1
+  16              		.global	extInit
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	extInit, %function
+  22              	extInit:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 FFF7FEBF 		b	ext_lld_init
+  27              		.size	extInit, .-extInit
+  28              		.section	.text.extObjectInit,"ax",%progbits
+  29              		.align	1
+  30              		.global	extObjectInit
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  34              		.fpu fpv4-sp-d16
+  35              		.type	extObjectInit, %function
+  36              	extObjectInit:
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 0, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 0123     		movs	r3, #1
+  41 0002 0370     		strb	r3, [r0]
+  42 0004 0023     		movs	r3, #0
+  43 0006 4360     		str	r3, [r0, #4]
+  44 0008 7047     		bx	lr
+  45              		.size	extObjectInit, .-extObjectInit
+  46              		.section	.text.extStart,"ax",%progbits
+  47              		.align	1
+  48              		.global	extStart
+  49              		.syntax unified
+  50              		.thumb
+  51              		.thumb_func
+  52              		.fpu fpv4-sp-d16
+  53              		.type	extStart, %function
+  54              	extStart:
+  55              		@ args = 0, pretend = 0, frame = 0
+  56              		@ frame_needed = 0, uses_anonymous_args = 0
+  57 0000 10B5     		push	{r4, lr}
+ARM GAS  /tmp/ccRR9kh4.s 			page 2
+
+
+  58 0002 2023     		movs	r3, #32
+  59 0004 0446     		mov	r4, r0
+  60              		.syntax unified
+  61              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  62 0006 83F31188 		MSR basepri, r3
+  63              	@ 0 "" 2
+  64              		.thumb
+  65              		.syntax unified
+  66 000a 4160     		str	r1, [r0, #4]
+  67 000c FFF7FEFF 		bl	ext_lld_start
+  68 0010 0223     		movs	r3, #2
+  69 0012 2370     		strb	r3, [r4]
+  70 0014 0023     		movs	r3, #0
+  71              		.syntax unified
+  72              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  73 0016 83F31188 		MSR basepri, r3
+  74              	@ 0 "" 2
+  75              		.thumb
+  76              		.syntax unified
+  77 001a 10BD     		pop	{r4, pc}
+  78              		.size	extStart, .-extStart
+  79              		.section	.text.extStop,"ax",%progbits
+  80              		.align	1
+  81              		.global	extStop
+  82              		.syntax unified
+  83              		.thumb
+  84              		.thumb_func
+  85              		.fpu fpv4-sp-d16
+  86              		.type	extStop, %function
+  87              	extStop:
+  88              		@ args = 0, pretend = 0, frame = 0
+  89              		@ frame_needed = 0, uses_anonymous_args = 0
+  90 0000 10B5     		push	{r4, lr}
+  91 0002 2023     		movs	r3, #32
+  92 0004 0446     		mov	r4, r0
+  93              		.syntax unified
+  94              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  95 0006 83F31188 		MSR basepri, r3
+  96              	@ 0 "" 2
+  97              		.thumb
+  98              		.syntax unified
+  99 000a FFF7FEFF 		bl	ext_lld_stop
+ 100 000e 0123     		movs	r3, #1
+ 101 0010 2370     		strb	r3, [r4]
+ 102 0012 0023     		movs	r3, #0
+ 103              		.syntax unified
+ 104              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 105 0014 83F31188 		MSR basepri, r3
+ 106              	@ 0 "" 2
+ 107              		.thumb
+ 108              		.syntax unified
+ 109 0018 10BD     		pop	{r4, pc}
+ 110              		.size	extStop, .-extStop
+ 111              		.section	.text.extChannelEnable,"ax",%progbits
+ 112              		.align	1
+ 113              		.global	extChannelEnable
+ 114              		.syntax unified
+ARM GAS  /tmp/ccRR9kh4.s 			page 3
+
+
+ 115              		.thumb
+ 116              		.thumb_func
+ 117              		.fpu fpv4-sp-d16
+ 118              		.type	extChannelEnable, %function
+ 119              	extChannelEnable:
+ 120              		@ args = 0, pretend = 0, frame = 0
+ 121              		@ frame_needed = 0, uses_anonymous_args = 0
+ 122 0000 08B5     		push	{r3, lr}
+ 123 0002 2023     		movs	r3, #32
+ 124              		.syntax unified
+ 125              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 126 0004 83F31188 		MSR basepri, r3
+ 127              	@ 0 "" 2
+ 128              		.thumb
+ 129              		.syntax unified
+ 130 0008 FFF7FEFF 		bl	ext_lld_channel_enable
+ 131 000c 0023     		movs	r3, #0
+ 132              		.syntax unified
+ 133              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 134 000e 83F31188 		MSR basepri, r3
+ 135              	@ 0 "" 2
+ 136              		.thumb
+ 137              		.syntax unified
+ 138 0012 08BD     		pop	{r3, pc}
+ 139              		.size	extChannelEnable, .-extChannelEnable
+ 140              		.section	.text.extChannelDisable,"ax",%progbits
+ 141              		.align	1
+ 142              		.global	extChannelDisable
+ 143              		.syntax unified
+ 144              		.thumb
+ 145              		.thumb_func
+ 146              		.fpu fpv4-sp-d16
+ 147              		.type	extChannelDisable, %function
+ 148              	extChannelDisable:
+ 149              		@ args = 0, pretend = 0, frame = 0
+ 150              		@ frame_needed = 0, uses_anonymous_args = 0
+ 151 0000 08B5     		push	{r3, lr}
+ 152 0002 2023     		movs	r3, #32
+ 153              		.syntax unified
+ 154              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 155 0004 83F31188 		MSR basepri, r3
+ 156              	@ 0 "" 2
+ 157              		.thumb
+ 158              		.syntax unified
+ 159 0008 FFF7FEFF 		bl	ext_lld_channel_disable
+ 160 000c 0023     		movs	r3, #0
+ 161              		.syntax unified
+ 162              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 163 000e 83F31188 		MSR basepri, r3
+ 164              	@ 0 "" 2
+ 165              		.thumb
+ 166              		.syntax unified
+ 167 0012 08BD     		pop	{r3, pc}
+ 168              		.size	extChannelDisable, .-extChannelDisable
+ 169              		.section	.text.extSetChannelModeI,"ax",%progbits
+ 170              		.align	1
+ 171              		.global	extSetChannelModeI
+ARM GAS  /tmp/ccRR9kh4.s 			page 4
+
+
+ 172              		.syntax unified
+ 173              		.thumb
+ 174              		.thumb_func
+ 175              		.fpu fpv4-sp-d16
+ 176              		.type	extSetChannelModeI, %function
+ 177              	extSetChannelModeI:
+ 178              		@ args = 0, pretend = 0, frame = 0
+ 179              		@ frame_needed = 0, uses_anonymous_args = 0
+ 180              		@ link register save eliminated.
+ 181 0000 30B4     		push	{r4, r5}
+ 182 0002 4368     		ldr	r3, [r0, #4]
+ 183 0004 0446     		mov	r4, r0
+ 184 0006 0D46     		mov	r5, r1
+ 185 0008 03EBC103 		add	r3, r3, r1, lsl #3
+ 186 000c 92E80300 		ldm	r2, {r0, r1}
+ 187 0010 83E80300 		stm	r3, {r0, r1}
+ 188 0014 2946     		mov	r1, r5
+ 189 0016 2046     		mov	r0, r4
+ 190 0018 30BC     		pop	{r4, r5}
+ 191 001a FFF7FEBF 		b	ext_lld_channel_enable
+ 192              		.size	extSetChannelModeI, .-extSetChannelModeI
+ 193              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccRR9kh4.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 ext.c
+     /tmp/ccRR9kh4.s:15     .text.extInit:0000000000000000 $t
+     /tmp/ccRR9kh4.s:22     .text.extInit:0000000000000000 extInit
+     /tmp/ccRR9kh4.s:29     .text.extObjectInit:0000000000000000 $t
+     /tmp/ccRR9kh4.s:36     .text.extObjectInit:0000000000000000 extObjectInit
+     /tmp/ccRR9kh4.s:47     .text.extStart:0000000000000000 $t
+     /tmp/ccRR9kh4.s:54     .text.extStart:0000000000000000 extStart
+     /tmp/ccRR9kh4.s:80     .text.extStop:0000000000000000 $t
+     /tmp/ccRR9kh4.s:87     .text.extStop:0000000000000000 extStop
+     /tmp/ccRR9kh4.s:112    .text.extChannelEnable:0000000000000000 $t
+     /tmp/ccRR9kh4.s:119    .text.extChannelEnable:0000000000000000 extChannelEnable
+     /tmp/ccRR9kh4.s:141    .text.extChannelDisable:0000000000000000 $t
+     /tmp/ccRR9kh4.s:148    .text.extChannelDisable:0000000000000000 extChannelDisable
+     /tmp/ccRR9kh4.s:170    .text.extSetChannelModeI:0000000000000000 $t
+     /tmp/ccRR9kh4.s:177    .text.extSetChannelModeI:0000000000000000 extSetChannelModeI
+
+UNDEFINED SYMBOLS
+ext_lld_init
+ext_lld_start
+ext_lld_stop
+ext_lld_channel_enable
+ext_lld_channel_disable

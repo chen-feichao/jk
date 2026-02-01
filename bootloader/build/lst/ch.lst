@@ -1,0 +1,1740 @@
+ARM GAS  /tmp/ccgvTzFp.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"ch.cpp"
+  14              		.section	.text.startup._ZN10chibios_rt10BaseThread4mainEv,"ax",%progbits
+  15              		.align	1
+  16              		.global	_ZN10chibios_rt10BaseThread4mainEv
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_ZN10chibios_rt10BaseThread4mainEv, %function
+  22              	_ZN10chibios_rt10BaseThread4mainEv:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 7047     		bx	lr
+  27              		.size	_ZN10chibios_rt10BaseThread4mainEv, .-_ZN10chibios_rt10BaseThread4mainEv
+  28              		.section	.text._ZN10chibios_rt10BaseThread5startEm,"ax",%progbits
+  29              		.align	1
+  30              		.global	_ZN10chibios_rt10BaseThread5startEm
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  34              		.fpu fpv4-sp-d16
+  35              		.type	_ZN10chibios_rt10BaseThread5startEm, %function
+  36              	_ZN10chibios_rt10BaseThread5startEm:
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 0, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 024A     		ldr	r2, .L3
+  41 0002 0260     		str	r2, [r0]
+  42 0004 4A68     		ldr	r2, [r1, #4]
+  43 0006 4260     		str	r2, [r0, #4]
+  44 0008 7047     		bx	lr
+  45              	.L4:
+  46 000a 00BF     		.align	2
+  47              	.L3:
+  48 000c 08000000 		.word	.LANCHOR0+8
+  49              		.size	_ZN10chibios_rt10BaseThread5startEm, .-_ZN10chibios_rt10BaseThread5startEm
+  50              		.section	.text._ZN10chibios_rt15ThreadReference4stopEv,"ax",%progbits
+  51              		.align	1
+  52              		.global	_ZN10chibios_rt15ThreadReference4stopEv
+  53              		.syntax unified
+  54              		.thumb
+  55              		.thumb_func
+  56              		.fpu fpv4-sp-d16
+  57              		.type	_ZN10chibios_rt15ThreadReference4stopEv, %function
+ARM GAS  /tmp/ccgvTzFp.s 			page 2
+
+
+  58              	_ZN10chibios_rt15ThreadReference4stopEv:
+  59              		@ args = 0, pretend = 0, frame = 0
+  60              		@ frame_needed = 0, uses_anonymous_args = 0
+  61              		@ link register save eliminated.
+  62 0000 0148     		ldr	r0, .L6
+  63 0002 FFF7FEBF 		b	chSysHalt
+  64              	.L7:
+  65 0006 00BF     		.align	2
+  66              	.L6:
+  67 0008 00000000 		.word	.LC0
+  68              		.size	_ZN10chibios_rt15ThreadReference4stopEv, .-_ZN10chibios_rt15ThreadReference4stopEv
+  69              		.section	.text._ZN10chibios_rt15ThreadReference16requestTerminateEv,"ax",%progbits
+  70              		.align	1
+  71              		.global	_ZN10chibios_rt15ThreadReference16requestTerminateEv
+  72              		.syntax unified
+  73              		.thumb
+  74              		.thumb_func
+  75              		.fpu fpv4-sp-d16
+  76              		.type	_ZN10chibios_rt15ThreadReference16requestTerminateEv, %function
+  77              	_ZN10chibios_rt15ThreadReference16requestTerminateEv:
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 0, uses_anonymous_args = 0
+  80              		@ link register save eliminated.
+  81 0000 4068     		ldr	r0, [r0, #4]
+  82 0002 FFF7FEBF 		b	chThdTerminate
+  83              		.size	_ZN10chibios_rt15ThreadReference16requestTerminateEv, .-_ZN10chibios_rt15ThreadReference16re
+  84              		.section	.text._ZN10chibios_rt15ThreadReference4waitEv,"ax",%progbits
+  85              		.align	1
+  86              		.global	_ZN10chibios_rt15ThreadReference4waitEv
+  87              		.syntax unified
+  88              		.thumb
+  89              		.thumb_func
+  90              		.fpu fpv4-sp-d16
+  91              		.type	_ZN10chibios_rt15ThreadReference4waitEv, %function
+  92              	_ZN10chibios_rt15ThreadReference4waitEv:
+  93              		@ args = 0, pretend = 0, frame = 0
+  94              		@ frame_needed = 0, uses_anonymous_args = 0
+  95 0000 10B5     		push	{r4, lr}
+  96 0002 0446     		mov	r4, r0
+  97 0004 4068     		ldr	r0, [r0, #4]
+  98 0006 FFF7FEFF 		bl	chThdWait
+  99 000a 0023     		movs	r3, #0
+ 100 000c 6360     		str	r3, [r4, #4]
+ 101 000e 10BD     		pop	{r4, pc}
+ 102              		.size	_ZN10chibios_rt15ThreadReference4waitEv, .-_ZN10chibios_rt15ThreadReference4waitEv
+ 103              		.section	.text._ZN10chibios_rt15ThreadReference11sendMessageEl,"ax",%progbits
+ 104              		.align	1
+ 105              		.global	_ZN10chibios_rt15ThreadReference11sendMessageEl
+ 106              		.syntax unified
+ 107              		.thumb
+ 108              		.thumb_func
+ 109              		.fpu fpv4-sp-d16
+ 110              		.type	_ZN10chibios_rt15ThreadReference11sendMessageEl, %function
+ 111              	_ZN10chibios_rt15ThreadReference11sendMessageEl:
+ 112              		@ args = 0, pretend = 0, frame = 0
+ 113              		@ frame_needed = 0, uses_anonymous_args = 0
+ 114              		@ link register save eliminated.
+ARM GAS  /tmp/ccgvTzFp.s 			page 3
+
+
+ 115 0000 4068     		ldr	r0, [r0, #4]
+ 116 0002 FFF7FEBF 		b	chMsgSend
+ 117              		.size	_ZN10chibios_rt15ThreadReference11sendMessageEl, .-_ZN10chibios_rt15ThreadReference11sendMes
+ 118              		.section	.text._ZN10chibios_rt15ThreadReference16isPendingMessageEv,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	_ZN10chibios_rt15ThreadReference16isPendingMessageEv
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu fpv4-sp-d16
+ 125              		.type	_ZN10chibios_rt15ThreadReference16isPendingMessageEv, %function
+ 126              	_ZN10chibios_rt15ThreadReference16isPendingMessageEv:
+ 127              		@ args = 0, pretend = 0, frame = 0
+ 128              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129              		@ link register save eliminated.
+ 130 0000 4368     		ldr	r3, [r0, #4]
+ 131 0002 986A     		ldr	r0, [r3, #40]
+ 132 0004 03F12802 		add	r2, r3, #40
+ 133 0008 801A     		subs	r0, r0, r2
+ 134 000a 18BF     		it	ne
+ 135 000c 0120     		movne	r0, #1
+ 136 000e 7047     		bx	lr
+ 137              		.size	_ZN10chibios_rt15ThreadReference16isPendingMessageEv, .-_ZN10chibios_rt15ThreadReference16is
+ 138              		.section	.text._ZN10chibios_rt15ThreadReference10getMessageEv,"ax",%progbits
+ 139              		.align	1
+ 140              		.global	_ZN10chibios_rt15ThreadReference10getMessageEv
+ 141              		.syntax unified
+ 142              		.thumb
+ 143              		.thumb_func
+ 144              		.fpu fpv4-sp-d16
+ 145              		.type	_ZN10chibios_rt15ThreadReference10getMessageEv, %function
+ 146              	_ZN10chibios_rt15ThreadReference10getMessageEv:
+ 147              		@ args = 0, pretend = 0, frame = 0
+ 148              		@ frame_needed = 0, uses_anonymous_args = 0
+ 149              		@ link register save eliminated.
+ 150 0000 4368     		ldr	r3, [r0, #4]
+ 151 0002 186B     		ldr	r0, [r3, #48]
+ 152 0004 7047     		bx	lr
+ 153              		.size	_ZN10chibios_rt15ThreadReference10getMessageEv, .-_ZN10chibios_rt15ThreadReference10getMessa
+ 154              		.section	.text._ZN10chibios_rt15ThreadReference14releaseMessageEl,"ax",%progbits
+ 155              		.align	1
+ 156              		.global	_ZN10chibios_rt15ThreadReference14releaseMessageEl
+ 157              		.syntax unified
+ 158              		.thumb
+ 159              		.thumb_func
+ 160              		.fpu fpv4-sp-d16
+ 161              		.type	_ZN10chibios_rt15ThreadReference14releaseMessageEl, %function
+ 162              	_ZN10chibios_rt15ThreadReference14releaseMessageEl:
+ 163              		@ args = 0, pretend = 0, frame = 0
+ 164              		@ frame_needed = 0, uses_anonymous_args = 0
+ 165              		@ link register save eliminated.
+ 166 0000 4068     		ldr	r0, [r0, #4]
+ 167 0002 FFF7FEBF 		b	chMsgRelease
+ 168              		.size	_ZN10chibios_rt15ThreadReference14releaseMessageEl, .-_ZN10chibios_rt15ThreadReference14rele
+ 169              		.section	.text._ZN10chibios_rt15ThreadReference12signalEventsEm,"ax",%progbits
+ 170              		.align	1
+ 171              		.global	_ZN10chibios_rt15ThreadReference12signalEventsEm
+ARM GAS  /tmp/ccgvTzFp.s 			page 4
+
+
+ 172              		.syntax unified
+ 173              		.thumb
+ 174              		.thumb_func
+ 175              		.fpu fpv4-sp-d16
+ 176              		.type	_ZN10chibios_rt15ThreadReference12signalEventsEm, %function
+ 177              	_ZN10chibios_rt15ThreadReference12signalEventsEm:
+ 178              		@ args = 0, pretend = 0, frame = 0
+ 179              		@ frame_needed = 0, uses_anonymous_args = 0
+ 180              		@ link register save eliminated.
+ 181 0000 4068     		ldr	r0, [r0, #4]
+ 182 0002 FFF7FEBF 		b	chEvtSignal
+ 183              		.size	_ZN10chibios_rt15ThreadReference12signalEventsEm, .-_ZN10chibios_rt15ThreadReference12signal
+ 184              		.section	.text._ZN10chibios_rt15ThreadReference13signalEventsIEm,"ax",%progbits
+ 185              		.align	1
+ 186              		.global	_ZN10chibios_rt15ThreadReference13signalEventsIEm
+ 187              		.syntax unified
+ 188              		.thumb
+ 189              		.thumb_func
+ 190              		.fpu fpv4-sp-d16
+ 191              		.type	_ZN10chibios_rt15ThreadReference13signalEventsIEm, %function
+ 192              	_ZN10chibios_rt15ThreadReference13signalEventsIEm:
+ 193              		@ args = 0, pretend = 0, frame = 0
+ 194              		@ frame_needed = 0, uses_anonymous_args = 0
+ 195              		@ link register save eliminated.
+ 196 0000 4068     		ldr	r0, [r0, #4]
+ 197 0002 FFF7FEBF 		b	chEvtSignalI
+ 198              		.size	_ZN10chibios_rt15ThreadReference13signalEventsIEm, .-_ZN10chibios_rt15ThreadReference13signa
+ 199              		.section	.text._ZN10chibios_rt10BaseThreadC2Ev,"ax",%progbits
+ 200              		.align	1
+ 201              		.global	_ZN10chibios_rt10BaseThreadC2Ev
+ 202              		.syntax unified
+ 203              		.thumb
+ 204              		.thumb_func
+ 205              		.fpu fpv4-sp-d16
+ 206              		.type	_ZN10chibios_rt10BaseThreadC2Ev, %function
+ 207              	_ZN10chibios_rt10BaseThreadC2Ev:
+ 208              		@ args = 0, pretend = 0, frame = 0
+ 209              		@ frame_needed = 0, uses_anonymous_args = 0
+ 210              		@ link register save eliminated.
+ 211 0000 0022     		movs	r2, #0
+ 212 0002 4260     		str	r2, [r0, #4]
+ 213 0004 014A     		ldr	r2, .L17
+ 214 0006 0260     		str	r2, [r0]
+ 215 0008 7047     		bx	lr
+ 216              	.L18:
+ 217 000a 00BF     		.align	2
+ 218              	.L17:
+ 219 000c 08000000 		.word	.LANCHOR1+8
+ 220              		.size	_ZN10chibios_rt10BaseThreadC2Ev, .-_ZN10chibios_rt10BaseThreadC2Ev
+ 221              		.global	_ZN10chibios_rt10BaseThreadC1Ev
+ 222              		.thumb_set _ZN10chibios_rt10BaseThreadC1Ev,_ZN10chibios_rt10BaseThreadC2Ev
+ 223              		.section	.text._ZN10chibios_rt10_thd_startEPv,"ax",%progbits
+ 224              		.align	1
+ 225              		.global	_ZN10chibios_rt10_thd_startEPv
+ 226              		.syntax unified
+ 227              		.thumb
+ 228              		.thumb_func
+ARM GAS  /tmp/ccgvTzFp.s 			page 5
+
+
+ 229              		.fpu fpv4-sp-d16
+ 230              		.type	_ZN10chibios_rt10_thd_startEPv, %function
+ 231              	_ZN10chibios_rt10_thd_startEPv:
+ 232              		@ args = 0, pretend = 0, frame = 0
+ 233              		@ frame_needed = 0, uses_anonymous_args = 0
+ 234              		@ link register save eliminated.
+ 235 0000 0368     		ldr	r3, [r0]
+ 236 0002 5B68     		ldr	r3, [r3, #4]
+ 237 0004 1847     		bx	r3	@ indirect register sibling call
+ 238              		.size	_ZN10chibios_rt10_thd_startEPv, .-_ZN10chibios_rt10_thd_startEPv
+ 239              		.section	.text._ZN10chibios_rt10BaseThread7setNameEPKc,"ax",%progbits
+ 240              		.align	1
+ 241              		.global	_ZN10chibios_rt10BaseThread7setNameEPKc
+ 242              		.syntax unified
+ 243              		.thumb
+ 244              		.thumb_func
+ 245              		.fpu fpv4-sp-d16
+ 246              		.type	_ZN10chibios_rt10BaseThread7setNameEPKc, %function
+ 247              	_ZN10chibios_rt10BaseThread7setNameEPKc:
+ 248              		@ args = 0, pretend = 0, frame = 0
+ 249              		@ frame_needed = 0, uses_anonymous_args = 0
+ 250              		@ link register save eliminated.
+ 251 0000 014B     		ldr	r3, .L21
+ 252 0002 9B69     		ldr	r3, [r3, #24]
+ 253 0004 9861     		str	r0, [r3, #24]
+ 254 0006 7047     		bx	lr
+ 255              	.L22:
+ 256              		.align	2
+ 257              	.L21:
+ 258 0008 00000000 		.word	ch
+ 259              		.size	_ZN10chibios_rt10BaseThread7setNameEPKc, .-_ZN10chibios_rt10BaseThread7setNameEPKc
+ 260              		.section	.text._ZN10chibios_rt10BaseThread11setPriorityEm,"ax",%progbits
+ 261              		.align	1
+ 262              		.global	_ZN10chibios_rt10BaseThread11setPriorityEm
+ 263              		.syntax unified
+ 264              		.thumb
+ 265              		.thumb_func
+ 266              		.fpu fpv4-sp-d16
+ 267              		.type	_ZN10chibios_rt10BaseThread11setPriorityEm, %function
+ 268              	_ZN10chibios_rt10BaseThread11setPriorityEm:
+ 269              		@ args = 0, pretend = 0, frame = 0
+ 270              		@ frame_needed = 0, uses_anonymous_args = 0
+ 271              		@ link register save eliminated.
+ 272 0000 FFF7FEBF 		b	chThdSetPriority
+ 273              		.size	_ZN10chibios_rt10BaseThread11setPriorityEm, .-_ZN10chibios_rt10BaseThread11setPriorityEm
+ 274              		.section	.text._ZN10chibios_rt10BaseThread4exitEl,"ax",%progbits
+ 275              		.align	1
+ 276              		.global	_ZN10chibios_rt10BaseThread4exitEl
+ 277              		.syntax unified
+ 278              		.thumb
+ 279              		.thumb_func
+ 280              		.fpu fpv4-sp-d16
+ 281              		.type	_ZN10chibios_rt10BaseThread4exitEl, %function
+ 282              	_ZN10chibios_rt10BaseThread4exitEl:
+ 283              		@ args = 0, pretend = 0, frame = 0
+ 284              		@ frame_needed = 0, uses_anonymous_args = 0
+ 285              		@ link register save eliminated.
+ARM GAS  /tmp/ccgvTzFp.s 			page 6
+
+
+ 286 0000 FFF7FEBF 		b	chThdExit
+ 287              		.size	_ZN10chibios_rt10BaseThread4exitEl, .-_ZN10chibios_rt10BaseThread4exitEl
+ 288              		.section	.text._ZN10chibios_rt10BaseThread5exitSEl,"ax",%progbits
+ 289              		.align	1
+ 290              		.global	_ZN10chibios_rt10BaseThread5exitSEl
+ 291              		.syntax unified
+ 292              		.thumb
+ 293              		.thumb_func
+ 294              		.fpu fpv4-sp-d16
+ 295              		.type	_ZN10chibios_rt10BaseThread5exitSEl, %function
+ 296              	_ZN10chibios_rt10BaseThread5exitSEl:
+ 297              		@ args = 0, pretend = 0, frame = 0
+ 298              		@ frame_needed = 0, uses_anonymous_args = 0
+ 299              		@ link register save eliminated.
+ 300 0000 FFF7FEBF 		b	chThdExitS
+ 301              		.size	_ZN10chibios_rt10BaseThread5exitSEl, .-_ZN10chibios_rt10BaseThread5exitSEl
+ 302              		.section	.text._ZN10chibios_rt10BaseThread15shouldTerminateEv,"ax",%progbits
+ 303              		.align	1
+ 304              		.global	_ZN10chibios_rt10BaseThread15shouldTerminateEv
+ 305              		.syntax unified
+ 306              		.thumb
+ 307              		.thumb_func
+ 308              		.fpu fpv4-sp-d16
+ 309              		.type	_ZN10chibios_rt10BaseThread15shouldTerminateEv, %function
+ 310              	_ZN10chibios_rt10BaseThread15shouldTerminateEv:
+ 311              		@ args = 0, pretend = 0, frame = 0
+ 312              		@ frame_needed = 0, uses_anonymous_args = 0
+ 313              		@ link register save eliminated.
+ 314 0000 024B     		ldr	r3, .L27
+ 315 0002 9B69     		ldr	r3, [r3, #24]
+ 316 0004 587F     		ldrb	r0, [r3, #29]	@ zero_extendqisi2
+ 317 0006 C0F38000 		ubfx	r0, r0, #2, #1
+ 318 000a 7047     		bx	lr
+ 319              	.L28:
+ 320              		.align	2
+ 321              	.L27:
+ 322 000c 00000000 		.word	ch
+ 323              		.size	_ZN10chibios_rt10BaseThread15shouldTerminateEv, .-_ZN10chibios_rt10BaseThread15shouldTermina
+ 324              		.section	.text._ZN10chibios_rt10BaseThread5sleepEm,"ax",%progbits
+ 325              		.align	1
+ 326              		.global	_ZN10chibios_rt10BaseThread5sleepEm
+ 327              		.syntax unified
+ 328              		.thumb
+ 329              		.thumb_func
+ 330              		.fpu fpv4-sp-d16
+ 331              		.type	_ZN10chibios_rt10BaseThread5sleepEm, %function
+ 332              	_ZN10chibios_rt10BaseThread5sleepEm:
+ 333              		@ args = 0, pretend = 0, frame = 0
+ 334              		@ frame_needed = 0, uses_anonymous_args = 0
+ 335              		@ link register save eliminated.
+ 336 0000 FFF7FEBF 		b	chThdSleep
+ 337              		.size	_ZN10chibios_rt10BaseThread5sleepEm, .-_ZN10chibios_rt10BaseThread5sleepEm
+ 338              		.section	.text._ZN10chibios_rt10BaseThread10sleepUntilEm,"ax",%progbits
+ 339              		.align	1
+ 340              		.global	_ZN10chibios_rt10BaseThread10sleepUntilEm
+ 341              		.syntax unified
+ 342              		.thumb
+ARM GAS  /tmp/ccgvTzFp.s 			page 7
+
+
+ 343              		.thumb_func
+ 344              		.fpu fpv4-sp-d16
+ 345              		.type	_ZN10chibios_rt10BaseThread10sleepUntilEm, %function
+ 346              	_ZN10chibios_rt10BaseThread10sleepUntilEm:
+ 347              		@ args = 0, pretend = 0, frame = 0
+ 348              		@ frame_needed = 0, uses_anonymous_args = 0
+ 349              		@ link register save eliminated.
+ 350 0000 FFF7FEBF 		b	chThdSleepUntil
+ 351              		.size	_ZN10chibios_rt10BaseThread10sleepUntilEm, .-_ZN10chibios_rt10BaseThread10sleepUntilEm
+ 352              		.section	.text._ZN10chibios_rt10BaseThread5yieldEv,"ax",%progbits
+ 353              		.align	1
+ 354              		.global	_ZN10chibios_rt10BaseThread5yieldEv
+ 355              		.syntax unified
+ 356              		.thumb
+ 357              		.thumb_func
+ 358              		.fpu fpv4-sp-d16
+ 359              		.type	_ZN10chibios_rt10BaseThread5yieldEv, %function
+ 360              	_ZN10chibios_rt10BaseThread5yieldEv:
+ 361              		@ args = 0, pretend = 0, frame = 0
+ 362              		@ frame_needed = 0, uses_anonymous_args = 0
+ 363              		@ link register save eliminated.
+ 364 0000 FFF7FEBF 		b	chThdYield
+ 365              		.size	_ZN10chibios_rt10BaseThread5yieldEv, .-_ZN10chibios_rt10BaseThread5yieldEv
+ 366              		.section	.text._ZN10chibios_rt10BaseThread11waitMessageEv,"ax",%progbits
+ 367              		.align	1
+ 368              		.global	_ZN10chibios_rt10BaseThread11waitMessageEv
+ 369              		.syntax unified
+ 370              		.thumb
+ 371              		.thumb_func
+ 372              		.fpu fpv4-sp-d16
+ 373              		.type	_ZN10chibios_rt10BaseThread11waitMessageEv, %function
+ 374              	_ZN10chibios_rt10BaseThread11waitMessageEv:
+ 375              		@ args = 0, pretend = 0, frame = 0
+ 376              		@ frame_needed = 0, uses_anonymous_args = 0
+ 377 0000 10B5     		push	{r4, lr}
+ 378 0002 0446     		mov	r4, r0
+ 379 0004 FFF7FEFF 		bl	chMsgWait
+ 380 0008 024B     		ldr	r3, .L33
+ 381 000a C4E90030 		strd	r3, r0, [r4]
+ 382 000e 2046     		mov	r0, r4
+ 383 0010 10BD     		pop	{r4, pc}
+ 384              	.L34:
+ 385 0012 00BF     		.align	2
+ 386              	.L33:
+ 387 0014 08000000 		.word	.LANCHOR0+8
+ 388              		.size	_ZN10chibios_rt10BaseThread11waitMessageEv, .-_ZN10chibios_rt10BaseThread11waitMessageEv
+ 389              		.section	.text._ZN10chibios_rt10BaseThread17getAndClearEventsEm,"ax",%progbits
+ 390              		.align	1
+ 391              		.global	_ZN10chibios_rt10BaseThread17getAndClearEventsEm
+ 392              		.syntax unified
+ 393              		.thumb
+ 394              		.thumb_func
+ 395              		.fpu fpv4-sp-d16
+ 396              		.type	_ZN10chibios_rt10BaseThread17getAndClearEventsEm, %function
+ 397              	_ZN10chibios_rt10BaseThread17getAndClearEventsEm:
+ 398              		@ args = 0, pretend = 0, frame = 0
+ 399              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccgvTzFp.s 			page 8
+
+
+ 400              		@ link register save eliminated.
+ 401 0000 FFF7FEBF 		b	chEvtGetAndClearEvents
+ 402              		.size	_ZN10chibios_rt10BaseThread17getAndClearEventsEm, .-_ZN10chibios_rt10BaseThread17getAndClear
+ 403              		.section	.text._ZN10chibios_rt10BaseThread9addEventsEm,"ax",%progbits
+ 404              		.align	1
+ 405              		.global	_ZN10chibios_rt10BaseThread9addEventsEm
+ 406              		.syntax unified
+ 407              		.thumb
+ 408              		.thumb_func
+ 409              		.fpu fpv4-sp-d16
+ 410              		.type	_ZN10chibios_rt10BaseThread9addEventsEm, %function
+ 411              	_ZN10chibios_rt10BaseThread9addEventsEm:
+ 412              		@ args = 0, pretend = 0, frame = 0
+ 413              		@ frame_needed = 0, uses_anonymous_args = 0
+ 414              		@ link register save eliminated.
+ 415 0000 FFF7FEBF 		b	chEvtAddEvents
+ 416              		.size	_ZN10chibios_rt10BaseThread9addEventsEm, .-_ZN10chibios_rt10BaseThread9addEventsEm
+ 417              		.section	.text._ZN10chibios_rt10BaseThread12waitOneEventEm,"ax",%progbits
+ 418              		.align	1
+ 419              		.global	_ZN10chibios_rt10BaseThread12waitOneEventEm
+ 420              		.syntax unified
+ 421              		.thumb
+ 422              		.thumb_func
+ 423              		.fpu fpv4-sp-d16
+ 424              		.type	_ZN10chibios_rt10BaseThread12waitOneEventEm, %function
+ 425              	_ZN10chibios_rt10BaseThread12waitOneEventEm:
+ 426              		@ args = 0, pretend = 0, frame = 0
+ 427              		@ frame_needed = 0, uses_anonymous_args = 0
+ 428              		@ link register save eliminated.
+ 429 0000 FFF7FEBF 		b	chEvtWaitOne
+ 430              		.size	_ZN10chibios_rt10BaseThread12waitOneEventEm, .-_ZN10chibios_rt10BaseThread12waitOneEventEm
+ 431              		.section	.text._ZN10chibios_rt10BaseThread12waitAnyEventEm,"ax",%progbits
+ 432              		.align	1
+ 433              		.global	_ZN10chibios_rt10BaseThread12waitAnyEventEm
+ 434              		.syntax unified
+ 435              		.thumb
+ 436              		.thumb_func
+ 437              		.fpu fpv4-sp-d16
+ 438              		.type	_ZN10chibios_rt10BaseThread12waitAnyEventEm, %function
+ 439              	_ZN10chibios_rt10BaseThread12waitAnyEventEm:
+ 440              		@ args = 0, pretend = 0, frame = 0
+ 441              		@ frame_needed = 0, uses_anonymous_args = 0
+ 442              		@ link register save eliminated.
+ 443 0000 FFF7FEBF 		b	chEvtWaitAny
+ 444              		.size	_ZN10chibios_rt10BaseThread12waitAnyEventEm, .-_ZN10chibios_rt10BaseThread12waitAnyEventEm
+ 445              		.section	.text._ZN10chibios_rt10BaseThread13waitAllEventsEm,"ax",%progbits
+ 446              		.align	1
+ 447              		.global	_ZN10chibios_rt10BaseThread13waitAllEventsEm
+ 448              		.syntax unified
+ 449              		.thumb
+ 450              		.thumb_func
+ 451              		.fpu fpv4-sp-d16
+ 452              		.type	_ZN10chibios_rt10BaseThread13waitAllEventsEm, %function
+ 453              	_ZN10chibios_rt10BaseThread13waitAllEventsEm:
+ 454              		@ args = 0, pretend = 0, frame = 0
+ 455              		@ frame_needed = 0, uses_anonymous_args = 0
+ 456              		@ link register save eliminated.
+ARM GAS  /tmp/ccgvTzFp.s 			page 9
+
+
+ 457 0000 FFF7FEBF 		b	chEvtWaitAll
+ 458              		.size	_ZN10chibios_rt10BaseThread13waitAllEventsEm, .-_ZN10chibios_rt10BaseThread13waitAllEventsEm
+ 459              		.section	.text._ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm,"ax",%progbits
+ 460              		.align	1
+ 461              		.global	_ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm
+ 462              		.syntax unified
+ 463              		.thumb
+ 464              		.thumb_func
+ 465              		.fpu fpv4-sp-d16
+ 466              		.type	_ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm, %function
+ 467              	_ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm:
+ 468              		@ args = 0, pretend = 0, frame = 0
+ 469              		@ frame_needed = 0, uses_anonymous_args = 0
+ 470              		@ link register save eliminated.
+ 471 0000 FFF7FEBF 		b	chEvtWaitOneTimeout
+ 472              		.size	_ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm, .-_ZN10chibios_rt10BaseThread19waitOneE
+ 473              		.section	.text._ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm,"ax",%progbits
+ 474              		.align	1
+ 475              		.global	_ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm
+ 476              		.syntax unified
+ 477              		.thumb
+ 478              		.thumb_func
+ 479              		.fpu fpv4-sp-d16
+ 480              		.type	_ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm, %function
+ 481              	_ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm:
+ 482              		@ args = 0, pretend = 0, frame = 0
+ 483              		@ frame_needed = 0, uses_anonymous_args = 0
+ 484              		@ link register save eliminated.
+ 485 0000 FFF7FEBF 		b	chEvtWaitAnyTimeout
+ 486              		.size	_ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm, .-_ZN10chibios_rt10BaseThread19waitAnyE
+ 487              		.section	.text._ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm,"ax",%progbits
+ 488              		.align	1
+ 489              		.global	_ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm
+ 490              		.syntax unified
+ 491              		.thumb
+ 492              		.thumb_func
+ 493              		.fpu fpv4-sp-d16
+ 494              		.type	_ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm, %function
+ 495              	_ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm:
+ 496              		@ args = 0, pretend = 0, frame = 0
+ 497              		@ frame_needed = 0, uses_anonymous_args = 0
+ 498              		@ link register save eliminated.
+ 499 0000 FFF7FEBF 		b	chEvtWaitAllTimeout
+ 500              		.size	_ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm, .-_ZN10chibios_rt10BaseThread20waitAll
+ 501              		.section	.text._ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm,"ax",%progbits
+ 502              		.align	1
+ 503              		.global	_ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm
+ 504              		.syntax unified
+ 505              		.thumb
+ 506              		.thumb_func
+ 507              		.fpu fpv4-sp-d16
+ 508              		.type	_ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm, %function
+ 509              	_ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm:
+ 510              		@ args = 0, pretend = 0, frame = 0
+ 511              		@ frame_needed = 0, uses_anonymous_args = 0
+ 512              		@ link register save eliminated.
+ 513 0000 FFF7FEBF 		b	chEvtDispatch
+ARM GAS  /tmp/ccgvTzFp.s 			page 10
+
+
+ 514              		.size	_ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm, .-_ZN10chibios_rt10BaseThread14dispatc
+ 515              		.section	.text._ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE,"ax",%progbits
+ 516              		.align	1
+ 517              		.global	_ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE
+ 518              		.syntax unified
+ 519              		.thumb
+ 520              		.thumb_func
+ 521              		.fpu fpv4-sp-d16
+ 522              		.type	_ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE, %function
+ 523              	_ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE:
+ 524              		@ args = 0, pretend = 0, frame = 0
+ 525              		@ frame_needed = 0, uses_anonymous_args = 0
+ 526              		@ link register save eliminated.
+ 527 0000 FFF7FEBF 		b	chMtxUnlock
+ 528              		.size	_ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE, .-_ZN10chibios_rt10BaseThread11unlockM
+ 529              		.section	.text._ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE,"ax",%progbits
+ 530              		.align	1
+ 531              		.global	_ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE
+ 532              		.syntax unified
+ 533              		.thumb
+ 534              		.thumb_func
+ 535              		.fpu fpv4-sp-d16
+ 536              		.type	_ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE, %function
+ 537              	_ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE:
+ 538              		@ args = 0, pretend = 0, frame = 0
+ 539              		@ frame_needed = 0, uses_anonymous_args = 0
+ 540              		@ link register save eliminated.
+ 541 0000 FFF7FEBF 		b	chMtxUnlockS
+ 542              		.size	_ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE, .-_ZN10chibios_rt10BaseThread12unlock
+ 543              		.section	.text._ZN10chibios_rt10BaseThread16unlockAllMutexesEv,"ax",%progbits
+ 544              		.align	1
+ 545              		.global	_ZN10chibios_rt10BaseThread16unlockAllMutexesEv
+ 546              		.syntax unified
+ 547              		.thumb
+ 548              		.thumb_func
+ 549              		.fpu fpv4-sp-d16
+ 550              		.type	_ZN10chibios_rt10BaseThread16unlockAllMutexesEv, %function
+ 551              	_ZN10chibios_rt10BaseThread16unlockAllMutexesEv:
+ 552              		@ args = 0, pretend = 0, frame = 0
+ 553              		@ frame_needed = 0, uses_anonymous_args = 0
+ 554              		@ link register save eliminated.
+ 555 0000 FFF7FEBF 		b	chMtxUnlockAll
+ 556              		.size	_ZN10chibios_rt10BaseThread16unlockAllMutexesEv, .-_ZN10chibios_rt10BaseThread16unlockAllMut
+ 557              		.section	.text._ZN10chibios_rt16CounterSemaphoreC2El,"ax",%progbits
+ 558              		.align	1
+ 559              		.global	_ZN10chibios_rt16CounterSemaphoreC2El
+ 560              		.syntax unified
+ 561              		.thumb
+ 562              		.thumb_func
+ 563              		.fpu fpv4-sp-d16
+ 564              		.type	_ZN10chibios_rt16CounterSemaphoreC2El, %function
+ 565              	_ZN10chibios_rt16CounterSemaphoreC2El:
+ 566              		@ args = 0, pretend = 0, frame = 0
+ 567              		@ frame_needed = 0, uses_anonymous_args = 0
+ 568 0000 10B5     		push	{r4, lr}
+ 569 0002 0446     		mov	r4, r0
+ 570 0004 FFF7FEFF 		bl	chSemObjectInit
+ARM GAS  /tmp/ccgvTzFp.s 			page 11
+
+
+ 571 0008 2046     		mov	r0, r4
+ 572 000a 10BD     		pop	{r4, pc}
+ 573              		.size	_ZN10chibios_rt16CounterSemaphoreC2El, .-_ZN10chibios_rt16CounterSemaphoreC2El
+ 574              		.global	_ZN10chibios_rt16CounterSemaphoreC1El
+ 575              		.thumb_set _ZN10chibios_rt16CounterSemaphoreC1El,_ZN10chibios_rt16CounterSemaphoreC2El
+ 576              		.section	.text._ZN10chibios_rt16CounterSemaphore5resetEl,"ax",%progbits
+ 577              		.align	1
+ 578              		.global	_ZN10chibios_rt16CounterSemaphore5resetEl
+ 579              		.syntax unified
+ 580              		.thumb
+ 581              		.thumb_func
+ 582              		.fpu fpv4-sp-d16
+ 583              		.type	_ZN10chibios_rt16CounterSemaphore5resetEl, %function
+ 584              	_ZN10chibios_rt16CounterSemaphore5resetEl:
+ 585              		@ args = 0, pretend = 0, frame = 0
+ 586              		@ frame_needed = 0, uses_anonymous_args = 0
+ 587              		@ link register save eliminated.
+ 588 0000 FFF7FEBF 		b	chSemReset
+ 589              		.size	_ZN10chibios_rt16CounterSemaphore5resetEl, .-_ZN10chibios_rt16CounterSemaphore5resetEl
+ 590              		.section	.text._ZN10chibios_rt16CounterSemaphore6resetIEl,"ax",%progbits
+ 591              		.align	1
+ 592              		.global	_ZN10chibios_rt16CounterSemaphore6resetIEl
+ 593              		.syntax unified
+ 594              		.thumb
+ 595              		.thumb_func
+ 596              		.fpu fpv4-sp-d16
+ 597              		.type	_ZN10chibios_rt16CounterSemaphore6resetIEl, %function
+ 598              	_ZN10chibios_rt16CounterSemaphore6resetIEl:
+ 599              		@ args = 0, pretend = 0, frame = 0
+ 600              		@ frame_needed = 0, uses_anonymous_args = 0
+ 601              		@ link register save eliminated.
+ 602 0000 FFF7FEBF 		b	chSemResetI
+ 603              		.size	_ZN10chibios_rt16CounterSemaphore6resetIEl, .-_ZN10chibios_rt16CounterSemaphore6resetIEl
+ 604              		.section	.text._ZN10chibios_rt16CounterSemaphore4waitEv,"ax",%progbits
+ 605              		.align	1
+ 606              		.global	_ZN10chibios_rt16CounterSemaphore4waitEv
+ 607              		.syntax unified
+ 608              		.thumb
+ 609              		.thumb_func
+ 610              		.fpu fpv4-sp-d16
+ 611              		.type	_ZN10chibios_rt16CounterSemaphore4waitEv, %function
+ 612              	_ZN10chibios_rt16CounterSemaphore4waitEv:
+ 613              		@ args = 0, pretend = 0, frame = 0
+ 614              		@ frame_needed = 0, uses_anonymous_args = 0
+ 615              		@ link register save eliminated.
+ 616 0000 FFF7FEBF 		b	chSemWait
+ 617              		.size	_ZN10chibios_rt16CounterSemaphore4waitEv, .-_ZN10chibios_rt16CounterSemaphore4waitEv
+ 618              		.section	.text._ZN10chibios_rt16CounterSemaphore5waitSEv,"ax",%progbits
+ 619              		.align	1
+ 620              		.global	_ZN10chibios_rt16CounterSemaphore5waitSEv
+ 621              		.syntax unified
+ 622              		.thumb
+ 623              		.thumb_func
+ 624              		.fpu fpv4-sp-d16
+ 625              		.type	_ZN10chibios_rt16CounterSemaphore5waitSEv, %function
+ 626              	_ZN10chibios_rt16CounterSemaphore5waitSEv:
+ 627              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  /tmp/ccgvTzFp.s 			page 12
+
+
+ 628              		@ frame_needed = 0, uses_anonymous_args = 0
+ 629              		@ link register save eliminated.
+ 630 0000 FFF7FEBF 		b	chSemWaitS
+ 631              		.size	_ZN10chibios_rt16CounterSemaphore5waitSEv, .-_ZN10chibios_rt16CounterSemaphore5waitSEv
+ 632              		.section	.text._ZN10chibios_rt16CounterSemaphore4waitEm,"ax",%progbits
+ 633              		.align	1
+ 634              		.global	_ZN10chibios_rt16CounterSemaphore4waitEm
+ 635              		.syntax unified
+ 636              		.thumb
+ 637              		.thumb_func
+ 638              		.fpu fpv4-sp-d16
+ 639              		.type	_ZN10chibios_rt16CounterSemaphore4waitEm, %function
+ 640              	_ZN10chibios_rt16CounterSemaphore4waitEm:
+ 641              		@ args = 0, pretend = 0, frame = 0
+ 642              		@ frame_needed = 0, uses_anonymous_args = 0
+ 643              		@ link register save eliminated.
+ 644 0000 FFF7FEBF 		b	chSemWaitTimeout
+ 645              		.size	_ZN10chibios_rt16CounterSemaphore4waitEm, .-_ZN10chibios_rt16CounterSemaphore4waitEm
+ 646              		.section	.text._ZN10chibios_rt16CounterSemaphore5waitSEm,"ax",%progbits
+ 647              		.align	1
+ 648              		.global	_ZN10chibios_rt16CounterSemaphore5waitSEm
+ 649              		.syntax unified
+ 650              		.thumb
+ 651              		.thumb_func
+ 652              		.fpu fpv4-sp-d16
+ 653              		.type	_ZN10chibios_rt16CounterSemaphore5waitSEm, %function
+ 654              	_ZN10chibios_rt16CounterSemaphore5waitSEm:
+ 655              		@ args = 0, pretend = 0, frame = 0
+ 656              		@ frame_needed = 0, uses_anonymous_args = 0
+ 657              		@ link register save eliminated.
+ 658 0000 FFF7FEBF 		b	chSemWaitTimeoutS
+ 659              		.size	_ZN10chibios_rt16CounterSemaphore5waitSEm, .-_ZN10chibios_rt16CounterSemaphore5waitSEm
+ 660              		.section	.text._ZN10chibios_rt16CounterSemaphore6signalEv,"ax",%progbits
+ 661              		.align	1
+ 662              		.global	_ZN10chibios_rt16CounterSemaphore6signalEv
+ 663              		.syntax unified
+ 664              		.thumb
+ 665              		.thumb_func
+ 666              		.fpu fpv4-sp-d16
+ 667              		.type	_ZN10chibios_rt16CounterSemaphore6signalEv, %function
+ 668              	_ZN10chibios_rt16CounterSemaphore6signalEv:
+ 669              		@ args = 0, pretend = 0, frame = 0
+ 670              		@ frame_needed = 0, uses_anonymous_args = 0
+ 671              		@ link register save eliminated.
+ 672 0000 FFF7FEBF 		b	chSemSignal
+ 673              		.size	_ZN10chibios_rt16CounterSemaphore6signalEv, .-_ZN10chibios_rt16CounterSemaphore6signalEv
+ 674              		.section	.text._ZN10chibios_rt16CounterSemaphore7signalIEv,"ax",%progbits
+ 675              		.align	1
+ 676              		.global	_ZN10chibios_rt16CounterSemaphore7signalIEv
+ 677              		.syntax unified
+ 678              		.thumb
+ 679              		.thumb_func
+ 680              		.fpu fpv4-sp-d16
+ 681              		.type	_ZN10chibios_rt16CounterSemaphore7signalIEv, %function
+ 682              	_ZN10chibios_rt16CounterSemaphore7signalIEv:
+ 683              		@ args = 0, pretend = 0, frame = 0
+ 684              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccgvTzFp.s 			page 13
+
+
+ 685              		@ link register save eliminated.
+ 686 0000 FFF7FEBF 		b	chSemSignalI
+ 687              		.size	_ZN10chibios_rt16CounterSemaphore7signalIEv, .-_ZN10chibios_rt16CounterSemaphore7signalIEv
+ 688              		.section	.text._ZN10chibios_rt16CounterSemaphore11addCounterIEl,"ax",%progbits
+ 689              		.align	1
+ 690              		.global	_ZN10chibios_rt16CounterSemaphore11addCounterIEl
+ 691              		.syntax unified
+ 692              		.thumb
+ 693              		.thumb_func
+ 694              		.fpu fpv4-sp-d16
+ 695              		.type	_ZN10chibios_rt16CounterSemaphore11addCounterIEl, %function
+ 696              	_ZN10chibios_rt16CounterSemaphore11addCounterIEl:
+ 697              		@ args = 0, pretend = 0, frame = 0
+ 698              		@ frame_needed = 0, uses_anonymous_args = 0
+ 699              		@ link register save eliminated.
+ 700 0000 FFF7FEBF 		b	chSemAddCounterI
+ 701              		.size	_ZN10chibios_rt16CounterSemaphore11addCounterIEl, .-_ZN10chibios_rt16CounterSemaphore11addCo
+ 702              		.section	.text._ZN10chibios_rt16CounterSemaphore11getCounterIEv,"ax",%progbits
+ 703              		.align	1
+ 704              		.global	_ZN10chibios_rt16CounterSemaphore11getCounterIEv
+ 705              		.syntax unified
+ 706              		.thumb
+ 707              		.thumb_func
+ 708              		.fpu fpv4-sp-d16
+ 709              		.type	_ZN10chibios_rt16CounterSemaphore11getCounterIEv, %function
+ 710              	_ZN10chibios_rt16CounterSemaphore11getCounterIEv:
+ 711              		@ args = 0, pretend = 0, frame = 0
+ 712              		@ frame_needed = 0, uses_anonymous_args = 0
+ 713              		@ link register save eliminated.
+ 714 0000 8068     		ldr	r0, [r0, #8]
+ 715 0002 7047     		bx	lr
+ 716              		.size	_ZN10chibios_rt16CounterSemaphore11getCounterIEv, .-_ZN10chibios_rt16CounterSemaphore11getCo
+ 717              		.section	.text._ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_,"ax",%progbits
+ 718              		.align	1
+ 719              		.global	_ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_
+ 720              		.syntax unified
+ 721              		.thumb
+ 722              		.thumb_func
+ 723              		.fpu fpv4-sp-d16
+ 724              		.type	_ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_, %function
+ 725              	_ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_:
+ 726              		@ args = 0, pretend = 0, frame = 0
+ 727              		@ frame_needed = 0, uses_anonymous_args = 0
+ 728              		@ link register save eliminated.
+ 729 0000 FFF7FEBF 		b	chSemSignalWait
+ 730              		.size	_ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_, .-_ZN10chibios_rt16CounterSemaphore10
+ 731              		.section	.text._ZN10chibios_rt15BinarySemaphoreC2Eb,"ax",%progbits
+ 732              		.align	1
+ 733              		.global	_ZN10chibios_rt15BinarySemaphoreC2Eb
+ 734              		.syntax unified
+ 735              		.thumb
+ 736              		.thumb_func
+ 737              		.fpu fpv4-sp-d16
+ 738              		.type	_ZN10chibios_rt15BinarySemaphoreC2Eb, %function
+ 739              	_ZN10chibios_rt15BinarySemaphoreC2Eb:
+ 740              		@ args = 0, pretend = 0, frame = 0
+ 741              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccgvTzFp.s 			page 14
+
+
+ 742 0000 10B5     		push	{r4, lr}
+ 743 0002 81F00101 		eor	r1, r1, #1
+ 744 0006 0446     		mov	r4, r0
+ 745 0008 FFF7FEFF 		bl	chSemObjectInit
+ 746 000c 2046     		mov	r0, r4
+ 747 000e 10BD     		pop	{r4, pc}
+ 748              		.size	_ZN10chibios_rt15BinarySemaphoreC2Eb, .-_ZN10chibios_rt15BinarySemaphoreC2Eb
+ 749              		.global	_ZN10chibios_rt15BinarySemaphoreC1Eb
+ 750              		.thumb_set _ZN10chibios_rt15BinarySemaphoreC1Eb,_ZN10chibios_rt15BinarySemaphoreC2Eb
+ 751              		.section	.text._ZN10chibios_rt15BinarySemaphore4waitEv,"ax",%progbits
+ 752              		.align	1
+ 753              		.global	_ZN10chibios_rt15BinarySemaphore4waitEv
+ 754              		.syntax unified
+ 755              		.thumb
+ 756              		.thumb_func
+ 757              		.fpu fpv4-sp-d16
+ 758              		.type	_ZN10chibios_rt15BinarySemaphore4waitEv, %function
+ 759              	_ZN10chibios_rt15BinarySemaphore4waitEv:
+ 760              		@ args = 0, pretend = 0, frame = 0
+ 761              		@ frame_needed = 0, uses_anonymous_args = 0
+ 762              		@ link register save eliminated.
+ 763 0000 FFF7FEBF 		b	chSemWait
+ 764              		.size	_ZN10chibios_rt15BinarySemaphore4waitEv, .-_ZN10chibios_rt15BinarySemaphore4waitEv
+ 765              		.section	.text._ZN10chibios_rt15BinarySemaphore5waitSEv,"ax",%progbits
+ 766              		.align	1
+ 767              		.global	_ZN10chibios_rt15BinarySemaphore5waitSEv
+ 768              		.syntax unified
+ 769              		.thumb
+ 770              		.thumb_func
+ 771              		.fpu fpv4-sp-d16
+ 772              		.type	_ZN10chibios_rt15BinarySemaphore5waitSEv, %function
+ 773              	_ZN10chibios_rt15BinarySemaphore5waitSEv:
+ 774              		@ args = 0, pretend = 0, frame = 0
+ 775              		@ frame_needed = 0, uses_anonymous_args = 0
+ 776              		@ link register save eliminated.
+ 777 0000 FFF7FEBF 		b	chSemWaitS
+ 778              		.size	_ZN10chibios_rt15BinarySemaphore5waitSEv, .-_ZN10chibios_rt15BinarySemaphore5waitSEv
+ 779              		.section	.text._ZN10chibios_rt15BinarySemaphore4waitEm,"ax",%progbits
+ 780              		.align	1
+ 781              		.global	_ZN10chibios_rt15BinarySemaphore4waitEm
+ 782              		.syntax unified
+ 783              		.thumb
+ 784              		.thumb_func
+ 785              		.fpu fpv4-sp-d16
+ 786              		.type	_ZN10chibios_rt15BinarySemaphore4waitEm, %function
+ 787              	_ZN10chibios_rt15BinarySemaphore4waitEm:
+ 788              		@ args = 0, pretend = 0, frame = 0
+ 789              		@ frame_needed = 0, uses_anonymous_args = 0
+ 790              		@ link register save eliminated.
+ 791 0000 FFF7FEBF 		b	chSemWaitTimeout
+ 792              		.size	_ZN10chibios_rt15BinarySemaphore4waitEm, .-_ZN10chibios_rt15BinarySemaphore4waitEm
+ 793              		.section	.text._ZN10chibios_rt15BinarySemaphore5waitSEm,"ax",%progbits
+ 794              		.align	1
+ 795              		.global	_ZN10chibios_rt15BinarySemaphore5waitSEm
+ 796              		.syntax unified
+ 797              		.thumb
+ 798              		.thumb_func
+ARM GAS  /tmp/ccgvTzFp.s 			page 15
+
+
+ 799              		.fpu fpv4-sp-d16
+ 800              		.type	_ZN10chibios_rt15BinarySemaphore5waitSEm, %function
+ 801              	_ZN10chibios_rt15BinarySemaphore5waitSEm:
+ 802              		@ args = 0, pretend = 0, frame = 0
+ 803              		@ frame_needed = 0, uses_anonymous_args = 0
+ 804              		@ link register save eliminated.
+ 805 0000 FFF7FEBF 		b	chSemWaitTimeoutS
+ 806              		.size	_ZN10chibios_rt15BinarySemaphore5waitSEm, .-_ZN10chibios_rt15BinarySemaphore5waitSEm
+ 807              		.section	.text._ZN10chibios_rt15BinarySemaphore5resetEb,"ax",%progbits
+ 808              		.align	1
+ 809              		.global	_ZN10chibios_rt15BinarySemaphore5resetEb
+ 810              		.syntax unified
+ 811              		.thumb
+ 812              		.thumb_func
+ 813              		.fpu fpv4-sp-d16
+ 814              		.type	_ZN10chibios_rt15BinarySemaphore5resetEb, %function
+ 815              	_ZN10chibios_rt15BinarySemaphore5resetEb:
+ 816              		@ args = 0, pretend = 0, frame = 0
+ 817              		@ frame_needed = 0, uses_anonymous_args = 0
+ 818              		@ link register save eliminated.
+ 819 0000 81F00101 		eor	r1, r1, #1
+ 820 0004 FFF7FEBF 		b	chSemReset
+ 821              		.size	_ZN10chibios_rt15BinarySemaphore5resetEb, .-_ZN10chibios_rt15BinarySemaphore5resetEb
+ 822              		.section	.text._ZN10chibios_rt15BinarySemaphore6resetIEb,"ax",%progbits
+ 823              		.align	1
+ 824              		.global	_ZN10chibios_rt15BinarySemaphore6resetIEb
+ 825              		.syntax unified
+ 826              		.thumb
+ 827              		.thumb_func
+ 828              		.fpu fpv4-sp-d16
+ 829              		.type	_ZN10chibios_rt15BinarySemaphore6resetIEb, %function
+ 830              	_ZN10chibios_rt15BinarySemaphore6resetIEb:
+ 831              		@ args = 0, pretend = 0, frame = 0
+ 832              		@ frame_needed = 0, uses_anonymous_args = 0
+ 833              		@ link register save eliminated.
+ 834 0000 81F00101 		eor	r1, r1, #1
+ 835 0004 FFF7FEBF 		b	chSemResetI
+ 836              		.size	_ZN10chibios_rt15BinarySemaphore6resetIEb, .-_ZN10chibios_rt15BinarySemaphore6resetIEb
+ 837              		.section	.text._ZN10chibios_rt15BinarySemaphore6signalEv,"ax",%progbits
+ 838              		.align	1
+ 839              		.global	_ZN10chibios_rt15BinarySemaphore6signalEv
+ 840              		.syntax unified
+ 841              		.thumb
+ 842              		.thumb_func
+ 843              		.fpu fpv4-sp-d16
+ 844              		.type	_ZN10chibios_rt15BinarySemaphore6signalEv, %function
+ 845              	_ZN10chibios_rt15BinarySemaphore6signalEv:
+ 846              		@ args = 0, pretend = 0, frame = 0
+ 847              		@ frame_needed = 0, uses_anonymous_args = 0
+ 848 0000 08B5     		push	{r3, lr}
+ 849 0002 2022     		movs	r2, #32
+ 850              		.syntax unified
+ 851              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 852 0004 82F31188 		MSR basepri, r2
+ 853              	@ 0 "" 2
+ 854              		.thumb
+ 855              		.syntax unified
+ARM GAS  /tmp/ccgvTzFp.s 			page 16
+
+
+ 856 0008 8368     		ldr	r3, [r0, #8]
+ 857 000a 002B     		cmp	r3, #0
+ 858 000c 01DC     		bgt	.L67
+ 859 000e FFF7FEFF 		bl	chSemSignalI
+ 860              	.L67:
+ 861 0012 FFF7FEFF 		bl	chSchRescheduleS
+ 862 0016 0023     		movs	r3, #0
+ 863              		.syntax unified
+ 864              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 865 0018 83F31188 		MSR basepri, r3
+ 866              	@ 0 "" 2
+ 867              		.thumb
+ 868              		.syntax unified
+ 869 001c 08BD     		pop	{r3, pc}
+ 870              		.size	_ZN10chibios_rt15BinarySemaphore6signalEv, .-_ZN10chibios_rt15BinarySemaphore6signalEv
+ 871              		.section	.text._ZN10chibios_rt15BinarySemaphore7signalIEv,"ax",%progbits
+ 872              		.align	1
+ 873              		.global	_ZN10chibios_rt15BinarySemaphore7signalIEv
+ 874              		.syntax unified
+ 875              		.thumb
+ 876              		.thumb_func
+ 877              		.fpu fpv4-sp-d16
+ 878              		.type	_ZN10chibios_rt15BinarySemaphore7signalIEv, %function
+ 879              	_ZN10chibios_rt15BinarySemaphore7signalIEv:
+ 880              		@ args = 0, pretend = 0, frame = 0
+ 881              		@ frame_needed = 0, uses_anonymous_args = 0
+ 882              		@ link register save eliminated.
+ 883 0000 8368     		ldr	r3, [r0, #8]
+ 884 0002 002B     		cmp	r3, #0
+ 885 0004 01DC     		bgt	.L68
+ 886 0006 FFF7FEBF 		b	chSemSignalI
+ 887              	.L68:
+ 888 000a 7047     		bx	lr
+ 889              		.size	_ZN10chibios_rt15BinarySemaphore7signalIEv, .-_ZN10chibios_rt15BinarySemaphore7signalIEv
+ 890              		.section	.text._ZN10chibios_rt15BinarySemaphore9getStateIEv,"ax",%progbits
+ 891              		.align	1
+ 892              		.global	_ZN10chibios_rt15BinarySemaphore9getStateIEv
+ 893              		.syntax unified
+ 894              		.thumb
+ 895              		.thumb_func
+ 896              		.fpu fpv4-sp-d16
+ 897              		.type	_ZN10chibios_rt15BinarySemaphore9getStateIEv, %function
+ 898              	_ZN10chibios_rt15BinarySemaphore9getStateIEv:
+ 899              		@ args = 0, pretend = 0, frame = 0
+ 900              		@ frame_needed = 0, uses_anonymous_args = 0
+ 901              		@ link register save eliminated.
+ 902 0000 8068     		ldr	r0, [r0, #8]
+ 903 0002 0028     		cmp	r0, #0
+ 904 0004 CCBF     		ite	gt
+ 905 0006 0020     		movgt	r0, #0
+ 906 0008 0120     		movle	r0, #1
+ 907 000a 7047     		bx	lr
+ 908              		.size	_ZN10chibios_rt15BinarySemaphore9getStateIEv, .-_ZN10chibios_rt15BinarySemaphore9getStateIEv
+ 909              		.section	.text._ZN10chibios_rt5MutexC2Ev,"ax",%progbits
+ 910              		.align	1
+ 911              		.global	_ZN10chibios_rt5MutexC2Ev
+ 912              		.syntax unified
+ARM GAS  /tmp/ccgvTzFp.s 			page 17
+
+
+ 913              		.thumb
+ 914              		.thumb_func
+ 915              		.fpu fpv4-sp-d16
+ 916              		.type	_ZN10chibios_rt5MutexC2Ev, %function
+ 917              	_ZN10chibios_rt5MutexC2Ev:
+ 918              		@ args = 0, pretend = 0, frame = 0
+ 919              		@ frame_needed = 0, uses_anonymous_args = 0
+ 920 0000 10B5     		push	{r4, lr}
+ 921 0002 0446     		mov	r4, r0
+ 922 0004 FFF7FEFF 		bl	chMtxObjectInit
+ 923 0008 2046     		mov	r0, r4
+ 924 000a 10BD     		pop	{r4, pc}
+ 925              		.size	_ZN10chibios_rt5MutexC2Ev, .-_ZN10chibios_rt5MutexC2Ev
+ 926              		.global	_ZN10chibios_rt5MutexC1Ev
+ 927              		.thumb_set _ZN10chibios_rt5MutexC1Ev,_ZN10chibios_rt5MutexC2Ev
+ 928              		.section	.text._ZN10chibios_rt5Mutex7tryLockEv,"ax",%progbits
+ 929              		.align	1
+ 930              		.global	_ZN10chibios_rt5Mutex7tryLockEv
+ 931              		.syntax unified
+ 932              		.thumb
+ 933              		.thumb_func
+ 934              		.fpu fpv4-sp-d16
+ 935              		.type	_ZN10chibios_rt5Mutex7tryLockEv, %function
+ 936              	_ZN10chibios_rt5Mutex7tryLockEv:
+ 937              		@ args = 0, pretend = 0, frame = 0
+ 938              		@ frame_needed = 0, uses_anonymous_args = 0
+ 939              		@ link register save eliminated.
+ 940 0000 FFF7FEBF 		b	chMtxTryLock
+ 941              		.size	_ZN10chibios_rt5Mutex7tryLockEv, .-_ZN10chibios_rt5Mutex7tryLockEv
+ 942              		.section	.text._ZN10chibios_rt5Mutex8tryLockSEv,"ax",%progbits
+ 943              		.align	1
+ 944              		.global	_ZN10chibios_rt5Mutex8tryLockSEv
+ 945              		.syntax unified
+ 946              		.thumb
+ 947              		.thumb_func
+ 948              		.fpu fpv4-sp-d16
+ 949              		.type	_ZN10chibios_rt5Mutex8tryLockSEv, %function
+ 950              	_ZN10chibios_rt5Mutex8tryLockSEv:
+ 951              		@ args = 0, pretend = 0, frame = 0
+ 952              		@ frame_needed = 0, uses_anonymous_args = 0
+ 953              		@ link register save eliminated.
+ 954 0000 FFF7FEBF 		b	chMtxTryLockS
+ 955              		.size	_ZN10chibios_rt5Mutex8tryLockSEv, .-_ZN10chibios_rt5Mutex8tryLockSEv
+ 956              		.section	.text._ZN10chibios_rt5Mutex4lockEv,"ax",%progbits
+ 957              		.align	1
+ 958              		.global	_ZN10chibios_rt5Mutex4lockEv
+ 959              		.syntax unified
+ 960              		.thumb
+ 961              		.thumb_func
+ 962              		.fpu fpv4-sp-d16
+ 963              		.type	_ZN10chibios_rt5Mutex4lockEv, %function
+ 964              	_ZN10chibios_rt5Mutex4lockEv:
+ 965              		@ args = 0, pretend = 0, frame = 0
+ 966              		@ frame_needed = 0, uses_anonymous_args = 0
+ 967              		@ link register save eliminated.
+ 968 0000 FFF7FEBF 		b	chMtxLock
+ 969              		.size	_ZN10chibios_rt5Mutex4lockEv, .-_ZN10chibios_rt5Mutex4lockEv
+ARM GAS  /tmp/ccgvTzFp.s 			page 18
+
+
+ 970              		.section	.text._ZN10chibios_rt5Mutex5lockSEv,"ax",%progbits
+ 971              		.align	1
+ 972              		.global	_ZN10chibios_rt5Mutex5lockSEv
+ 973              		.syntax unified
+ 974              		.thumb
+ 975              		.thumb_func
+ 976              		.fpu fpv4-sp-d16
+ 977              		.type	_ZN10chibios_rt5Mutex5lockSEv, %function
+ 978              	_ZN10chibios_rt5Mutex5lockSEv:
+ 979              		@ args = 0, pretend = 0, frame = 0
+ 980              		@ frame_needed = 0, uses_anonymous_args = 0
+ 981              		@ link register save eliminated.
+ 982 0000 FFF7FEBF 		b	chMtxLockS
+ 983              		.size	_ZN10chibios_rt5Mutex5lockSEv, .-_ZN10chibios_rt5Mutex5lockSEv
+ 984              		.section	.text._ZN10chibios_rt5Mutex6unlockEv,"ax",%progbits
+ 985              		.align	1
+ 986              		.global	_ZN10chibios_rt5Mutex6unlockEv
+ 987              		.syntax unified
+ 988              		.thumb
+ 989              		.thumb_func
+ 990              		.fpu fpv4-sp-d16
+ 991              		.type	_ZN10chibios_rt5Mutex6unlockEv, %function
+ 992              	_ZN10chibios_rt5Mutex6unlockEv:
+ 993              		@ args = 0, pretend = 0, frame = 0
+ 994              		@ frame_needed = 0, uses_anonymous_args = 0
+ 995              		@ link register save eliminated.
+ 996 0000 FFF7FEBF 		b	chMtxUnlock
+ 997              		.size	_ZN10chibios_rt5Mutex6unlockEv, .-_ZN10chibios_rt5Mutex6unlockEv
+ 998              		.section	.text._ZN10chibios_rt5Mutex7unlockSEv,"ax",%progbits
+ 999              		.align	1
+ 1000              		.global	_ZN10chibios_rt5Mutex7unlockSEv
+ 1001              		.syntax unified
+ 1002              		.thumb
+ 1003              		.thumb_func
+ 1004              		.fpu fpv4-sp-d16
+ 1005              		.type	_ZN10chibios_rt5Mutex7unlockSEv, %function
+ 1006              	_ZN10chibios_rt5Mutex7unlockSEv:
+ 1007              		@ args = 0, pretend = 0, frame = 0
+ 1008              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1009              		@ link register save eliminated.
+ 1010 0000 FFF7FEBF 		b	chMtxUnlockS
+ 1011              		.size	_ZN10chibios_rt5Mutex7unlockSEv, .-_ZN10chibios_rt5Mutex7unlockSEv
+ 1012              		.section	.text._ZN10chibios_rt7CondVarC2Ev,"ax",%progbits
+ 1013              		.align	1
+ 1014              		.global	_ZN10chibios_rt7CondVarC2Ev
+ 1015              		.syntax unified
+ 1016              		.thumb
+ 1017              		.thumb_func
+ 1018              		.fpu fpv4-sp-d16
+ 1019              		.type	_ZN10chibios_rt7CondVarC2Ev, %function
+ 1020              	_ZN10chibios_rt7CondVarC2Ev:
+ 1021              		@ args = 0, pretend = 0, frame = 0
+ 1022              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1023 0000 10B5     		push	{r4, lr}
+ 1024 0002 0446     		mov	r4, r0
+ 1025 0004 FFF7FEFF 		bl	chCondObjectInit
+ 1026 0008 2046     		mov	r0, r4
+ARM GAS  /tmp/ccgvTzFp.s 			page 19
+
+
+ 1027 000a 10BD     		pop	{r4, pc}
+ 1028              		.size	_ZN10chibios_rt7CondVarC2Ev, .-_ZN10chibios_rt7CondVarC2Ev
+ 1029              		.global	_ZN10chibios_rt7CondVarC1Ev
+ 1030              		.thumb_set _ZN10chibios_rt7CondVarC1Ev,_ZN10chibios_rt7CondVarC2Ev
+ 1031              		.section	.text._ZN10chibios_rt7CondVar6signalEv,"ax",%progbits
+ 1032              		.align	1
+ 1033              		.global	_ZN10chibios_rt7CondVar6signalEv
+ 1034              		.syntax unified
+ 1035              		.thumb
+ 1036              		.thumb_func
+ 1037              		.fpu fpv4-sp-d16
+ 1038              		.type	_ZN10chibios_rt7CondVar6signalEv, %function
+ 1039              	_ZN10chibios_rt7CondVar6signalEv:
+ 1040              		@ args = 0, pretend = 0, frame = 0
+ 1041              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1042              		@ link register save eliminated.
+ 1043 0000 FFF7FEBF 		b	chCondSignal
+ 1044              		.size	_ZN10chibios_rt7CondVar6signalEv, .-_ZN10chibios_rt7CondVar6signalEv
+ 1045              		.section	.text._ZN10chibios_rt7CondVar7signalIEv,"ax",%progbits
+ 1046              		.align	1
+ 1047              		.global	_ZN10chibios_rt7CondVar7signalIEv
+ 1048              		.syntax unified
+ 1049              		.thumb
+ 1050              		.thumb_func
+ 1051              		.fpu fpv4-sp-d16
+ 1052              		.type	_ZN10chibios_rt7CondVar7signalIEv, %function
+ 1053              	_ZN10chibios_rt7CondVar7signalIEv:
+ 1054              		@ args = 0, pretend = 0, frame = 0
+ 1055              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1056              		@ link register save eliminated.
+ 1057 0000 FFF7FEBF 		b	chCondSignalI
+ 1058              		.size	_ZN10chibios_rt7CondVar7signalIEv, .-_ZN10chibios_rt7CondVar7signalIEv
+ 1059              		.section	.text._ZN10chibios_rt7CondVar9broadcastEv,"ax",%progbits
+ 1060              		.align	1
+ 1061              		.global	_ZN10chibios_rt7CondVar9broadcastEv
+ 1062              		.syntax unified
+ 1063              		.thumb
+ 1064              		.thumb_func
+ 1065              		.fpu fpv4-sp-d16
+ 1066              		.type	_ZN10chibios_rt7CondVar9broadcastEv, %function
+ 1067              	_ZN10chibios_rt7CondVar9broadcastEv:
+ 1068              		@ args = 0, pretend = 0, frame = 0
+ 1069              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1070              		@ link register save eliminated.
+ 1071 0000 FFF7FEBF 		b	chCondBroadcast
+ 1072              		.size	_ZN10chibios_rt7CondVar9broadcastEv, .-_ZN10chibios_rt7CondVar9broadcastEv
+ 1073              		.section	.text._ZN10chibios_rt7CondVar10broadcastIEv,"ax",%progbits
+ 1074              		.align	1
+ 1075              		.global	_ZN10chibios_rt7CondVar10broadcastIEv
+ 1076              		.syntax unified
+ 1077              		.thumb
+ 1078              		.thumb_func
+ 1079              		.fpu fpv4-sp-d16
+ 1080              		.type	_ZN10chibios_rt7CondVar10broadcastIEv, %function
+ 1081              	_ZN10chibios_rt7CondVar10broadcastIEv:
+ 1082              		@ args = 0, pretend = 0, frame = 0
+ 1083              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccgvTzFp.s 			page 20
+
+
+ 1084              		@ link register save eliminated.
+ 1085 0000 FFF7FEBF 		b	chCondBroadcastI
+ 1086              		.size	_ZN10chibios_rt7CondVar10broadcastIEv, .-_ZN10chibios_rt7CondVar10broadcastIEv
+ 1087              		.section	.text._ZN10chibios_rt7CondVar4waitEv,"ax",%progbits
+ 1088              		.align	1
+ 1089              		.global	_ZN10chibios_rt7CondVar4waitEv
+ 1090              		.syntax unified
+ 1091              		.thumb
+ 1092              		.thumb_func
+ 1093              		.fpu fpv4-sp-d16
+ 1094              		.type	_ZN10chibios_rt7CondVar4waitEv, %function
+ 1095              	_ZN10chibios_rt7CondVar4waitEv:
+ 1096              		@ args = 0, pretend = 0, frame = 0
+ 1097              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1098              		@ link register save eliminated.
+ 1099 0000 FFF7FEBF 		b	chCondWait
+ 1100              		.size	_ZN10chibios_rt7CondVar4waitEv, .-_ZN10chibios_rt7CondVar4waitEv
+ 1101              		.section	.text._ZN10chibios_rt7CondVar5waitSEv,"ax",%progbits
+ 1102              		.align	1
+ 1103              		.global	_ZN10chibios_rt7CondVar5waitSEv
+ 1104              		.syntax unified
+ 1105              		.thumb
+ 1106              		.thumb_func
+ 1107              		.fpu fpv4-sp-d16
+ 1108              		.type	_ZN10chibios_rt7CondVar5waitSEv, %function
+ 1109              	_ZN10chibios_rt7CondVar5waitSEv:
+ 1110              		@ args = 0, pretend = 0, frame = 0
+ 1111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1112              		@ link register save eliminated.
+ 1113 0000 FFF7FEBF 		b	chCondWaitS
+ 1114              		.size	_ZN10chibios_rt7CondVar5waitSEv, .-_ZN10chibios_rt7CondVar5waitSEv
+ 1115              		.section	.text._ZN10chibios_rt7CondVar4waitEm,"ax",%progbits
+ 1116              		.align	1
+ 1117              		.global	_ZN10chibios_rt7CondVar4waitEm
+ 1118              		.syntax unified
+ 1119              		.thumb
+ 1120              		.thumb_func
+ 1121              		.fpu fpv4-sp-d16
+ 1122              		.type	_ZN10chibios_rt7CondVar4waitEm, %function
+ 1123              	_ZN10chibios_rt7CondVar4waitEm:
+ 1124              		@ args = 0, pretend = 0, frame = 0
+ 1125              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1126              		@ link register save eliminated.
+ 1127 0000 FFF7FEBF 		b	chCondWaitTimeout
+ 1128              		.size	_ZN10chibios_rt7CondVar4waitEm, .-_ZN10chibios_rt7CondVar4waitEm
+ 1129              		.section	.text._ZN10chibios_rt11EvtListener16getAndClearFlagsEv,"ax",%progbits
+ 1130              		.align	1
+ 1131              		.global	_ZN10chibios_rt11EvtListener16getAndClearFlagsEv
+ 1132              		.syntax unified
+ 1133              		.thumb
+ 1134              		.thumb_func
+ 1135              		.fpu fpv4-sp-d16
+ 1136              		.type	_ZN10chibios_rt11EvtListener16getAndClearFlagsEv, %function
+ 1137              	_ZN10chibios_rt11EvtListener16getAndClearFlagsEv:
+ 1138              		@ args = 0, pretend = 0, frame = 0
+ 1139              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1140              		@ link register save eliminated.
+ARM GAS  /tmp/ccgvTzFp.s 			page 21
+
+
+ 1141 0000 FFF7FEBF 		b	chEvtGetAndClearFlags
+ 1142              		.size	_ZN10chibios_rt11EvtListener16getAndClearFlagsEv, .-_ZN10chibios_rt11EvtListener16getAndClea
+ 1143              		.section	.text._ZN10chibios_rt11EvtListener17getAndClearFlagsIEv,"ax",%progbits
+ 1144              		.align	1
+ 1145              		.global	_ZN10chibios_rt11EvtListener17getAndClearFlagsIEv
+ 1146              		.syntax unified
+ 1147              		.thumb
+ 1148              		.thumb_func
+ 1149              		.fpu fpv4-sp-d16
+ 1150              		.type	_ZN10chibios_rt11EvtListener17getAndClearFlagsIEv, %function
+ 1151              	_ZN10chibios_rt11EvtListener17getAndClearFlagsIEv:
+ 1152              		@ args = 0, pretend = 0, frame = 0
+ 1153              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1154              		@ link register save eliminated.
+ 1155 0000 FFF7FEBF 		b	chEvtGetAndClearFlagsI
+ 1156              		.size	_ZN10chibios_rt11EvtListener17getAndClearFlagsIEv, .-_ZN10chibios_rt11EvtListener17getAndCle
+ 1157              		.section	.text._ZN10chibios_rt9EvtSourceC2Ev,"ax",%progbits
+ 1158              		.align	1
+ 1159              		.global	_ZN10chibios_rt9EvtSourceC2Ev
+ 1160              		.syntax unified
+ 1161              		.thumb
+ 1162              		.thumb_func
+ 1163              		.fpu fpv4-sp-d16
+ 1164              		.type	_ZN10chibios_rt9EvtSourceC2Ev, %function
+ 1165              	_ZN10chibios_rt9EvtSourceC2Ev:
+ 1166              		@ args = 0, pretend = 0, frame = 0
+ 1167              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1168              		@ link register save eliminated.
+ 1169 0000 0060     		str	r0, [r0]
+ 1170 0002 7047     		bx	lr
+ 1171              		.size	_ZN10chibios_rt9EvtSourceC2Ev, .-_ZN10chibios_rt9EvtSourceC2Ev
+ 1172              		.global	_ZN10chibios_rt9EvtSourceC1Ev
+ 1173              		.thumb_set _ZN10chibios_rt9EvtSourceC1Ev,_ZN10chibios_rt9EvtSourceC2Ev
+ 1174              		.section	.text._ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl,"ax",%progbits
+ 1175              		.align	1
+ 1176              		.global	_ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl
+ 1177              		.syntax unified
+ 1178              		.thumb
+ 1179              		.thumb_func
+ 1180              		.fpu fpv4-sp-d16
+ 1181              		.type	_ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl, %function
+ 1182              	_ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl:
+ 1183              		@ args = 0, pretend = 0, frame = 0
+ 1184              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1185              		@ link register save eliminated.
+ 1186 0000 10B4     		push	{r4}
+ 1187 0002 0124     		movs	r4, #1
+ 1188 0004 04FA02F2 		lsl	r2, r4, r2
+ 1189 0008 4FF0FF33 		mov	r3, #-1
+ 1190 000c 5DF8044B 		ldr	r4, [sp], #4
+ 1191 0010 FFF7FEBF 		b	chEvtRegisterMaskWithFlags
+ 1192              		.size	_ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl, .-_ZN10chibios_rt9EvtSource11reg
+ 1193              		.section	.text._ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm,"ax",%progbits
+ 1194              		.align	1
+ 1195              		.global	_ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm
+ 1196              		.syntax unified
+ 1197              		.thumb
+ARM GAS  /tmp/ccgvTzFp.s 			page 22
+
+
+ 1198              		.thumb_func
+ 1199              		.fpu fpv4-sp-d16
+ 1200              		.type	_ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm, %function
+ 1201              	_ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm:
+ 1202              		@ args = 0, pretend = 0, frame = 0
+ 1203              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1204              		@ link register save eliminated.
+ 1205 0000 4FF0FF33 		mov	r3, #-1
+ 1206 0004 FFF7FEBF 		b	chEvtRegisterMaskWithFlags
+ 1207              		.size	_ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm, .-_ZN10chibios_rt9EvtSource12re
+ 1208              		.section	.text._ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE,"ax",%progbits
+ 1209              		.align	1
+ 1210              		.global	_ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE
+ 1211              		.syntax unified
+ 1212              		.thumb
+ 1213              		.thumb_func
+ 1214              		.fpu fpv4-sp-d16
+ 1215              		.type	_ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE, %function
+ 1216              	_ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE:
+ 1217              		@ args = 0, pretend = 0, frame = 0
+ 1218              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1219              		@ link register save eliminated.
+ 1220 0000 FFF7FEBF 		b	chEvtUnregister
+ 1221              		.size	_ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE, .-_ZN10chibios_rt9EvtSource10unreg
+ 1222              		.section	.text._ZN10chibios_rt9EvtSource14broadcastFlagsEm,"ax",%progbits
+ 1223              		.align	1
+ 1224              		.global	_ZN10chibios_rt9EvtSource14broadcastFlagsEm
+ 1225              		.syntax unified
+ 1226              		.thumb
+ 1227              		.thumb_func
+ 1228              		.fpu fpv4-sp-d16
+ 1229              		.type	_ZN10chibios_rt9EvtSource14broadcastFlagsEm, %function
+ 1230              	_ZN10chibios_rt9EvtSource14broadcastFlagsEm:
+ 1231              		@ args = 0, pretend = 0, frame = 0
+ 1232              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1233              		@ link register save eliminated.
+ 1234 0000 FFF7FEBF 		b	chEvtBroadcastFlags
+ 1235              		.size	_ZN10chibios_rt9EvtSource14broadcastFlagsEm, .-_ZN10chibios_rt9EvtSource14broadcastFlagsEm
+ 1236              		.section	.text._ZN10chibios_rt9EvtSource15broadcastFlagsIEm,"ax",%progbits
+ 1237              		.align	1
+ 1238              		.global	_ZN10chibios_rt9EvtSource15broadcastFlagsIEm
+ 1239              		.syntax unified
+ 1240              		.thumb
+ 1241              		.thumb_func
+ 1242              		.fpu fpv4-sp-d16
+ 1243              		.type	_ZN10chibios_rt9EvtSource15broadcastFlagsIEm, %function
+ 1244              	_ZN10chibios_rt9EvtSource15broadcastFlagsIEm:
+ 1245              		@ args = 0, pretend = 0, frame = 0
+ 1246              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1247              		@ link register save eliminated.
+ 1248 0000 FFF7FEBF 		b	chEvtBroadcastFlagsI
+ 1249              		.size	_ZN10chibios_rt9EvtSource15broadcastFlagsIEm, .-_ZN10chibios_rt9EvtSource15broadcastFlagsIEm
+ 1250              		.section	.text._ZN10chibios_rt10MemoryPoolC2EjPFPvjE,"ax",%progbits
+ 1251              		.align	1
+ 1252              		.global	_ZN10chibios_rt10MemoryPoolC2EjPFPvjE
+ 1253              		.syntax unified
+ 1254              		.thumb
+ARM GAS  /tmp/ccgvTzFp.s 			page 23
+
+
+ 1255              		.thumb_func
+ 1256              		.fpu fpv4-sp-d16
+ 1257              		.type	_ZN10chibios_rt10MemoryPoolC2EjPFPvjE, %function
+ 1258              	_ZN10chibios_rt10MemoryPoolC2EjPFPvjE:
+ 1259              		@ args = 0, pretend = 0, frame = 0
+ 1260              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1261 0000 10B5     		push	{r4, lr}
+ 1262 0002 0446     		mov	r4, r0
+ 1263 0004 FFF7FEFF 		bl	chPoolObjectInit
+ 1264 0008 2046     		mov	r0, r4
+ 1265 000a 10BD     		pop	{r4, pc}
+ 1266              		.size	_ZN10chibios_rt10MemoryPoolC2EjPFPvjE, .-_ZN10chibios_rt10MemoryPoolC2EjPFPvjE
+ 1267              		.global	_ZN10chibios_rt10MemoryPoolC1EjPFPvjE
+ 1268              		.thumb_set _ZN10chibios_rt10MemoryPoolC1EjPFPvjE,_ZN10chibios_rt10MemoryPoolC2EjPFPvjE
+ 1269              		.section	.text._ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j,"ax",%progbits
+ 1270              		.align	1
+ 1271              		.global	_ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j
+ 1272              		.syntax unified
+ 1273              		.thumb
+ 1274              		.thumb_func
+ 1275              		.fpu fpv4-sp-d16
+ 1276              		.type	_ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j, %function
+ 1277              	_ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j:
+ 1278              		@ args = 4, pretend = 0, frame = 0
+ 1279              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1280 0000 38B5     		push	{r3, r4, r5, lr}
+ 1281 0002 0446     		mov	r4, r0
+ 1282 0004 1D46     		mov	r5, r3
+ 1283 0006 FFF7FEFF 		bl	chPoolObjectInit
+ 1284 000a 2046     		mov	r0, r4
+ 1285 000c 049A     		ldr	r2, [sp, #16]
+ 1286 000e 2946     		mov	r1, r5
+ 1287 0010 FFF7FEFF 		bl	chPoolLoadArray
+ 1288 0014 2046     		mov	r0, r4
+ 1289 0016 38BD     		pop	{r3, r4, r5, pc}
+ 1290              		.size	_ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j, .-_ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j
+ 1291              		.global	_ZN10chibios_rt10MemoryPoolC1EjPFPvjES1_j
+ 1292              		.thumb_set _ZN10chibios_rt10MemoryPoolC1EjPFPvjES1_j,_ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j
+ 1293              		.section	.text._ZN10chibios_rt10MemoryPool9loadArrayEPvj,"ax",%progbits
+ 1294              		.align	1
+ 1295              		.global	_ZN10chibios_rt10MemoryPool9loadArrayEPvj
+ 1296              		.syntax unified
+ 1297              		.thumb
+ 1298              		.thumb_func
+ 1299              		.fpu fpv4-sp-d16
+ 1300              		.type	_ZN10chibios_rt10MemoryPool9loadArrayEPvj, %function
+ 1301              	_ZN10chibios_rt10MemoryPool9loadArrayEPvj:
+ 1302              		@ args = 0, pretend = 0, frame = 0
+ 1303              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1304              		@ link register save eliminated.
+ 1305 0000 FFF7FEBF 		b	chPoolLoadArray
+ 1306              		.size	_ZN10chibios_rt10MemoryPool9loadArrayEPvj, .-_ZN10chibios_rt10MemoryPool9loadArrayEPvj
+ 1307              		.section	.text._ZN10chibios_rt10MemoryPool6allocIEv,"ax",%progbits
+ 1308              		.align	1
+ 1309              		.global	_ZN10chibios_rt10MemoryPool6allocIEv
+ 1310              		.syntax unified
+ 1311              		.thumb
+ARM GAS  /tmp/ccgvTzFp.s 			page 24
+
+
+ 1312              		.thumb_func
+ 1313              		.fpu fpv4-sp-d16
+ 1314              		.type	_ZN10chibios_rt10MemoryPool6allocIEv, %function
+ 1315              	_ZN10chibios_rt10MemoryPool6allocIEv:
+ 1316              		@ args = 0, pretend = 0, frame = 0
+ 1317              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1318              		@ link register save eliminated.
+ 1319 0000 FFF7FEBF 		b	chPoolAllocI
+ 1320              		.size	_ZN10chibios_rt10MemoryPool6allocIEv, .-_ZN10chibios_rt10MemoryPool6allocIEv
+ 1321              		.section	.text._ZN10chibios_rt10MemoryPool5allocEv,"ax",%progbits
+ 1322              		.align	1
+ 1323              		.global	_ZN10chibios_rt10MemoryPool5allocEv
+ 1324              		.syntax unified
+ 1325              		.thumb
+ 1326              		.thumb_func
+ 1327              		.fpu fpv4-sp-d16
+ 1328              		.type	_ZN10chibios_rt10MemoryPool5allocEv, %function
+ 1329              	_ZN10chibios_rt10MemoryPool5allocEv:
+ 1330              		@ args = 0, pretend = 0, frame = 0
+ 1331              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1332              		@ link register save eliminated.
+ 1333 0000 FFF7FEBF 		b	chPoolAlloc
+ 1334              		.size	_ZN10chibios_rt10MemoryPool5allocEv, .-_ZN10chibios_rt10MemoryPool5allocEv
+ 1335              		.section	.text._ZN10chibios_rt10MemoryPool4freeEPv,"ax",%progbits
+ 1336              		.align	1
+ 1337              		.global	_ZN10chibios_rt10MemoryPool4freeEPv
+ 1338              		.syntax unified
+ 1339              		.thumb
+ 1340              		.thumb_func
+ 1341              		.fpu fpv4-sp-d16
+ 1342              		.type	_ZN10chibios_rt10MemoryPool4freeEPv, %function
+ 1343              	_ZN10chibios_rt10MemoryPool4freeEPv:
+ 1344              		@ args = 0, pretend = 0, frame = 0
+ 1345              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1346              		@ link register save eliminated.
+ 1347 0000 FFF7FEBF 		b	chPoolFree
+ 1348              		.size	_ZN10chibios_rt10MemoryPool4freeEPv, .-_ZN10chibios_rt10MemoryPool4freeEPv
+ 1349              		.section	.text._ZN10chibios_rt10MemoryPool5freeIEPv,"ax",%progbits
+ 1350              		.align	1
+ 1351              		.global	_ZN10chibios_rt10MemoryPool5freeIEPv
+ 1352              		.syntax unified
+ 1353              		.thumb
+ 1354              		.thumb_func
+ 1355              		.fpu fpv4-sp-d16
+ 1356              		.type	_ZN10chibios_rt10MemoryPool5freeIEPv, %function
+ 1357              	_ZN10chibios_rt10MemoryPool5freeIEPv:
+ 1358              		@ args = 0, pretend = 0, frame = 0
+ 1359              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1360              		@ link register save eliminated.
+ 1361 0000 FFF7FEBF 		b	chPoolFreeI
+ 1362              		.size	_ZN10chibios_rt10MemoryPool5freeIEPv, .-_ZN10chibios_rt10MemoryPool5freeIEPv
+ 1363              		.global	_ZTVN10chibios_rt15ThreadReferenceE
+ 1364              		.global	_ZTVN10chibios_rt10BaseThreadE
+ 1365              		.section	.rodata._ZN10chibios_rt15ThreadReference4stopEv.str1.1,"aMS",%progbits,1
+ 1366              	.LC0:
+ 1367 0000 696E766F 		.ascii	"invoked unimplemented method stop()\000"
+ 1367      6B656420 
+ARM GAS  /tmp/ccgvTzFp.s 			page 25
+
+
+ 1367      756E696D 
+ 1367      706C656D 
+ 1367      656E7465 
+ 1368              		.section	.rodata._ZTVN10chibios_rt10BaseThreadE,"a",%progbits
+ 1369              		.align	2
+ 1370              		.set	.LANCHOR1,. + 0
+ 1371              		.type	_ZTVN10chibios_rt10BaseThreadE, %object
+ 1372              		.size	_ZTVN10chibios_rt10BaseThreadE, 20
+ 1373              	_ZTVN10chibios_rt10BaseThreadE:
+ 1374 0000 00000000 		.word	0
+ 1375 0004 00000000 		.word	0
+ 1376 0008 00000000 		.word	_ZN10chibios_rt15ThreadReference4stopEv
+ 1377 000c 00000000 		.word	_ZN10chibios_rt10BaseThread4mainEv
+ 1378 0010 00000000 		.word	_ZN10chibios_rt10BaseThread5startEm
+ 1379              		.section	.rodata._ZTVN10chibios_rt15ThreadReferenceE,"a",%progbits
+ 1380              		.align	2
+ 1381              		.set	.LANCHOR0,. + 0
+ 1382              		.type	_ZTVN10chibios_rt15ThreadReferenceE, %object
+ 1383              		.size	_ZTVN10chibios_rt15ThreadReferenceE, 12
+ 1384              	_ZTVN10chibios_rt15ThreadReferenceE:
+ 1385 0000 00000000 		.word	0
+ 1386 0004 00000000 		.word	0
+ 1387 0008 00000000 		.word	_ZN10chibios_rt15ThreadReference4stopEv
+ 1388              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccgvTzFp.s 			page 26
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 ch.cpp
+     /tmp/ccgvTzFp.s:15     .text.startup._ZN10chibios_rt10BaseThread4mainEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:22     .text.startup._ZN10chibios_rt10BaseThread4mainEv:0000000000000000 _ZN10chibios_rt10BaseThread4mainEv
+     /tmp/ccgvTzFp.s:29     .text._ZN10chibios_rt10BaseThread5startEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:36     .text._ZN10chibios_rt10BaseThread5startEm:0000000000000000 _ZN10chibios_rt10BaseThread5startEm
+     /tmp/ccgvTzFp.s:48     .text._ZN10chibios_rt10BaseThread5startEm:000000000000000c $d
+     /tmp/ccgvTzFp.s:51     .text._ZN10chibios_rt15ThreadReference4stopEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:58     .text._ZN10chibios_rt15ThreadReference4stopEv:0000000000000000 _ZN10chibios_rt15ThreadReference4stopEv
+     /tmp/ccgvTzFp.s:67     .text._ZN10chibios_rt15ThreadReference4stopEv:0000000000000008 $d
+     /tmp/ccgvTzFp.s:70     .text._ZN10chibios_rt15ThreadReference16requestTerminateEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:77     .text._ZN10chibios_rt15ThreadReference16requestTerminateEv:0000000000000000 _ZN10chibios_rt15ThreadReference16requestTerminateEv
+     /tmp/ccgvTzFp.s:85     .text._ZN10chibios_rt15ThreadReference4waitEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:92     .text._ZN10chibios_rt15ThreadReference4waitEv:0000000000000000 _ZN10chibios_rt15ThreadReference4waitEv
+     /tmp/ccgvTzFp.s:104    .text._ZN10chibios_rt15ThreadReference11sendMessageEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:111    .text._ZN10chibios_rt15ThreadReference11sendMessageEl:0000000000000000 _ZN10chibios_rt15ThreadReference11sendMessageEl
+     /tmp/ccgvTzFp.s:119    .text._ZN10chibios_rt15ThreadReference16isPendingMessageEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:126    .text._ZN10chibios_rt15ThreadReference16isPendingMessageEv:0000000000000000 _ZN10chibios_rt15ThreadReference16isPendingMessageEv
+     /tmp/ccgvTzFp.s:139    .text._ZN10chibios_rt15ThreadReference10getMessageEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:146    .text._ZN10chibios_rt15ThreadReference10getMessageEv:0000000000000000 _ZN10chibios_rt15ThreadReference10getMessageEv
+     /tmp/ccgvTzFp.s:155    .text._ZN10chibios_rt15ThreadReference14releaseMessageEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:162    .text._ZN10chibios_rt15ThreadReference14releaseMessageEl:0000000000000000 _ZN10chibios_rt15ThreadReference14releaseMessageEl
+     /tmp/ccgvTzFp.s:170    .text._ZN10chibios_rt15ThreadReference12signalEventsEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:177    .text._ZN10chibios_rt15ThreadReference12signalEventsEm:0000000000000000 _ZN10chibios_rt15ThreadReference12signalEventsEm
+     /tmp/ccgvTzFp.s:185    .text._ZN10chibios_rt15ThreadReference13signalEventsIEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:192    .text._ZN10chibios_rt15ThreadReference13signalEventsIEm:0000000000000000 _ZN10chibios_rt15ThreadReference13signalEventsIEm
+     /tmp/ccgvTzFp.s:200    .text._ZN10chibios_rt10BaseThreadC2Ev:0000000000000000 $t
+     /tmp/ccgvTzFp.s:207    .text._ZN10chibios_rt10BaseThreadC2Ev:0000000000000000 _ZN10chibios_rt10BaseThreadC2Ev
+     /tmp/ccgvTzFp.s:219    .text._ZN10chibios_rt10BaseThreadC2Ev:000000000000000c $d
+     /tmp/ccgvTzFp.s:207    .text._ZN10chibios_rt10BaseThreadC2Ev:0000000000000000 _ZN10chibios_rt10BaseThreadC1Ev
+     /tmp/ccgvTzFp.s:224    .text._ZN10chibios_rt10_thd_startEPv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:231    .text._ZN10chibios_rt10_thd_startEPv:0000000000000000 _ZN10chibios_rt10_thd_startEPv
+     /tmp/ccgvTzFp.s:240    .text._ZN10chibios_rt10BaseThread7setNameEPKc:0000000000000000 $t
+     /tmp/ccgvTzFp.s:247    .text._ZN10chibios_rt10BaseThread7setNameEPKc:0000000000000000 _ZN10chibios_rt10BaseThread7setNameEPKc
+     /tmp/ccgvTzFp.s:258    .text._ZN10chibios_rt10BaseThread7setNameEPKc:0000000000000008 $d
+     /tmp/ccgvTzFp.s:261    .text._ZN10chibios_rt10BaseThread11setPriorityEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:268    .text._ZN10chibios_rt10BaseThread11setPriorityEm:0000000000000000 _ZN10chibios_rt10BaseThread11setPriorityEm
+     /tmp/ccgvTzFp.s:275    .text._ZN10chibios_rt10BaseThread4exitEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:282    .text._ZN10chibios_rt10BaseThread4exitEl:0000000000000000 _ZN10chibios_rt10BaseThread4exitEl
+     /tmp/ccgvTzFp.s:289    .text._ZN10chibios_rt10BaseThread5exitSEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:296    .text._ZN10chibios_rt10BaseThread5exitSEl:0000000000000000 _ZN10chibios_rt10BaseThread5exitSEl
+     /tmp/ccgvTzFp.s:303    .text._ZN10chibios_rt10BaseThread15shouldTerminateEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:310    .text._ZN10chibios_rt10BaseThread15shouldTerminateEv:0000000000000000 _ZN10chibios_rt10BaseThread15shouldTerminateEv
+     /tmp/ccgvTzFp.s:322    .text._ZN10chibios_rt10BaseThread15shouldTerminateEv:000000000000000c $d
+     /tmp/ccgvTzFp.s:325    .text._ZN10chibios_rt10BaseThread5sleepEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:332    .text._ZN10chibios_rt10BaseThread5sleepEm:0000000000000000 _ZN10chibios_rt10BaseThread5sleepEm
+     /tmp/ccgvTzFp.s:339    .text._ZN10chibios_rt10BaseThread10sleepUntilEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:346    .text._ZN10chibios_rt10BaseThread10sleepUntilEm:0000000000000000 _ZN10chibios_rt10BaseThread10sleepUntilEm
+     /tmp/ccgvTzFp.s:353    .text._ZN10chibios_rt10BaseThread5yieldEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:360    .text._ZN10chibios_rt10BaseThread5yieldEv:0000000000000000 _ZN10chibios_rt10BaseThread5yieldEv
+     /tmp/ccgvTzFp.s:367    .text._ZN10chibios_rt10BaseThread11waitMessageEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:374    .text._ZN10chibios_rt10BaseThread11waitMessageEv:0000000000000000 _ZN10chibios_rt10BaseThread11waitMessageEv
+     /tmp/ccgvTzFp.s:387    .text._ZN10chibios_rt10BaseThread11waitMessageEv:0000000000000014 $d
+     /tmp/ccgvTzFp.s:390    .text._ZN10chibios_rt10BaseThread17getAndClearEventsEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:397    .text._ZN10chibios_rt10BaseThread17getAndClearEventsEm:0000000000000000 _ZN10chibios_rt10BaseThread17getAndClearEventsEm
+     /tmp/ccgvTzFp.s:404    .text._ZN10chibios_rt10BaseThread9addEventsEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:411    .text._ZN10chibios_rt10BaseThread9addEventsEm:0000000000000000 _ZN10chibios_rt10BaseThread9addEventsEm
+ARM GAS  /tmp/ccgvTzFp.s 			page 27
+
+
+     /tmp/ccgvTzFp.s:418    .text._ZN10chibios_rt10BaseThread12waitOneEventEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:425    .text._ZN10chibios_rt10BaseThread12waitOneEventEm:0000000000000000 _ZN10chibios_rt10BaseThread12waitOneEventEm
+     /tmp/ccgvTzFp.s:432    .text._ZN10chibios_rt10BaseThread12waitAnyEventEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:439    .text._ZN10chibios_rt10BaseThread12waitAnyEventEm:0000000000000000 _ZN10chibios_rt10BaseThread12waitAnyEventEm
+     /tmp/ccgvTzFp.s:446    .text._ZN10chibios_rt10BaseThread13waitAllEventsEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:453    .text._ZN10chibios_rt10BaseThread13waitAllEventsEm:0000000000000000 _ZN10chibios_rt10BaseThread13waitAllEventsEm
+     /tmp/ccgvTzFp.s:460    .text._ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:467    .text._ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm:0000000000000000 _ZN10chibios_rt10BaseThread19waitOneEventTimeoutEmm
+     /tmp/ccgvTzFp.s:474    .text._ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:481    .text._ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm:0000000000000000 _ZN10chibios_rt10BaseThread19waitAnyEventTimeoutEmm
+     /tmp/ccgvTzFp.s:488    .text._ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:495    .text._ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm:0000000000000000 _ZN10chibios_rt10BaseThread20waitAllEventsTimeoutEmm
+     /tmp/ccgvTzFp.s:502    .text._ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:509    .text._ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm:0000000000000000 _ZN10chibios_rt10BaseThread14dispatchEventsEPKPFvlEm
+     /tmp/ccgvTzFp.s:516    .text._ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE:0000000000000000 $t
+     /tmp/ccgvTzFp.s:523    .text._ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE:0000000000000000 _ZN10chibios_rt10BaseThread11unlockMutexEPNS_5MutexE
+     /tmp/ccgvTzFp.s:530    .text._ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE:0000000000000000 $t
+     /tmp/ccgvTzFp.s:537    .text._ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE:0000000000000000 _ZN10chibios_rt10BaseThread12unlockMutexSEPNS_5MutexE
+     /tmp/ccgvTzFp.s:544    .text._ZN10chibios_rt10BaseThread16unlockAllMutexesEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:551    .text._ZN10chibios_rt10BaseThread16unlockAllMutexesEv:0000000000000000 _ZN10chibios_rt10BaseThread16unlockAllMutexesEv
+     /tmp/ccgvTzFp.s:558    .text._ZN10chibios_rt16CounterSemaphoreC2El:0000000000000000 $t
+     /tmp/ccgvTzFp.s:565    .text._ZN10chibios_rt16CounterSemaphoreC2El:0000000000000000 _ZN10chibios_rt16CounterSemaphoreC2El
+     /tmp/ccgvTzFp.s:565    .text._ZN10chibios_rt16CounterSemaphoreC2El:0000000000000000 _ZN10chibios_rt16CounterSemaphoreC1El
+     /tmp/ccgvTzFp.s:577    .text._ZN10chibios_rt16CounterSemaphore5resetEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:584    .text._ZN10chibios_rt16CounterSemaphore5resetEl:0000000000000000 _ZN10chibios_rt16CounterSemaphore5resetEl
+     /tmp/ccgvTzFp.s:591    .text._ZN10chibios_rt16CounterSemaphore6resetIEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:598    .text._ZN10chibios_rt16CounterSemaphore6resetIEl:0000000000000000 _ZN10chibios_rt16CounterSemaphore6resetIEl
+     /tmp/ccgvTzFp.s:605    .text._ZN10chibios_rt16CounterSemaphore4waitEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:612    .text._ZN10chibios_rt16CounterSemaphore4waitEv:0000000000000000 _ZN10chibios_rt16CounterSemaphore4waitEv
+     /tmp/ccgvTzFp.s:619    .text._ZN10chibios_rt16CounterSemaphore5waitSEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:626    .text._ZN10chibios_rt16CounterSemaphore5waitSEv:0000000000000000 _ZN10chibios_rt16CounterSemaphore5waitSEv
+     /tmp/ccgvTzFp.s:633    .text._ZN10chibios_rt16CounterSemaphore4waitEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:640    .text._ZN10chibios_rt16CounterSemaphore4waitEm:0000000000000000 _ZN10chibios_rt16CounterSemaphore4waitEm
+     /tmp/ccgvTzFp.s:647    .text._ZN10chibios_rt16CounterSemaphore5waitSEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:654    .text._ZN10chibios_rt16CounterSemaphore5waitSEm:0000000000000000 _ZN10chibios_rt16CounterSemaphore5waitSEm
+     /tmp/ccgvTzFp.s:661    .text._ZN10chibios_rt16CounterSemaphore6signalEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:668    .text._ZN10chibios_rt16CounterSemaphore6signalEv:0000000000000000 _ZN10chibios_rt16CounterSemaphore6signalEv
+     /tmp/ccgvTzFp.s:675    .text._ZN10chibios_rt16CounterSemaphore7signalIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:682    .text._ZN10chibios_rt16CounterSemaphore7signalIEv:0000000000000000 _ZN10chibios_rt16CounterSemaphore7signalIEv
+     /tmp/ccgvTzFp.s:689    .text._ZN10chibios_rt16CounterSemaphore11addCounterIEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:696    .text._ZN10chibios_rt16CounterSemaphore11addCounterIEl:0000000000000000 _ZN10chibios_rt16CounterSemaphore11addCounterIEl
+     /tmp/ccgvTzFp.s:703    .text._ZN10chibios_rt16CounterSemaphore11getCounterIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:710    .text._ZN10chibios_rt16CounterSemaphore11getCounterIEv:0000000000000000 _ZN10chibios_rt16CounterSemaphore11getCounterIEv
+     /tmp/ccgvTzFp.s:718    .text._ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_:0000000000000000 $t
+     /tmp/ccgvTzFp.s:725    .text._ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_:0000000000000000 _ZN10chibios_rt16CounterSemaphore10signalWaitEPS0_S1_
+     /tmp/ccgvTzFp.s:732    .text._ZN10chibios_rt15BinarySemaphoreC2Eb:0000000000000000 $t
+     /tmp/ccgvTzFp.s:739    .text._ZN10chibios_rt15BinarySemaphoreC2Eb:0000000000000000 _ZN10chibios_rt15BinarySemaphoreC2Eb
+     /tmp/ccgvTzFp.s:739    .text._ZN10chibios_rt15BinarySemaphoreC2Eb:0000000000000000 _ZN10chibios_rt15BinarySemaphoreC1Eb
+     /tmp/ccgvTzFp.s:752    .text._ZN10chibios_rt15BinarySemaphore4waitEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:759    .text._ZN10chibios_rt15BinarySemaphore4waitEv:0000000000000000 _ZN10chibios_rt15BinarySemaphore4waitEv
+     /tmp/ccgvTzFp.s:766    .text._ZN10chibios_rt15BinarySemaphore5waitSEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:773    .text._ZN10chibios_rt15BinarySemaphore5waitSEv:0000000000000000 _ZN10chibios_rt15BinarySemaphore5waitSEv
+     /tmp/ccgvTzFp.s:780    .text._ZN10chibios_rt15BinarySemaphore4waitEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:787    .text._ZN10chibios_rt15BinarySemaphore4waitEm:0000000000000000 _ZN10chibios_rt15BinarySemaphore4waitEm
+     /tmp/ccgvTzFp.s:794    .text._ZN10chibios_rt15BinarySemaphore5waitSEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:801    .text._ZN10chibios_rt15BinarySemaphore5waitSEm:0000000000000000 _ZN10chibios_rt15BinarySemaphore5waitSEm
+     /tmp/ccgvTzFp.s:808    .text._ZN10chibios_rt15BinarySemaphore5resetEb:0000000000000000 $t
+ARM GAS  /tmp/ccgvTzFp.s 			page 28
+
+
+     /tmp/ccgvTzFp.s:815    .text._ZN10chibios_rt15BinarySemaphore5resetEb:0000000000000000 _ZN10chibios_rt15BinarySemaphore5resetEb
+     /tmp/ccgvTzFp.s:823    .text._ZN10chibios_rt15BinarySemaphore6resetIEb:0000000000000000 $t
+     /tmp/ccgvTzFp.s:830    .text._ZN10chibios_rt15BinarySemaphore6resetIEb:0000000000000000 _ZN10chibios_rt15BinarySemaphore6resetIEb
+     /tmp/ccgvTzFp.s:838    .text._ZN10chibios_rt15BinarySemaphore6signalEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:845    .text._ZN10chibios_rt15BinarySemaphore6signalEv:0000000000000000 _ZN10chibios_rt15BinarySemaphore6signalEv
+     /tmp/ccgvTzFp.s:872    .text._ZN10chibios_rt15BinarySemaphore7signalIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:879    .text._ZN10chibios_rt15BinarySemaphore7signalIEv:0000000000000000 _ZN10chibios_rt15BinarySemaphore7signalIEv
+     /tmp/ccgvTzFp.s:891    .text._ZN10chibios_rt15BinarySemaphore9getStateIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:898    .text._ZN10chibios_rt15BinarySemaphore9getStateIEv:0000000000000000 _ZN10chibios_rt15BinarySemaphore9getStateIEv
+     /tmp/ccgvTzFp.s:910    .text._ZN10chibios_rt5MutexC2Ev:0000000000000000 $t
+     /tmp/ccgvTzFp.s:917    .text._ZN10chibios_rt5MutexC2Ev:0000000000000000 _ZN10chibios_rt5MutexC2Ev
+     /tmp/ccgvTzFp.s:917    .text._ZN10chibios_rt5MutexC2Ev:0000000000000000 _ZN10chibios_rt5MutexC1Ev
+     /tmp/ccgvTzFp.s:929    .text._ZN10chibios_rt5Mutex7tryLockEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:936    .text._ZN10chibios_rt5Mutex7tryLockEv:0000000000000000 _ZN10chibios_rt5Mutex7tryLockEv
+     /tmp/ccgvTzFp.s:943    .text._ZN10chibios_rt5Mutex8tryLockSEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:950    .text._ZN10chibios_rt5Mutex8tryLockSEv:0000000000000000 _ZN10chibios_rt5Mutex8tryLockSEv
+     /tmp/ccgvTzFp.s:957    .text._ZN10chibios_rt5Mutex4lockEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:964    .text._ZN10chibios_rt5Mutex4lockEv:0000000000000000 _ZN10chibios_rt5Mutex4lockEv
+     /tmp/ccgvTzFp.s:971    .text._ZN10chibios_rt5Mutex5lockSEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:978    .text._ZN10chibios_rt5Mutex5lockSEv:0000000000000000 _ZN10chibios_rt5Mutex5lockSEv
+     /tmp/ccgvTzFp.s:985    .text._ZN10chibios_rt5Mutex6unlockEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:992    .text._ZN10chibios_rt5Mutex6unlockEv:0000000000000000 _ZN10chibios_rt5Mutex6unlockEv
+     /tmp/ccgvTzFp.s:999    .text._ZN10chibios_rt5Mutex7unlockSEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1006   .text._ZN10chibios_rt5Mutex7unlockSEv:0000000000000000 _ZN10chibios_rt5Mutex7unlockSEv
+     /tmp/ccgvTzFp.s:1013   .text._ZN10chibios_rt7CondVarC2Ev:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1020   .text._ZN10chibios_rt7CondVarC2Ev:0000000000000000 _ZN10chibios_rt7CondVarC2Ev
+     /tmp/ccgvTzFp.s:1020   .text._ZN10chibios_rt7CondVarC2Ev:0000000000000000 _ZN10chibios_rt7CondVarC1Ev
+     /tmp/ccgvTzFp.s:1032   .text._ZN10chibios_rt7CondVar6signalEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1039   .text._ZN10chibios_rt7CondVar6signalEv:0000000000000000 _ZN10chibios_rt7CondVar6signalEv
+     /tmp/ccgvTzFp.s:1046   .text._ZN10chibios_rt7CondVar7signalIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1053   .text._ZN10chibios_rt7CondVar7signalIEv:0000000000000000 _ZN10chibios_rt7CondVar7signalIEv
+     /tmp/ccgvTzFp.s:1060   .text._ZN10chibios_rt7CondVar9broadcastEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1067   .text._ZN10chibios_rt7CondVar9broadcastEv:0000000000000000 _ZN10chibios_rt7CondVar9broadcastEv
+     /tmp/ccgvTzFp.s:1074   .text._ZN10chibios_rt7CondVar10broadcastIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1081   .text._ZN10chibios_rt7CondVar10broadcastIEv:0000000000000000 _ZN10chibios_rt7CondVar10broadcastIEv
+     /tmp/ccgvTzFp.s:1088   .text._ZN10chibios_rt7CondVar4waitEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1095   .text._ZN10chibios_rt7CondVar4waitEv:0000000000000000 _ZN10chibios_rt7CondVar4waitEv
+     /tmp/ccgvTzFp.s:1102   .text._ZN10chibios_rt7CondVar5waitSEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1109   .text._ZN10chibios_rt7CondVar5waitSEv:0000000000000000 _ZN10chibios_rt7CondVar5waitSEv
+     /tmp/ccgvTzFp.s:1116   .text._ZN10chibios_rt7CondVar4waitEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1123   .text._ZN10chibios_rt7CondVar4waitEm:0000000000000000 _ZN10chibios_rt7CondVar4waitEm
+     /tmp/ccgvTzFp.s:1130   .text._ZN10chibios_rt11EvtListener16getAndClearFlagsEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1137   .text._ZN10chibios_rt11EvtListener16getAndClearFlagsEv:0000000000000000 _ZN10chibios_rt11EvtListener16getAndClearFlagsEv
+     /tmp/ccgvTzFp.s:1144   .text._ZN10chibios_rt11EvtListener17getAndClearFlagsIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1151   .text._ZN10chibios_rt11EvtListener17getAndClearFlagsIEv:0000000000000000 _ZN10chibios_rt11EvtListener17getAndClearFlagsIEv
+     /tmp/ccgvTzFp.s:1158   .text._ZN10chibios_rt9EvtSourceC2Ev:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1165   .text._ZN10chibios_rt9EvtSourceC2Ev:0000000000000000 _ZN10chibios_rt9EvtSourceC2Ev
+     /tmp/ccgvTzFp.s:1165   .text._ZN10chibios_rt9EvtSourceC2Ev:0000000000000000 _ZN10chibios_rt9EvtSourceC1Ev
+     /tmp/ccgvTzFp.s:1175   .text._ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1182   .text._ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl:0000000000000000 _ZN10chibios_rt9EvtSource11registerOneEPNS_11EvtListenerEl
+     /tmp/ccgvTzFp.s:1194   .text._ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1201   .text._ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm:0000000000000000 _ZN10chibios_rt9EvtSource12registerMaskEPNS_11EvtListenerEm
+     /tmp/ccgvTzFp.s:1209   .text._ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1216   .text._ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE:0000000000000000 _ZN10chibios_rt9EvtSource10unregisterEPNS_11EvtListenerE
+     /tmp/ccgvTzFp.s:1223   .text._ZN10chibios_rt9EvtSource14broadcastFlagsEm:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1230   .text._ZN10chibios_rt9EvtSource14broadcastFlagsEm:0000000000000000 _ZN10chibios_rt9EvtSource14broadcastFlagsEm
+     /tmp/ccgvTzFp.s:1237   .text._ZN10chibios_rt9EvtSource15broadcastFlagsIEm:0000000000000000 $t
+ARM GAS  /tmp/ccgvTzFp.s 			page 29
+
+
+     /tmp/ccgvTzFp.s:1244   .text._ZN10chibios_rt9EvtSource15broadcastFlagsIEm:0000000000000000 _ZN10chibios_rt9EvtSource15broadcastFlagsIEm
+     /tmp/ccgvTzFp.s:1251   .text._ZN10chibios_rt10MemoryPoolC2EjPFPvjE:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1258   .text._ZN10chibios_rt10MemoryPoolC2EjPFPvjE:0000000000000000 _ZN10chibios_rt10MemoryPoolC2EjPFPvjE
+     /tmp/ccgvTzFp.s:1258   .text._ZN10chibios_rt10MemoryPoolC2EjPFPvjE:0000000000000000 _ZN10chibios_rt10MemoryPoolC1EjPFPvjE
+     /tmp/ccgvTzFp.s:1270   .text._ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1277   .text._ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j:0000000000000000 _ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j
+     /tmp/ccgvTzFp.s:1277   .text._ZN10chibios_rt10MemoryPoolC2EjPFPvjES1_j:0000000000000000 _ZN10chibios_rt10MemoryPoolC1EjPFPvjES1_j
+     /tmp/ccgvTzFp.s:1294   .text._ZN10chibios_rt10MemoryPool9loadArrayEPvj:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1301   .text._ZN10chibios_rt10MemoryPool9loadArrayEPvj:0000000000000000 _ZN10chibios_rt10MemoryPool9loadArrayEPvj
+     /tmp/ccgvTzFp.s:1308   .text._ZN10chibios_rt10MemoryPool6allocIEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1315   .text._ZN10chibios_rt10MemoryPool6allocIEv:0000000000000000 _ZN10chibios_rt10MemoryPool6allocIEv
+     /tmp/ccgvTzFp.s:1322   .text._ZN10chibios_rt10MemoryPool5allocEv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1329   .text._ZN10chibios_rt10MemoryPool5allocEv:0000000000000000 _ZN10chibios_rt10MemoryPool5allocEv
+     /tmp/ccgvTzFp.s:1336   .text._ZN10chibios_rt10MemoryPool4freeEPv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1343   .text._ZN10chibios_rt10MemoryPool4freeEPv:0000000000000000 _ZN10chibios_rt10MemoryPool4freeEPv
+     /tmp/ccgvTzFp.s:1350   .text._ZN10chibios_rt10MemoryPool5freeIEPv:0000000000000000 $t
+     /tmp/ccgvTzFp.s:1357   .text._ZN10chibios_rt10MemoryPool5freeIEPv:0000000000000000 _ZN10chibios_rt10MemoryPool5freeIEPv
+     /tmp/ccgvTzFp.s:1384   .rodata._ZTVN10chibios_rt15ThreadReferenceE:0000000000000000 _ZTVN10chibios_rt15ThreadReferenceE
+     /tmp/ccgvTzFp.s:1373   .rodata._ZTVN10chibios_rt10BaseThreadE:0000000000000000 _ZTVN10chibios_rt10BaseThreadE
+     /tmp/ccgvTzFp.s:1369   .rodata._ZTVN10chibios_rt10BaseThreadE:0000000000000000 $d
+     /tmp/ccgvTzFp.s:1380   .rodata._ZTVN10chibios_rt15ThreadReferenceE:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+chSysHalt
+chThdTerminate
+chThdWait
+chMsgSend
+chMsgRelease
+chEvtSignal
+chEvtSignalI
+ch
+chThdSetPriority
+chThdExit
+chThdExitS
+chThdSleep
+chThdSleepUntil
+chThdYield
+chMsgWait
+chEvtGetAndClearEvents
+chEvtAddEvents
+chEvtWaitOne
+chEvtWaitAny
+chEvtWaitAll
+chEvtWaitOneTimeout
+chEvtWaitAnyTimeout
+chEvtWaitAllTimeout
+chEvtDispatch
+chMtxUnlock
+chMtxUnlockS
+chMtxUnlockAll
+chSemObjectInit
+chSemReset
+chSemResetI
+chSemWait
+chSemWaitS
+chSemWaitTimeout
+chSemWaitTimeoutS
+ARM GAS  /tmp/ccgvTzFp.s 			page 30
+
+
+chSemSignal
+chSemSignalI
+chSemAddCounterI
+chSemSignalWait
+chSchRescheduleS
+chMtxObjectInit
+chMtxTryLock
+chMtxTryLockS
+chMtxLock
+chMtxLockS
+chCondObjectInit
+chCondSignal
+chCondSignalI
+chCondBroadcast
+chCondBroadcastI
+chCondWait
+chCondWaitS
+chCondWaitTimeout
+chEvtGetAndClearFlags
+chEvtGetAndClearFlagsI
+chEvtRegisterMaskWithFlags
+chEvtUnregister
+chEvtBroadcastFlags
+chEvtBroadcastFlagsI
+chPoolObjectInit
+chPoolLoadArray
+chPoolAllocI
+chPoolAlloc
+chPoolFree
+chPoolFreeI

@@ -1,0 +1,465 @@
+ARM GAS  /tmp/ccMa6jn1.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chsem.c"
+  14              		.section	.text.chSemObjectInit,"ax",%progbits
+  15              		.align	1
+  16              		.global	chSemObjectInit
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	chSemObjectInit, %function
+  22              	chSemObjectInit:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 C0E90000 		strd	r0, r0, [r0]
+  27 0004 8160     		str	r1, [r0, #8]
+  28 0006 7047     		bx	lr
+  29              		.size	chSemObjectInit, .-chSemObjectInit
+  30              		.section	.text.chSemResetI,"ax",%progbits
+  31              		.align	1
+  32              		.global	chSemResetI
+  33              		.syntax unified
+  34              		.thumb
+  35              		.thumb_func
+  36              		.fpu fpv4-sp-d16
+  37              		.type	chSemResetI, %function
+  38              	chSemResetI:
+  39              		@ args = 0, pretend = 0, frame = 0
+  40              		@ frame_needed = 0, uses_anonymous_args = 0
+  41 0000 70B5     		push	{r4, r5, r6, lr}
+  42 0002 8568     		ldr	r5, [r0, #8]
+  43 0004 8160     		str	r1, [r0, #8]
+  44 0006 0446     		mov	r4, r0
+  45 0008 6FF00106 		mvn	r6, #1
+  46              	.L3:
+  47 000c 0135     		adds	r5, r5, #1
+  48 000e 002D     		cmp	r5, #0
+  49 0010 00DD     		ble	.L4
+  50 0012 70BD     		pop	{r4, r5, r6, pc}
+  51              	.L4:
+  52 0014 6068     		ldr	r0, [r4, #4]
+  53 0016 4368     		ldr	r3, [r0, #4]
+  54 0018 6360     		str	r3, [r4, #4]
+  55 001a 1C60     		str	r4, [r3]
+  56 001c FFF7FEFF 		bl	chSchReadyI
+  57 0020 0662     		str	r6, [r0, #32]
+ARM GAS  /tmp/ccMa6jn1.s 			page 2
+
+
+  58 0022 F3E7     		b	.L3
+  59              		.size	chSemResetI, .-chSemResetI
+  60              		.section	.text.chSemReset,"ax",%progbits
+  61              		.align	1
+  62              		.global	chSemReset
+  63              		.syntax unified
+  64              		.thumb
+  65              		.thumb_func
+  66              		.fpu fpv4-sp-d16
+  67              		.type	chSemReset, %function
+  68              	chSemReset:
+  69              		@ args = 0, pretend = 0, frame = 0
+  70              		@ frame_needed = 0, uses_anonymous_args = 0
+  71 0000 08B5     		push	{r3, lr}
+  72 0002 2023     		movs	r3, #32
+  73              		.syntax unified
+  74              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  75 0004 83F31188 		MSR basepri, r3
+  76              	@ 0 "" 2
+  77              		.thumb
+  78              		.syntax unified
+  79 0008 FFF7FEFF 		bl	chSemResetI
+  80 000c FFF7FEFF 		bl	chSchRescheduleS
+  81 0010 0023     		movs	r3, #0
+  82              		.syntax unified
+  83              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  84 0012 83F31188 		MSR basepri, r3
+  85              	@ 0 "" 2
+  86              		.thumb
+  87              		.syntax unified
+  88 0016 08BD     		pop	{r3, pc}
+  89              		.size	chSemReset, .-chSemReset
+  90              		.section	.text.chSemWaitS,"ax",%progbits
+  91              		.align	1
+  92              		.global	chSemWaitS
+  93              		.syntax unified
+  94              		.thumb
+  95              		.thumb_func
+  96              		.fpu fpv4-sp-d16
+  97              		.type	chSemWaitS, %function
+  98              	chSemWaitS:
+  99              		@ args = 0, pretend = 0, frame = 0
+ 100              		@ frame_needed = 0, uses_anonymous_args = 0
+ 101 0000 8368     		ldr	r3, [r0, #8]
+ 102 0002 013B     		subs	r3, r3, #1
+ 103 0004 002B     		cmp	r3, #0
+ 104 0006 10B5     		push	{r4, lr}
+ 105 0008 8360     		str	r3, [r0, #8]
+ 106 000a 0DDA     		bge	.L8
+ 107 000c 074C     		ldr	r4, .L9
+ 108 000e 4268     		ldr	r2, [r0, #4]
+ 109 0010 A369     		ldr	r3, [r4, #24]
+ 110 0012 1862     		str	r0, [r3, #32]
+ 111 0014 1860     		str	r0, [r3]
+ 112 0016 5A60     		str	r2, [r3, #4]
+ 113 0018 1360     		str	r3, [r2]
+ 114 001a 4360     		str	r3, [r0, #4]
+ARM GAS  /tmp/ccMa6jn1.s 			page 3
+
+
+ 115 001c 0520     		movs	r0, #5
+ 116 001e FFF7FEFF 		bl	chSchGoSleepS
+ 117 0022 A369     		ldr	r3, [r4, #24]
+ 118 0024 186A     		ldr	r0, [r3, #32]
+ 119              	.L6:
+ 120 0026 10BD     		pop	{r4, pc}
+ 121              	.L8:
+ 122 0028 0020     		movs	r0, #0
+ 123 002a FCE7     		b	.L6
+ 124              	.L10:
+ 125              		.align	2
+ 126              	.L9:
+ 127 002c 00000000 		.word	ch
+ 128              		.size	chSemWaitS, .-chSemWaitS
+ 129              		.section	.text.chSemWait,"ax",%progbits
+ 130              		.align	1
+ 131              		.global	chSemWait
+ 132              		.syntax unified
+ 133              		.thumb
+ 134              		.thumb_func
+ 135              		.fpu fpv4-sp-d16
+ 136              		.type	chSemWait, %function
+ 137              	chSemWait:
+ 138              		@ args = 0, pretend = 0, frame = 0
+ 139              		@ frame_needed = 0, uses_anonymous_args = 0
+ 140 0000 08B5     		push	{r3, lr}
+ 141 0002 2023     		movs	r3, #32
+ 142              		.syntax unified
+ 143              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 144 0004 83F31188 		MSR basepri, r3
+ 145              	@ 0 "" 2
+ 146              		.thumb
+ 147              		.syntax unified
+ 148 0008 FFF7FEFF 		bl	chSemWaitS
+ 149 000c 0023     		movs	r3, #0
+ 150              		.syntax unified
+ 151              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 152 000e 83F31188 		MSR basepri, r3
+ 153              	@ 0 "" 2
+ 154              		.thumb
+ 155              		.syntax unified
+ 156 0012 08BD     		pop	{r3, pc}
+ 157              		.size	chSemWait, .-chSemWait
+ 158              		.section	.text.chSemWaitTimeoutS,"ax",%progbits
+ 159              		.align	1
+ 160              		.global	chSemWaitTimeoutS
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 164              		.fpu fpv4-sp-d16
+ 165              		.type	chSemWaitTimeoutS, %function
+ 166              	chSemWaitTimeoutS:
+ 167              		@ args = 0, pretend = 0, frame = 0
+ 168              		@ frame_needed = 0, uses_anonymous_args = 0
+ 169              		@ link register save eliminated.
+ 170 0000 8368     		ldr	r3, [r0, #8]
+ 171 0002 5A1E     		subs	r2, r3, #1
+ARM GAS  /tmp/ccMa6jn1.s 			page 4
+
+
+ 172 0004 002A     		cmp	r2, #0
+ 173 0006 10B4     		push	{r4}
+ 174 0008 8260     		str	r2, [r0, #8]
+ 175 000a 13DA     		bge	.L15
+ 176 000c 29B9     		cbnz	r1, .L14
+ 177 000e 8360     		str	r3, [r0, #8]
+ 178 0010 4FF0FF30 		mov	r0, #-1
+ 179              	.L12:
+ 180 0014 5DF8044B 		ldr	r4, [sp], #4
+ 181 0018 7047     		bx	lr
+ 182              	.L14:
+ 183 001a 074B     		ldr	r3, .L16
+ 184 001c 4268     		ldr	r2, [r0, #4]
+ 185 001e 9B69     		ldr	r3, [r3, #24]
+ 186 0020 5DF8044B 		ldr	r4, [sp], #4
+ 187 0024 1862     		str	r0, [r3, #32]
+ 188 0026 1860     		str	r0, [r3]
+ 189 0028 5A60     		str	r2, [r3, #4]
+ 190 002a 1360     		str	r3, [r2]
+ 191 002c 4360     		str	r3, [r0, #4]
+ 192 002e 0520     		movs	r0, #5
+ 193 0030 FFF7FEBF 		b	chSchGoSleepTimeoutS
+ 194              	.L15:
+ 195 0034 0020     		movs	r0, #0
+ 196 0036 EDE7     		b	.L12
+ 197              	.L17:
+ 198              		.align	2
+ 199              	.L16:
+ 200 0038 00000000 		.word	ch
+ 201              		.size	chSemWaitTimeoutS, .-chSemWaitTimeoutS
+ 202              		.section	.text.chSemWaitTimeout,"ax",%progbits
+ 203              		.align	1
+ 204              		.global	chSemWaitTimeout
+ 205              		.syntax unified
+ 206              		.thumb
+ 207              		.thumb_func
+ 208              		.fpu fpv4-sp-d16
+ 209              		.type	chSemWaitTimeout, %function
+ 210              	chSemWaitTimeout:
+ 211              		@ args = 0, pretend = 0, frame = 0
+ 212              		@ frame_needed = 0, uses_anonymous_args = 0
+ 213 0000 08B5     		push	{r3, lr}
+ 214 0002 2023     		movs	r3, #32
+ 215              		.syntax unified
+ 216              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 217 0004 83F31188 		MSR basepri, r3
+ 218              	@ 0 "" 2
+ 219              		.thumb
+ 220              		.syntax unified
+ 221 0008 FFF7FEFF 		bl	chSemWaitTimeoutS
+ 222 000c 0023     		movs	r3, #0
+ 223              		.syntax unified
+ 224              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 225 000e 83F31188 		MSR basepri, r3
+ 226              	@ 0 "" 2
+ 227              		.thumb
+ 228              		.syntax unified
+ARM GAS  /tmp/ccMa6jn1.s 			page 5
+
+
+ 229 0012 08BD     		pop	{r3, pc}
+ 230              		.size	chSemWaitTimeout, .-chSemWaitTimeout
+ 231              		.section	.text.chSemSignal,"ax",%progbits
+ 232              		.align	1
+ 233              		.global	chSemSignal
+ 234              		.syntax unified
+ 235              		.thumb
+ 236              		.thumb_func
+ 237              		.fpu fpv4-sp-d16
+ 238              		.type	chSemSignal, %function
+ 239              	chSemSignal:
+ 240              		@ args = 0, pretend = 0, frame = 0
+ 241              		@ frame_needed = 0, uses_anonymous_args = 0
+ 242 0000 08B5     		push	{r3, lr}
+ 243 0002 2022     		movs	r2, #32
+ 244 0004 0346     		mov	r3, r0
+ 245              		.syntax unified
+ 246              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 247 0006 82F31188 		MSR basepri, r2
+ 248              	@ 0 "" 2
+ 249              		.thumb
+ 250              		.syntax unified
+ 251 000a 8268     		ldr	r2, [r0, #8]
+ 252 000c 0132     		adds	r2, r2, #1
+ 253 000e 002A     		cmp	r2, #0
+ 254 0010 8260     		str	r2, [r0, #8]
+ 255 0012 06DC     		bgt	.L20
+ 256 0014 0068     		ldr	r0, [r0]
+ 257 0016 0268     		ldr	r2, [r0]
+ 258 0018 1A60     		str	r2, [r3]
+ 259 001a 0021     		movs	r1, #0
+ 260 001c 5360     		str	r3, [r2, #4]
+ 261 001e FFF7FEFF 		bl	chSchWakeupS
+ 262              	.L20:
+ 263 0022 0023     		movs	r3, #0
+ 264              		.syntax unified
+ 265              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 266 0024 83F31188 		MSR basepri, r3
+ 267              	@ 0 "" 2
+ 268              		.thumb
+ 269              		.syntax unified
+ 270 0028 08BD     		pop	{r3, pc}
+ 271              		.size	chSemSignal, .-chSemSignal
+ 272              		.section	.text.chSemSignalI,"ax",%progbits
+ 273              		.align	1
+ 274              		.global	chSemSignalI
+ 275              		.syntax unified
+ 276              		.thumb
+ 277              		.thumb_func
+ 278              		.fpu fpv4-sp-d16
+ 279              		.type	chSemSignalI, %function
+ 280              	chSemSignalI:
+ 281              		@ args = 0, pretend = 0, frame = 0
+ 282              		@ frame_needed = 0, uses_anonymous_args = 0
+ 283              		@ link register save eliminated.
+ 284 0000 8268     		ldr	r2, [r0, #8]
+ 285 0002 0132     		adds	r2, r2, #1
+ARM GAS  /tmp/ccMa6jn1.s 			page 6
+
+
+ 286 0004 002A     		cmp	r2, #0
+ 287 0006 0346     		mov	r3, r0
+ 288 0008 8260     		str	r2, [r0, #8]
+ 289 000a 07DC     		bgt	.L21
+ 290 000c 0068     		ldr	r0, [r0]
+ 291 000e 0268     		ldr	r2, [r0]
+ 292 0010 1A60     		str	r2, [r3]
+ 293 0012 5360     		str	r3, [r2, #4]
+ 294 0014 0023     		movs	r3, #0
+ 295 0016 0362     		str	r3, [r0, #32]
+ 296 0018 FFF7FEBF 		b	chSchReadyI
+ 297              	.L21:
+ 298 001c 7047     		bx	lr
+ 299              		.size	chSemSignalI, .-chSemSignalI
+ 300              		.section	.text.chSemAddCounterI,"ax",%progbits
+ 301              		.align	1
+ 302              		.global	chSemAddCounterI
+ 303              		.syntax unified
+ 304              		.thumb
+ 305              		.thumb_func
+ 306              		.fpu fpv4-sp-d16
+ 307              		.type	chSemAddCounterI, %function
+ 308              	chSemAddCounterI:
+ 309              		@ args = 0, pretend = 0, frame = 0
+ 310              		@ frame_needed = 0, uses_anonymous_args = 0
+ 311 0000 70B5     		push	{r4, r5, r6, lr}
+ 312 0002 0446     		mov	r4, r0
+ 313 0004 0D46     		mov	r5, r1
+ 314 0006 0026     		movs	r6, #0
+ 315              	.L24:
+ 316 0008 002D     		cmp	r5, #0
+ 317 000a 00DC     		bgt	.L26
+ 318 000c 70BD     		pop	{r4, r5, r6, pc}
+ 319              	.L26:
+ 320 000e A368     		ldr	r3, [r4, #8]
+ 321 0010 0133     		adds	r3, r3, #1
+ 322 0012 002B     		cmp	r3, #0
+ 323 0014 A360     		str	r3, [r4, #8]
+ 324 0016 06DC     		bgt	.L25
+ 325 0018 2068     		ldr	r0, [r4]
+ 326 001a 0368     		ldr	r3, [r0]
+ 327 001c 2360     		str	r3, [r4]
+ 328 001e 5C60     		str	r4, [r3, #4]
+ 329 0020 FFF7FEFF 		bl	chSchReadyI
+ 330 0024 0662     		str	r6, [r0, #32]
+ 331              	.L25:
+ 332 0026 013D     		subs	r5, r5, #1
+ 333 0028 EEE7     		b	.L24
+ 334              		.size	chSemAddCounterI, .-chSemAddCounterI
+ 335              		.section	.text.chSemSignalWait,"ax",%progbits
+ 336              		.align	1
+ 337              		.global	chSemSignalWait
+ 338              		.syntax unified
+ 339              		.thumb
+ 340              		.thumb_func
+ 341              		.fpu fpv4-sp-d16
+ 342              		.type	chSemSignalWait, %function
+ARM GAS  /tmp/ccMa6jn1.s 			page 7
+
+
+ 343              	chSemSignalWait:
+ 344              		@ args = 0, pretend = 0, frame = 0
+ 345              		@ frame_needed = 0, uses_anonymous_args = 0
+ 346 0000 38B5     		push	{r3, r4, r5, lr}
+ 347 0002 2022     		movs	r2, #32
+ 348 0004 0346     		mov	r3, r0
+ 349 0006 0D46     		mov	r5, r1
+ 350              		.syntax unified
+ 351              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 352 0008 82F31188 		MSR basepri, r2
+ 353              	@ 0 "" 2
+ 354              		.thumb
+ 355              		.syntax unified
+ 356 000c 8268     		ldr	r2, [r0, #8]
+ 357 000e 0132     		adds	r2, r2, #1
+ 358 0010 002A     		cmp	r2, #0
+ 359 0012 8260     		str	r2, [r0, #8]
+ 360 0014 07DC     		bgt	.L28
+ 361 0016 0068     		ldr	r0, [r0]
+ 362 0018 0268     		ldr	r2, [r0]
+ 363 001a 1A60     		str	r2, [r3]
+ 364 001c 5360     		str	r3, [r2, #4]
+ 365 001e FFF7FEFF 		bl	chSchReadyI
+ 366 0022 0023     		movs	r3, #0
+ 367 0024 0362     		str	r3, [r0, #32]
+ 368              	.L28:
+ 369 0026 AB68     		ldr	r3, [r5, #8]
+ 370 0028 013B     		subs	r3, r3, #1
+ 371 002a 002B     		cmp	r3, #0
+ 372 002c AB60     		str	r3, [r5, #8]
+ 373 002e 0FDA     		bge	.L29
+ 374 0030 094B     		ldr	r3, .L31
+ 375 0032 9C69     		ldr	r4, [r3, #24]
+ 376 0034 6B68     		ldr	r3, [r5, #4]
+ 377 0036 2560     		str	r5, [r4]
+ 378 0038 6360     		str	r3, [r4, #4]
+ 379 003a 0520     		movs	r0, #5
+ 380 003c 1C60     		str	r4, [r3]
+ 381 003e 6C60     		str	r4, [r5, #4]
+ 382 0040 2562     		str	r5, [r4, #32]
+ 383 0042 FFF7FEFF 		bl	chSchGoSleepS
+ 384 0046 206A     		ldr	r0, [r4, #32]
+ 385              	.L30:
+ 386 0048 0023     		movs	r3, #0
+ 387              		.syntax unified
+ 388              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 389 004a 83F31188 		MSR basepri, r3
+ 390              	@ 0 "" 2
+ 391              		.thumb
+ 392              		.syntax unified
+ 393 004e 38BD     		pop	{r3, r4, r5, pc}
+ 394              	.L29:
+ 395 0050 FFF7FEFF 		bl	chSchRescheduleS
+ 396 0054 0020     		movs	r0, #0
+ 397 0056 F7E7     		b	.L30
+ 398              	.L32:
+ 399              		.align	2
+ARM GAS  /tmp/ccMa6jn1.s 			page 8
+
+
+ 400              	.L31:
+ 401 0058 00000000 		.word	ch
+ 402              		.size	chSemSignalWait, .-chSemSignalWait
+ 403              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccMa6jn1.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chsem.c
+     /tmp/ccMa6jn1.s:15     .text.chSemObjectInit:0000000000000000 $t
+     /tmp/ccMa6jn1.s:22     .text.chSemObjectInit:0000000000000000 chSemObjectInit
+     /tmp/ccMa6jn1.s:31     .text.chSemResetI:0000000000000000 $t
+     /tmp/ccMa6jn1.s:38     .text.chSemResetI:0000000000000000 chSemResetI
+     /tmp/ccMa6jn1.s:61     .text.chSemReset:0000000000000000 $t
+     /tmp/ccMa6jn1.s:68     .text.chSemReset:0000000000000000 chSemReset
+     /tmp/ccMa6jn1.s:91     .text.chSemWaitS:0000000000000000 $t
+     /tmp/ccMa6jn1.s:98     .text.chSemWaitS:0000000000000000 chSemWaitS
+     /tmp/ccMa6jn1.s:127    .text.chSemWaitS:000000000000002c $d
+     /tmp/ccMa6jn1.s:130    .text.chSemWait:0000000000000000 $t
+     /tmp/ccMa6jn1.s:137    .text.chSemWait:0000000000000000 chSemWait
+     /tmp/ccMa6jn1.s:159    .text.chSemWaitTimeoutS:0000000000000000 $t
+     /tmp/ccMa6jn1.s:166    .text.chSemWaitTimeoutS:0000000000000000 chSemWaitTimeoutS
+     /tmp/ccMa6jn1.s:200    .text.chSemWaitTimeoutS:0000000000000038 $d
+     /tmp/ccMa6jn1.s:203    .text.chSemWaitTimeout:0000000000000000 $t
+     /tmp/ccMa6jn1.s:210    .text.chSemWaitTimeout:0000000000000000 chSemWaitTimeout
+     /tmp/ccMa6jn1.s:232    .text.chSemSignal:0000000000000000 $t
+     /tmp/ccMa6jn1.s:239    .text.chSemSignal:0000000000000000 chSemSignal
+     /tmp/ccMa6jn1.s:273    .text.chSemSignalI:0000000000000000 $t
+     /tmp/ccMa6jn1.s:280    .text.chSemSignalI:0000000000000000 chSemSignalI
+     /tmp/ccMa6jn1.s:301    .text.chSemAddCounterI:0000000000000000 $t
+     /tmp/ccMa6jn1.s:308    .text.chSemAddCounterI:0000000000000000 chSemAddCounterI
+     /tmp/ccMa6jn1.s:336    .text.chSemSignalWait:0000000000000000 $t
+     /tmp/ccMa6jn1.s:343    .text.chSemSignalWait:0000000000000000 chSemSignalWait
+     /tmp/ccMa6jn1.s:401    .text.chSemSignalWait:0000000000000058 $d
+
+UNDEFINED SYMBOLS
+chSchReadyI
+chSchRescheduleS
+chSchGoSleepS
+ch
+chSchGoSleepTimeoutS
+chSchWakeupS

@@ -1,0 +1,23 @@
+#
+# diatance sensor data.
+# 
+
+uint32 devid
+uint16 min_distance = 5
+uint16 max_distance = 4000
+
+#
+# bitmask[7:0] valid is true
+# distance of horizontal
+# Positive direction of x-axis is sector[0],each sector is 45 deg
+#
+uint8 bitmask_hor
+uint16[8] dis_hor	
+
+#
+# bitmask[1:0] valid is true
+# distance of vertical
+# down direction is sector[0]
+#
+uint8 bitmask_hor_ver
+uint16[2] dis_ver

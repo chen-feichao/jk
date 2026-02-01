@@ -1,0 +1,741 @@
+ARM GAS  /tmp/cc915UD5.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"ext_lld_isr.c"
+  14              		.section	.text.Vector58,"ax",%progbits
+  15              		.align	1
+  16              		.global	Vector58
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	Vector58, %function
+  22              	Vector58:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25 0000 084A     		ldr	r2, .L6
+  26 0002 08B5     		push	{r3, lr}
+  27 0004 5169     		ldr	r1, [r2, #20]
+  28 0006 1368     		ldr	r3, [r2]
+  29 0008 0B40     		ands	r3, r3, r1
+  30 000a 03F00103 		and	r3, r3, #1
+  31 000e 5361     		str	r3, [r2, #20]
+  32 0010 23B1     		cbz	r3, .L2
+  33 0012 0548     		ldr	r0, .L6+4
+  34 0014 4368     		ldr	r3, [r0, #4]
+  35 0016 0021     		movs	r1, #0
+  36 0018 5B68     		ldr	r3, [r3, #4]
+  37 001a 9847     		blx	r3
+  38              	.L2:
+  39 001c BDE80840 		pop	{r3, lr}
+  40 0020 FFF7FEBF 		b	_port_irq_epilogue
+  41              	.L7:
+  42              		.align	2
+  43              	.L6:
+  44 0024 003C0140 		.word	1073822720
+  45 0028 00000000 		.word	EXTD1
+  46              		.size	Vector58, .-Vector58
+  47              		.section	.text.Vector5C,"ax",%progbits
+  48              		.align	1
+  49              		.global	Vector5C
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  53              		.fpu fpv4-sp-d16
+  54              		.type	Vector5C, %function
+  55              	Vector5C:
+  56              		@ args = 0, pretend = 0, frame = 0
+  57              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/cc915UD5.s 			page 2
+
+
+  58 0000 084A     		ldr	r2, .L13
+  59 0002 08B5     		push	{r3, lr}
+  60 0004 5169     		ldr	r1, [r2, #20]
+  61 0006 1368     		ldr	r3, [r2]
+  62 0008 0B40     		ands	r3, r3, r1
+  63 000a 03F00203 		and	r3, r3, #2
+  64 000e 5361     		str	r3, [r2, #20]
+  65 0010 23B1     		cbz	r3, .L9
+  66 0012 0548     		ldr	r0, .L13+4
+  67 0014 4368     		ldr	r3, [r0, #4]
+  68 0016 0121     		movs	r1, #1
+  69 0018 DB68     		ldr	r3, [r3, #12]
+  70 001a 9847     		blx	r3
+  71              	.L9:
+  72 001c BDE80840 		pop	{r3, lr}
+  73 0020 FFF7FEBF 		b	_port_irq_epilogue
+  74              	.L14:
+  75              		.align	2
+  76              	.L13:
+  77 0024 003C0140 		.word	1073822720
+  78 0028 00000000 		.word	EXTD1
+  79              		.size	Vector5C, .-Vector5C
+  80              		.section	.text.Vector60,"ax",%progbits
+  81              		.align	1
+  82              		.global	Vector60
+  83              		.syntax unified
+  84              		.thumb
+  85              		.thumb_func
+  86              		.fpu fpv4-sp-d16
+  87              		.type	Vector60, %function
+  88              	Vector60:
+  89              		@ args = 0, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91 0000 084A     		ldr	r2, .L20
+  92 0002 08B5     		push	{r3, lr}
+  93 0004 5169     		ldr	r1, [r2, #20]
+  94 0006 1368     		ldr	r3, [r2]
+  95 0008 0B40     		ands	r3, r3, r1
+  96 000a 03F00403 		and	r3, r3, #4
+  97 000e 5361     		str	r3, [r2, #20]
+  98 0010 23B1     		cbz	r3, .L16
+  99 0012 0548     		ldr	r0, .L20+4
+ 100 0014 4368     		ldr	r3, [r0, #4]
+ 101 0016 0221     		movs	r1, #2
+ 102 0018 5B69     		ldr	r3, [r3, #20]
+ 103 001a 9847     		blx	r3
+ 104              	.L16:
+ 105 001c BDE80840 		pop	{r3, lr}
+ 106 0020 FFF7FEBF 		b	_port_irq_epilogue
+ 107              	.L21:
+ 108              		.align	2
+ 109              	.L20:
+ 110 0024 003C0140 		.word	1073822720
+ 111 0028 00000000 		.word	EXTD1
+ 112              		.size	Vector60, .-Vector60
+ 113              		.section	.text.Vector64,"ax",%progbits
+ 114              		.align	1
+ARM GAS  /tmp/cc915UD5.s 			page 3
+
+
+ 115              		.global	Vector64
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ 119              		.fpu fpv4-sp-d16
+ 120              		.type	Vector64, %function
+ 121              	Vector64:
+ 122              		@ args = 0, pretend = 0, frame = 0
+ 123              		@ frame_needed = 0, uses_anonymous_args = 0
+ 124 0000 084A     		ldr	r2, .L27
+ 125 0002 08B5     		push	{r3, lr}
+ 126 0004 5169     		ldr	r1, [r2, #20]
+ 127 0006 1368     		ldr	r3, [r2]
+ 128 0008 0B40     		ands	r3, r3, r1
+ 129 000a 03F00803 		and	r3, r3, #8
+ 130 000e 5361     		str	r3, [r2, #20]
+ 131 0010 23B1     		cbz	r3, .L23
+ 132 0012 0548     		ldr	r0, .L27+4
+ 133 0014 4368     		ldr	r3, [r0, #4]
+ 134 0016 0321     		movs	r1, #3
+ 135 0018 DB69     		ldr	r3, [r3, #28]
+ 136 001a 9847     		blx	r3
+ 137              	.L23:
+ 138 001c BDE80840 		pop	{r3, lr}
+ 139 0020 FFF7FEBF 		b	_port_irq_epilogue
+ 140              	.L28:
+ 141              		.align	2
+ 142              	.L27:
+ 143 0024 003C0140 		.word	1073822720
+ 144 0028 00000000 		.word	EXTD1
+ 145              		.size	Vector64, .-Vector64
+ 146              		.section	.text.Vector68,"ax",%progbits
+ 147              		.align	1
+ 148              		.global	Vector68
+ 149              		.syntax unified
+ 150              		.thumb
+ 151              		.thumb_func
+ 152              		.fpu fpv4-sp-d16
+ 153              		.type	Vector68, %function
+ 154              	Vector68:
+ 155              		@ args = 0, pretend = 0, frame = 0
+ 156              		@ frame_needed = 0, uses_anonymous_args = 0
+ 157 0000 084A     		ldr	r2, .L34
+ 158 0002 08B5     		push	{r3, lr}
+ 159 0004 5169     		ldr	r1, [r2, #20]
+ 160 0006 1368     		ldr	r3, [r2]
+ 161 0008 0B40     		ands	r3, r3, r1
+ 162 000a 03F01003 		and	r3, r3, #16
+ 163 000e 5361     		str	r3, [r2, #20]
+ 164 0010 23B1     		cbz	r3, .L30
+ 165 0012 0548     		ldr	r0, .L34+4
+ 166 0014 4368     		ldr	r3, [r0, #4]
+ 167 0016 0421     		movs	r1, #4
+ 168 0018 5B6A     		ldr	r3, [r3, #36]
+ 169 001a 9847     		blx	r3
+ 170              	.L30:
+ 171 001c BDE80840 		pop	{r3, lr}
+ARM GAS  /tmp/cc915UD5.s 			page 4
+
+
+ 172 0020 FFF7FEBF 		b	_port_irq_epilogue
+ 173              	.L35:
+ 174              		.align	2
+ 175              	.L34:
+ 176 0024 003C0140 		.word	1073822720
+ 177 0028 00000000 		.word	EXTD1
+ 178              		.size	Vector68, .-Vector68
+ 179              		.section	.text.Vector9C,"ax",%progbits
+ 180              		.align	1
+ 181              		.global	Vector9C
+ 182              		.syntax unified
+ 183              		.thumb
+ 184              		.thumb_func
+ 185              		.fpu fpv4-sp-d16
+ 186              		.type	Vector9C, %function
+ 187              	Vector9C:
+ 188              		@ args = 0, pretend = 0, frame = 0
+ 189              		@ frame_needed = 0, uses_anonymous_args = 0
+ 190 0000 174B     		ldr	r3, .L57
+ 191 0002 10B5     		push	{r4, lr}
+ 192 0004 5A69     		ldr	r2, [r3, #20]
+ 193 0006 1C68     		ldr	r4, [r3]
+ 194 0008 1440     		ands	r4, r4, r2
+ 195 000a 04F47872 		and	r2, r4, #992
+ 196 000e 5A61     		str	r2, [r3, #20]
+ 197 0010 A306     		lsls	r3, r4, #26
+ 198 0012 04D5     		bpl	.L37
+ 199 0014 1348     		ldr	r0, .L57+4
+ 200 0016 4368     		ldr	r3, [r0, #4]
+ 201 0018 0521     		movs	r1, #5
+ 202 001a DB6A     		ldr	r3, [r3, #44]
+ 203 001c 9847     		blx	r3
+ 204              	.L37:
+ 205 001e 6006     		lsls	r0, r4, #25
+ 206 0020 04D5     		bpl	.L38
+ 207 0022 1048     		ldr	r0, .L57+4
+ 208 0024 4368     		ldr	r3, [r0, #4]
+ 209 0026 0621     		movs	r1, #6
+ 210 0028 5B6B     		ldr	r3, [r3, #52]
+ 211 002a 9847     		blx	r3
+ 212              	.L38:
+ 213 002c 2106     		lsls	r1, r4, #24
+ 214 002e 04D5     		bpl	.L39
+ 215 0030 0C48     		ldr	r0, .L57+4
+ 216 0032 4368     		ldr	r3, [r0, #4]
+ 217 0034 0721     		movs	r1, #7
+ 218 0036 DB6B     		ldr	r3, [r3, #60]
+ 219 0038 9847     		blx	r3
+ 220              	.L39:
+ 221 003a E205     		lsls	r2, r4, #23
+ 222 003c 04D5     		bpl	.L40
+ 223 003e 0948     		ldr	r0, .L57+4
+ 224 0040 4368     		ldr	r3, [r0, #4]
+ 225 0042 0821     		movs	r1, #8
+ 226 0044 5B6C     		ldr	r3, [r3, #68]
+ 227 0046 9847     		blx	r3
+ 228              	.L40:
+ARM GAS  /tmp/cc915UD5.s 			page 5
+
+
+ 229 0048 A305     		lsls	r3, r4, #22
+ 230 004a 04D5     		bpl	.L41
+ 231 004c 0548     		ldr	r0, .L57+4
+ 232 004e 4368     		ldr	r3, [r0, #4]
+ 233 0050 0921     		movs	r1, #9
+ 234 0052 DB6C     		ldr	r3, [r3, #76]
+ 235 0054 9847     		blx	r3
+ 236              	.L41:
+ 237 0056 BDE81040 		pop	{r4, lr}
+ 238 005a FFF7FEBF 		b	_port_irq_epilogue
+ 239              	.L58:
+ 240 005e 00BF     		.align	2
+ 241              	.L57:
+ 242 0060 003C0140 		.word	1073822720
+ 243 0064 00000000 		.word	EXTD1
+ 244              		.size	Vector9C, .-Vector9C
+ 245              		.section	.text.VectorE0,"ax",%progbits
+ 246              		.align	1
+ 247              		.global	VectorE0
+ 248              		.syntax unified
+ 249              		.thumb
+ 250              		.thumb_func
+ 251              		.fpu fpv4-sp-d16
+ 252              		.type	VectorE0, %function
+ 253              	VectorE0:
+ 254              		@ args = 0, pretend = 0, frame = 0
+ 255              		@ frame_needed = 0, uses_anonymous_args = 0
+ 256 0000 1A4B     		ldr	r3, .L84
+ 257 0002 10B5     		push	{r4, lr}
+ 258 0004 5A69     		ldr	r2, [r3, #20]
+ 259 0006 1C68     		ldr	r4, [r3]
+ 260 0008 1440     		ands	r4, r4, r2
+ 261 000a 04F47C42 		and	r2, r4, #64512
+ 262 000e 5A61     		str	r2, [r3, #20]
+ 263 0010 6205     		lsls	r2, r4, #21
+ 264 0012 04D5     		bpl	.L60
+ 265 0014 1648     		ldr	r0, .L84+4
+ 266 0016 4368     		ldr	r3, [r0, #4]
+ 267 0018 0A21     		movs	r1, #10
+ 268 001a 5B6D     		ldr	r3, [r3, #84]
+ 269 001c 9847     		blx	r3
+ 270              	.L60:
+ 271 001e 2305     		lsls	r3, r4, #20
+ 272 0020 04D5     		bpl	.L61
+ 273 0022 1348     		ldr	r0, .L84+4
+ 274 0024 4368     		ldr	r3, [r0, #4]
+ 275 0026 0B21     		movs	r1, #11
+ 276 0028 DB6D     		ldr	r3, [r3, #92]
+ 277 002a 9847     		blx	r3
+ 278              	.L61:
+ 279 002c E004     		lsls	r0, r4, #19
+ 280 002e 04D5     		bpl	.L62
+ 281 0030 0F48     		ldr	r0, .L84+4
+ 282 0032 4368     		ldr	r3, [r0, #4]
+ 283 0034 0C21     		movs	r1, #12
+ 284 0036 5B6E     		ldr	r3, [r3, #100]
+ 285 0038 9847     		blx	r3
+ARM GAS  /tmp/cc915UD5.s 			page 6
+
+
+ 286              	.L62:
+ 287 003a A104     		lsls	r1, r4, #18
+ 288 003c 04D5     		bpl	.L63
+ 289 003e 0C48     		ldr	r0, .L84+4
+ 290 0040 4368     		ldr	r3, [r0, #4]
+ 291 0042 0D21     		movs	r1, #13
+ 292 0044 DB6E     		ldr	r3, [r3, #108]
+ 293 0046 9847     		blx	r3
+ 294              	.L63:
+ 295 0048 6204     		lsls	r2, r4, #17
+ 296 004a 04D5     		bpl	.L64
+ 297 004c 0848     		ldr	r0, .L84+4
+ 298 004e 4368     		ldr	r3, [r0, #4]
+ 299 0050 0E21     		movs	r1, #14
+ 300 0052 5B6F     		ldr	r3, [r3, #116]
+ 301 0054 9847     		blx	r3
+ 302              	.L64:
+ 303 0056 2304     		lsls	r3, r4, #16
+ 304 0058 04D5     		bpl	.L65
+ 305 005a 0548     		ldr	r0, .L84+4
+ 306 005c 4368     		ldr	r3, [r0, #4]
+ 307 005e 0F21     		movs	r1, #15
+ 308 0060 DB6F     		ldr	r3, [r3, #124]
+ 309 0062 9847     		blx	r3
+ 310              	.L65:
+ 311 0064 BDE81040 		pop	{r4, lr}
+ 312 0068 FFF7FEBF 		b	_port_irq_epilogue
+ 313              	.L85:
+ 314              		.align	2
+ 315              	.L84:
+ 316 006c 003C0140 		.word	1073822720
+ 317 0070 00000000 		.word	EXTD1
+ 318              		.size	VectorE0, .-VectorE0
+ 319              		.section	.text.Vector44,"ax",%progbits
+ 320              		.align	1
+ 321              		.global	Vector44
+ 322              		.syntax unified
+ 323              		.thumb
+ 324              		.thumb_func
+ 325              		.fpu fpv4-sp-d16
+ 326              		.type	Vector44, %function
+ 327              	Vector44:
+ 328              		@ args = 0, pretend = 0, frame = 0
+ 329              		@ frame_needed = 0, uses_anonymous_args = 0
+ 330 0000 094A     		ldr	r2, .L91
+ 331 0002 08B5     		push	{r3, lr}
+ 332 0004 5169     		ldr	r1, [r2, #20]
+ 333 0006 1368     		ldr	r3, [r2]
+ 334 0008 0B40     		ands	r3, r3, r1
+ 335 000a 03F48033 		and	r3, r3, #65536
+ 336 000e 5361     		str	r3, [r2, #20]
+ 337 0010 2BB1     		cbz	r3, .L87
+ 338 0012 0648     		ldr	r0, .L91+4
+ 339 0014 4368     		ldr	r3, [r0, #4]
+ 340 0016 1021     		movs	r1, #16
+ 341 0018 D3F88430 		ldr	r3, [r3, #132]
+ 342 001c 9847     		blx	r3
+ARM GAS  /tmp/cc915UD5.s 			page 7
+
+
+ 343              	.L87:
+ 344 001e BDE80840 		pop	{r3, lr}
+ 345 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 346              	.L92:
+ 347 0026 00BF     		.align	2
+ 348              	.L91:
+ 349 0028 003C0140 		.word	1073822720
+ 350 002c 00000000 		.word	EXTD1
+ 351              		.size	Vector44, .-Vector44
+ 352              		.section	.text.VectorE4,"ax",%progbits
+ 353              		.align	1
+ 354              		.global	VectorE4
+ 355              		.syntax unified
+ 356              		.thumb
+ 357              		.thumb_func
+ 358              		.fpu fpv4-sp-d16
+ 359              		.type	VectorE4, %function
+ 360              	VectorE4:
+ 361              		@ args = 0, pretend = 0, frame = 0
+ 362              		@ frame_needed = 0, uses_anonymous_args = 0
+ 363 0000 094A     		ldr	r2, .L98
+ 364 0002 08B5     		push	{r3, lr}
+ 365 0004 5169     		ldr	r1, [r2, #20]
+ 366 0006 1368     		ldr	r3, [r2]
+ 367 0008 0B40     		ands	r3, r3, r1
+ 368 000a 03F40033 		and	r3, r3, #131072
+ 369 000e 5361     		str	r3, [r2, #20]
+ 370 0010 2BB1     		cbz	r3, .L94
+ 371 0012 0648     		ldr	r0, .L98+4
+ 372 0014 4368     		ldr	r3, [r0, #4]
+ 373 0016 1121     		movs	r1, #17
+ 374 0018 D3F88C30 		ldr	r3, [r3, #140]
+ 375 001c 9847     		blx	r3
+ 376              	.L94:
+ 377 001e BDE80840 		pop	{r3, lr}
+ 378 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 379              	.L99:
+ 380 0026 00BF     		.align	2
+ 381              	.L98:
+ 382 0028 003C0140 		.word	1073822720
+ 383 002c 00000000 		.word	EXTD1
+ 384              		.size	VectorE4, .-VectorE4
+ 385              		.section	.text.VectorE8,"ax",%progbits
+ 386              		.align	1
+ 387              		.global	VectorE8
+ 388              		.syntax unified
+ 389              		.thumb
+ 390              		.thumb_func
+ 391              		.fpu fpv4-sp-d16
+ 392              		.type	VectorE8, %function
+ 393              	VectorE8:
+ 394              		@ args = 0, pretend = 0, frame = 0
+ 395              		@ frame_needed = 0, uses_anonymous_args = 0
+ 396 0000 094A     		ldr	r2, .L105
+ 397 0002 08B5     		push	{r3, lr}
+ 398 0004 5169     		ldr	r1, [r2, #20]
+ 399 0006 1368     		ldr	r3, [r2]
+ARM GAS  /tmp/cc915UD5.s 			page 8
+
+
+ 400 0008 0B40     		ands	r3, r3, r1
+ 401 000a 03F48023 		and	r3, r3, #262144
+ 402 000e 5361     		str	r3, [r2, #20]
+ 403 0010 2BB1     		cbz	r3, .L101
+ 404 0012 0648     		ldr	r0, .L105+4
+ 405 0014 4368     		ldr	r3, [r0, #4]
+ 406 0016 1221     		movs	r1, #18
+ 407 0018 D3F89430 		ldr	r3, [r3, #148]
+ 408 001c 9847     		blx	r3
+ 409              	.L101:
+ 410 001e BDE80840 		pop	{r3, lr}
+ 411 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 412              	.L106:
+ 413 0026 00BF     		.align	2
+ 414              	.L105:
+ 415 0028 003C0140 		.word	1073822720
+ 416 002c 00000000 		.word	EXTD1
+ 417              		.size	VectorE8, .-VectorE8
+ 418              		.section	.text.Vector138,"ax",%progbits
+ 419              		.align	1
+ 420              		.global	Vector138
+ 421              		.syntax unified
+ 422              		.thumb
+ 423              		.thumb_func
+ 424              		.fpu fpv4-sp-d16
+ 425              		.type	Vector138, %function
+ 426              	Vector138:
+ 427              		@ args = 0, pretend = 0, frame = 0
+ 428              		@ frame_needed = 0, uses_anonymous_args = 0
+ 429 0000 094A     		ldr	r2, .L112
+ 430 0002 08B5     		push	{r3, lr}
+ 431 0004 5169     		ldr	r1, [r2, #20]
+ 432 0006 1368     		ldr	r3, [r2]
+ 433 0008 0B40     		ands	r3, r3, r1
+ 434 000a 03F40023 		and	r3, r3, #524288
+ 435 000e 5361     		str	r3, [r2, #20]
+ 436 0010 2BB1     		cbz	r3, .L108
+ 437 0012 0648     		ldr	r0, .L112+4
+ 438 0014 4368     		ldr	r3, [r0, #4]
+ 439 0016 1321     		movs	r1, #19
+ 440 0018 D3F89C30 		ldr	r3, [r3, #156]
+ 441 001c 9847     		blx	r3
+ 442              	.L108:
+ 443 001e BDE80840 		pop	{r3, lr}
+ 444 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 445              	.L113:
+ 446 0026 00BF     		.align	2
+ 447              	.L112:
+ 448 0028 003C0140 		.word	1073822720
+ 449 002c 00000000 		.word	EXTD1
+ 450              		.size	Vector138, .-Vector138
+ 451              		.section	.text.Vector170,"ax",%progbits
+ 452              		.align	1
+ 453              		.global	Vector170
+ 454              		.syntax unified
+ 455              		.thumb
+ 456              		.thumb_func
+ARM GAS  /tmp/cc915UD5.s 			page 9
+
+
+ 457              		.fpu fpv4-sp-d16
+ 458              		.type	Vector170, %function
+ 459              	Vector170:
+ 460              		@ args = 0, pretend = 0, frame = 0
+ 461              		@ frame_needed = 0, uses_anonymous_args = 0
+ 462 0000 094A     		ldr	r2, .L119
+ 463 0002 08B5     		push	{r3, lr}
+ 464 0004 5169     		ldr	r1, [r2, #20]
+ 465 0006 1368     		ldr	r3, [r2]
+ 466 0008 0B40     		ands	r3, r3, r1
+ 467 000a 03F48013 		and	r3, r3, #1048576
+ 468 000e 5361     		str	r3, [r2, #20]
+ 469 0010 2BB1     		cbz	r3, .L115
+ 470 0012 0648     		ldr	r0, .L119+4
+ 471 0014 4368     		ldr	r3, [r0, #4]
+ 472 0016 1421     		movs	r1, #20
+ 473 0018 D3F8A430 		ldr	r3, [r3, #164]
+ 474 001c 9847     		blx	r3
+ 475              	.L115:
+ 476 001e BDE80840 		pop	{r3, lr}
+ 477 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 478              	.L120:
+ 479 0026 00BF     		.align	2
+ 480              	.L119:
+ 481 0028 003C0140 		.word	1073822720
+ 482 002c 00000000 		.word	EXTD1
+ 483              		.size	Vector170, .-Vector170
+ 484              		.section	.text.Vector48,"ax",%progbits
+ 485              		.align	1
+ 486              		.global	Vector48
+ 487              		.syntax unified
+ 488              		.thumb
+ 489              		.thumb_func
+ 490              		.fpu fpv4-sp-d16
+ 491              		.type	Vector48, %function
+ 492              	Vector48:
+ 493              		@ args = 0, pretend = 0, frame = 0
+ 494              		@ frame_needed = 0, uses_anonymous_args = 0
+ 495 0000 094A     		ldr	r2, .L126
+ 496 0002 08B5     		push	{r3, lr}
+ 497 0004 5169     		ldr	r1, [r2, #20]
+ 498 0006 1368     		ldr	r3, [r2]
+ 499 0008 0B40     		ands	r3, r3, r1
+ 500 000a 03F40013 		and	r3, r3, #2097152
+ 501 000e 5361     		str	r3, [r2, #20]
+ 502 0010 2BB1     		cbz	r3, .L122
+ 503 0012 0648     		ldr	r0, .L126+4
+ 504 0014 4368     		ldr	r3, [r0, #4]
+ 505 0016 1521     		movs	r1, #21
+ 506 0018 D3F8AC30 		ldr	r3, [r3, #172]
+ 507 001c 9847     		blx	r3
+ 508              	.L122:
+ 509 001e BDE80840 		pop	{r3, lr}
+ 510 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 511              	.L127:
+ 512 0026 00BF     		.align	2
+ 513              	.L126:
+ARM GAS  /tmp/cc915UD5.s 			page 10
+
+
+ 514 0028 003C0140 		.word	1073822720
+ 515 002c 00000000 		.word	EXTD1
+ 516              		.size	Vector48, .-Vector48
+ 517              		.section	.text.Vector4C,"ax",%progbits
+ 518              		.align	1
+ 519              		.global	Vector4C
+ 520              		.syntax unified
+ 521              		.thumb
+ 522              		.thumb_func
+ 523              		.fpu fpv4-sp-d16
+ 524              		.type	Vector4C, %function
+ 525              	Vector4C:
+ 526              		@ args = 0, pretend = 0, frame = 0
+ 527              		@ frame_needed = 0, uses_anonymous_args = 0
+ 528 0000 094A     		ldr	r2, .L133
+ 529 0002 08B5     		push	{r3, lr}
+ 530 0004 5169     		ldr	r1, [r2, #20]
+ 531 0006 1368     		ldr	r3, [r2]
+ 532 0008 0B40     		ands	r3, r3, r1
+ 533 000a 03F48003 		and	r3, r3, #4194304
+ 534 000e 5361     		str	r3, [r2, #20]
+ 535 0010 2BB1     		cbz	r3, .L129
+ 536 0012 0648     		ldr	r0, .L133+4
+ 537 0014 4368     		ldr	r3, [r0, #4]
+ 538 0016 1621     		movs	r1, #22
+ 539 0018 D3F8B430 		ldr	r3, [r3, #180]
+ 540 001c 9847     		blx	r3
+ 541              	.L129:
+ 542 001e BDE80840 		pop	{r3, lr}
+ 543 0022 FFF7FEBF 		b	_port_irq_epilogue
+ 544              	.L134:
+ 545 0026 00BF     		.align	2
+ 546              	.L133:
+ 547 0028 003C0140 		.word	1073822720
+ 548 002c 00000000 		.word	EXTD1
+ 549              		.size	Vector4C, .-Vector4C
+ 550              		.section	.text.ext_lld_exti_irq_enable,"ax",%progbits
+ 551              		.align	1
+ 552              		.global	ext_lld_exti_irq_enable
+ 553              		.syntax unified
+ 554              		.thumb
+ 555              		.thumb_func
+ 556              		.fpu fpv4-sp-d16
+ 557              		.type	ext_lld_exti_irq_enable, %function
+ 558              	ext_lld_exti_irq_enable:
+ 559              		@ args = 0, pretend = 0, frame = 0
+ 560              		@ frame_needed = 0, uses_anonymous_args = 0
+ 561 0000 0621     		movs	r1, #6
+ 562 0002 08B5     		push	{r3, lr}
+ 563 0004 0846     		mov	r0, r1
+ 564 0006 FFF7FEFF 		bl	nvicEnableVector
+ 565 000a 0621     		movs	r1, #6
+ 566 000c 0720     		movs	r0, #7
+ 567 000e FFF7FEFF 		bl	nvicEnableVector
+ 568 0012 0621     		movs	r1, #6
+ 569 0014 0820     		movs	r0, #8
+ 570 0016 FFF7FEFF 		bl	nvicEnableVector
+ARM GAS  /tmp/cc915UD5.s 			page 11
+
+
+ 571 001a 0621     		movs	r1, #6
+ 572 001c 0920     		movs	r0, #9
+ 573 001e FFF7FEFF 		bl	nvicEnableVector
+ 574 0022 0621     		movs	r1, #6
+ 575 0024 0A20     		movs	r0, #10
+ 576 0026 FFF7FEFF 		bl	nvicEnableVector
+ 577 002a 0621     		movs	r1, #6
+ 578 002c 1720     		movs	r0, #23
+ 579 002e FFF7FEFF 		bl	nvicEnableVector
+ 580 0032 0621     		movs	r1, #6
+ 581 0034 2820     		movs	r0, #40
+ 582 0036 FFF7FEFF 		bl	nvicEnableVector
+ 583 003a 0621     		movs	r1, #6
+ 584 003c 0120     		movs	r0, #1
+ 585 003e FFF7FEFF 		bl	nvicEnableVector
+ 586 0042 0621     		movs	r1, #6
+ 587 0044 2920     		movs	r0, #41
+ 588 0046 FFF7FEFF 		bl	nvicEnableVector
+ 589 004a 0621     		movs	r1, #6
+ 590 004c 2A20     		movs	r0, #42
+ 591 004e FFF7FEFF 		bl	nvicEnableVector
+ 592 0052 0621     		movs	r1, #6
+ 593 0054 3E20     		movs	r0, #62
+ 594 0056 FFF7FEFF 		bl	nvicEnableVector
+ 595 005a 0621     		movs	r1, #6
+ 596 005c 4C20     		movs	r0, #76
+ 597 005e FFF7FEFF 		bl	nvicEnableVector
+ 598 0062 0621     		movs	r1, #6
+ 599 0064 0220     		movs	r0, #2
+ 600 0066 FFF7FEFF 		bl	nvicEnableVector
+ 601 006a 0621     		movs	r1, #6
+ 602 006c 0320     		movs	r0, #3
+ 603 006e BDE80840 		pop	{r3, lr}
+ 604 0072 FFF7FEBF 		b	nvicEnableVector
+ 605              		.size	ext_lld_exti_irq_enable, .-ext_lld_exti_irq_enable
+ 606              		.section	.text.ext_lld_exti_irq_disable,"ax",%progbits
+ 607              		.align	1
+ 608              		.global	ext_lld_exti_irq_disable
+ 609              		.syntax unified
+ 610              		.thumb
+ 611              		.thumb_func
+ 612              		.fpu fpv4-sp-d16
+ 613              		.type	ext_lld_exti_irq_disable, %function
+ 614              	ext_lld_exti_irq_disable:
+ 615              		@ args = 0, pretend = 0, frame = 0
+ 616              		@ frame_needed = 0, uses_anonymous_args = 0
+ 617 0000 08B5     		push	{r3, lr}
+ 618 0002 0620     		movs	r0, #6
+ 619 0004 FFF7FEFF 		bl	nvicDisableVector
+ 620 0008 0720     		movs	r0, #7
+ 621 000a FFF7FEFF 		bl	nvicDisableVector
+ 622 000e 0820     		movs	r0, #8
+ 623 0010 FFF7FEFF 		bl	nvicDisableVector
+ 624 0014 0920     		movs	r0, #9
+ 625 0016 FFF7FEFF 		bl	nvicDisableVector
+ 626 001a 0A20     		movs	r0, #10
+ 627 001c FFF7FEFF 		bl	nvicDisableVector
+ARM GAS  /tmp/cc915UD5.s 			page 12
+
+
+ 628 0020 1720     		movs	r0, #23
+ 629 0022 FFF7FEFF 		bl	nvicDisableVector
+ 630 0026 2820     		movs	r0, #40
+ 631 0028 FFF7FEFF 		bl	nvicDisableVector
+ 632 002c 0120     		movs	r0, #1
+ 633 002e FFF7FEFF 		bl	nvicDisableVector
+ 634 0032 2920     		movs	r0, #41
+ 635 0034 FFF7FEFF 		bl	nvicDisableVector
+ 636 0038 2A20     		movs	r0, #42
+ 637 003a FFF7FEFF 		bl	nvicDisableVector
+ 638 003e 3E20     		movs	r0, #62
+ 639 0040 FFF7FEFF 		bl	nvicDisableVector
+ 640 0044 4C20     		movs	r0, #76
+ 641 0046 FFF7FEFF 		bl	nvicDisableVector
+ 642 004a 0220     		movs	r0, #2
+ 643 004c FFF7FEFF 		bl	nvicDisableVector
+ 644 0050 0320     		movs	r0, #3
+ 645 0052 BDE80840 		pop	{r3, lr}
+ 646 0056 FFF7FEBF 		b	nvicDisableVector
+ 647              		.size	ext_lld_exti_irq_disable, .-ext_lld_exti_irq_disable
+ 648              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cc915UD5.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 ext_lld_isr.c
+     /tmp/cc915UD5.s:15     .text.Vector58:0000000000000000 $t
+     /tmp/cc915UD5.s:22     .text.Vector58:0000000000000000 Vector58
+     /tmp/cc915UD5.s:44     .text.Vector58:0000000000000024 $d
+     /tmp/cc915UD5.s:48     .text.Vector5C:0000000000000000 $t
+     /tmp/cc915UD5.s:55     .text.Vector5C:0000000000000000 Vector5C
+     /tmp/cc915UD5.s:77     .text.Vector5C:0000000000000024 $d
+     /tmp/cc915UD5.s:81     .text.Vector60:0000000000000000 $t
+     /tmp/cc915UD5.s:88     .text.Vector60:0000000000000000 Vector60
+     /tmp/cc915UD5.s:110    .text.Vector60:0000000000000024 $d
+     /tmp/cc915UD5.s:114    .text.Vector64:0000000000000000 $t
+     /tmp/cc915UD5.s:121    .text.Vector64:0000000000000000 Vector64
+     /tmp/cc915UD5.s:143    .text.Vector64:0000000000000024 $d
+     /tmp/cc915UD5.s:147    .text.Vector68:0000000000000000 $t
+     /tmp/cc915UD5.s:154    .text.Vector68:0000000000000000 Vector68
+     /tmp/cc915UD5.s:176    .text.Vector68:0000000000000024 $d
+     /tmp/cc915UD5.s:180    .text.Vector9C:0000000000000000 $t
+     /tmp/cc915UD5.s:187    .text.Vector9C:0000000000000000 Vector9C
+     /tmp/cc915UD5.s:242    .text.Vector9C:0000000000000060 $d
+     /tmp/cc915UD5.s:246    .text.VectorE0:0000000000000000 $t
+     /tmp/cc915UD5.s:253    .text.VectorE0:0000000000000000 VectorE0
+     /tmp/cc915UD5.s:316    .text.VectorE0:000000000000006c $d
+     /tmp/cc915UD5.s:320    .text.Vector44:0000000000000000 $t
+     /tmp/cc915UD5.s:327    .text.Vector44:0000000000000000 Vector44
+     /tmp/cc915UD5.s:349    .text.Vector44:0000000000000028 $d
+     /tmp/cc915UD5.s:353    .text.VectorE4:0000000000000000 $t
+     /tmp/cc915UD5.s:360    .text.VectorE4:0000000000000000 VectorE4
+     /tmp/cc915UD5.s:382    .text.VectorE4:0000000000000028 $d
+     /tmp/cc915UD5.s:386    .text.VectorE8:0000000000000000 $t
+     /tmp/cc915UD5.s:393    .text.VectorE8:0000000000000000 VectorE8
+     /tmp/cc915UD5.s:415    .text.VectorE8:0000000000000028 $d
+     /tmp/cc915UD5.s:419    .text.Vector138:0000000000000000 $t
+     /tmp/cc915UD5.s:426    .text.Vector138:0000000000000000 Vector138
+     /tmp/cc915UD5.s:448    .text.Vector138:0000000000000028 $d
+     /tmp/cc915UD5.s:452    .text.Vector170:0000000000000000 $t
+     /tmp/cc915UD5.s:459    .text.Vector170:0000000000000000 Vector170
+     /tmp/cc915UD5.s:481    .text.Vector170:0000000000000028 $d
+     /tmp/cc915UD5.s:485    .text.Vector48:0000000000000000 $t
+     /tmp/cc915UD5.s:492    .text.Vector48:0000000000000000 Vector48
+     /tmp/cc915UD5.s:514    .text.Vector48:0000000000000028 $d
+     /tmp/cc915UD5.s:518    .text.Vector4C:0000000000000000 $t
+     /tmp/cc915UD5.s:525    .text.Vector4C:0000000000000000 Vector4C
+     /tmp/cc915UD5.s:547    .text.Vector4C:0000000000000028 $d
+     /tmp/cc915UD5.s:551    .text.ext_lld_exti_irq_enable:0000000000000000 $t
+     /tmp/cc915UD5.s:558    .text.ext_lld_exti_irq_enable:0000000000000000 ext_lld_exti_irq_enable
+     /tmp/cc915UD5.s:607    .text.ext_lld_exti_irq_disable:0000000000000000 $t
+     /tmp/cc915UD5.s:614    .text.ext_lld_exti_irq_disable:0000000000000000 ext_lld_exti_irq_disable
+
+UNDEFINED SYMBOLS
+_port_irq_epilogue
+EXTD1
+nvicEnableVector
+nvicDisableVector

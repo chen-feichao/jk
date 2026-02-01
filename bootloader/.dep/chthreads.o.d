@@ -1,0 +1,157 @@
+build/obj/chthreads.o: ../zubax_chibios/chibios/os/rt/src/chthreads.c \
+ ../zubax_chibios/chibios/os/rt/include/ch.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/compilers/GCC/chtypes.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stddef.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdint.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdint.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_default_types.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/features.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_newlib_version.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_intsup.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_stdint.h \
+ /home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdbool.h \
+ src/os_config/chconf.h \
+ ../zubax_chibios/chibios/os/rt/include/chlicense.h \
+ ../zubax_chibios/chibios/os/rt/include/chsystypes.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.h \
+ ../zubax_chibios/chibios/os/common/ports/ARMCMx/devices/STM32F4xx/cmparams.h \
+ src/os_config/board.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f4xx.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f407xx.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cm4.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmInstr.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmSimd.h \
+ ../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/system_stm32f4xx.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.h \
+ ../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_timer.h \
+ ../zubax_chibios/chibios/os/hal/include/st.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.h \
+ src/os_config/mcuconf.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_registry.h \
+ ../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/stm32_tim.h \
+ ../zubax_chibios/chibios/os/rt/include/chdebug.h \
+ ../zubax_chibios/chibios/os/rt/include/chtm.h \
+ ../zubax_chibios/chibios/os/rt/include/chstats.h \
+ ../zubax_chibios/chibios/os/rt/include/chschd.h \
+ ../zubax_chibios/chibios/os/rt/include/chsys.h \
+ ../zubax_chibios/chibios/os/rt/include/chvt.h \
+ ../zubax_chibios/chibios/os/rt/include/chthreads.h \
+ ../zubax_chibios/chibios/os/rt/include/chregistry.h \
+ ../zubax_chibios/chibios/os/rt/include/chsem.h \
+ ../zubax_chibios/chibios/os/rt/include/chbsem.h \
+ ../zubax_chibios/chibios/os/rt/include/chmtx.h \
+ ../zubax_chibios/chibios/os/rt/include/chcond.h \
+ ../zubax_chibios/chibios/os/rt/include/chevents.h \
+ ../zubax_chibios/chibios/os/rt/include/chmsg.h \
+ ../zubax_chibios/chibios/os/rt/include/chmboxes.h \
+ ../zubax_chibios/chibios/os/rt/include/chmemcore.h \
+ ../zubax_chibios/chibios/os/rt/include/chheap.h \
+ ../zubax_chibios/chibios/os/rt/include/chmempools.h \
+ ../zubax_chibios/chibios/os/rt/include/chdynamic.h \
+ ../zubax_chibios/chibios/os/rt/include/chqueues.h \
+ ../zubax_chibios/chibios/os/rt/include/chstreams.h
+
+../zubax_chibios/chibios/os/rt/include/ch.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/compilers/GCC/chtypes.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stddef.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdint.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/stdint.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/machine/_default_types.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/features.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/_newlib_version.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_intsup.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/arm-none-eabi/include/sys/_stdint.h:
+
+/home/uat/work/tools/gcc-arm-none-eabi-7-2017-q4-major/lib/gcc/arm-none-eabi/7.2.1/include/stdbool.h:
+
+src/os_config/chconf.h:
+
+../zubax_chibios/chibios/os/rt/include/chlicense.h:
+
+../zubax_chibios/chibios/os/rt/include/chsystypes.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.h:
+
+../zubax_chibios/chibios/os/common/ports/ARMCMx/devices/STM32F4xx/cmparams.h:
+
+src/os_config/board.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f4xx.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/stm32f407xx.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cm4.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmInstr.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmSimd.h:
+
+../zubax_chibios/chibios/os/ext/CMSIS/ST/STM32F4xx/system_stm32f4xx.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.h:
+
+../zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_timer.h:
+
+../zubax_chibios/chibios/os/hal/include/st.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.h:
+
+src/os_config/mcuconf.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/stm32_registry.h:
+
+../zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/stm32_tim.h:
+
+../zubax_chibios/chibios/os/rt/include/chdebug.h:
+
+../zubax_chibios/chibios/os/rt/include/chtm.h:
+
+../zubax_chibios/chibios/os/rt/include/chstats.h:
+
+../zubax_chibios/chibios/os/rt/include/chschd.h:
+
+../zubax_chibios/chibios/os/rt/include/chsys.h:
+
+../zubax_chibios/chibios/os/rt/include/chvt.h:
+
+../zubax_chibios/chibios/os/rt/include/chthreads.h:
+
+../zubax_chibios/chibios/os/rt/include/chregistry.h:
+
+../zubax_chibios/chibios/os/rt/include/chsem.h:
+
+../zubax_chibios/chibios/os/rt/include/chbsem.h:
+
+../zubax_chibios/chibios/os/rt/include/chmtx.h:
+
+../zubax_chibios/chibios/os/rt/include/chcond.h:
+
+../zubax_chibios/chibios/os/rt/include/chevents.h:
+
+../zubax_chibios/chibios/os/rt/include/chmsg.h:
+
+../zubax_chibios/chibios/os/rt/include/chmboxes.h:
+
+../zubax_chibios/chibios/os/rt/include/chmemcore.h:
+
+../zubax_chibios/chibios/os/rt/include/chheap.h:
+
+../zubax_chibios/chibios/os/rt/include/chmempools.h:
+
+../zubax_chibios/chibios/os/rt/include/chdynamic.h:
+
+../zubax_chibios/chibios/os/rt/include/chqueues.h:
+
+../zubax_chibios/chibios/os/rt/include/chstreams.h:

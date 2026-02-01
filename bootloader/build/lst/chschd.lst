@@ -1,0 +1,450 @@
+ARM GAS  /tmp/ccYGuikb.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chschd.c"
+  14              		.section	.text._scheduler_init,"ax",%progbits
+  15              		.align	1
+  16              		.global	_scheduler_init
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_scheduler_init, %function
+  22              	_scheduler_init:
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26 0000 034B     		ldr	r3, .L2
+  27 0002 0022     		movs	r2, #0
+  28 0004 C3E90033 		strd	r3, r3, [r3]
+  29 0008 9A60     		str	r2, [r3, #8]
+  30 000a C3E90433 		strd	r3, r3, [r3, #16]
+  31 000e 7047     		bx	lr
+  32              	.L3:
+  33              		.align	2
+  34              	.L2:
+  35 0010 00000000 		.word	.LANCHOR0
+  36              		.size	_scheduler_init, .-_scheduler_init
+  37              		.section	.text.chSchReadyI,"ax",%progbits
+  38              		.align	1
+  39              		.global	chSchReadyI
+  40              		.syntax unified
+  41              		.thumb
+  42              		.thumb_func
+  43              		.fpu fpv4-sp-d16
+  44              		.type	chSchReadyI, %function
+  45              	chSchReadyI:
+  46              		@ args = 0, pretend = 0, frame = 0
+  47              		@ frame_needed = 0, uses_anonymous_args = 0
+  48              		@ link register save eliminated.
+  49 0000 0023     		movs	r3, #0
+  50 0002 0377     		strb	r3, [r0, #28]
+  51 0004 8268     		ldr	r2, [r0, #8]
+  52 0006 054B     		ldr	r3, .L7
+  53              	.L5:
+  54 0008 1B68     		ldr	r3, [r3]
+  55 000a 9968     		ldr	r1, [r3, #8]
+  56 000c 9142     		cmp	r1, r2
+  57 000e FBD2     		bcs	.L5
+ARM GAS  /tmp/ccYGuikb.s 			page 2
+
+
+  58 0010 5A68     		ldr	r2, [r3, #4]
+  59 0012 0360     		str	r3, [r0]
+  60 0014 4260     		str	r2, [r0, #4]
+  61 0016 1060     		str	r0, [r2]
+  62 0018 5860     		str	r0, [r3, #4]
+  63 001a 7047     		bx	lr
+  64              	.L8:
+  65              		.align	2
+  66              	.L7:
+  67 001c 00000000 		.word	.LANCHOR0
+  68              		.size	chSchReadyI, .-chSchReadyI
+  69              		.section	.text.wakeup,"ax",%progbits
+  70              		.align	1
+  71              		.syntax unified
+  72              		.thumb
+  73              		.thumb_func
+  74              		.fpu fpv4-sp-d16
+  75              		.type	wakeup, %function
+  76              	wakeup:
+  77              		@ args = 0, pretend = 0, frame = 0
+  78              		@ frame_needed = 0, uses_anonymous_args = 0
+  79 0000 08B5     		push	{r3, lr}
+  80 0002 2023     		movs	r3, #32
+  81              		.syntax unified
+  82              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  83 0004 83F31188 		MSR basepri, r3
+  84              	@ 0 "" 2
+  85              		.thumb
+  86              		.syntax unified
+  87 0008 027F     		ldrb	r2, [r0, #28]	@ zero_extendqisi2
+  88 000a 0023     		movs	r3, #0
+  89 000c 072A     		cmp	r2, #7
+  90 000e 07D8     		bhi	.L10
+  91 0010 DFE802F0 		tbb	[pc, r2]
+  92              	.L12:
+  93 0014 0C       		.byte	(.L17-.L12)/2
+  94 0015 06       		.byte	(.L10-.L12)/2
+  95 0016 06       		.byte	(.L10-.L12)/2
+  96 0017 04       		.byte	(.L13-.L12)/2
+  97 0018 13       		.byte	(.L14-.L12)/2
+  98 0019 0F       		.byte	(.L15-.L12)/2
+  99 001a 06       		.byte	(.L10-.L12)/2
+ 100 001b 13       		.byte	(.L14-.L12)/2
+ 101              		.p2align 1
+ 102              	.L13:
+ 103 001c 026A     		ldr	r2, [r0, #32]
+ 104 001e 1360     		str	r3, [r2]
+ 105              	.L10:
+ 106 0020 4FF0FF33 		mov	r3, #-1
+ 107 0024 0362     		str	r3, [r0, #32]
+ 108 0026 FFF7FEFF 		bl	chSchReadyI
+ 109 002a 0023     		movs	r3, #0
+ 110              	.L17:
+ 111              		.syntax unified
+ 112              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 113 002c 83F31188 		MSR basepri, r3
+ 114              	@ 0 "" 2
+ARM GAS  /tmp/ccYGuikb.s 			page 3
+
+
+ 115              		.thumb
+ 116              		.syntax unified
+ 117 0030 08BD     		pop	{r3, pc}
+ 118              	.L15:
+ 119 0032 026A     		ldr	r2, [r0, #32]
+ 120 0034 9368     		ldr	r3, [r2, #8]
+ 121 0036 0133     		adds	r3, r3, #1
+ 122 0038 9360     		str	r3, [r2, #8]
+ 123              	.L14:
+ 124 003a D0E90023 		ldrd	r2, r3, [r0]
+ 125 003e 1A60     		str	r2, [r3]
+ 126 0040 0268     		ldr	r2, [r0]
+ 127 0042 5360     		str	r3, [r2, #4]
+ 128 0044 ECE7     		b	.L10
+ 129              		.size	wakeup, .-wakeup
+ 130              		.section	.text.chSchGoSleepS,"ax",%progbits
+ 131              		.align	1
+ 132              		.global	chSchGoSleepS
+ 133              		.syntax unified
+ 134              		.thumb
+ 135              		.thumb_func
+ 136              		.fpu fpv4-sp-d16
+ 137              		.type	chSchGoSleepS, %function
+ 138              	chSchGoSleepS:
+ 139              		@ args = 0, pretend = 0, frame = 0
+ 140              		@ frame_needed = 0, uses_anonymous_args = 0
+ 141              		@ link register save eliminated.
+ 142 0000 054B     		ldr	r3, .L19
+ 143 0002 9969     		ldr	r1, [r3, #24]
+ 144 0004 0877     		strb	r0, [r1, #28]
+ 145 0006 1868     		ldr	r0, [r3]
+ 146 0008 0268     		ldr	r2, [r0]
+ 147 000a 1A60     		str	r2, [r3]
+ 148 000c 5360     		str	r3, [r2, #4]
+ 149 000e 9861     		str	r0, [r3, #24]
+ 150 0010 0123     		movs	r3, #1
+ 151 0012 0377     		strb	r3, [r0, #28]
+ 152 0014 FFF7FEBF 		b	_port_switch
+ 153              	.L20:
+ 154              		.align	2
+ 155              	.L19:
+ 156 0018 00000000 		.word	.LANCHOR0
+ 157              		.size	chSchGoSleepS, .-chSchGoSleepS
+ 158              		.section	.text.chSchGoSleepTimeoutS,"ax",%progbits
+ 159              		.align	1
+ 160              		.global	chSchGoSleepTimeoutS
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 164              		.fpu fpv4-sp-d16
+ 165              		.type	chSchGoSleepTimeoutS, %function
+ 166              	chSchGoSleepTimeoutS:
+ 167              		@ args = 0, pretend = 0, frame = 24
+ 168              		@ frame_needed = 0, uses_anonymous_args = 0
+ 169 0000 30B5     		push	{r4, r5, lr}
+ 170 0002 4B1C     		adds	r3, r1, #1
+ 171 0004 87B0     		sub	sp, sp, #28
+ARM GAS  /tmp/ccYGuikb.s 			page 4
+
+
+ 172 0006 0546     		mov	r5, r0
+ 173 0008 0A4C     		ldr	r4, .L28
+ 174 000a 10D0     		beq	.L22
+ 175 000c A369     		ldr	r3, [r4, #24]
+ 176 000e 0A4A     		ldr	r2, .L28+4
+ 177 0010 01A8     		add	r0, sp, #4
+ 178 0012 FFF7FEFF 		bl	chVTDoSetI
+ 179 0016 2846     		mov	r0, r5
+ 180 0018 FFF7FEFF 		bl	chSchGoSleepS
+ 181 001c 049B     		ldr	r3, [sp, #16]
+ 182 001e 13B1     		cbz	r3, .L24
+ 183 0020 01A8     		add	r0, sp, #4
+ 184 0022 FFF7FEFF 		bl	chVTDoResetI
+ 185              	.L24:
+ 186 0026 A369     		ldr	r3, [r4, #24]
+ 187 0028 186A     		ldr	r0, [r3, #32]
+ 188 002a 07B0     		add	sp, sp, #28
+ 189              		@ sp needed
+ 190 002c 30BD     		pop	{r4, r5, pc}
+ 191              	.L22:
+ 192 002e FFF7FEFF 		bl	chSchGoSleepS
+ 193 0032 F8E7     		b	.L24
+ 194              	.L29:
+ 195              		.align	2
+ 196              	.L28:
+ 197 0034 00000000 		.word	.LANCHOR0
+ 198 0038 00000000 		.word	wakeup
+ 199              		.size	chSchGoSleepTimeoutS, .-chSchGoSleepTimeoutS
+ 200              		.section	.text.chSchWakeupS,"ax",%progbits
+ 201              		.align	1
+ 202              		.global	chSchWakeupS
+ 203              		.syntax unified
+ 204              		.thumb
+ 205              		.thumb_func
+ 206              		.fpu fpv4-sp-d16
+ 207              		.type	chSchWakeupS, %function
+ 208              	chSchWakeupS:
+ 209              		@ args = 0, pretend = 0, frame = 0
+ 210              		@ frame_needed = 0, uses_anonymous_args = 0
+ 211 0000 38B5     		push	{r3, r4, r5, lr}
+ 212 0002 0C4D     		ldr	r5, .L32
+ 213 0004 0162     		str	r1, [r0, #32]
+ 214 0006 AB69     		ldr	r3, [r5, #24]
+ 215 0008 8168     		ldr	r1, [r0, #8]
+ 216 000a 9A68     		ldr	r2, [r3, #8]
+ 217 000c 9142     		cmp	r1, r2
+ 218 000e 0446     		mov	r4, r0
+ 219 0010 03D8     		bhi	.L31
+ 220 0012 BDE83840 		pop	{r3, r4, r5, lr}
+ 221 0016 FFF7FEBF 		b	chSchReadyI
+ 222              	.L31:
+ 223 001a 1846     		mov	r0, r3
+ 224 001c FFF7FEFF 		bl	chSchReadyI
+ 225 0020 0123     		movs	r3, #1
+ 226 0022 AC61     		str	r4, [r5, #24]
+ 227 0024 2377     		strb	r3, [r4, #28]
+ 228 0026 0146     		mov	r1, r0
+ARM GAS  /tmp/ccYGuikb.s 			page 5
+
+
+ 229 0028 2046     		mov	r0, r4
+ 230 002a BDE83840 		pop	{r3, r4, r5, lr}
+ 231 002e FFF7FEBF 		b	_port_switch
+ 232              	.L33:
+ 233 0032 00BF     		.align	2
+ 234              	.L32:
+ 235 0034 00000000 		.word	.LANCHOR0
+ 236              		.size	chSchWakeupS, .-chSchWakeupS
+ 237              		.section	.text.chSchIsPreemptionRequired,"ax",%progbits
+ 238              		.align	1
+ 239              		.global	chSchIsPreemptionRequired
+ 240              		.syntax unified
+ 241              		.thumb
+ 242              		.thumb_func
+ 243              		.fpu fpv4-sp-d16
+ 244              		.type	chSchIsPreemptionRequired, %function
+ 245              	chSchIsPreemptionRequired:
+ 246              		@ args = 0, pretend = 0, frame = 0
+ 247              		@ frame_needed = 0, uses_anonymous_args = 0
+ 248              		@ link register save eliminated.
+ 249 0000 044B     		ldr	r3, .L35
+ 250 0002 1A68     		ldr	r2, [r3]
+ 251 0004 9B69     		ldr	r3, [r3, #24]
+ 252 0006 9068     		ldr	r0, [r2, #8]
+ 253 0008 9B68     		ldr	r3, [r3, #8]
+ 254 000a 9842     		cmp	r0, r3
+ 255 000c 94BF     		ite	ls
+ 256 000e 0020     		movls	r0, #0
+ 257 0010 0120     		movhi	r0, #1
+ 258 0012 7047     		bx	lr
+ 259              	.L36:
+ 260              		.align	2
+ 261              	.L35:
+ 262 0014 00000000 		.word	.LANCHOR0
+ 263              		.size	chSchIsPreemptionRequired, .-chSchIsPreemptionRequired
+ 264              		.thumb_set chSchIsRescRequiredI,chSchIsPreemptionRequired
+ 265              		.section	.text.chSchDoRescheduleBehind,"ax",%progbits
+ 266              		.align	1
+ 267              		.global	chSchDoRescheduleBehind
+ 268              		.syntax unified
+ 269              		.thumb
+ 270              		.thumb_func
+ 271              		.fpu fpv4-sp-d16
+ 272              		.type	chSchDoRescheduleBehind, %function
+ 273              	chSchDoRescheduleBehind:
+ 274              		@ args = 0, pretend = 0, frame = 0
+ 275              		@ frame_needed = 0, uses_anonymous_args = 0
+ 276 0000 38B5     		push	{r3, r4, r5, lr}
+ 277 0002 094C     		ldr	r4, .L38
+ 278 0004 2368     		ldr	r3, [r4]
+ 279 0006 A569     		ldr	r5, [r4, #24]
+ 280 0008 1A68     		ldr	r2, [r3]
+ 281 000a 2260     		str	r2, [r4]
+ 282 000c 5460     		str	r4, [r2, #4]
+ 283 000e 0122     		movs	r2, #1
+ 284 0010 1A77     		strb	r2, [r3, #28]
+ 285 0012 2846     		mov	r0, r5
+ARM GAS  /tmp/ccYGuikb.s 			page 6
+
+
+ 286 0014 A361     		str	r3, [r4, #24]
+ 287 0016 FFF7FEFF 		bl	chSchReadyI
+ 288 001a 2946     		mov	r1, r5
+ 289 001c A069     		ldr	r0, [r4, #24]
+ 290 001e BDE83840 		pop	{r3, r4, r5, lr}
+ 291 0022 FFF7FEBF 		b	_port_switch
+ 292              	.L39:
+ 293 0026 00BF     		.align	2
+ 294              	.L38:
+ 295 0028 00000000 		.word	.LANCHOR0
+ 296              		.size	chSchDoRescheduleBehind, .-chSchDoRescheduleBehind
+ 297              		.section	.text.chSchDoRescheduleAhead,"ax",%progbits
+ 298              		.align	1
+ 299              		.global	chSchDoRescheduleAhead
+ 300              		.syntax unified
+ 301              		.thumb
+ 302              		.thumb_func
+ 303              		.fpu fpv4-sp-d16
+ 304              		.type	chSchDoRescheduleAhead, %function
+ 305              	chSchDoRescheduleAhead:
+ 306              		@ args = 0, pretend = 0, frame = 0
+ 307              		@ frame_needed = 0, uses_anonymous_args = 0
+ 308              		@ link register save eliminated.
+ 309 0000 0C4B     		ldr	r3, .L43
+ 310 0002 1868     		ldr	r0, [r3]
+ 311 0004 9969     		ldr	r1, [r3, #24]
+ 312 0006 0268     		ldr	r2, [r0]
+ 313 0008 10B4     		push	{r4}
+ 314 000a 5360     		str	r3, [r2, #4]
+ 315 000c 1A60     		str	r2, [r3]
+ 316 000e 0122     		movs	r2, #1
+ 317 0010 8C68     		ldr	r4, [r1, #8]
+ 318 0012 0277     		strb	r2, [r0, #28]
+ 319 0014 0022     		movs	r2, #0
+ 320 0016 9861     		str	r0, [r3, #24]
+ 321 0018 0A77     		strb	r2, [r1, #28]
+ 322              	.L41:
+ 323 001a 1B68     		ldr	r3, [r3]
+ 324 001c 9A68     		ldr	r2, [r3, #8]
+ 325 001e 9442     		cmp	r4, r2
+ 326 0020 FBD3     		bcc	.L41
+ 327 0022 5A68     		ldr	r2, [r3, #4]
+ 328 0024 0B60     		str	r3, [r1]
+ 329 0026 4A60     		str	r2, [r1, #4]
+ 330 0028 5DF8044B 		ldr	r4, [sp], #4
+ 331 002c 1160     		str	r1, [r2]
+ 332 002e 5960     		str	r1, [r3, #4]
+ 333 0030 FFF7FEBF 		b	_port_switch
+ 334              	.L44:
+ 335              		.align	2
+ 336              	.L43:
+ 337 0034 00000000 		.word	.LANCHOR0
+ 338              		.size	chSchDoRescheduleAhead, .-chSchDoRescheduleAhead
+ 339              		.section	.text.chSchRescheduleS,"ax",%progbits
+ 340              		.align	1
+ 341              		.global	chSchRescheduleS
+ 342              		.syntax unified
+ARM GAS  /tmp/ccYGuikb.s 			page 7
+
+
+ 343              		.thumb
+ 344              		.thumb_func
+ 345              		.fpu fpv4-sp-d16
+ 346              		.type	chSchRescheduleS, %function
+ 347              	chSchRescheduleS:
+ 348              		@ args = 0, pretend = 0, frame = 0
+ 349              		@ frame_needed = 0, uses_anonymous_args = 0
+ 350 0000 08B5     		push	{r3, lr}
+ 351 0002 FFF7FEFF 		bl	chSchIsRescRequiredI
+ 352 0006 18B1     		cbz	r0, .L45
+ 353 0008 BDE80840 		pop	{r3, lr}
+ 354 000c FFF7FEBF 		b	chSchDoRescheduleAhead
+ 355              	.L45:
+ 356 0010 08BD     		pop	{r3, pc}
+ 357              		.size	chSchRescheduleS, .-chSchRescheduleS
+ 358              		.section	.text.chSchDoReschedule,"ax",%progbits
+ 359              		.align	1
+ 360              		.global	chSchDoReschedule
+ 361              		.syntax unified
+ 362              		.thumb
+ 363              		.thumb_func
+ 364              		.fpu fpv4-sp-d16
+ 365              		.type	chSchDoReschedule, %function
+ 366              	chSchDoReschedule:
+ 367              		@ args = 0, pretend = 0, frame = 0
+ 368              		@ frame_needed = 0, uses_anonymous_args = 0
+ 369              		@ link register save eliminated.
+ 370 0000 FFF7FEBF 		b	chSchDoRescheduleAhead
+ 371              		.size	chSchDoReschedule, .-chSchDoReschedule
+ 372              		.global	ch
+ 373              		.section	.bss.ch,"aw",%nobits
+ 374              		.align	3
+ 375              		.set	.LANCHOR0,. + 0
+ 376              		.type	ch, %object
+ 377              		.size	ch, 472
+ 378              	ch:
+ 379 0000 00000000 		.space	472
+ 379      00000000 
+ 379      00000000 
+ 379      00000000 
+ 379      00000000 
+ 380              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccYGuikb.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chschd.c
+     /tmp/ccYGuikb.s:15     .text._scheduler_init:0000000000000000 $t
+     /tmp/ccYGuikb.s:22     .text._scheduler_init:0000000000000000 _scheduler_init
+     /tmp/ccYGuikb.s:35     .text._scheduler_init:0000000000000010 $d
+     /tmp/ccYGuikb.s:38     .text.chSchReadyI:0000000000000000 $t
+     /tmp/ccYGuikb.s:45     .text.chSchReadyI:0000000000000000 chSchReadyI
+     /tmp/ccYGuikb.s:67     .text.chSchReadyI:000000000000001c $d
+     /tmp/ccYGuikb.s:70     .text.wakeup:0000000000000000 $t
+     /tmp/ccYGuikb.s:76     .text.wakeup:0000000000000000 wakeup
+     /tmp/ccYGuikb.s:93     .text.wakeup:0000000000000014 $d
+     /tmp/ccYGuikb.s:101    .text.wakeup:000000000000001c $t
+     /tmp/ccYGuikb.s:131    .text.chSchGoSleepS:0000000000000000 $t
+     /tmp/ccYGuikb.s:138    .text.chSchGoSleepS:0000000000000000 chSchGoSleepS
+     /tmp/ccYGuikb.s:156    .text.chSchGoSleepS:0000000000000018 $d
+     /tmp/ccYGuikb.s:159    .text.chSchGoSleepTimeoutS:0000000000000000 $t
+     /tmp/ccYGuikb.s:166    .text.chSchGoSleepTimeoutS:0000000000000000 chSchGoSleepTimeoutS
+     /tmp/ccYGuikb.s:197    .text.chSchGoSleepTimeoutS:0000000000000034 $d
+     /tmp/ccYGuikb.s:201    .text.chSchWakeupS:0000000000000000 $t
+     /tmp/ccYGuikb.s:208    .text.chSchWakeupS:0000000000000000 chSchWakeupS
+     /tmp/ccYGuikb.s:235    .text.chSchWakeupS:0000000000000034 $d
+     /tmp/ccYGuikb.s:238    .text.chSchIsPreemptionRequired:0000000000000000 $t
+     /tmp/ccYGuikb.s:245    .text.chSchIsPreemptionRequired:0000000000000000 chSchIsPreemptionRequired
+     /tmp/ccYGuikb.s:262    .text.chSchIsPreemptionRequired:0000000000000014 $d
+     /tmp/ccYGuikb.s:245    .text.chSchIsPreemptionRequired:0000000000000000 chSchIsRescRequiredI
+     /tmp/ccYGuikb.s:266    .text.chSchDoRescheduleBehind:0000000000000000 $t
+     /tmp/ccYGuikb.s:273    .text.chSchDoRescheduleBehind:0000000000000000 chSchDoRescheduleBehind
+     /tmp/ccYGuikb.s:295    .text.chSchDoRescheduleBehind:0000000000000028 $d
+     /tmp/ccYGuikb.s:298    .text.chSchDoRescheduleAhead:0000000000000000 $t
+     /tmp/ccYGuikb.s:305    .text.chSchDoRescheduleAhead:0000000000000000 chSchDoRescheduleAhead
+     /tmp/ccYGuikb.s:337    .text.chSchDoRescheduleAhead:0000000000000034 $d
+     /tmp/ccYGuikb.s:340    .text.chSchRescheduleS:0000000000000000 $t
+     /tmp/ccYGuikb.s:347    .text.chSchRescheduleS:0000000000000000 chSchRescheduleS
+     /tmp/ccYGuikb.s:359    .text.chSchDoReschedule:0000000000000000 $t
+     /tmp/ccYGuikb.s:366    .text.chSchDoReschedule:0000000000000000 chSchDoReschedule
+     /tmp/ccYGuikb.s:378    .bss.ch:0000000000000000 ch
+     /tmp/ccYGuikb.s:374    .bss.ch:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+_port_switch
+chVTDoSetI
+chVTDoResetI

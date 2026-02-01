@@ -1,0 +1,499 @@
+ARM GAS  /tmp/ccM84n8f.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"chsys.c"
+  14              		.section	.text._idle_thread,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	_idle_thread, %function
+  21              	_idle_thread:
+  22              		@ Volatile: function does not return.
+  23              		@ args = 0, pretend = 0, frame = 0
+  24              		@ frame_needed = 0, uses_anonymous_args = 0
+  25              		@ link register save eliminated.
+  26              	.L2:
+  27              		.syntax unified
+  28              	@ 434 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmInstr.h" 1
+  29 0000 30BF     		wfi
+  30              	@ 0 "" 2
+  31              		.thumb
+  32              		.syntax unified
+  33 0002 FDE7     		b	.L2
+  34              		.size	_idle_thread, .-_idle_thread
+  35              		.section	.text.chSysInit,"ax",%progbits
+  36              		.align	1
+  37              		.global	chSysInit
+  38              		.syntax unified
+  39              		.thumb
+  40              		.thumb_func
+  41              		.fpu fpv4-sp-d16
+  42              		.type	chSysInit, %function
+  43              	chSysInit:
+  44              		@ args = 0, pretend = 0, frame = 0
+  45              		@ frame_needed = 0, uses_anonymous_args = 0
+  46 0000 204B     		ldr	r3, .L4
+  47 0002 37B5     		push	{r0, r1, r2, r4, r5, lr}
+  48 0004 0025     		movs	r5, #0
+  49 0006 9D60     		str	r5, [r3, #8]
+  50 0008 D968     		ldr	r1, [r3, #12]
+  51 000a 1F4A     		ldr	r2, .L4+4
+  52 000c 1F4C     		ldr	r4, .L4+8
+  53 000e 21F4E061 		bic	r1, r1, #1792
+  54 0012 0904     		lsls	r1, r1, #16
+  55 0014 090C     		lsrs	r1, r1, #16
+  56 0016 0A43     		orrs	r2, r2, r1
+  57 0018 1D49     		ldr	r1, .L4+12
+ARM GAS  /tmp/ccM84n8f.s 			page 2
+
+
+  58 001a DA60     		str	r2, [r3, #12]
+  59 001c CA68     		ldr	r2, [r1, #12]
+  60 001e 42F08072 		orr	r2, r2, #16777216
+  61 0022 CA60     		str	r2, [r1, #12]
+  62 0024 1B49     		ldr	r1, .L4+16
+  63 0026 0A68     		ldr	r2, [r1]
+  64 0028 42F00102 		orr	r2, r2, #1
+  65 002c 0A60     		str	r2, [r1]
+  66 002e 1022     		movs	r2, #16
+  67 0030 DA77     		strb	r2, [r3, #31]
+  68 0032 2022     		movs	r2, #32
+  69 0034 83F82220 		strb	r2, [r3, #34]
+  70 0038 FFF7FEFF 		bl	_scheduler_init
+  71 003c FFF7FEFF 		bl	_vt_init
+  72 0040 FFF7FEFF 		bl	_tm_init
+  73 0044 FFF7FEFF 		bl	_core_init
+  74 0048 FFF7FEFF 		bl	_heap_init
+  75 004c 4021     		movs	r1, #64
+  76 004e 2046     		mov	r0, r4
+  77 0050 FFF7FEFF 		bl	_thread_init
+  78 0054 A4F13003 		sub	r3, r4, #48
+  79 0058 0122     		movs	r2, #1
+  80 005a 9861     		str	r0, [r3, #24]
+  81 005c 0277     		strb	r2, [r0, #28]
+  82              		.syntax unified
+  83              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  84 005e 85F31188 		MSR basepri, r5
+  85              	@ 0 "" 2
+  86              	@ 333 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+  87 0062 62B6     		cpsie i
+  88              	@ 0 "" 2
+  89              		.thumb
+  90              		.syntax unified
+  91 0064 9B69     		ldr	r3, [r3, #24]
+  92 0066 0C49     		ldr	r1, .L4+20
+  93 0068 9961     		str	r1, [r3, #24]
+  94 006a 04F14800 		add	r0, r4, #72
+  95 006e 0095     		str	r5, [sp]
+  96 0070 0A4B     		ldr	r3, .L4+24
+  97 0072 4FF4B071 		mov	r1, #352
+  98 0076 FFF7FEFF 		bl	chThdCreateStatic
+  99 007a 094B     		ldr	r3, .L4+28
+ 100 007c 8361     		str	r3, [r0, #24]
+ 101 007e 03B0     		add	sp, sp, #12
+ 102              		@ sp needed
+ 103 0080 30BD     		pop	{r4, r5, pc}
+ 104              	.L5:
+ 105 0082 00BF     		.align	2
+ 106              	.L4:
+ 107 0084 00ED00E0 		.word	-536810240
+ 108 0088 0003FA05 		.word	100270848
+ 109 008c 30000000 		.word	ch+48
+ 110 0090 F0ED00E0 		.word	-536810000
+ 111 0094 001000E0 		.word	-536866816
+ 112 0098 00000000 		.word	ch_debug
+ 113 009c 00000000 		.word	_idle_thread
+ 114 00a0 00000000 		.word	.LC0
+ARM GAS  /tmp/ccM84n8f.s 			page 3
+
+
+ 115              		.size	chSysInit, .-chSysInit
+ 116              		.section	.text.chSysHalt,"ax",%progbits
+ 117              		.align	1
+ 118              		.global	chSysHalt
+ 119              		.syntax unified
+ 120              		.thumb
+ 121              		.thumb_func
+ 122              		.fpu fpv4-sp-d16
+ 123              		.type	chSysHalt, %function
+ 124              	chSysHalt:
+ 125              		@ Volatile: function does not return.
+ 126              		@ args = 0, pretend = 0, frame = 0
+ 127              		@ frame_needed = 0, uses_anonymous_args = 0
+ 128              		@ link register save eliminated.
+ 129              		.syntax unified
+ 130              	@ 344 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 131 0000 72B6     		cpsid i
+ 132              	@ 0 "" 2
+ 133              		.thumb
+ 134              		.syntax unified
+ 135 0002 014B     		ldr	r3, .L8
+ 136 0004 D862     		str	r0, [r3, #44]
+ 137              	.L7:
+ 138 0006 FEE7     		b	.L7
+ 139              	.L9:
+ 140              		.align	2
+ 141              	.L8:
+ 142 0008 00000000 		.word	ch
+ 143              		.size	chSysHalt, .-chSysHalt
+ 144              		.section	.text.chSysIntegrityCheckI,"ax",%progbits
+ 145              		.align	1
+ 146              		.global	chSysIntegrityCheckI
+ 147              		.syntax unified
+ 148              		.thumb
+ 149              		.thumb_func
+ 150              		.fpu fpv4-sp-d16
+ 151              		.type	chSysIntegrityCheckI, %function
+ 152              	chSysIntegrityCheckI:
+ 153              		@ args = 0, pretend = 0, frame = 0
+ 154              		@ frame_needed = 0, uses_anonymous_args = 0
+ 155 0000 C207     		lsls	r2, r0, #31
+ 156 0002 30B5     		push	{r4, r5, lr}
+ 157 0004 08D5     		bpl	.L11
+ 158 0006 1D4B     		ldr	r3, .L35
+ 159 0008 1968     		ldr	r1, [r3]
+ 160 000a 0022     		movs	r2, #0
+ 161              	.L12:
+ 162 000c 9942     		cmp	r1, r3
+ 163 000e 20D1     		bne	.L13
+ 164 0010 5968     		ldr	r1, [r3, #4]
+ 165              	.L14:
+ 166 0012 9942     		cmp	r1, r3
+ 167 0014 20D1     		bne	.L15
+ 168 0016 72BB     		cbnz	r2, .L27
+ 169              	.L11:
+ 170 0018 8307     		lsls	r3, r0, #30
+ 171 001a 0BD5     		bpl	.L17
+ARM GAS  /tmp/ccM84n8f.s 			page 4
+
+
+ 172 001c 174A     		ldr	r2, .L35
+ 173 001e 02F11C04 		add	r4, r2, #28
+ 174 0022 D169     		ldr	r1, [r2, #28]
+ 175 0024 0023     		movs	r3, #0
+ 176 0026 2546     		mov	r5, r4
+ 177              	.L18:
+ 178 0028 A142     		cmp	r1, r4
+ 179 002a 18D1     		bne	.L19
+ 180 002c 126A     		ldr	r2, [r2, #32]
+ 181              	.L20:
+ 182 002e AA42     		cmp	r2, r5
+ 183 0030 18D1     		bne	.L21
+ 184 0032 03BB     		cbnz	r3, .L27
+ 185              	.L17:
+ 186 0034 10F00400 		ands	r0, r0, #4
+ 187 0038 0AD0     		beq	.L16
+ 188 003a 104B     		ldr	r3, .L35
+ 189 003c 1A69     		ldr	r2, [r3, #16]
+ 190 003e 0020     		movs	r0, #0
+ 191              	.L22:
+ 192 0040 9A42     		cmp	r2, r3
+ 193 0042 12D1     		bne	.L23
+ 194 0044 5A69     		ldr	r2, [r3, #20]
+ 195              	.L24:
+ 196 0046 9A42     		cmp	r2, r3
+ 197 0048 12D1     		bne	.L25
+ 198 004a 0030     		adds	r0, r0, #0
+ 199 004c 18BF     		it	ne
+ 200 004e 0120     		movne	r0, #1
+ 201              	.L16:
+ 202 0050 30BD     		pop	{r4, r5, pc}
+ 203              	.L13:
+ 204 0052 0132     		adds	r2, r2, #1
+ 205 0054 0968     		ldr	r1, [r1]
+ 206 0056 D9E7     		b	.L12
+ 207              	.L15:
+ 208 0058 013A     		subs	r2, r2, #1
+ 209 005a 4968     		ldr	r1, [r1, #4]
+ 210 005c D9E7     		b	.L14
+ 211              	.L19:
+ 212 005e 0133     		adds	r3, r3, #1
+ 213 0060 0968     		ldr	r1, [r1]
+ 214 0062 E1E7     		b	.L18
+ 215              	.L21:
+ 216 0064 013B     		subs	r3, r3, #1
+ 217 0066 5268     		ldr	r2, [r2, #4]
+ 218 0068 E1E7     		b	.L20
+ 219              	.L23:
+ 220 006a 0130     		adds	r0, r0, #1
+ 221 006c 1269     		ldr	r2, [r2, #16]
+ 222 006e E7E7     		b	.L22
+ 223              	.L25:
+ 224 0070 0138     		subs	r0, r0, #1
+ 225 0072 5269     		ldr	r2, [r2, #20]
+ 226 0074 E7E7     		b	.L24
+ 227              	.L27:
+ 228 0076 0120     		movs	r0, #1
+ARM GAS  /tmp/ccM84n8f.s 			page 5
+
+
+ 229 0078 EAE7     		b	.L16
+ 230              	.L36:
+ 231 007a 00BF     		.align	2
+ 232              	.L35:
+ 233 007c 00000000 		.word	ch
+ 234              		.size	chSysIntegrityCheckI, .-chSysIntegrityCheckI
+ 235              		.section	.text.chSysTimerHandlerI,"ax",%progbits
+ 236              		.align	1
+ 237              		.global	chSysTimerHandlerI
+ 238              		.syntax unified
+ 239              		.thumb
+ 240              		.thumb_func
+ 241              		.fpu fpv4-sp-d16
+ 242              		.type	chSysTimerHandlerI, %function
+ 243              	chSysTimerHandlerI:
+ 244              		@ args = 0, pretend = 0, frame = 0
+ 245              		@ frame_needed = 0, uses_anonymous_args = 0
+ 246 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 247 0004 194C     		ldr	r4, .L42
+ 248 0006 1A4B     		ldr	r3, .L42+4
+ 249 0008 E769     		ldr	r7, [r4, #28]
+ 250 000a 586A     		ldr	r0, [r3, #36]
+ 251 000c 0025     		movs	r5, #0
+ 252 000e 04F11C08 		add	r8, r4, #28
+ 253 0012 2E46     		mov	r6, r5
+ 254              	.L38:
+ 255 0014 A26A     		ldr	r2, [r4, #40]
+ 256 0016 BB68     		ldr	r3, [r7, #8]
+ 257 0018 811A     		subs	r1, r0, r2
+ 258 001a 8B42     		cmp	r3, r1
+ 259 001c 0CD9     		bls	.L40
+ 260 001e E169     		ldr	r1, [r4, #28]
+ 261 0020 4145     		cmp	r1, r8
+ 262 0022 21D0     		beq	.L37
+ 263 0024 1344     		add	r3, r3, r2
+ 264 0026 1B1A     		subs	r3, r3, r0
+ 265 0028 022B     		cmp	r3, #2
+ 266 002a 2CBF     		ite	cs
+ 267 002c C018     		addcs	r0, r0, r3
+ 268 002e 0230     		addcc	r0, r0, #2
+ 269 0030 BDE8F843 		pop	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 270 0034 FFF7FEBF 		b	stSetAlarm
+ 271              	.L40:
+ 272 0038 1344     		add	r3, r3, r2
+ 273 003a A362     		str	r3, [r4, #40]
+ 274 003c 3B68     		ldr	r3, [r7]
+ 275 003e D7F80C90 		ldr	r9, [r7, #12]
+ 276 0042 C3F80480 		str	r8, [r3, #4]
+ 277 0046 4345     		cmp	r3, r8
+ 278 0048 E361     		str	r3, [r4, #28]
+ 279 004a FD60     		str	r5, [r7, #12]
+ 280 004c 01D1     		bne	.L39
+ 281 004e FFF7FEFF 		bl	stStopAlarm
+ 282              	.L39:
+ 283              		.syntax unified
+ 284              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 285 0052 86F31188 		MSR basepri, r6
+ARM GAS  /tmp/ccM84n8f.s 			page 6
+
+
+ 286              	@ 0 "" 2
+ 287              		.thumb
+ 288              		.syntax unified
+ 289 0056 3869     		ldr	r0, [r7, #16]
+ 290 0058 C847     		blx	r9
+ 291 005a 2023     		movs	r3, #32
+ 292              		.syntax unified
+ 293              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 294 005c 83F31188 		MSR basepri, r3
+ 295              	@ 0 "" 2
+ 296              		.thumb
+ 297              		.syntax unified
+ 298 0060 034B     		ldr	r3, .L42+4
+ 299 0062 E769     		ldr	r7, [r4, #28]
+ 300 0064 586A     		ldr	r0, [r3, #36]
+ 301 0066 D5E7     		b	.L38
+ 302              	.L37:
+ 303 0068 BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 304              	.L43:
+ 305              		.align	2
+ 306              	.L42:
+ 307 006c 00000000 		.word	ch
+ 308 0070 000C0040 		.word	1073744896
+ 309              		.size	chSysTimerHandlerI, .-chSysTimerHandlerI
+ 310              		.section	.text.chSysGetStatusAndLockX,"ax",%progbits
+ 311              		.align	1
+ 312              		.global	chSysGetStatusAndLockX
+ 313              		.syntax unified
+ 314              		.thumb
+ 315              		.thumb_func
+ 316              		.fpu fpv4-sp-d16
+ 317              		.type	chSysGetStatusAndLockX, %function
+ 318              	chSysGetStatusAndLockX:
+ 319              		@ args = 0, pretend = 0, frame = 0
+ 320              		@ frame_needed = 0, uses_anonymous_args = 0
+ 321              		@ link register save eliminated.
+ 322              		.syntax unified
+ 323              	@ 535 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 324 0000 EFF31180 		MRS r0, basepri
+ 325              	@ 0 "" 2
+ 326              		.thumb
+ 327              		.syntax unified
+ 328 0004 20B9     		cbnz	r0, .L44
+ 329              		.syntax unified
+ 330              	@ 385 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 331 0006 EFF30583 		MRS r3, ipsr
+ 332              	@ 0 "" 2
+ 333              		.thumb
+ 334              		.syntax unified
+ 335 000a 2022     		movs	r2, #32
+ 336              		.syntax unified
+ 337              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 338 000c 82F31188 		MSR basepri, r2
+ 339              	@ 0 "" 2
+ 340              		.thumb
+ 341              		.syntax unified
+ 342              	.L44:
+ARM GAS  /tmp/ccM84n8f.s 			page 7
+
+
+ 343 0010 7047     		bx	lr
+ 344              		.size	chSysGetStatusAndLockX, .-chSysGetStatusAndLockX
+ 345              		.section	.text.chSysRestoreStatusX,"ax",%progbits
+ 346              		.align	1
+ 347              		.global	chSysRestoreStatusX
+ 348              		.syntax unified
+ 349              		.thumb
+ 350              		.thumb_func
+ 351              		.fpu fpv4-sp-d16
+ 352              		.type	chSysRestoreStatusX, %function
+ 353              	chSysRestoreStatusX:
+ 354              		@ args = 0, pretend = 0, frame = 0
+ 355              		@ frame_needed = 0, uses_anonymous_args = 0
+ 356 0000 10B5     		push	{r4, lr}
+ 357 0002 30B9     		cbnz	r0, .L47
+ 358              		.syntax unified
+ 359              	@ 385 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 360 0004 EFF30584 		MRS r4, ipsr
+ 361              	@ 0 "" 2
+ 362              		.thumb
+ 363              		.syntax unified
+ 364 0008 C4F30804 		ubfx	r4, r4, #0, #9
+ 365 000c 14B1     		cbz	r4, .L49
+ 366              		.syntax unified
+ 367              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 368 000e 80F31188 		MSR basepri, r0
+ 369              	@ 0 "" 2
+ 370              		.thumb
+ 371              		.syntax unified
+ 372              	.L47:
+ 373 0012 10BD     		pop	{r4, pc}
+ 374              	.L49:
+ 375 0014 FFF7FEFF 		bl	chSchRescheduleS
+ 376              		.syntax unified
+ 377              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 378 0018 84F31188 		MSR basepri, r4
+ 379              	@ 0 "" 2
+ 380              		.thumb
+ 381              		.syntax unified
+ 382 001c F9E7     		b	.L47
+ 383              		.size	chSysRestoreStatusX, .-chSysRestoreStatusX
+ 384              		.section	.text.chSysIsCounterWithinX,"ax",%progbits
+ 385              		.align	1
+ 386              		.global	chSysIsCounterWithinX
+ 387              		.syntax unified
+ 388              		.thumb
+ 389              		.thumb_func
+ 390              		.fpu fpv4-sp-d16
+ 391              		.type	chSysIsCounterWithinX, %function
+ 392              	chSysIsCounterWithinX:
+ 393              		@ args = 0, pretend = 0, frame = 0
+ 394              		@ frame_needed = 0, uses_anonymous_args = 0
+ 395              		@ link register save eliminated.
+ 396 0000 401A     		subs	r0, r0, r1
+ 397 0002 521A     		subs	r2, r2, r1
+ 398 0004 9042     		cmp	r0, r2
+ 399 0006 2CBF     		ite	cs
+ARM GAS  /tmp/ccM84n8f.s 			page 8
+
+
+ 400 0008 0020     		movcs	r0, #0
+ 401 000a 0120     		movcc	r0, #1
+ 402 000c 7047     		bx	lr
+ 403              		.size	chSysIsCounterWithinX, .-chSysIsCounterWithinX
+ 404              		.section	.text.chSysPolledDelayX,"ax",%progbits
+ 405              		.align	1
+ 406              		.global	chSysPolledDelayX
+ 407              		.syntax unified
+ 408              		.thumb
+ 409              		.thumb_func
+ 410              		.fpu fpv4-sp-d16
+ 411              		.type	chSysPolledDelayX, %function
+ 412              	chSysPolledDelayX:
+ 413              		@ args = 0, pretend = 0, frame = 0
+ 414              		@ frame_needed = 0, uses_anonymous_args = 0
+ 415              		@ link register save eliminated.
+ 416 0000 034B     		ldr	r3, .L54
+ 417 0002 5968     		ldr	r1, [r3, #4]
+ 418              	.L52:
+ 419 0004 5A68     		ldr	r2, [r3, #4]
+ 420 0006 521A     		subs	r2, r2, r1
+ 421 0008 9042     		cmp	r0, r2
+ 422 000a FBD8     		bhi	.L52
+ 423 000c 7047     		bx	lr
+ 424              	.L55:
+ 425 000e 00BF     		.align	2
+ 426              	.L54:
+ 427 0010 001000E0 		.word	-536866816
+ 428              		.size	chSysPolledDelayX, .-chSysPolledDelayX
+ 429              		.section	.rodata.chSysInit.str1.1,"aMS",%progbits,1
+ 430              	.LC0:
+ 431 0000 69646C65 		.ascii	"idle\000"
+ 431      00
+ 432              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccM84n8f.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 chsys.c
+     /tmp/ccM84n8f.s:15     .text._idle_thread:0000000000000000 $t
+     /tmp/ccM84n8f.s:21     .text._idle_thread:0000000000000000 _idle_thread
+     /tmp/ccM84n8f.s:36     .text.chSysInit:0000000000000000 $t
+     /tmp/ccM84n8f.s:43     .text.chSysInit:0000000000000000 chSysInit
+     /tmp/ccM84n8f.s:107    .text.chSysInit:0000000000000084 $d
+     /tmp/ccM84n8f.s:117    .text.chSysHalt:0000000000000000 $t
+     /tmp/ccM84n8f.s:124    .text.chSysHalt:0000000000000000 chSysHalt
+     /tmp/ccM84n8f.s:142    .text.chSysHalt:0000000000000008 $d
+     /tmp/ccM84n8f.s:145    .text.chSysIntegrityCheckI:0000000000000000 $t
+     /tmp/ccM84n8f.s:152    .text.chSysIntegrityCheckI:0000000000000000 chSysIntegrityCheckI
+     /tmp/ccM84n8f.s:233    .text.chSysIntegrityCheckI:000000000000007c $d
+     /tmp/ccM84n8f.s:236    .text.chSysTimerHandlerI:0000000000000000 $t
+     /tmp/ccM84n8f.s:243    .text.chSysTimerHandlerI:0000000000000000 chSysTimerHandlerI
+     /tmp/ccM84n8f.s:307    .text.chSysTimerHandlerI:000000000000006c $d
+     /tmp/ccM84n8f.s:311    .text.chSysGetStatusAndLockX:0000000000000000 $t
+     /tmp/ccM84n8f.s:318    .text.chSysGetStatusAndLockX:0000000000000000 chSysGetStatusAndLockX
+     /tmp/ccM84n8f.s:346    .text.chSysRestoreStatusX:0000000000000000 $t
+     /tmp/ccM84n8f.s:353    .text.chSysRestoreStatusX:0000000000000000 chSysRestoreStatusX
+     /tmp/ccM84n8f.s:385    .text.chSysIsCounterWithinX:0000000000000000 $t
+     /tmp/ccM84n8f.s:392    .text.chSysIsCounterWithinX:0000000000000000 chSysIsCounterWithinX
+     /tmp/ccM84n8f.s:405    .text.chSysPolledDelayX:0000000000000000 $t
+     /tmp/ccM84n8f.s:412    .text.chSysPolledDelayX:0000000000000000 chSysPolledDelayX
+     /tmp/ccM84n8f.s:427    .text.chSysPolledDelayX:0000000000000010 $d
+
+UNDEFINED SYMBOLS
+_scheduler_init
+_vt_init
+_tm_init
+_core_init
+_heap_init
+_thread_init
+chThdCreateStatic
+ch
+ch_debug
+stSetAlarm
+stStopAlarm
+chSchRescheduleS

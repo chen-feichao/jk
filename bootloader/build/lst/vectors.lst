@@ -1,0 +1,518 @@
+ARM GAS  /tmp/cctR25UY.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"vectors.c"
+  14              		.section	.text._unhandled_exception,"ax",%progbits
+  15              		.align	1
+  16              		.global	_unhandled_exception
+  17              		.syntax unified
+  18              		.thumb
+  19              		.thumb_func
+  20              		.fpu fpv4-sp-d16
+  21              		.type	_unhandled_exception, %function
+  22              	_unhandled_exception:
+  23              		@ Volatile: function does not return.
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27              	.L2:
+  28 0000 FEE7     		b	.L2
+  29              		.size	_unhandled_exception, .-_unhandled_exception
+  30              		.weak	Vector1BC
+  31              		.thumb_set Vector1BC,_unhandled_exception
+  32              		.weak	Vector1B8
+  33              		.thumb_set Vector1B8,_unhandled_exception
+  34              		.weak	Vector1B4
+  35              		.thumb_set Vector1B4,_unhandled_exception
+  36              		.weak	Vector1B0
+  37              		.thumb_set Vector1B0,_unhandled_exception
+  38              		.weak	Vector1AC
+  39              		.thumb_set Vector1AC,_unhandled_exception
+  40              		.weak	Vector1A8
+  41              		.thumb_set Vector1A8,_unhandled_exception
+  42              		.weak	Vector1A4
+  43              		.thumb_set Vector1A4,_unhandled_exception
+  44              		.weak	Vector1A0
+  45              		.thumb_set Vector1A0,_unhandled_exception
+  46              		.weak	Vector19C
+  47              		.thumb_set Vector19C,_unhandled_exception
+  48              		.weak	Vector198
+  49              		.thumb_set Vector198,_unhandled_exception
+  50              		.weak	Vector194
+  51              		.thumb_set Vector194,_unhandled_exception
+  52              		.weak	Vector190
+  53              		.thumb_set Vector190,_unhandled_exception
+  54              		.weak	Vector18C
+  55              		.thumb_set Vector18C,_unhandled_exception
+  56              		.weak	Vector188
+  57              		.thumb_set Vector188,_unhandled_exception
+ARM GAS  /tmp/cctR25UY.s 			page 2
+
+
+  58              		.weak	Vector184
+  59              		.thumb_set Vector184,_unhandled_exception
+  60              		.weak	Vector180
+  61              		.thumb_set Vector180,_unhandled_exception
+  62              		.weak	Vector17C
+  63              		.thumb_set Vector17C,_unhandled_exception
+  64              		.weak	Vector178
+  65              		.thumb_set Vector178,_unhandled_exception
+  66              		.weak	Vector174
+  67              		.thumb_set Vector174,_unhandled_exception
+  68              		.weak	Vector170
+  69              		.thumb_set Vector170,_unhandled_exception
+  70              		.weak	Vector16C
+  71              		.thumb_set Vector16C,_unhandled_exception
+  72              		.weak	Vector168
+  73              		.thumb_set Vector168,_unhandled_exception
+  74              		.weak	Vector164
+  75              		.thumb_set Vector164,_unhandled_exception
+  76              		.weak	Vector160
+  77              		.thumb_set Vector160,_unhandled_exception
+  78              		.weak	Vector15C
+  79              		.thumb_set Vector15C,_unhandled_exception
+  80              		.weak	Vector158
+  81              		.thumb_set Vector158,_unhandled_exception
+  82              		.weak	Vector154
+  83              		.thumb_set Vector154,_unhandled_exception
+  84              		.weak	Vector150
+  85              		.thumb_set Vector150,_unhandled_exception
+  86              		.weak	Vector14C
+  87              		.thumb_set Vector14C,_unhandled_exception
+  88              		.weak	Vector148
+  89              		.thumb_set Vector148,_unhandled_exception
+  90              		.weak	Vector144
+  91              		.thumb_set Vector144,_unhandled_exception
+  92              		.weak	Vector140
+  93              		.thumb_set Vector140,_unhandled_exception
+  94              		.weak	Vector13C
+  95              		.thumb_set Vector13C,_unhandled_exception
+  96              		.weak	Vector138
+  97              		.thumb_set Vector138,_unhandled_exception
+  98              		.weak	Vector134
+  99              		.thumb_set Vector134,_unhandled_exception
+ 100              		.weak	Vector130
+ 101              		.thumb_set Vector130,_unhandled_exception
+ 102              		.weak	Vector12C
+ 103              		.thumb_set Vector12C,_unhandled_exception
+ 104              		.weak	Vector128
+ 105              		.thumb_set Vector128,_unhandled_exception
+ 106              		.weak	Vector124
+ 107              		.thumb_set Vector124,_unhandled_exception
+ 108              		.weak	Vector120
+ 109              		.thumb_set Vector120,_unhandled_exception
+ 110              		.weak	Vector11C
+ 111              		.thumb_set Vector11C,_unhandled_exception
+ 112              		.weak	Vector118
+ 113              		.thumb_set Vector118,_unhandled_exception
+ 114              		.weak	Vector114
+ARM GAS  /tmp/cctR25UY.s 			page 3
+
+
+ 115              		.thumb_set Vector114,_unhandled_exception
+ 116              		.weak	Vector110
+ 117              		.thumb_set Vector110,_unhandled_exception
+ 118              		.weak	Vector10C
+ 119              		.thumb_set Vector10C,_unhandled_exception
+ 120              		.weak	Vector108
+ 121              		.thumb_set Vector108,_unhandled_exception
+ 122              		.weak	Vector104
+ 123              		.thumb_set Vector104,_unhandled_exception
+ 124              		.weak	Vector100
+ 125              		.thumb_set Vector100,_unhandled_exception
+ 126              		.weak	VectorFC
+ 127              		.thumb_set VectorFC,_unhandled_exception
+ 128              		.weak	VectorF8
+ 129              		.thumb_set VectorF8,_unhandled_exception
+ 130              		.weak	VectorF4
+ 131              		.thumb_set VectorF4,_unhandled_exception
+ 132              		.weak	VectorF0
+ 133              		.thumb_set VectorF0,_unhandled_exception
+ 134              		.weak	VectorEC
+ 135              		.thumb_set VectorEC,_unhandled_exception
+ 136              		.weak	VectorE8
+ 137              		.thumb_set VectorE8,_unhandled_exception
+ 138              		.weak	VectorE4
+ 139              		.thumb_set VectorE4,_unhandled_exception
+ 140              		.weak	VectorE0
+ 141              		.thumb_set VectorE0,_unhandled_exception
+ 142              		.weak	VectorDC
+ 143              		.thumb_set VectorDC,_unhandled_exception
+ 144              		.weak	VectorD8
+ 145              		.thumb_set VectorD8,_unhandled_exception
+ 146              		.weak	VectorD4
+ 147              		.thumb_set VectorD4,_unhandled_exception
+ 148              		.weak	VectorD0
+ 149              		.thumb_set VectorD0,_unhandled_exception
+ 150              		.weak	VectorCC
+ 151              		.thumb_set VectorCC,_unhandled_exception
+ 152              		.weak	VectorC8
+ 153              		.thumb_set VectorC8,_unhandled_exception
+ 154              		.weak	VectorC4
+ 155              		.thumb_set VectorC4,_unhandled_exception
+ 156              		.weak	VectorC0
+ 157              		.thumb_set VectorC0,_unhandled_exception
+ 158              		.weak	VectorBC
+ 159              		.thumb_set VectorBC,_unhandled_exception
+ 160              		.weak	VectorB8
+ 161              		.thumb_set VectorB8,_unhandled_exception
+ 162              		.weak	VectorB4
+ 163              		.thumb_set VectorB4,_unhandled_exception
+ 164              		.weak	VectorB0
+ 165              		.thumb_set VectorB0,_unhandled_exception
+ 166              		.weak	VectorAC
+ 167              		.thumb_set VectorAC,_unhandled_exception
+ 168              		.weak	VectorA8
+ 169              		.thumb_set VectorA8,_unhandled_exception
+ 170              		.weak	VectorA4
+ 171              		.thumb_set VectorA4,_unhandled_exception
+ARM GAS  /tmp/cctR25UY.s 			page 4
+
+
+ 172              		.weak	VectorA0
+ 173              		.thumb_set VectorA0,_unhandled_exception
+ 174              		.weak	Vector9C
+ 175              		.thumb_set Vector9C,_unhandled_exception
+ 176              		.weak	Vector98
+ 177              		.thumb_set Vector98,_unhandled_exception
+ 178              		.weak	Vector94
+ 179              		.thumb_set Vector94,_unhandled_exception
+ 180              		.weak	Vector90
+ 181              		.thumb_set Vector90,_unhandled_exception
+ 182              		.weak	Vector8C
+ 183              		.thumb_set Vector8C,_unhandled_exception
+ 184              		.weak	Vector88
+ 185              		.thumb_set Vector88,_unhandled_exception
+ 186              		.weak	Vector84
+ 187              		.thumb_set Vector84,_unhandled_exception
+ 188              		.weak	Vector80
+ 189              		.thumb_set Vector80,_unhandled_exception
+ 190              		.weak	Vector7C
+ 191              		.thumb_set Vector7C,_unhandled_exception
+ 192              		.weak	Vector78
+ 193              		.thumb_set Vector78,_unhandled_exception
+ 194              		.weak	Vector74
+ 195              		.thumb_set Vector74,_unhandled_exception
+ 196              		.weak	Vector70
+ 197              		.thumb_set Vector70,_unhandled_exception
+ 198              		.weak	Vector6C
+ 199              		.thumb_set Vector6C,_unhandled_exception
+ 200              		.weak	Vector68
+ 201              		.thumb_set Vector68,_unhandled_exception
+ 202              		.weak	Vector64
+ 203              		.thumb_set Vector64,_unhandled_exception
+ 204              		.weak	Vector60
+ 205              		.thumb_set Vector60,_unhandled_exception
+ 206              		.weak	Vector5C
+ 207              		.thumb_set Vector5C,_unhandled_exception
+ 208              		.weak	Vector58
+ 209              		.thumb_set Vector58,_unhandled_exception
+ 210              		.weak	Vector54
+ 211              		.thumb_set Vector54,_unhandled_exception
+ 212              		.weak	Vector50
+ 213              		.thumb_set Vector50,_unhandled_exception
+ 214              		.weak	Vector4C
+ 215              		.thumb_set Vector4C,_unhandled_exception
+ 216              		.weak	Vector48
+ 217              		.thumb_set Vector48,_unhandled_exception
+ 218              		.weak	Vector44
+ 219              		.thumb_set Vector44,_unhandled_exception
+ 220              		.weak	Vector40
+ 221              		.thumb_set Vector40,_unhandled_exception
+ 222              		.weak	SysTick_Handler
+ 223              		.thumb_set SysTick_Handler,_unhandled_exception
+ 224              		.weak	PendSV_Handler
+ 225              		.thumb_set PendSV_Handler,_unhandled_exception
+ 226              		.weak	Vector34
+ 227              		.thumb_set Vector34,_unhandled_exception
+ 228              		.weak	DebugMon_Handler
+ARM GAS  /tmp/cctR25UY.s 			page 5
+
+
+ 229              		.thumb_set DebugMon_Handler,_unhandled_exception
+ 230              		.weak	SVC_Handler
+ 231              		.thumb_set SVC_Handler,_unhandled_exception
+ 232              		.weak	Vector28
+ 233              		.thumb_set Vector28,_unhandled_exception
+ 234              		.weak	Vector24
+ 235              		.thumb_set Vector24,_unhandled_exception
+ 236              		.weak	Vector20
+ 237              		.thumb_set Vector20,_unhandled_exception
+ 238              		.weak	Vector1C
+ 239              		.thumb_set Vector1C,_unhandled_exception
+ 240              		.weak	UsageFault_Handler
+ 241              		.thumb_set UsageFault_Handler,_unhandled_exception
+ 242              		.weak	BusFault_Handler
+ 243              		.thumb_set BusFault_Handler,_unhandled_exception
+ 244              		.weak	MemManage_Handler
+ 245              		.thumb_set MemManage_Handler,_unhandled_exception
+ 246              		.weak	HardFault_Handler
+ 247              		.thumb_set HardFault_Handler,_unhandled_exception
+ 248              		.weak	NMI_Handler
+ 249              		.thumb_set NMI_Handler,_unhandled_exception
+ 250              		.global	_vectors
+ 251              		.section	.vectors,"aw",%progbits
+ 252              		.align	7
+ 253              		.type	_vectors, %object
+ 254              		.size	_vectors, 448
+ 255              	_vectors:
+ 256 0000 00000000 		.word	__main_stack_end__
+ 257 0004 00000000 		.word	Reset_Handler
+ 258 0008 00000000 		.word	NMI_Handler
+ 259 000c 00000000 		.word	HardFault_Handler
+ 260 0010 00000000 		.word	MemManage_Handler
+ 261 0014 00000000 		.word	BusFault_Handler
+ 262 0018 00000000 		.word	UsageFault_Handler
+ 263 001c 00000000 		.word	Vector1C
+ 264 0020 00000000 		.word	Vector20
+ 265 0024 00000000 		.word	Vector24
+ 266 0028 00000000 		.word	Vector28
+ 267 002c 00000000 		.word	SVC_Handler
+ 268 0030 00000000 		.word	DebugMon_Handler
+ 269 0034 00000000 		.word	Vector34
+ 270 0038 00000000 		.word	PendSV_Handler
+ 271 003c 00000000 		.word	SysTick_Handler
+ 272 0040 00000000 		.word	Vector40
+ 273 0044 00000000 		.word	Vector44
+ 274 0048 00000000 		.word	Vector48
+ 275 004c 00000000 		.word	Vector4C
+ 276 0050 00000000 		.word	Vector50
+ 277 0054 00000000 		.word	Vector54
+ 278 0058 00000000 		.word	Vector58
+ 279 005c 00000000 		.word	Vector5C
+ 280 0060 00000000 		.word	Vector60
+ 281 0064 00000000 		.word	Vector64
+ 282 0068 00000000 		.word	Vector68
+ 283 006c 00000000 		.word	Vector6C
+ 284 0070 00000000 		.word	Vector70
+ 285 0074 00000000 		.word	Vector74
+ARM GAS  /tmp/cctR25UY.s 			page 6
+
+
+ 286 0078 00000000 		.word	Vector78
+ 287 007c 00000000 		.word	Vector7C
+ 288 0080 00000000 		.word	Vector80
+ 289 0084 00000000 		.word	Vector84
+ 290 0088 00000000 		.word	Vector88
+ 291 008c 00000000 		.word	Vector8C
+ 292 0090 00000000 		.word	Vector90
+ 293 0094 00000000 		.word	Vector94
+ 294 0098 00000000 		.word	Vector98
+ 295 009c 00000000 		.word	Vector9C
+ 296 00a0 00000000 		.word	VectorA0
+ 297 00a4 00000000 		.word	VectorA4
+ 298 00a8 00000000 		.word	VectorA8
+ 299 00ac 00000000 		.word	VectorAC
+ 300 00b0 00000000 		.word	VectorB0
+ 301 00b4 00000000 		.word	VectorB4
+ 302 00b8 00000000 		.word	VectorB8
+ 303 00bc 00000000 		.word	VectorBC
+ 304 00c0 00000000 		.word	VectorC0
+ 305 00c4 00000000 		.word	VectorC4
+ 306 00c8 00000000 		.word	VectorC8
+ 307 00cc 00000000 		.word	VectorCC
+ 308 00d0 00000000 		.word	VectorD0
+ 309 00d4 00000000 		.word	VectorD4
+ 310 00d8 00000000 		.word	VectorD8
+ 311 00dc 00000000 		.word	VectorDC
+ 312 00e0 00000000 		.word	VectorE0
+ 313 00e4 00000000 		.word	VectorE4
+ 314 00e8 00000000 		.word	VectorE8
+ 315 00ec 00000000 		.word	VectorEC
+ 316 00f0 00000000 		.word	VectorF0
+ 317 00f4 00000000 		.word	VectorF4
+ 318 00f8 00000000 		.word	VectorF8
+ 319 00fc 00000000 		.word	VectorFC
+ 320 0100 00000000 		.word	Vector100
+ 321 0104 00000000 		.word	Vector104
+ 322 0108 00000000 		.word	Vector108
+ 323 010c 00000000 		.word	Vector10C
+ 324 0110 00000000 		.word	Vector110
+ 325 0114 00000000 		.word	Vector114
+ 326 0118 00000000 		.word	Vector118
+ 327 011c 00000000 		.word	Vector11C
+ 328 0120 00000000 		.word	Vector120
+ 329 0124 00000000 		.word	Vector124
+ 330 0128 00000000 		.word	Vector128
+ 331 012c 00000000 		.word	Vector12C
+ 332 0130 00000000 		.word	Vector130
+ 333 0134 00000000 		.word	Vector134
+ 334 0138 00000000 		.word	Vector138
+ 335 013c 00000000 		.word	Vector13C
+ 336 0140 00000000 		.word	Vector140
+ 337 0144 00000000 		.word	Vector144
+ 338 0148 00000000 		.word	Vector148
+ 339 014c 00000000 		.word	Vector14C
+ 340 0150 00000000 		.word	Vector150
+ 341 0154 00000000 		.word	Vector154
+ 342 0158 00000000 		.word	Vector158
+ARM GAS  /tmp/cctR25UY.s 			page 7
+
+
+ 343 015c 00000000 		.word	Vector15C
+ 344 0160 00000000 		.word	Vector160
+ 345 0164 00000000 		.word	Vector164
+ 346 0168 00000000 		.word	Vector168
+ 347 016c 00000000 		.word	Vector16C
+ 348 0170 00000000 		.word	Vector170
+ 349 0174 00000000 		.word	Vector174
+ 350 0178 00000000 		.word	Vector178
+ 351 017c 00000000 		.word	Vector17C
+ 352 0180 00000000 		.word	Vector180
+ 353 0184 00000000 		.word	Vector184
+ 354 0188 00000000 		.word	Vector188
+ 355 018c 00000000 		.word	Vector18C
+ 356 0190 00000000 		.word	Vector190
+ 357 0194 00000000 		.word	Vector194
+ 358 0198 00000000 		.word	Vector198
+ 359 019c 00000000 		.word	Vector19C
+ 360 01a0 00000000 		.word	Vector1A0
+ 361 01a4 00000000 		.word	Vector1A4
+ 362 01a8 00000000 		.word	Vector1A8
+ 363 01ac 00000000 		.word	Vector1AC
+ 364 01b0 00000000 		.word	Vector1B0
+ 365 01b4 00000000 		.word	Vector1B4
+ 366 01b8 00000000 		.word	Vector1B8
+ 367 01bc 00000000 		.word	Vector1BC
+ 368              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/cctR25UY.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 vectors.c
+     /tmp/cctR25UY.s:15     .text._unhandled_exception:0000000000000000 $t
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 _unhandled_exception
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1BC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1B8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1B4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1B0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1AC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1A8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1A4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1A0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector19C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector198
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector194
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector190
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector18C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector188
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector184
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector180
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector17C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector178
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector174
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector170
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector16C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector168
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector164
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector160
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector15C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector158
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector154
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector150
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector14C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector148
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector144
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector140
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector13C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector138
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector134
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector130
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector12C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector128
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector124
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector120
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector11C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector118
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector114
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector110
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector10C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector108
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector104
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector100
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorFC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorF8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorF4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorF0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorEC
+ARM GAS  /tmp/cctR25UY.s 			page 9
+
+
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorE8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorE4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorE0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorDC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorD8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorD4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorD0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorCC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorC8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorC4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorC0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorBC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorB8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorB4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorB0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorAC
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorA8
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorA4
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 VectorA0
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector9C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector98
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector94
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector90
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector8C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector88
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector84
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector80
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector7C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector78
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector74
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector70
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector6C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector68
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector64
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector60
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector5C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector58
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector54
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector50
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector4C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector48
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector44
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector40
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 SysTick_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 PendSV_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector34
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 DebugMon_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 SVC_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector28
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector24
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector20
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 Vector1C
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 UsageFault_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 BusFault_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 MemManage_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 HardFault_Handler
+     /tmp/cctR25UY.s:22     .text._unhandled_exception:0000000000000000 NMI_Handler
+ARM GAS  /tmp/cctR25UY.s 			page 10
+
+
+     /tmp/cctR25UY.s:255    .vectors:0000000000000000 _vectors
+     /tmp/cctR25UY.s:252    .vectors:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+__main_stack_end__
+Reset_Handler

@@ -1,0 +1,550 @@
+ARM GAS  /tmp/ccOXcSkb.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"sys_console.cpp"
+  14              		.section	.text._ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc, %function
+  21              	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  25 0002 42F21074 		movw	r4, #10000
+  26 0006 4C43     		muls	r4, r1, r4
+  27 0008 0646     		mov	r6, r0
+  28 000a 571E     		subs	r7, r2, #1
+  29 000c 0025     		movs	r5, #0
+  30 000e 04F2E734 		addw	r4, r4, #999
+  31 0012 4FF47A71 		mov	r1, #1000
+  32 0016 B4FBF1F4 		udiv	r4, r4, r1
+  33              	.L4:
+  34 001a 17F8013F 		ldrb	r3, [r7, #1]!	@ zero_extendqisi2
+  35 001e 93B1     		cbz	r3, .L1
+  36 0020 0A2B     		cmp	r3, #10
+  37 0022 07D1     		bne	.L3
+  38 0024 3368     		ldr	r3, [r6]
+  39 0026 2246     		mov	r2, r4
+  40 0028 1B69     		ldr	r3, [r3, #16]
+  41 002a 0D21     		movs	r1, #13
+  42 002c 3046     		mov	r0, r6
+  43 002e 9847     		blx	r3
+  44 0030 48B9     		cbnz	r0, .L1
+  45 0032 0135     		adds	r5, r5, #1
+  46              	.L3:
+  47 0034 3368     		ldr	r3, [r6]
+  48 0036 3978     		ldrb	r1, [r7]	@ zero_extendqisi2
+  49 0038 1B69     		ldr	r3, [r3, #16]
+  50 003a 2246     		mov	r2, r4
+  51 003c 3046     		mov	r0, r6
+  52 003e 9847     		blx	r3
+  53 0040 08B9     		cbnz	r0, .L1
+  54 0042 0135     		adds	r5, r5, #1
+  55 0044 E9E7     		b	.L4
+  56              	.L1:
+  57 0046 2846     		mov	r0, r5
+ARM GAS  /tmp/ccOXcSkb.s 			page 2
+
+
+  58 0048 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+  59              		.size	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc, .-_ZN2osL18writeExpandingCrLfEP11BaseChannel
+  60              		.section	.text._ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list,"ax",%progbits
+  61              		.align	1
+  62              		.syntax unified
+  63              		.thumb
+  64              		.thumb_func
+  65              		.fpu fpv4-sp-d16
+  66              		.type	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list, %function
+  67              	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list:
+  68              		@ args = 0, pretend = 0, frame = 24
+  69              		@ frame_needed = 0, uses_anonymous_args = 0
+  70 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+  71 0004 134C     		ldr	r4, .L9
+  72 0006 144D     		ldr	r5, .L9+4
+  73 0008 87B0     		sub	sp, sp, #28
+  74 000a 0646     		mov	r6, r0
+  75 000c 2046     		mov	r0, r4
+  76 000e 0F46     		mov	r7, r1
+  77 0010 9046     		mov	r8, r2
+  78 0012 9946     		mov	r9, r3
+  79 0014 FFF7FEFF 		bl	_ZN10chibios_rt5Mutex4lockEv
+  80 0018 0023     		movs	r3, #0
+  81 001a 2946     		mov	r1, r5
+  82 001c 01A8     		add	r0, sp, #4
+  83 001e 4FF48072 		mov	r2, #256
+  84 0022 FFF7FEFF 		bl	msObjectInit
+  85 0026 4A46     		mov	r2, r9
+  86 0028 4146     		mov	r1, r8
+  87 002a 01A8     		add	r0, sp, #4
+  88 002c FFF7FEFF 		bl	chvprintf
+  89 0030 019B     		ldr	r3, [sp, #4]
+  90 0032 0021     		movs	r1, #0
+  91 0034 9B68     		ldr	r3, [r3, #8]
+  92 0036 01A8     		add	r0, sp, #4
+  93 0038 9847     		blx	r3
+  94 003a 2A46     		mov	r2, r5
+  95 003c 3946     		mov	r1, r7
+  96 003e 3046     		mov	r0, r6
+  97 0040 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+  98 0044 0546     		mov	r5, r0
+  99 0046 2046     		mov	r0, r4
+ 100 0048 FFF7FEFF 		bl	_ZN10chibios_rt5Mutex6unlockEv
+ 101 004c 2846     		mov	r0, r5
+ 102 004e 07B0     		add	sp, sp, #28
+ 103              		@ sp needed
+ 104 0050 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 105              	.L10:
+ 106              		.align	2
+ 107              	.L9:
+ 108 0054 00000000 		.word	.LANCHOR0
+ 109 0058 00000000 		.word	.LANCHOR1
+ 110              		.size	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list, .-_ZN2osL12genericPrintEP11BaseChannel
+ 111              		.section	.text._ZN2os9lowsyslogEPKcz,"ax",%progbits
+ 112              		.align	1
+ 113              		.global	_ZN2os9lowsyslogEPKcz
+ 114              		.syntax unified
+ARM GAS  /tmp/ccOXcSkb.s 			page 3
+
+
+ 115              		.thumb
+ 116              		.thumb_func
+ 117              		.fpu fpv4-sp-d16
+ 118              		.type	_ZN2os9lowsyslogEPKcz, %function
+ 119              	_ZN2os9lowsyslogEPKcz:
+ 120              		@ args = 4, pretend = 16, frame = 8
+ 121              		@ frame_needed = 0, uses_anonymous_args = 1
+ 122 0000 0FB4     		push	{r0, r1, r2, r3}
+ 123 0002 07B5     		push	{r0, r1, r2, lr}
+ 124 0004 04AB     		add	r3, sp, #16
+ 125 0006 4FF47A71 		mov	r1, #1000
+ 126 000a 53F8042B 		ldr	r2, [r3], #4
+ 127 000e 0448     		ldr	r0, .L12
+ 128 0010 0193     		str	r3, [sp, #4]
+ 129 0012 FFF7FEFF 		bl	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
+ 130 0016 03B0     		add	sp, sp, #12
+ 131              		@ sp needed
+ 132 0018 5DF804EB 		ldr	lr, [sp], #4
+ 133 001c 04B0     		add	sp, sp, #16
+ 134 001e 7047     		bx	lr
+ 135              	.L13:
+ 136              		.align	2
+ 137              	.L12:
+ 138 0020 00000000 		.word	SD1
+ 139              		.size	_ZN2os9lowsyslogEPKcz, .-_ZN2os9lowsyslogEPKcz
+ 140              		.section	.text._ZN2os6Logger7printlnEPKcz,"ax",%progbits
+ 141              		.align	1
+ 142              		.global	_ZN2os6Logger7printlnEPKcz
+ 143              		.syntax unified
+ 144              		.thumb
+ 145              		.thumb_func
+ 146              		.fpu fpv4-sp-d16
+ 147              		.type	_ZN2os6Logger7printlnEPKcz, %function
+ 148              	_ZN2os6Logger7printlnEPKcz:
+ 149              		@ args = 4, pretend = 12, frame = 8
+ 150              		@ frame_needed = 0, uses_anonymous_args = 1
+ 151 0000 0EB4     		push	{r1, r2, r3}
+ 152 0002 2DE9F741 		push	{r0, r1, r2, r4, r5, r6, r7, r8, lr}
+ 153 0006 164E     		ldr	r6, .L15
+ 154 0008 164C     		ldr	r4, .L15+4
+ 155 000a 09AD     		add	r5, sp, #36
+ 156 000c 8046     		mov	r8, r0
+ 157 000e 3046     		mov	r0, r6
+ 158 0010 55F8047B 		ldr	r7, [r5], #4
+ 159 0014 FFF7FEFF 		bl	_ZN10chibios_rt5Mutex4lockEv
+ 160 0018 D8F80020 		ldr	r2, [r8]
+ 161 001c 4FF47A71 		mov	r1, #1000
+ 162 0020 2046     		mov	r0, r4
+ 163 0022 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 164 0026 104A     		ldr	r2, .L15+8
+ 165 0028 4FF47A71 		mov	r1, #1000
+ 166 002c 2046     		mov	r0, r4
+ 167 002e FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 168 0032 2B46     		mov	r3, r5
+ 169 0034 3A46     		mov	r2, r7
+ 170 0036 4FF47A71 		mov	r1, #1000
+ 171 003a 2046     		mov	r0, r4
+ARM GAS  /tmp/ccOXcSkb.s 			page 4
+
+
+ 172 003c 0195     		str	r5, [sp, #4]
+ 173 003e FFF7FEFF 		bl	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
+ 174 0042 0A4A     		ldr	r2, .L15+12
+ 175 0044 4FF47A71 		mov	r1, #1000
+ 176 0048 2046     		mov	r0, r4
+ 177 004a FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 178 004e 3046     		mov	r0, r6
+ 179 0050 FFF7FEFF 		bl	_ZN10chibios_rt5Mutex6unlockEv
+ 180 0054 03B0     		add	sp, sp, #12
+ 181              		@ sp needed
+ 182 0056 BDE8F041 		pop	{r4, r5, r6, r7, r8, lr}
+ 183 005a 03B0     		add	sp, sp, #12
+ 184 005c 7047     		bx	lr
+ 185              	.L16:
+ 186 005e 00BF     		.align	2
+ 187              	.L15:
+ 188 0060 00000000 		.word	.LANCHOR0
+ 189 0064 00000000 		.word	SD1
+ 190 0068 00000000 		.word	.LC0
+ 191 006c 03000000 		.word	.LC1
+ 192              		.size	_ZN2os6Logger7printlnEPKcz, .-_ZN2os6Logger7printlnEPKcz
+ 193              		.section	.text._ZN2os6Logger4putsEPKc,"ax",%progbits
+ 194              		.align	1
+ 195              		.global	_ZN2os6Logger4putsEPKc
+ 196              		.syntax unified
+ 197              		.thumb
+ 198              		.thumb_func
+ 199              		.fpu fpv4-sp-d16
+ 200              		.type	_ZN2os6Logger4putsEPKc, %function
+ 201              	_ZN2os6Logger4putsEPKc:
+ 202              		@ args = 0, pretend = 0, frame = 0
+ 203              		@ frame_needed = 0, uses_anonymous_args = 0
+ 204 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 205 0002 124D     		ldr	r5, .L18
+ 206 0004 124C     		ldr	r4, .L18+4
+ 207 0006 0746     		mov	r7, r0
+ 208 0008 2846     		mov	r0, r5
+ 209 000a 0E46     		mov	r6, r1
+ 210 000c FFF7FEFF 		bl	_ZN10chibios_rt5Mutex4lockEv
+ 211 0010 3A68     		ldr	r2, [r7]
+ 212 0012 4FF47A71 		mov	r1, #1000
+ 213 0016 2046     		mov	r0, r4
+ 214 0018 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 215 001c 0D4A     		ldr	r2, .L18+8
+ 216 001e 4FF47A71 		mov	r1, #1000
+ 217 0022 2046     		mov	r0, r4
+ 218 0024 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 219 0028 3246     		mov	r2, r6
+ 220 002a 4FF47A71 		mov	r1, #1000
+ 221 002e 2046     		mov	r0, r4
+ 222 0030 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 223 0034 2046     		mov	r0, r4
+ 224 0036 084A     		ldr	r2, .L18+12
+ 225 0038 4FF47A71 		mov	r1, #1000
+ 226 003c FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 227 0040 2846     		mov	r0, r5
+ 228 0042 BDE8F840 		pop	{r3, r4, r5, r6, r7, lr}
+ARM GAS  /tmp/ccOXcSkb.s 			page 5
+
+
+ 229 0046 FFF7FEBF 		b	_ZN10chibios_rt5Mutex6unlockEv
+ 230              	.L19:
+ 231 004a 00BF     		.align	2
+ 232              	.L18:
+ 233 004c 00000000 		.word	.LANCHOR0
+ 234 0050 00000000 		.word	SD1
+ 235 0054 00000000 		.word	.LC0
+ 236 0058 03000000 		.word	.LC1
+ 237              		.size	_ZN2os6Logger4putsEPKc, .-_ZN2os6Logger4putsEPKc
+ 238              		.section	.text._ZN2os14setStdIOStreamEP11BaseChannelj,"ax",%progbits
+ 239              		.align	1
+ 240              		.global	_ZN2os14setStdIOStreamEP11BaseChannelj
+ 241              		.syntax unified
+ 242              		.thumb
+ 243              		.thumb_func
+ 244              		.fpu fpv4-sp-d16
+ 245              		.type	_ZN2os14setStdIOStreamEP11BaseChannelj, %function
+ 246              	_ZN2os14setStdIOStreamEP11BaseChannelj:
+ 247              		@ args = 0, pretend = 0, frame = 0
+ 248              		@ frame_needed = 0, uses_anonymous_args = 0
+ 249 0000 70B5     		push	{r4, r5, r6, lr}
+ 250 0002 074C     		ldr	r4, .L21
+ 251 0004 0646     		mov	r6, r0
+ 252 0006 2046     		mov	r0, r4
+ 253 0008 0D46     		mov	r5, r1
+ 254 000a FFF7FEFF 		bl	_ZN10chibios_rt5Mutex4lockEv
+ 255 000e 054B     		ldr	r3, .L21+4
+ 256 0010 1E60     		str	r6, [r3]
+ 257 0012 054B     		ldr	r3, .L21+8
+ 258 0014 2046     		mov	r0, r4
+ 259 0016 1D60     		str	r5, [r3]
+ 260 0018 BDE87040 		pop	{r4, r5, r6, lr}
+ 261 001c FFF7FEBF 		b	_ZN10chibios_rt5Mutex6unlockEv
+ 262              	.L22:
+ 263              		.align	2
+ 264              	.L21:
+ 265 0020 00000000 		.word	.LANCHOR0
+ 266 0024 00000000 		.word	.LANCHOR2
+ 267 0028 00000000 		.word	.LANCHOR3
+ 268              		.size	_ZN2os14setStdIOStreamEP11BaseChannelj, .-_ZN2os14setStdIOStreamEP11BaseChannelj
+ 269              		.section	.text._ZN2os14getStdIOStreamEv,"ax",%progbits
+ 270              		.align	1
+ 271              		.global	_ZN2os14getStdIOStreamEv
+ 272              		.syntax unified
+ 273              		.thumb
+ 274              		.thumb_func
+ 275              		.fpu fpv4-sp-d16
+ 276              		.type	_ZN2os14getStdIOStreamEv, %function
+ 277              	_ZN2os14getStdIOStreamEv:
+ 278              		@ args = 0, pretend = 0, frame = 0
+ 279              		@ frame_needed = 0, uses_anonymous_args = 0
+ 280              		@ link register save eliminated.
+ 281 0000 014B     		ldr	r3, .L24
+ 282 0002 1868     		ldr	r0, [r3]
+ 283 0004 7047     		bx	lr
+ 284              	.L25:
+ 285 0006 00BF     		.align	2
+ARM GAS  /tmp/ccOXcSkb.s 			page 6
+
+
+ 286              	.L24:
+ 287 0008 00000000 		.word	.LANCHOR2
+ 288              		.size	_ZN2os14getStdIOStreamEv, .-_ZN2os14getStdIOStreamEv
+ 289              		.section	.text._ZN2os13getStdIOMutexEv,"ax",%progbits
+ 290              		.align	1
+ 291              		.global	_ZN2os13getStdIOMutexEv
+ 292              		.syntax unified
+ 293              		.thumb
+ 294              		.thumb_func
+ 295              		.fpu fpv4-sp-d16
+ 296              		.type	_ZN2os13getStdIOMutexEv, %function
+ 297              	_ZN2os13getStdIOMutexEv:
+ 298              		@ args = 0, pretend = 0, frame = 0
+ 299              		@ frame_needed = 0, uses_anonymous_args = 0
+ 300              		@ link register save eliminated.
+ 301 0000 0048     		ldr	r0, .L27
+ 302 0002 7047     		bx	lr
+ 303              	.L28:
+ 304              		.align	2
+ 305              	.L27:
+ 306 0004 00000000 		.word	.LANCHOR0
+ 307              		.size	_ZN2os13getStdIOMutexEv, .-_ZN2os13getStdIOMutexEv
+ 308              		.section	.text.printf,"ax",%progbits
+ 309              		.align	1
+ 310              		.global	printf
+ 311              		.syntax unified
+ 312              		.thumb
+ 313              		.thumb_func
+ 314              		.fpu fpv4-sp-d16
+ 315              		.type	printf, %function
+ 316              	printf:
+ 317              		@ args = 4, pretend = 16, frame = 8
+ 318              		@ frame_needed = 0, uses_anonymous_args = 1
+ 319 0000 0FB4     		push	{r0, r1, r2, r3}
+ 320 0002 07B5     		push	{r0, r1, r2, lr}
+ 321 0004 0749     		ldr	r1, .L30
+ 322 0006 0848     		ldr	r0, .L30+4
+ 323 0008 0968     		ldr	r1, [r1]
+ 324 000a 0068     		ldr	r0, [r0]
+ 325 000c 04AB     		add	r3, sp, #16
+ 326 000e 53F8042B 		ldr	r2, [r3], #4
+ 327 0012 0193     		str	r3, [sp, #4]
+ 328 0014 FFF7FEFF 		bl	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
+ 329 0018 03B0     		add	sp, sp, #12
+ 330              		@ sp needed
+ 331 001a 5DF804EB 		ldr	lr, [sp], #4
+ 332 001e 04B0     		add	sp, sp, #16
+ 333 0020 7047     		bx	lr
+ 334              	.L31:
+ 335 0022 00BF     		.align	2
+ 336              	.L30:
+ 337 0024 00000000 		.word	.LANCHOR3
+ 338 0028 00000000 		.word	.LANCHOR2
+ 339              		.size	printf, .-printf
+ 340              		.section	.text.vprintf,"ax",%progbits
+ 341              		.align	1
+ 342              		.global	vprintf
+ARM GAS  /tmp/ccOXcSkb.s 			page 7
+
+
+ 343              		.syntax unified
+ 344              		.thumb
+ 345              		.thumb_func
+ 346              		.fpu fpv4-sp-d16
+ 347              		.type	vprintf, %function
+ 348              	vprintf:
+ 349              		@ args = 0, pretend = 0, frame = 0
+ 350              		@ frame_needed = 0, uses_anonymous_args = 0
+ 351              		@ link register save eliminated.
+ 352 0000 0B46     		mov	r3, r1
+ 353 0002 0246     		mov	r2, r0
+ 354 0004 0249     		ldr	r1, .L33
+ 355 0006 0348     		ldr	r0, .L33+4
+ 356 0008 0968     		ldr	r1, [r1]
+ 357 000a 0068     		ldr	r0, [r0]
+ 358 000c FFF7FEBF 		b	_ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
+ 359              	.L34:
+ 360              		.align	2
+ 361              	.L33:
+ 362 0010 00000000 		.word	.LANCHOR3
+ 363 0014 00000000 		.word	.LANCHOR2
+ 364              		.size	vprintf, .-vprintf
+ 365              		.section	.text.puts,"ax",%progbits
+ 366              		.align	1
+ 367              		.global	puts
+ 368              		.syntax unified
+ 369              		.thumb
+ 370              		.thumb_func
+ 371              		.fpu fpv4-sp-d16
+ 372              		.type	puts, %function
+ 373              	puts:
+ 374              		@ args = 0, pretend = 0, frame = 0
+ 375              		@ frame_needed = 0, uses_anonymous_args = 0
+ 376 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 377 0002 0C4D     		ldr	r5, .L36
+ 378 0004 0C4F     		ldr	r7, .L36+4
+ 379 0006 0D4E     		ldr	r6, .L36+8
+ 380 0008 0446     		mov	r4, r0
+ 381 000a 2846     		mov	r0, r5
+ 382 000c FFF7FEFF 		bl	_ZN10chibios_rt5Mutex4lockEv
+ 383 0010 2246     		mov	r2, r4
+ 384 0012 3968     		ldr	r1, [r7]
+ 385 0014 3068     		ldr	r0, [r6]
+ 386 0016 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 387 001a 094A     		ldr	r2, .L36+12
+ 388 001c 3968     		ldr	r1, [r7]
+ 389 001e 0446     		mov	r4, r0
+ 390 0020 3068     		ldr	r0, [r6]
+ 391 0022 FFF7FEFF 		bl	_ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+ 392 0026 0444     		add	r4, r4, r0
+ 393 0028 2846     		mov	r0, r5
+ 394 002a FFF7FEFF 		bl	_ZN10chibios_rt5Mutex6unlockEv
+ 395 002e 2046     		mov	r0, r4
+ 396 0030 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 397              	.L37:
+ 398 0032 00BF     		.align	2
+ 399              	.L36:
+ARM GAS  /tmp/ccOXcSkb.s 			page 8
+
+
+ 400 0034 00000000 		.word	.LANCHOR0
+ 401 0038 00000000 		.word	.LANCHOR3
+ 402 003c 00000000 		.word	.LANCHOR2
+ 403 0040 03000000 		.word	.LC1
+ 404              		.size	puts, .-puts
+ 405              		.section	.text.startup._GLOBAL__sub_I__ZN2os9lowsyslogEPKcz,"ax",%progbits
+ 406              		.align	1
+ 407              		.syntax unified
+ 408              		.thumb
+ 409              		.thumb_func
+ 410              		.fpu fpv4-sp-d16
+ 411              		.type	_GLOBAL__sub_I__ZN2os9lowsyslogEPKcz, %function
+ 412              	_GLOBAL__sub_I__ZN2os9lowsyslogEPKcz:
+ 413              		@ args = 0, pretend = 0, frame = 0
+ 414              		@ frame_needed = 0, uses_anonymous_args = 0
+ 415              		@ link register save eliminated.
+ 416 0000 0148     		ldr	r0, .L39
+ 417 0002 FFF7FEBF 		b	_ZN10chibios_rt5MutexC1Ev
+ 418              	.L40:
+ 419 0006 00BF     		.align	2
+ 420              	.L39:
+ 421 0008 00000000 		.word	.LANCHOR0
+ 422              		.size	_GLOBAL__sub_I__ZN2os9lowsyslogEPKcz, .-_GLOBAL__sub_I__ZN2os9lowsyslogEPKcz
+ 423              		.section	.init_array,"aw",%init_array
+ 424              		.align	2
+ 425 0000 00000000 		.word	_GLOBAL__sub_I__ZN2os9lowsyslogEPKcz(target1)
+ 426              		.section	.bss._ZN2osL6mutex_E,"aw",%nobits
+ 427              		.align	2
+ 428              		.set	.LANCHOR0,. + 0
+ 429              		.type	_ZN2osL6mutex_E, %object
+ 430              		.size	_ZN2osL6mutex_E, 20
+ 431              	_ZN2osL6mutex_E:
+ 432 0000 00000000 		.space	20
+ 432      00000000 
+ 432      00000000 
+ 432      00000000 
+ 432      00000000 
+ 433              		.section	.bss._ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer,"aw",%nobits
+ 434              		.set	.LANCHOR1,. + 0
+ 435              		.type	_ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer, %object
+ 436              		.size	_ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer, 256
+ 437              	_ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer:
+ 438 0000 00000000 		.space	256
+ 438      00000000 
+ 438      00000000 
+ 438      00000000 
+ 438      00000000 
+ 439              		.section	.data._ZN2osL13stdio_stream_E,"aw",%progbits
+ 440              		.align	2
+ 441              		.set	.LANCHOR2,. + 0
+ 442              		.type	_ZN2osL13stdio_stream_E, %object
+ 443              		.size	_ZN2osL13stdio_stream_E, 4
+ 444              	_ZN2osL13stdio_stream_E:
+ 445 0000 00000000 		.word	SD1
+ 446              		.section	.data._ZN2osL30stdio_byte_write_timeout_msec_E,"aw",%progbits
+ 447              		.align	2
+ 448              		.set	.LANCHOR3,. + 0
+ARM GAS  /tmp/ccOXcSkb.s 			page 9
+
+
+ 449              		.type	_ZN2osL30stdio_byte_write_timeout_msec_E, %object
+ 450              		.size	_ZN2osL30stdio_byte_write_timeout_msec_E, 4
+ 451              	_ZN2osL30stdio_byte_write_timeout_msec_E:
+ 452 0000 02000000 		.word	2
+ 453              		.section	.rodata._ZN2os6Logger7printlnEPKcz.str1.1,"aMS",%progbits,1
+ 454              	.LC0:
+ 455 0000 3A2000   		.ascii	": \000"
+ 456              	.LC1:
+ 457 0003 0A00     		.ascii	"\012\000"
+ 458              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccOXcSkb.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 sys_console.cpp
+     /tmp/ccOXcSkb.s:15     .text._ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc:0000000000000000 $t
+     /tmp/ccOXcSkb.s:21     .text._ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc:0000000000000000 _ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+     /tmp/ccOXcSkb.s:61     .text._ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list:0000000000000000 $t
+     /tmp/ccOXcSkb.s:67     .text._ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list:0000000000000000 _ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
+     /tmp/ccOXcSkb.s:108    .text._ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list:0000000000000054 $d
+     /tmp/ccOXcSkb.s:112    .text._ZN2os9lowsyslogEPKcz:0000000000000000 $t
+     /tmp/ccOXcSkb.s:119    .text._ZN2os9lowsyslogEPKcz:0000000000000000 _ZN2os9lowsyslogEPKcz
+     /tmp/ccOXcSkb.s:138    .text._ZN2os9lowsyslogEPKcz:0000000000000020 $d
+     /tmp/ccOXcSkb.s:141    .text._ZN2os6Logger7printlnEPKcz:0000000000000000 $t
+     /tmp/ccOXcSkb.s:148    .text._ZN2os6Logger7printlnEPKcz:0000000000000000 _ZN2os6Logger7printlnEPKcz
+     /tmp/ccOXcSkb.s:188    .text._ZN2os6Logger7printlnEPKcz:0000000000000060 $d
+     /tmp/ccOXcSkb.s:194    .text._ZN2os6Logger4putsEPKc:0000000000000000 $t
+     /tmp/ccOXcSkb.s:201    .text._ZN2os6Logger4putsEPKc:0000000000000000 _ZN2os6Logger4putsEPKc
+     /tmp/ccOXcSkb.s:233    .text._ZN2os6Logger4putsEPKc:000000000000004c $d
+     /tmp/ccOXcSkb.s:239    .text._ZN2os14setStdIOStreamEP11BaseChannelj:0000000000000000 $t
+     /tmp/ccOXcSkb.s:246    .text._ZN2os14setStdIOStreamEP11BaseChannelj:0000000000000000 _ZN2os14setStdIOStreamEP11BaseChannelj
+     /tmp/ccOXcSkb.s:265    .text._ZN2os14setStdIOStreamEP11BaseChannelj:0000000000000020 $d
+     /tmp/ccOXcSkb.s:270    .text._ZN2os14getStdIOStreamEv:0000000000000000 $t
+     /tmp/ccOXcSkb.s:277    .text._ZN2os14getStdIOStreamEv:0000000000000000 _ZN2os14getStdIOStreamEv
+     /tmp/ccOXcSkb.s:287    .text._ZN2os14getStdIOStreamEv:0000000000000008 $d
+     /tmp/ccOXcSkb.s:290    .text._ZN2os13getStdIOMutexEv:0000000000000000 $t
+     /tmp/ccOXcSkb.s:297    .text._ZN2os13getStdIOMutexEv:0000000000000000 _ZN2os13getStdIOMutexEv
+     /tmp/ccOXcSkb.s:306    .text._ZN2os13getStdIOMutexEv:0000000000000004 $d
+     /tmp/ccOXcSkb.s:309    .text.printf:0000000000000000 $t
+     /tmp/ccOXcSkb.s:316    .text.printf:0000000000000000 printf
+     /tmp/ccOXcSkb.s:337    .text.printf:0000000000000024 $d
+     /tmp/ccOXcSkb.s:341    .text.vprintf:0000000000000000 $t
+     /tmp/ccOXcSkb.s:348    .text.vprintf:0000000000000000 vprintf
+     /tmp/ccOXcSkb.s:362    .text.vprintf:0000000000000010 $d
+     /tmp/ccOXcSkb.s:366    .text.puts:0000000000000000 $t
+     /tmp/ccOXcSkb.s:373    .text.puts:0000000000000000 puts
+     /tmp/ccOXcSkb.s:400    .text.puts:0000000000000034 $d
+     /tmp/ccOXcSkb.s:406    .text.startup._GLOBAL__sub_I__ZN2os9lowsyslogEPKcz:0000000000000000 $t
+     /tmp/ccOXcSkb.s:412    .text.startup._GLOBAL__sub_I__ZN2os9lowsyslogEPKcz:0000000000000000 _GLOBAL__sub_I__ZN2os9lowsyslogEPKcz
+     /tmp/ccOXcSkb.s:421    .text.startup._GLOBAL__sub_I__ZN2os9lowsyslogEPKcz:0000000000000008 $d
+     /tmp/ccOXcSkb.s:424    .init_array:0000000000000000 $d
+     /tmp/ccOXcSkb.s:427    .bss._ZN2osL6mutex_E:0000000000000000 $d
+     /tmp/ccOXcSkb.s:431    .bss._ZN2osL6mutex_E:0000000000000000 _ZN2osL6mutex_E
+     /tmp/ccOXcSkb.s:437    .bss._ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer:0000000000000000 _ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer
+     /tmp/ccOXcSkb.s:438    .bss._ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer:0000000000000000 $d
+     /tmp/ccOXcSkb.s:440    .data._ZN2osL13stdio_stream_E:0000000000000000 $d
+     /tmp/ccOXcSkb.s:444    .data._ZN2osL13stdio_stream_E:0000000000000000 _ZN2osL13stdio_stream_E
+     /tmp/ccOXcSkb.s:447    .data._ZN2osL30stdio_byte_write_timeout_msec_E:0000000000000000 $d
+     /tmp/ccOXcSkb.s:451    .data._ZN2osL30stdio_byte_write_timeout_msec_E:0000000000000000 _ZN2osL30stdio_byte_write_timeout_msec_E
+
+UNDEFINED SYMBOLS
+_ZN10chibios_rt5Mutex4lockEv
+msObjectInit
+chvprintf
+_ZN10chibios_rt5Mutex6unlockEv
+SD1
+_ZN10chibios_rt5MutexC1Ev

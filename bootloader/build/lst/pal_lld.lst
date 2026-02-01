@@ -1,0 +1,225 @@
+ARM GAS  /tmp/ccjJhpZT.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"pal_lld.c"
+  14              		.section	.text.initgpio,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	initgpio, %function
+  21              	initgpio:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 4B68     		ldr	r3, [r1, #4]
+  26 0002 4360     		str	r3, [r0, #4]
+  27 0004 8B68     		ldr	r3, [r1, #8]
+  28 0006 8360     		str	r3, [r0, #8]
+  29 0008 CB68     		ldr	r3, [r1, #12]
+  30 000a C360     		str	r3, [r0, #12]
+  31 000c 0B69     		ldr	r3, [r1, #16]
+  32 000e 4361     		str	r3, [r0, #20]
+  33 0010 4B69     		ldr	r3, [r1, #20]
+  34 0012 0362     		str	r3, [r0, #32]
+  35 0014 8B69     		ldr	r3, [r1, #24]
+  36 0016 4362     		str	r3, [r0, #36]
+  37 0018 0B68     		ldr	r3, [r1]
+  38 001a 0360     		str	r3, [r0]
+  39 001c 7047     		bx	lr
+  40              		.size	initgpio, .-initgpio
+  41              		.section	.text._pal_lld_init,"ax",%progbits
+  42              		.align	1
+  43              		.global	_pal_lld_init
+  44              		.syntax unified
+  45              		.thumb
+  46              		.thumb_func
+  47              		.fpu fpv4-sp-d16
+  48              		.type	_pal_lld_init, %function
+  49              	_pal_lld_init:
+  50              		@ args = 0, pretend = 0, frame = 0
+  51              		@ frame_needed = 0, uses_anonymous_args = 0
+  52 0000 1C4B     		ldr	r3, .L3
+  53 0002 0246     		mov	r2, r0
+  54 0004 186B     		ldr	r0, [r3, #48]
+  55 0006 10B5     		push	{r4, lr}
+  56 0008 40F2FF14 		movw	r4, #511
+  57 000c 2043     		orrs	r0, r0, r4
+ARM GAS  /tmp/ccjJhpZT.s 			page 2
+
+
+  58 000e 1863     		str	r0, [r3, #48]
+  59 0010 196D     		ldr	r1, [r3, #80]
+  60 0012 1948     		ldr	r0, .L3+4
+  61 0014 2143     		orrs	r1, r1, r4
+  62 0016 1965     		str	r1, [r3, #80]
+  63 0018 1146     		mov	r1, r2
+  64 001a FFF7FEFF 		bl	initgpio
+  65 001e 1748     		ldr	r0, .L3+8
+  66 0020 02F11C01 		add	r1, r2, #28
+  67 0024 FFF7FEFF 		bl	initgpio
+  68 0028 1548     		ldr	r0, .L3+12
+  69 002a 02F13801 		add	r1, r2, #56
+  70 002e FFF7FEFF 		bl	initgpio
+  71 0032 1448     		ldr	r0, .L3+16
+  72 0034 02F15401 		add	r1, r2, #84
+  73 0038 FFF7FEFF 		bl	initgpio
+  74 003c 1248     		ldr	r0, .L3+20
+  75 003e 02F17001 		add	r1, r2, #112
+  76 0042 FFF7FEFF 		bl	initgpio
+  77 0046 1148     		ldr	r0, .L3+24
+  78 0048 02F18C01 		add	r1, r2, #140
+  79 004c FFF7FEFF 		bl	initgpio
+  80 0050 0F48     		ldr	r0, .L3+28
+  81 0052 02F1A801 		add	r1, r2, #168
+  82 0056 FFF7FEFF 		bl	initgpio
+  83 005a 0E48     		ldr	r0, .L3+32
+  84 005c 02F1C401 		add	r1, r2, #196
+  85 0060 FFF7FEFF 		bl	initgpio
+  86 0064 0C48     		ldr	r0, .L3+36
+  87 0066 02F1E001 		add	r1, r2, #224
+  88 006a BDE81040 		pop	{r4, lr}
+  89 006e FFF7FEBF 		b	initgpio
+  90              	.L4:
+  91 0072 00BF     		.align	2
+  92              	.L3:
+  93 0074 00380240 		.word	1073887232
+  94 0078 00000240 		.word	1073872896
+  95 007c 00040240 		.word	1073873920
+  96 0080 00080240 		.word	1073874944
+  97 0084 000C0240 		.word	1073875968
+  98 0088 00100240 		.word	1073876992
+  99 008c 00140240 		.word	1073878016
+ 100 0090 00180240 		.word	1073879040
+ 101 0094 001C0240 		.word	1073880064
+ 102 0098 00200240 		.word	1073881088
+ 103              		.size	_pal_lld_init, .-_pal_lld_init
+ 104              		.section	.text._pal_lld_setgroupmode,"ax",%progbits
+ 105              		.align	1
+ 106              		.global	_pal_lld_setgroupmode
+ 107              		.syntax unified
+ 108              		.thumb
+ 109              		.thumb_func
+ 110              		.fpu fpv4-sp-d16
+ 111              		.type	_pal_lld_setgroupmode, %function
+ 112              	_pal_lld_setgroupmode:
+ 113              		@ args = 0, pretend = 0, frame = 8
+ 114              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccjJhpZT.s 			page 3
+
+
+ 115 0000 2DE9F74F 		push	{r0, r1, r2, r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 116 0004 C2F3C313 		ubfx	r3, r2, #7, #4
+ 117 0008 02F00305 		and	r5, r2, #3
+ 118 000c C2F3800E 		ubfx	lr, r2, #2, #1
+ 119 0010 C2F3C10C 		ubfx	ip, r2, #3, #2
+ 120 0014 C2F34117 		ubfx	r7, r2, #5, #2
+ 121 0018 0193     		str	r3, [sp, #4]
+ 122 001a 0024     		movs	r4, #0
+ 123 001c 4FF00108 		mov	r8, #1
+ 124 0020 4FF00309 		mov	r9, #3
+ 125 0024 4FF00F0A 		mov	r10, #15
+ 126              	.L12:
+ 127 0028 CB07     		lsls	r3, r1, #31
+ 128 002a 3BD5     		bpl	.L6
+ 129 002c 019B     		ldr	r3, [sp, #4]
+ 130 002e 04F00702 		and	r2, r4, #7
+ 131 0032 9200     		lsls	r2, r2, #2
+ 132 0034 03FA02F6 		lsl	r6, r3, r2
+ 133 0038 4368     		ldr	r3, [r0, #4]
+ 134 003a 08FA04FB 		lsl	fp, r8, r4
+ 135 003e 23EA0B03 		bic	r3, r3, fp
+ 136 0042 43EA0E03 		orr	r3, r3, lr
+ 137 0046 4360     		str	r3, [r0, #4]
+ 138 0048 6300     		lsls	r3, r4, #1
+ 139 004a D0F808B0 		ldr	fp, [r0, #8]
+ 140 004e 09FA03F3 		lsl	r3, r9, r3
+ 141 0052 DB43     		mvns	r3, r3
+ 142 0054 0BEA030B 		and	fp, fp, r3
+ 143 0058 4BEA0C0B 		orr	fp, fp, ip
+ 144 005c C0F808B0 		str	fp, [r0, #8]
+ 145 0060 D0F80CB0 		ldr	fp, [r0, #12]
+ 146 0064 03EA0B0B 		and	fp, r3, fp
+ 147 0068 4BEA070B 		orr	fp, fp, r7
+ 148 006c 0AFA02F2 		lsl	r2, r10, r2
+ 149 0070 022D     		cmp	r5, #2
+ 150 0072 C0F80CB0 		str	fp, [r0, #12]
+ 151 0076 6FEA0202 		mvn	r2, r2
+ 152 007a 1DD1     		bne	.L7
+ 153 007c 072C     		cmp	r4, #7
+ 154 007e 95BF     		itete	ls
+ 155 0080 D0F820B0 		ldrls	fp, [r0, #32]
+ 156 0084 D0F824B0 		ldrhi	fp, [r0, #36]
+ 157 0088 0BEA0202 		andls	r2, fp, r2
+ 158 008c 0BEA0202 		andhi	r2, fp, r2
+ 159 0090 95BF     		itete	ls
+ 160 0092 1643     		orrls	r6, r6, r2
+ 161 0094 1643     		orrhi	r6, r6, r2
+ 162 0096 0662     		strls	r6, [r0, #32]
+ 163 0098 4662     		strhi	r6, [r0, #36]
+ 164 009a 0268     		ldr	r2, [r0]
+ 165 009c 1340     		ands	r3, r3, r2
+ 166 009e 43F00203 		orr	r3, r3, #2
+ 167 00a2 0360     		str	r3, [r0]
+ 168              	.L6:
+ 169 00a4 4908     		lsrs	r1, r1, #1
+ 170 00a6 19D0     		beq	.L5
+ 171 00a8 4FEA4E0E 		lsl	lr, lr, #1
+ARM GAS  /tmp/ccjJhpZT.s 			page 4
+
+
+ 172 00ac 4FEA8C0C 		lsl	ip, ip, #2
+ 173 00b0 BF00     		lsls	r7, r7, #2
+ 174 00b2 AD00     		lsls	r5, r5, #2
+ 175 00b4 0134     		adds	r4, r4, #1
+ 176 00b6 B7E7     		b	.L12
+ 177              	.L7:
+ 178 00b8 D0F800B0 		ldr	fp, [r0]
+ 179 00bc 03EA0B03 		and	r3, r3, fp
+ 180 00c0 2B43     		orrs	r3, r3, r5
+ 181 00c2 072C     		cmp	r4, #7
+ 182 00c4 0360     		str	r3, [r0]
+ 183 00c6 95BF     		itete	ls
+ 184 00c8 036A     		ldrls	r3, [r0, #32]
+ 185 00ca 436A     		ldrhi	r3, [r0, #36]
+ 186 00cc 1A40     		andls	r2, r2, r3
+ 187 00ce 1A40     		andhi	r2, r2, r3
+ 188 00d0 95BF     		itete	ls
+ 189 00d2 1643     		orrls	r6, r6, r2
+ 190 00d4 1643     		orrhi	r6, r6, r2
+ 191 00d6 0662     		strls	r6, [r0, #32]
+ 192 00d8 4662     		strhi	r6, [r0, #36]
+ 193 00da E3E7     		b	.L6
+ 194              	.L5:
+ 195 00dc 03B0     		add	sp, sp, #12
+ 196              		@ sp needed
+ 197 00de BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 198              		.size	_pal_lld_setgroupmode, .-_pal_lld_setgroupmode
+ 199              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccjJhpZT.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 pal_lld.c
+     /tmp/ccjJhpZT.s:15     .text.initgpio:0000000000000000 $t
+     /tmp/ccjJhpZT.s:21     .text.initgpio:0000000000000000 initgpio
+     /tmp/ccjJhpZT.s:42     .text._pal_lld_init:0000000000000000 $t
+     /tmp/ccjJhpZT.s:49     .text._pal_lld_init:0000000000000000 _pal_lld_init
+     /tmp/ccjJhpZT.s:93     .text._pal_lld_init:0000000000000074 $d
+     /tmp/ccjJhpZT.s:105    .text._pal_lld_setgroupmode:0000000000000000 $t
+     /tmp/ccjJhpZT.s:112    .text._pal_lld_setgroupmode:0000000000000000 _pal_lld_setgroupmode
+
+NO UNDEFINED SYMBOLS

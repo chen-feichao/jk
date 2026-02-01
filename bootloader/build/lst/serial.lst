@@ -1,0 +1,463 @@
+ARM GAS  /tmp/ccv6eh1p.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 4
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"serial.c"
+  14              		.section	.text.readt,"ax",%progbits
+  15              		.align	1
+  16              		.syntax unified
+  17              		.thumb
+  18              		.thumb_func
+  19              		.fpu fpv4-sp-d16
+  20              		.type	readt, %function
+  21              	readt:
+  22              		@ args = 0, pretend = 0, frame = 0
+  23              		@ frame_needed = 0, uses_anonymous_args = 0
+  24              		@ link register save eliminated.
+  25 0000 0C30     		adds	r0, r0, #12
+  26 0002 FFF7FEBF 		b	iqReadTimeout
+  27              		.size	readt, .-readt
+  28              		.section	.text.read,"ax",%progbits
+  29              		.align	1
+  30              		.syntax unified
+  31              		.thumb
+  32              		.thumb_func
+  33              		.fpu fpv4-sp-d16
+  34              		.type	read, %function
+  35              	read:
+  36              		@ args = 0, pretend = 0, frame = 0
+  37              		@ frame_needed = 0, uses_anonymous_args = 0
+  38              		@ link register save eliminated.
+  39 0000 4FF0FF33 		mov	r3, #-1
+  40 0004 0C30     		adds	r0, r0, #12
+  41 0006 FFF7FEBF 		b	iqReadTimeout
+  42              		.size	read, .-read
+  43              		.section	.text.writet,"ax",%progbits
+  44              		.align	1
+  45              		.syntax unified
+  46              		.thumb
+  47              		.thumb_func
+  48              		.fpu fpv4-sp-d16
+  49              		.type	writet, %function
+  50              	writet:
+  51              		@ args = 0, pretend = 0, frame = 0
+  52              		@ frame_needed = 0, uses_anonymous_args = 0
+  53              		@ link register save eliminated.
+  54 0000 3030     		adds	r0, r0, #48
+  55 0002 FFF7FEBF 		b	oqWriteTimeout
+  56              		.size	writet, .-writet
+  57              		.section	.text.write,"ax",%progbits
+ARM GAS  /tmp/ccv6eh1p.s 			page 2
+
+
+  58              		.align	1
+  59              		.syntax unified
+  60              		.thumb
+  61              		.thumb_func
+  62              		.fpu fpv4-sp-d16
+  63              		.type	write, %function
+  64              	write:
+  65              		@ args = 0, pretend = 0, frame = 0
+  66              		@ frame_needed = 0, uses_anonymous_args = 0
+  67              		@ link register save eliminated.
+  68 0000 4FF0FF33 		mov	r3, #-1
+  69 0004 3030     		adds	r0, r0, #48
+  70 0006 FFF7FEBF 		b	oqWriteTimeout
+  71              		.size	write, .-write
+  72              		.section	.text.gett,"ax",%progbits
+  73              		.align	1
+  74              		.syntax unified
+  75              		.thumb
+  76              		.thumb_func
+  77              		.fpu fpv4-sp-d16
+  78              		.type	gett, %function
+  79              	gett:
+  80              		@ args = 0, pretend = 0, frame = 0
+  81              		@ frame_needed = 0, uses_anonymous_args = 0
+  82              		@ link register save eliminated.
+  83 0000 0C30     		adds	r0, r0, #12
+  84 0002 FFF7FEBF 		b	iqGetTimeout
+  85              		.size	gett, .-gett
+  86              		.section	.text.get,"ax",%progbits
+  87              		.align	1
+  88              		.syntax unified
+  89              		.thumb
+  90              		.thumb_func
+  91              		.fpu fpv4-sp-d16
+  92              		.type	get, %function
+  93              	get:
+  94              		@ args = 0, pretend = 0, frame = 0
+  95              		@ frame_needed = 0, uses_anonymous_args = 0
+  96              		@ link register save eliminated.
+  97 0000 4FF0FF31 		mov	r1, #-1
+  98 0004 0C30     		adds	r0, r0, #12
+  99 0006 FFF7FEBF 		b	iqGetTimeout
+ 100              		.size	get, .-get
+ 101              		.section	.text.putt,"ax",%progbits
+ 102              		.align	1
+ 103              		.syntax unified
+ 104              		.thumb
+ 105              		.thumb_func
+ 106              		.fpu fpv4-sp-d16
+ 107              		.type	putt, %function
+ 108              	putt:
+ 109              		@ args = 0, pretend = 0, frame = 0
+ 110              		@ frame_needed = 0, uses_anonymous_args = 0
+ 111              		@ link register save eliminated.
+ 112 0000 3030     		adds	r0, r0, #48
+ 113 0002 FFF7FEBF 		b	oqPutTimeout
+ 114              		.size	putt, .-putt
+ARM GAS  /tmp/ccv6eh1p.s 			page 3
+
+
+ 115              		.section	.text.put,"ax",%progbits
+ 116              		.align	1
+ 117              		.syntax unified
+ 118              		.thumb
+ 119              		.thumb_func
+ 120              		.fpu fpv4-sp-d16
+ 121              		.type	put, %function
+ 122              	put:
+ 123              		@ args = 0, pretend = 0, frame = 0
+ 124              		@ frame_needed = 0, uses_anonymous_args = 0
+ 125              		@ link register save eliminated.
+ 126 0000 4FF0FF32 		mov	r2, #-1
+ 127 0004 3030     		adds	r0, r0, #48
+ 128 0006 FFF7FEBF 		b	oqPutTimeout
+ 129              		.size	put, .-put
+ 130              		.section	.text.sdInit,"ax",%progbits
+ 131              		.align	1
+ 132              		.global	sdInit
+ 133              		.syntax unified
+ 134              		.thumb
+ 135              		.thumb_func
+ 136              		.fpu fpv4-sp-d16
+ 137              		.type	sdInit, %function
+ 138              	sdInit:
+ 139              		@ args = 0, pretend = 0, frame = 0
+ 140              		@ frame_needed = 0, uses_anonymous_args = 0
+ 141              		@ link register save eliminated.
+ 142 0000 FFF7FEBF 		b	sd_lld_init
+ 143              		.size	sdInit, .-sdInit
+ 144              		.section	.text.sdObjectInit,"ax",%progbits
+ 145              		.align	1
+ 146              		.global	sdObjectInit
+ 147              		.syntax unified
+ 148              		.thumb
+ 149              		.thumb_func
+ 150              		.fpu fpv4-sp-d16
+ 151              		.type	sdObjectInit, %function
+ 152              	sdObjectInit:
+ 153              		@ args = 0, pretend = 0, frame = 0
+ 154              		@ frame_needed = 0, uses_anonymous_args = 0
+ 155 0000 37B5     		push	{r0, r1, r2, r4, r5, lr}
+ 156 0002 0346     		mov	r3, r0
+ 157 0004 1546     		mov	r5, r2
+ 158 0006 0D4A     		ldr	r2, .L11
+ 159 0008 43F8042B 		str	r2, [r3], #4
+ 160 000c 4360     		str	r3, [r0, #4]
+ 161 000e 0123     		movs	r3, #1
+ 162 0010 0446     		mov	r4, r0
+ 163 0012 0372     		strb	r3, [r0, #8]
+ 164 0014 1022     		movs	r2, #16
+ 165 0016 0090     		str	r0, [sp]
+ 166 0018 0B46     		mov	r3, r1
+ 167 001a 00F15401 		add	r1, r0, #84
+ 168 001e 0C30     		adds	r0, r0, #12
+ 169 0020 FFF7FEFF 		bl	iqObjectInit
+ 170 0024 0094     		str	r4, [sp]
+ 171 0026 2B46     		mov	r3, r5
+ARM GAS  /tmp/ccv6eh1p.s 			page 4
+
+
+ 172 0028 1022     		movs	r2, #16
+ 173 002a 04F16401 		add	r1, r4, #100
+ 174 002e 04F13000 		add	r0, r4, #48
+ 175 0032 FFF7FEFF 		bl	oqObjectInit
+ 176 0036 03B0     		add	sp, sp, #12
+ 177              		@ sp needed
+ 178 0038 30BD     		pop	{r4, r5, pc}
+ 179              	.L12:
+ 180 003a 00BF     		.align	2
+ 181              	.L11:
+ 182 003c 00000000 		.word	.LANCHOR0
+ 183              		.size	sdObjectInit, .-sdObjectInit
+ 184              		.section	.text.sdStart,"ax",%progbits
+ 185              		.align	1
+ 186              		.global	sdStart
+ 187              		.syntax unified
+ 188              		.thumb
+ 189              		.thumb_func
+ 190              		.fpu fpv4-sp-d16
+ 191              		.type	sdStart, %function
+ 192              	sdStart:
+ 193              		@ args = 0, pretend = 0, frame = 0
+ 194              		@ frame_needed = 0, uses_anonymous_args = 0
+ 195 0000 10B5     		push	{r4, lr}
+ 196 0002 2023     		movs	r3, #32
+ 197 0004 0446     		mov	r4, r0
+ 198              		.syntax unified
+ 199              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 200 0006 83F31188 		MSR basepri, r3
+ 201              	@ 0 "" 2
+ 202              		.thumb
+ 203              		.syntax unified
+ 204 000a FFF7FEFF 		bl	sd_lld_start
+ 205 000e 0223     		movs	r3, #2
+ 206 0010 2372     		strb	r3, [r4, #8]
+ 207 0012 0023     		movs	r3, #0
+ 208              		.syntax unified
+ 209              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 210 0014 83F31188 		MSR basepri, r3
+ 211              	@ 0 "" 2
+ 212              		.thumb
+ 213              		.syntax unified
+ 214 0018 10BD     		pop	{r4, pc}
+ 215              		.size	sdStart, .-sdStart
+ 216              		.section	.text.sdStop,"ax",%progbits
+ 217              		.align	1
+ 218              		.global	sdStop
+ 219              		.syntax unified
+ 220              		.thumb
+ 221              		.thumb_func
+ 222              		.fpu fpv4-sp-d16
+ 223              		.type	sdStop, %function
+ 224              	sdStop:
+ 225              		@ args = 0, pretend = 0, frame = 0
+ 226              		@ frame_needed = 0, uses_anonymous_args = 0
+ 227 0000 10B5     		push	{r4, lr}
+ 228 0002 2023     		movs	r3, #32
+ARM GAS  /tmp/ccv6eh1p.s 			page 5
+
+
+ 229 0004 0446     		mov	r4, r0
+ 230              		.syntax unified
+ 231              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 232 0006 83F31188 		MSR basepri, r3
+ 233              	@ 0 "" 2
+ 234              		.thumb
+ 235              		.syntax unified
+ 236 000a FFF7FEFF 		bl	sd_lld_stop
+ 237 000e 0123     		movs	r3, #1
+ 238 0010 2372     		strb	r3, [r4, #8]
+ 239 0012 04F13000 		add	r0, r4, #48
+ 240 0016 FFF7FEFF 		bl	oqResetI
+ 241 001a 04F10C00 		add	r0, r4, #12
+ 242 001e FFF7FEFF 		bl	iqResetI
+ 243 0022 FFF7FEFF 		bl	chSchRescheduleS
+ 244 0026 0023     		movs	r3, #0
+ 245              		.syntax unified
+ 246              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 247 0028 83F31188 		MSR basepri, r3
+ 248              	@ 0 "" 2
+ 249              		.thumb
+ 250              		.syntax unified
+ 251 002c 10BD     		pop	{r4, pc}
+ 252              		.size	sdStop, .-sdStop
+ 253              		.section	.text.sdIncomingDataI,"ax",%progbits
+ 254              		.align	1
+ 255              		.global	sdIncomingDataI
+ 256              		.syntax unified
+ 257              		.thumb
+ 258              		.thumb_func
+ 259              		.fpu fpv4-sp-d16
+ 260              		.type	sdIncomingDataI, %function
+ 261              	sdIncomingDataI:
+ 262              		@ args = 0, pretend = 0, frame = 0
+ 263              		@ frame_needed = 0, uses_anonymous_args = 0
+ 264 0000 38B5     		push	{r3, r4, r5, lr}
+ 265 0002 4369     		ldr	r3, [r0, #20]
+ 266 0004 0446     		mov	r4, r0
+ 267 0006 0D46     		mov	r5, r1
+ 268 0008 1BB9     		cbnz	r3, .L16
+ 269 000a 0421     		movs	r1, #4
+ 270 000c 0844     		add	r0, r0, r1
+ 271 000e FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 272              	.L16:
+ 273 0012 2946     		mov	r1, r5
+ 274 0014 04F10C00 		add	r0, r4, #12
+ 275 0018 FFF7FEFF 		bl	iqPutI
+ 276 001c 0028     		cmp	r0, #0
+ 277 001e 05DA     		bge	.L15
+ 278 0020 201D     		adds	r0, r4, #4
+ 279 0022 8021     		movs	r1, #128
+ 280 0024 BDE83840 		pop	{r3, r4, r5, lr}
+ 281 0028 FFF7FEBF 		b	chEvtBroadcastFlagsI
+ 282              	.L15:
+ 283 002c 38BD     		pop	{r3, r4, r5, pc}
+ 284              		.size	sdIncomingDataI, .-sdIncomingDataI
+ 285              		.section	.text.sdRequestDataI,"ax",%progbits
+ARM GAS  /tmp/ccv6eh1p.s 			page 6
+
+
+ 286              		.align	1
+ 287              		.global	sdRequestDataI
+ 288              		.syntax unified
+ 289              		.thumb
+ 290              		.thumb_func
+ 291              		.fpu fpv4-sp-d16
+ 292              		.type	sdRequestDataI, %function
+ 293              	sdRequestDataI:
+ 294              		@ args = 0, pretend = 0, frame = 0
+ 295              		@ frame_needed = 0, uses_anonymous_args = 0
+ 296 0000 38B5     		push	{r3, r4, r5, lr}
+ 297 0002 0446     		mov	r4, r0
+ 298 0004 3030     		adds	r0, r0, #48
+ 299 0006 FFF7FEFF 		bl	oqGetI
+ 300 000a 051E     		subs	r5, r0, #0
+ 301 000c 03DA     		bge	.L18
+ 302 000e 0821     		movs	r1, #8
+ 303 0010 201D     		adds	r0, r4, #4
+ 304 0012 FFF7FEFF 		bl	chEvtBroadcastFlagsI
+ 305              	.L18:
+ 306 0016 2846     		mov	r0, r5
+ 307 0018 38BD     		pop	{r3, r4, r5, pc}
+ 308              		.size	sdRequestDataI, .-sdRequestDataI
+ 309              		.section	.text.sdPutWouldBlock,"ax",%progbits
+ 310              		.align	1
+ 311              		.global	sdPutWouldBlock
+ 312              		.syntax unified
+ 313              		.thumb
+ 314              		.thumb_func
+ 315              		.fpu fpv4-sp-d16
+ 316              		.type	sdPutWouldBlock, %function
+ 317              	sdPutWouldBlock:
+ 318              		@ args = 0, pretend = 0, frame = 0
+ 319              		@ frame_needed = 0, uses_anonymous_args = 0
+ 320              		@ link register save eliminated.
+ 321 0000 2023     		movs	r3, #32
+ 322              		.syntax unified
+ 323              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 324 0002 83F31188 		MSR basepri, r3
+ 325              	@ 0 "" 2
+ 326              		.thumb
+ 327              		.syntax unified
+ 328 0006 0023     		movs	r3, #0
+ 329 0008 806B     		ldr	r0, [r0, #56]
+ 330              		.syntax unified
+ 331              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 332 000a 83F31188 		MSR basepri, r3
+ 333              	@ 0 "" 2
+ 334              		.thumb
+ 335              		.syntax unified
+ 336 000e B0FA80F0 		clz	r0, r0
+ 337 0012 4009     		lsrs	r0, r0, #5
+ 338 0014 7047     		bx	lr
+ 339              		.size	sdPutWouldBlock, .-sdPutWouldBlock
+ 340              		.section	.text.sdGetWouldBlock,"ax",%progbits
+ 341              		.align	1
+ 342              		.global	sdGetWouldBlock
+ARM GAS  /tmp/ccv6eh1p.s 			page 7
+
+
+ 343              		.syntax unified
+ 344              		.thumb
+ 345              		.thumb_func
+ 346              		.fpu fpv4-sp-d16
+ 347              		.type	sdGetWouldBlock, %function
+ 348              	sdGetWouldBlock:
+ 349              		@ args = 0, pretend = 0, frame = 0
+ 350              		@ frame_needed = 0, uses_anonymous_args = 0
+ 351              		@ link register save eliminated.
+ 352 0000 2023     		movs	r3, #32
+ 353              		.syntax unified
+ 354              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 355 0002 83F31188 		MSR basepri, r3
+ 356              	@ 0 "" 2
+ 357              		.thumb
+ 358              		.syntax unified
+ 359 0006 0023     		movs	r3, #0
+ 360 0008 4069     		ldr	r0, [r0, #20]
+ 361              		.syntax unified
+ 362              	@ 548 "../zubax_chibios/chibios/os/ext/CMSIS/include/core_cmFunc.h" 1
+ 363 000a 83F31188 		MSR basepri, r3
+ 364              	@ 0 "" 2
+ 365              		.thumb
+ 366              		.syntax unified
+ 367 000e B0FA80F0 		clz	r0, r0
+ 368 0012 4009     		lsrs	r0, r0, #5
+ 369 0014 7047     		bx	lr
+ 370              		.size	sdGetWouldBlock, .-sdGetWouldBlock
+ 371              		.section	.rodata.vmt,"a",%progbits
+ 372              		.align	2
+ 373              		.set	.LANCHOR0,. + 0
+ 374              		.type	vmt, %object
+ 375              		.size	vmt, 32
+ 376              	vmt:
+ 377 0000 00000000 		.word	write
+ 378 0004 00000000 		.word	read
+ 379 0008 00000000 		.word	put
+ 380 000c 00000000 		.word	get
+ 381 0010 00000000 		.word	putt
+ 382 0014 00000000 		.word	gett
+ 383 0018 00000000 		.word	writet
+ 384 001c 00000000 		.word	readt
+ 385              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM
+ARM GAS  /tmp/ccv6eh1p.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 serial.c
+     /tmp/ccv6eh1p.s:15     .text.readt:0000000000000000 $t
+     /tmp/ccv6eh1p.s:21     .text.readt:0000000000000000 readt
+     /tmp/ccv6eh1p.s:29     .text.read:0000000000000000 $t
+     /tmp/ccv6eh1p.s:35     .text.read:0000000000000000 read
+     /tmp/ccv6eh1p.s:44     .text.writet:0000000000000000 $t
+     /tmp/ccv6eh1p.s:50     .text.writet:0000000000000000 writet
+     /tmp/ccv6eh1p.s:58     .text.write:0000000000000000 $t
+     /tmp/ccv6eh1p.s:64     .text.write:0000000000000000 write
+     /tmp/ccv6eh1p.s:73     .text.gett:0000000000000000 $t
+     /tmp/ccv6eh1p.s:79     .text.gett:0000000000000000 gett
+     /tmp/ccv6eh1p.s:87     .text.get:0000000000000000 $t
+     /tmp/ccv6eh1p.s:93     .text.get:0000000000000000 get
+     /tmp/ccv6eh1p.s:102    .text.putt:0000000000000000 $t
+     /tmp/ccv6eh1p.s:108    .text.putt:0000000000000000 putt
+     /tmp/ccv6eh1p.s:116    .text.put:0000000000000000 $t
+     /tmp/ccv6eh1p.s:122    .text.put:0000000000000000 put
+     /tmp/ccv6eh1p.s:131    .text.sdInit:0000000000000000 $t
+     /tmp/ccv6eh1p.s:138    .text.sdInit:0000000000000000 sdInit
+     /tmp/ccv6eh1p.s:145    .text.sdObjectInit:0000000000000000 $t
+     /tmp/ccv6eh1p.s:152    .text.sdObjectInit:0000000000000000 sdObjectInit
+     /tmp/ccv6eh1p.s:182    .text.sdObjectInit:000000000000003c $d
+     /tmp/ccv6eh1p.s:185    .text.sdStart:0000000000000000 $t
+     /tmp/ccv6eh1p.s:192    .text.sdStart:0000000000000000 sdStart
+     /tmp/ccv6eh1p.s:217    .text.sdStop:0000000000000000 $t
+     /tmp/ccv6eh1p.s:224    .text.sdStop:0000000000000000 sdStop
+     /tmp/ccv6eh1p.s:254    .text.sdIncomingDataI:0000000000000000 $t
+     /tmp/ccv6eh1p.s:261    .text.sdIncomingDataI:0000000000000000 sdIncomingDataI
+     /tmp/ccv6eh1p.s:286    .text.sdRequestDataI:0000000000000000 $t
+     /tmp/ccv6eh1p.s:293    .text.sdRequestDataI:0000000000000000 sdRequestDataI
+     /tmp/ccv6eh1p.s:310    .text.sdPutWouldBlock:0000000000000000 $t
+     /tmp/ccv6eh1p.s:317    .text.sdPutWouldBlock:0000000000000000 sdPutWouldBlock
+     /tmp/ccv6eh1p.s:341    .text.sdGetWouldBlock:0000000000000000 $t
+     /tmp/ccv6eh1p.s:348    .text.sdGetWouldBlock:0000000000000000 sdGetWouldBlock
+     /tmp/ccv6eh1p.s:372    .rodata.vmt:0000000000000000 $d
+     /tmp/ccv6eh1p.s:376    .rodata.vmt:0000000000000000 vmt
+
+UNDEFINED SYMBOLS
+iqReadTimeout
+oqWriteTimeout
+iqGetTimeout
+oqPutTimeout
+sd_lld_init
+iqObjectInit
+oqObjectInit
+sd_lld_start
+sd_lld_stop
+oqResetI
+iqResetI
+chSchRescheduleS
+chEvtBroadcastFlagsI
+iqPutI
+oqGetI
