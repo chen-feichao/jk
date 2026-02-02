@@ -1736,6 +1736,61 @@ void DroneCabinetController::handleMavlinkMessage(const mavlink_message_t* msg)
             // 在这里处理外围信息数据
             break;
         }
+        case MAVLINK_MSG_ID_COMMAND_INT: // 75
+        {
+            mavlink_command_int_t cmd_int;
+            mavlink_msg_command_int_decode(msg,&cmd_int);
+
+            os::lowsyslog("[command_int] command:%d\n",cmd_int.command);
+            // OPEN_ROLLER_DOOR = 400      # 开卷帘门
+            // CLOSE_ROLLER_DOOR = 401     # 关卷帘门
+            // OPEN_UPPER_CABINET = 402    # 开上柜门
+            // OPEN_MIDDLE_CABINET = 403   # 开中柜门
+            // OPEN_LOWER_CABINET = 404    # 开下柜门
+            // RELEASE_AIRCRAFT = 405      # 释放飞行器
+            // RETRACT_AIRCRAFT = 406      # 收纳飞行器
+            // OPEN_DISCHARGE_DOOR = 407   # 开下料门
+            // CLOSE_DISCHARGE_DOOR = 408  # 关下料门
+            // ADJUST_CARGO = 409          # 货物调整
+            
+            switch(cmd_int.command) {
+                case 400: // OPEN_ROLLER_DOOR - 开卷帘门
+                    handleOpenRollerDoor();
+                    break;
+                case 401: // CLOSE_ROLLER_DOOR - 关卷帘门
+                    handleCloseRollerDoor();
+                    break;
+                case 402: // OPEN_UPPER_CABINET - 开上柜门
+                    handleOpenUpperCabinet();
+                    break;
+                case 403: // OPEN_MIDDLE_CABINET - 开中柜门
+                    handleOpenMiddleCabinet();
+                    break;
+                case 404: // OPEN_LOWER_CABINET - 开下柜门
+                    handleOpenLowerCabinet();
+                    break;
+                case 405: // RELEASE_AIRCRAFT - 释放飞行器
+                    handleReleaseAircraft();
+                    break;
+                case 406: // RETRACT_AIRCRAFT - 收纳飞行器
+                    handleRetractAircraft();
+                    break;
+                case 407: // OPEN_DISCHARGE_DOOR - 开下料门
+                    handleOpenDischargeDoor();
+                    break;
+                case 408: // CLOSE_DISCHARGE_DOOR - 关下料门
+                    handleCloseDischargeDoor();
+                    break;
+                case 409: // ADJUST_CARGO - 货物调整
+                    handleAdjustCargo();
+                    break;
+                default:
+                    os::lowsyslog("[command_int] Unknown command: %d\n", cmd_int.command);
+                    break;
+            }
+            
+            break;
+        }
         
         default:
         {
@@ -5583,6 +5638,71 @@ void DroneCabinetController::testXYAxisControl()
 void DroneCabinetController::testGratingSensors()
 {
 
+}
+
+// ============================================================================
+// MAVLink Command Handlers
+// MAVLink命令处理函数
+// ============================================================================
+
+// Handle OPEN_ROLLER_DOOR command (处理开卷帘门命令)
+void DroneCabinetController::handleOpenRollerDoor()
+{
+    // TODO: 实现开卷帘门逻辑
+}
+
+// Handle CLOSE_ROLLER_DOOR command (处理关卷帘门命令)
+void DroneCabinetController::handleCloseRollerDoor()
+{
+    // TODO: 实现关卷帘门逻辑
+}
+
+// Handle OPEN_UPPER_CABINET command (处理开上柜门命令)
+void DroneCabinetController::handleOpenUpperCabinet()
+{
+    // TODO: 实现开上柜门逻辑
+}
+
+// Handle OPEN_MIDDLE_CABINET command (处理开中柜门命令)
+void DroneCabinetController::handleOpenMiddleCabinet()
+{
+    // TODO: 实现开中柜门逻辑
+}
+
+// Handle OPEN_LOWER_CABINET command (处理开下柜门命令)
+void DroneCabinetController::handleOpenLowerCabinet()
+{
+    // TODO: 实现开下柜门逻辑
+}
+
+// Handle RELEASE_AIRCRAFT command (处理释放飞行器命令)
+void DroneCabinetController::handleReleaseAircraft()
+{
+    // TODO: 实现释放飞行器逻辑
+}
+
+// Handle RETRACT_AIRCRAFT command (处理收纳飞行器命令)
+void DroneCabinetController::handleRetractAircraft()
+{
+    // TODO: 实现收纳飞行器逻辑
+}
+
+// Handle OPEN_DISCHARGE_DOOR command (处理开下料门命令)
+void DroneCabinetController::handleOpenDischargeDoor()
+{
+    // TODO: 实现开下料门逻辑
+}
+
+// Handle CLOSE_DISCHARGE_DOOR command (处理关下料门命令)
+void DroneCabinetController::handleCloseDischargeDoor()
+{
+    // TODO: 实现关下料门逻辑
+}
+
+// Handle ADJUST_CARGO command (处理货物调整命令)
+void DroneCabinetController::handleAdjustCargo()
+{
+    // TODO: 实现货物调整逻辑
 }
 
 // ============================================================================

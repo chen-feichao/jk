@@ -1,4 +1,4 @@
-# Install script for directory: /home/cfc/PX4/UA_PCI_JK_1
+# Install script for directory: /home/cfc/PX4/jk
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,7 +34,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/cfc/PX4/UA_PCI_JK_1/build/firmware/cmake_install.cmake")
+  include("/home/cfc/PX4/jk/build/firmware/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -45,5 +45,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/cfc/PX4/UA_PCI_JK_1/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/cfc/PX4/jk/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

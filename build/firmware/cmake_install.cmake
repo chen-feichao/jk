@@ -1,4 +1,4 @@
-# Install script for directory: /home/cfc/PX4/UA_PCI_JK_1/firmware
+# Install script for directory: /home/cfc/PX4/jk/firmware
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

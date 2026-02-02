@@ -618,6 +618,18 @@ private:
     void handleMavlinkMessage(const mavlink_message_t* msg);  // Handle parsed MAVLink message (处理解析后的MAVLink消息)
     void jumpToBootloader();                              // Jump to bootloader for firmware upgrade (跳转到bootloader进行固件升级)
     
+    // MAVLink command handlers (MAVLink命令处理函数)
+    void handleOpenRollerDoor();          // Handle OPEN_ROLLER_DOOR command (处理开卷帘门命令)
+    void handleCloseRollerDoor();         // Handle CLOSE_ROLLER_DOOR command (处理关卷帘门命令)
+    void handleOpenUpperCabinet();        // Handle OPEN_UPPER_CABINET command (处理开上柜门命令)
+    void handleOpenMiddleCabinet();       // Handle OPEN_MIDDLE_CABINET command (处理开中柜门命令)
+    void handleOpenLowerCabinet();        // Handle OPEN_LOWER_CABINET command (处理开下柜门命令)
+    void handleReleaseAircraft();         // Handle RELEASE_AIRCRAFT command (处理释放飞行器命令)
+    void handleRetractAircraft();         // Handle RETRACT_AIRCRAFT command (处理收纳飞行器命令)
+    void handleOpenDischargeDoor();       // Handle OPEN_DISCHARGE_DOOR command (处理开下料门命令)
+    void handleCloseDischargeDoor();      // Handle CLOSE_DISCHARGE_DOOR command (处理关下料门命令)
+    void handleAdjustCargo();             // Handle ADJUST_CARGO command (处理货物调整命令)
+    
     // Motor position query functions (电机位置查询函数)
     // Query motor encoder position every 500ms (每500ms查询电机编码器位置)
     void queryMotorPosition();                            // Query motor positions (查询电机位置)

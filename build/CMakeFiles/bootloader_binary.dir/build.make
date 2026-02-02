@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/cfc/PX4/UA_PCI_JK_1
+CMAKE_SOURCE_DIR = /home/cfc/PX4/jk
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/cfc/PX4/UA_PCI_JK_1/build
+CMAKE_BINARY_DIR = /home/cfc/PX4/jk/build
 
 # Utility rule file for bootloader_binary.
 
@@ -67,9 +67,9 @@ CMakeFiles/bootloader_binary: ../bootloader/build/UAT.ExpressCabinet.bin
 ../bootloader/build/UAT.ExpressCabinet.bin: ../bootloader/src/os_config/halconf.h
 ../bootloader/build/UAT.ExpressCabinet.bin: ../bootloader/src/os_config/mcuconf.h
 ../bootloader/build/UAT.ExpressCabinet.bin: ../bootloader/src/uavcan.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "构建 bootloader (binaries=1) - 支持增量编译"
-	cd /home/cfc/PX4/UA_PCI_JK_1/bootloader && /usr/bin/cmake -E make_directory /home/cfc/PX4/UA_PCI_JK_1/bootloader/build
-	cd /home/cfc/PX4/UA_PCI_JK_1/bootloader && make -C /home/cfc/PX4/UA_PCI_JK_1/bootloader binaries=1
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/cfc/PX4/jk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "构建 bootloader (binaries=1) - 支持增量编译"
+	cd /home/cfc/PX4/jk/bootloader && /usr/bin/cmake -E make_directory /home/cfc/PX4/jk/bootloader/build
+	cd /home/cfc/PX4/jk/bootloader && make -C /home/cfc/PX4/jk/bootloader binaries=1
 
 bootloader_binary: CMakeFiles/bootloader_binary
 bootloader_binary: ../bootloader/build/UAT.ExpressCabinet.bin
@@ -87,6 +87,6 @@ CMakeFiles/bootloader_binary.dir/clean:
 .PHONY : CMakeFiles/bootloader_binary.dir/clean
 
 CMakeFiles/bootloader_binary.dir/depend:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cfc/PX4/UA_PCI_JK_1 /home/cfc/PX4/UA_PCI_JK_1 /home/cfc/PX4/UA_PCI_JK_1/build /home/cfc/PX4/UA_PCI_JK_1/build /home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles/bootloader_binary.dir/DependInfo.cmake
+	cd /home/cfc/PX4/jk/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cfc/PX4/jk /home/cfc/PX4/jk /home/cfc/PX4/jk/build /home/cfc/PX4/jk/build /home/cfc/PX4/jk/build/CMakeFiles/bootloader_binary.dir/DependInfo.cmake
 .PHONY : CMakeFiles/bootloader_binary.dir/depend
 

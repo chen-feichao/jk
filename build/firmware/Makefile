@@ -48,10 +48,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/cfc/PX4/UA_PCI_JK_1
+CMAKE_SOURCE_DIR = /home/cfc/PX4/jk
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/cfc/PX4/UA_PCI_JK_1/build
+CMAKE_BINARY_DIR = /home/cfc/PX4/jk/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -80,14 +80,14 @@ edit_cache/fast: edit_cache
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles /home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/progress.marks
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles 0
+	cd /home/cfc/PX4/jk/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/cfc/PX4/jk/build/CMakeFiles /home/cfc/PX4/jk/build/firmware/CMakeFiles/progress.marks
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/cfc/PX4/jk/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/clean
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/clean
 .PHONY : clean
 
 # The main clean target
@@ -97,22 +97,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/preinstall
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/preinstall
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/cfc/PX4/jk/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 firmware/CMakeFiles/binaries.dir/rule:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/CMakeFiles/binaries.dir/rule
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/CMakeFiles/binaries.dir/rule
 .PHONY : firmware/CMakeFiles/binaries.dir/rule
 
 # Convenience name for target.
@@ -122,12 +122,12 @@ binaries: firmware/CMakeFiles/binaries.dir/rule
 
 # fast build rule for target.
 binaries/fast:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/binaries.dir/build.make firmware/CMakeFiles/binaries.dir/build
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/binaries.dir/build.make firmware/CMakeFiles/binaries.dir/build
 .PHONY : binaries/fast
 
 # Convenience name for target.
 firmware/CMakeFiles/generate_dsdl.dir/rule:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/CMakeFiles/generate_dsdl.dir/rule
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/CMakeFiles/generate_dsdl.dir/rule
 .PHONY : firmware/CMakeFiles/generate_dsdl.dir/rule
 
 # Convenience name for target.
@@ -137,12 +137,12 @@ generate_dsdl: firmware/CMakeFiles/generate_dsdl.dir/rule
 
 # fast build rule for target.
 generate_dsdl/fast:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/generate_dsdl.dir/build.make firmware/CMakeFiles/generate_dsdl.dir/build
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/generate_dsdl.dir/build.make firmware/CMakeFiles/generate_dsdl.dir/build
 .PHONY : generate_dsdl/fast
 
 # Convenience name for target.
 firmware/CMakeFiles/UAT.ExpressCabinet.dir/rule:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/CMakeFiles/UAT.ExpressCabinet.dir/rule
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f CMakeFiles/Makefile2 firmware/CMakeFiles/UAT.ExpressCabinet.dir/rule
 .PHONY : firmware/CMakeFiles/UAT.ExpressCabinet.dir/rule
 
 # Convenience name for target.
@@ -152,7 +152,7 @@ UAT.ExpressCabinet: firmware/CMakeFiles/UAT.ExpressCabinet.dir/rule
 
 # fast build rule for target.
 UAT.ExpressCabinet/fast:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/build
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/build
 .PHONY : UAT.ExpressCabinet/fast
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.obj
@@ -161,7 +161,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.obj: __/UA_UAVCAN/libuavcan/l
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.i: __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.i
@@ -170,7 +170,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.i: __/UA_UAVCAN/libuavcan/lib
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.s: __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.s
@@ -179,7 +179,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.s: __/UA_UAVCAN/libuavcan/lib
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/driver/uc_can.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.obj
@@ -188,7 +188,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.obj: __/UA_UAVCAN
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.i: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.i
@@ -197,7 +197,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.i: __/UA_UAVCAN/l
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.s: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.s
@@ -206,7 +206,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.s: __/UA_UAVCAN/l
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_array_copy.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.obj
@@ -215,7 +215,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.obj: __/UA_UAVCAN/lib
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.i: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.i
@@ -224,7 +224,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.i: __/UA_UAVCAN/libua
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.s: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.s
@@ -233,7 +233,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.s: __/UA_UAVCAN/libua
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_bit_stream.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.obj
@@ -242,7 +242,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.obj: __/UA_UAVCAN/lib
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.i: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.i
@@ -251,7 +251,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.i: __/UA_UAVCAN/libua
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.s: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.s
@@ -260,7 +260,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.s: __/UA_UAVCAN/libua
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_float_spec.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.obj
@@ -269,7 +269,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.obj: __/UA_UAVCAN/l
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.i: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.i
@@ -278,7 +278,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.i: __/UA_UAVCAN/lib
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.s: __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.s
@@ -287,7 +287,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.s: __/UA_UAVCAN/lib
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/marshal/uc_scalar_codec.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.obj
@@ -296,7 +296,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.obj: __/UA_UAVCAN
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.i: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.i
@@ -305,7 +305,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.i: __/UA_UAVCAN/l
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.s: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.s
@@ -314,7 +314,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.s: __/UA_UAVCAN/l
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_publisher.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.obj
@@ -323,7 +323,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.obj: __/UA_UAVCA
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.i: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.i
@@ -332,7 +332,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.i: __/UA_UAVCAN/
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.s: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.s
@@ -341,7 +341,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.s: __/UA_UAVCAN/
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_generic_subscriber.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.obj
@@ -350,7 +350,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.obj: __/U
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.i: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.i
@@ -359,7 +359,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.i: __/UA_
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.s: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.s
@@ -368,7 +368,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.s: __/UA_
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_global_data_type_registry.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.obj
@@ -377,7 +377,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.obj: __/UA_UAVCAN/libuavc
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.i: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.i
@@ -386,7 +386,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.i: __/UA_UAVCAN/libuavcan
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.s: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.s
@@ -395,7 +395,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.s: __/UA_UAVCAN/libuavcan
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_scheduler.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.obj
@@ -404,7 +404,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.obj: __/UA_UAVCAN/li
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.i: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.i
@@ -413,7 +413,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.i: __/UA_UAVCAN/libu
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.s: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.s
@@ -422,7 +422,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.s: __/UA_UAVCAN/libu
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_service_client.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.obj
@@ -431,7 +431,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.obj: __/UA_UAVCAN/libuavcan/l
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.i: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.i
@@ -440,7 +440,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.i: __/UA_UAVCAN/libuavcan/lib
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.s: __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.s
@@ -449,7 +449,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.s: __/UA_UAVCAN/libuavcan/lib
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/node/uc_timer.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.obj
@@ -458,7 +458,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.obj: __/
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.i: __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.i
@@ -467,7 +467,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.i: __/UA
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.s: __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.s
@@ -476,7 +476,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.s: __/UA
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_dynamic_node_id_client.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.obj
@@ -485,7 +485,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.obj: __/UA
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.i: __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.i
@@ -494,7 +494,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.i: __/UA_U
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.s: __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.s
@@ -503,7 +503,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.s: __/UA_U
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/protocol/uc_node_status_provider.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.obj
@@ -512,7 +512,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configur
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.i
@@ -521,7 +521,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configur
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.s
@@ -530,7 +530,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configur
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_acceptance_filter_configurator.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.obj
@@ -539,7 +539,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.obj: __/UA_UAVCAN/libua
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.i
@@ -548,7 +548,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.i: __/UA_UAVCAN/libuavc
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.s
@@ -557,7 +557,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.s: __/UA_UAVCAN/libuavc
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_can_io.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.obj
@@ -566,7 +566,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.obj: __/UA_UAVCAN/libuavca
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.i
@@ -575,7 +575,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.i: __/UA_UAVCAN/libuavcan/
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.s
@@ -584,7 +584,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.s: __/UA_UAVCAN/libuavcan/
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_crc.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.obj
@@ -593,7 +593,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.obj: __/UA_UAVCAN/l
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.i
@@ -602,7 +602,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.i: __/UA_UAVCAN/lib
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.s
@@ -611,7 +611,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.s: __/UA_UAVCAN/lib
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_dispatcher.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.obj
@@ -620,7 +620,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.obj: __/UA_UAVCAN/libuav
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.i
@@ -629,7 +629,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.i: __/UA_UAVCAN/libuavca
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.s
@@ -638,7 +638,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.s: __/UA_UAVCAN/libuavca
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_frame.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.obj
@@ -647,7 +647,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.obj
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.i
@@ -656,7 +656,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.i: 
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.s
@@ -665,7 +665,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.s: 
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_outgoing_transfer_registry.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.obj
@@ -674,7 +674,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.obj: __/UA_UAVCAN/lib
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.i
@@ -683,7 +683,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.i: __/UA_UAVCAN/libua
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.s
@@ -692,7 +692,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.s: __/UA_UAVCAN/libua
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.obj
@@ -701,7 +701,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.obj: __/UA_UAV
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.i
@@ -710,7 +710,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.i: __/UA_UAVCA
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.s
@@ -719,7 +719,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.s: __/UA_UAVCA
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_buffer.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.obj
@@ -728,7 +728,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.obj: __/UA_U
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.i
@@ -737,7 +737,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.i: __/UA_UAV
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.s
@@ -746,7 +746,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.s: __/UA_UAV
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_listener.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.obj
@@ -755,7 +755,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.obj: __/UA_U
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.i
@@ -764,7 +764,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.i: __/UA_UAV
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.s
@@ -773,7 +773,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.s: __/UA_UAV
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_receiver.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.obj
@@ -782,7 +782,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.obj: __/UA_UAV
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.i: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.i
@@ -791,7 +791,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.i: __/UA_UAVCA
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.s: __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.s
@@ -800,7 +800,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.s: __/UA_UAVCA
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/transport/uc_transfer_sender.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.obj
@@ -809,7 +809,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.obj: __/UA_UAVCAN/libuavcan/li
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.i: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.i
@@ -818,7 +818,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.i: __/UA_UAVCAN/libuavcan/libu
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.s: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.s
@@ -827,7 +827,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.s: __/UA_UAVCAN/libuavcan/libu
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_data_type.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.obj
@@ -836,7 +836,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.obj: __/UA_UAVCAN/libuavc
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.i: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.i
@@ -845,7 +845,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.i: __/UA_UAVCAN/libuavcan
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.s: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.s
@@ -854,7 +854,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.s: __/UA_UAVCAN/libuavcan
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_dynamic_memory.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.obj: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.obj
@@ -863,7 +863,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.obj: __/UA_UAVCAN/libuavcan/libuav
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.i: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.i
@@ -872,7 +872,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.i: __/UA_UAVCAN/libuavcan/libuavca
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.s: __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.s
@@ -881,7 +881,7 @@ __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.s: __/UA_UAVCAN/libuavcan/libuavca
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan/src/uc_error.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.obj: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.obj
@@ -890,7 +890,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.obj: __/U
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.i: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.i
@@ -899,7 +899,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.i: __/UA_
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.s: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.s
@@ -908,7 +908,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.s: __/UA_
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_can.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.obj: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.obj
@@ -917,7 +917,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.obj: __
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.i: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.i
@@ -926,7 +926,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.i: __/U
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.s: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.s
@@ -935,7 +935,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.s: __/U
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_clock.cpp.s
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.obj: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.obj
@@ -944,7 +944,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.obj: _
 
 # target to build an object file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.obj
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.obj
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.i: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.i
@@ -953,7 +953,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.i: __/
 
 # target to preprocess a source file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.i
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.i
 
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.s: __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.s
@@ -962,7 +962,7 @@ __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.s: __/
 
 # target to generate assembly for a file
 __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.s
 .PHONY : __/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp.s
 
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.obj: __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.obj
@@ -971,7 +971,7 @@ __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.obj: __/zubax
 
 # target to build an object file
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.obj
 .PHONY : __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.obj
 
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.i: __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.i
@@ -980,7 +980,7 @@ __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.i: __/zubax_c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.i
 .PHONY : __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.i
 
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.s: __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.s
@@ -989,7 +989,7 @@ __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.s: __/zubax_c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.s
 .PHONY : __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/crt1.c.s
 
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.obj: __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.obj
@@ -998,7 +998,7 @@ __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.obj: __/zu
 
 # target to build an object file
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.obj
 .PHONY : __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.obj
 
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.i: __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.i
@@ -1007,7 +1007,7 @@ __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.i: __/zuba
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.i
 .PHONY : __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.i
 
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.s: __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.s
@@ -1016,7 +1016,7 @@ __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.s: __/zuba
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.s
 .PHONY : __/zubax_chibios/chibios/os/common/ports/ARMCMx/compilers/GCC/vectors.c.s
 
 __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.obj: __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.obj
@@ -1025,7 +1025,7 @@ __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.obj: __/zubax_chibios/chibi
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.obj
 
 __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.i: __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.i
@@ -1034,7 +1034,7 @@ __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.i: __/zubax_chibios/chibios
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.i
 
 __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.s: __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.s
@@ -1043,7 +1043,7 @@ __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.s: __/zubax_chibios/chibios
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/lib/streams/chprintf.c.s
 
 __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.obj: __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.obj
@@ -1052,7 +1052,7 @@ __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.obj: __/zubax_chibios/chi
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.obj
 
 __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.i: __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.i
@@ -1061,7 +1061,7 @@ __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.i: __/zubax_chibios/chibi
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.i
 
 __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.s: __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.s
@@ -1070,7 +1070,7 @@ __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.s: __/zubax_chibios/chibi
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/lib/streams/memstreams.c.s
 
 __/zubax_chibios/chibios/os/hal/osal/rt/osal.obj: __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.obj
@@ -1079,7 +1079,7 @@ __/zubax_chibios/chibios/os/hal/osal/rt/osal.obj: __/zubax_chibios/chibios/os/ha
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/osal/rt/osal.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/osal/rt/osal.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.obj
 
 __/zubax_chibios/chibios/os/hal/osal/rt/osal.i: __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.i
@@ -1088,7 +1088,7 @@ __/zubax_chibios/chibios/os/hal/osal/rt/osal.i: __/zubax_chibios/chibios/os/hal/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/osal/rt/osal.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/osal/rt/osal.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.i
 
 __/zubax_chibios/chibios/os/hal/osal/rt/osal.s: __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.s
@@ -1097,7 +1097,7 @@ __/zubax_chibios/chibios/os/hal/osal/rt/osal.s: __/zubax_chibios/chibios/os/hal/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/osal/rt/osal.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/osal/rt/osal.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/osal/rt/osal.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.obj
@@ -1106,7 +1106,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.i
@@ -1115,7 +1115,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.s
@@ -1124,7 +1124,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/ADCv2/adc_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.obj
@@ -1133,7 +1133,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.obj: __/zubax_ch
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.i
@@ -1142,7 +1142,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.i: __/zubax_chib
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.s
@@ -1151,7 +1151,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.s: __/zubax_chib
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/DMAv2/stm32_dma.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.obj
@@ -1160,7 +1160,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.obj: __/zubax_chi
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.i
@@ -1169,7 +1169,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.i: __/zubax_chibi
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.s
@@ -1178,7 +1178,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.s: __/zubax_chibi
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/EXTIv1/ext_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.obj
@@ -1187,7 +1187,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.obj: __/zubax_chi
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.i
@@ -1196,7 +1196,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.i: __/zubax_chibi
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.s
@@ -1205,7 +1205,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.s: __/zubax_chibi
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/GPIOv2/pal_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.obj
@@ -1214,7 +1214,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.i
@@ -1223,7 +1223,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.s
@@ -1232,7 +1232,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/I2Cv1/i2c_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.obj
@@ -1241,7 +1241,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.i
@@ -1250,7 +1250,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.s
@@ -1259,7 +1259,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/SPIv1/spi_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.obj
@@ -1268,7 +1268,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.i
@@ -1277,7 +1277,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.s
@@ -1286,7 +1286,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/gpt_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.obj
@@ -1295,7 +1295,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.i
@@ -1304,7 +1304,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.s
@@ -1313,7 +1313,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/icu_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.obj
@@ -1322,7 +1322,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.i
@@ -1331,7 +1331,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.s
@@ -1340,7 +1340,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/pwm_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.obj
@@ -1349,7 +1349,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.obj: __/zubax_chibi
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.i
@@ -1358,7 +1358,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.i: __/zubax_chibios
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.s
@@ -1367,7 +1367,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.s: __/zubax_chibios
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/TIMv1/st_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.obj
@@ -1376,7 +1376,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.obj: __/zubax
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.i
@@ -1385,7 +1385,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.i: __/zubax_c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.s
@@ -1394,7 +1394,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.s: __/zubax_c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/LLD/USARTv1/serial_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.obj
@@ -1403,7 +1403,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.obj: __/zubax_
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.i: __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.i
@@ -1412,7 +1412,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.i: __/zubax_ch
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.s: __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.s
@@ -1421,7 +1421,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.s: __/zubax_ch
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/ext_lld_isr.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.obj: __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.obj
@@ -1430,7 +1430,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.i: __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.i
@@ -1439,7 +1439,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.s: __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.s
@@ -1448,7 +1448,7 @@ __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/STM32/STM32F4xx/hal_lld.c.s
 
 __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.obj: __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.obj
@@ -1457,7 +1457,7 @@ __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.obj: __/zubax_chibios/c
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.obj
 
 __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.i: __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.i
@@ -1466,7 +1466,7 @@ __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.i: __/zubax_chibios/chi
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.i
 
 __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.s: __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.s
@@ -1475,7 +1475,7 @@ __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.s: __/zubax_chibios/chi
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/ports/common/ARMCMx/nvic.c.s
 
 __/zubax_chibios/chibios/os/hal/src/adc.obj: __/zubax_chibios/chibios/os/hal/src/adc.c.obj
@@ -1484,7 +1484,7 @@ __/zubax_chibios/chibios/os/hal/src/adc.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/adc.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/adc.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/adc.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/adc.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/adc.i: __/zubax_chibios/chibios/os/hal/src/adc.c.i
@@ -1493,7 +1493,7 @@ __/zubax_chibios/chibios/os/hal/src/adc.i: __/zubax_chibios/chibios/os/hal/src/a
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/adc.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/adc.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/adc.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/adc.c.i
 
 __/zubax_chibios/chibios/os/hal/src/adc.s: __/zubax_chibios/chibios/os/hal/src/adc.c.s
@@ -1502,7 +1502,7 @@ __/zubax_chibios/chibios/os/hal/src/adc.s: __/zubax_chibios/chibios/os/hal/src/a
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/adc.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/adc.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/adc.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/adc.c.s
 
 __/zubax_chibios/chibios/os/hal/src/can.obj: __/zubax_chibios/chibios/os/hal/src/can.c.obj
@@ -1511,7 +1511,7 @@ __/zubax_chibios/chibios/os/hal/src/can.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/can.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/can.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/can.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/can.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/can.i: __/zubax_chibios/chibios/os/hal/src/can.c.i
@@ -1520,7 +1520,7 @@ __/zubax_chibios/chibios/os/hal/src/can.i: __/zubax_chibios/chibios/os/hal/src/c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/can.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/can.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/can.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/can.c.i
 
 __/zubax_chibios/chibios/os/hal/src/can.s: __/zubax_chibios/chibios/os/hal/src/can.c.s
@@ -1529,7 +1529,7 @@ __/zubax_chibios/chibios/os/hal/src/can.s: __/zubax_chibios/chibios/os/hal/src/c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/can.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/can.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/can.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/can.c.s
 
 __/zubax_chibios/chibios/os/hal/src/dac.obj: __/zubax_chibios/chibios/os/hal/src/dac.c.obj
@@ -1538,7 +1538,7 @@ __/zubax_chibios/chibios/os/hal/src/dac.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/dac.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/dac.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/dac.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/dac.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/dac.i: __/zubax_chibios/chibios/os/hal/src/dac.c.i
@@ -1547,7 +1547,7 @@ __/zubax_chibios/chibios/os/hal/src/dac.i: __/zubax_chibios/chibios/os/hal/src/d
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/dac.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/dac.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/dac.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/dac.c.i
 
 __/zubax_chibios/chibios/os/hal/src/dac.s: __/zubax_chibios/chibios/os/hal/src/dac.c.s
@@ -1556,7 +1556,7 @@ __/zubax_chibios/chibios/os/hal/src/dac.s: __/zubax_chibios/chibios/os/hal/src/d
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/dac.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/dac.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/dac.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/dac.c.s
 
 __/zubax_chibios/chibios/os/hal/src/ext.obj: __/zubax_chibios/chibios/os/hal/src/ext.c.obj
@@ -1565,7 +1565,7 @@ __/zubax_chibios/chibios/os/hal/src/ext.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/ext.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/ext.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/ext.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/ext.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/ext.i: __/zubax_chibios/chibios/os/hal/src/ext.c.i
@@ -1574,7 +1574,7 @@ __/zubax_chibios/chibios/os/hal/src/ext.i: __/zubax_chibios/chibios/os/hal/src/e
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/ext.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/ext.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/ext.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/ext.c.i
 
 __/zubax_chibios/chibios/os/hal/src/ext.s: __/zubax_chibios/chibios/os/hal/src/ext.c.s
@@ -1583,7 +1583,7 @@ __/zubax_chibios/chibios/os/hal/src/ext.s: __/zubax_chibios/chibios/os/hal/src/e
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/ext.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/ext.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/ext.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/ext.c.s
 
 __/zubax_chibios/chibios/os/hal/src/gpt.obj: __/zubax_chibios/chibios/os/hal/src/gpt.c.obj
@@ -1592,7 +1592,7 @@ __/zubax_chibios/chibios/os/hal/src/gpt.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/gpt.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/gpt.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/gpt.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/gpt.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/gpt.i: __/zubax_chibios/chibios/os/hal/src/gpt.c.i
@@ -1601,7 +1601,7 @@ __/zubax_chibios/chibios/os/hal/src/gpt.i: __/zubax_chibios/chibios/os/hal/src/g
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/gpt.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/gpt.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/gpt.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/gpt.c.i
 
 __/zubax_chibios/chibios/os/hal/src/gpt.s: __/zubax_chibios/chibios/os/hal/src/gpt.c.s
@@ -1610,7 +1610,7 @@ __/zubax_chibios/chibios/os/hal/src/gpt.s: __/zubax_chibios/chibios/os/hal/src/g
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/gpt.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/gpt.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/gpt.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/gpt.c.s
 
 __/zubax_chibios/chibios/os/hal/src/hal.obj: __/zubax_chibios/chibios/os/hal/src/hal.c.obj
@@ -1619,7 +1619,7 @@ __/zubax_chibios/chibios/os/hal/src/hal.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/hal.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/hal.i: __/zubax_chibios/chibios/os/hal/src/hal.c.i
@@ -1628,7 +1628,7 @@ __/zubax_chibios/chibios/os/hal/src/hal.i: __/zubax_chibios/chibios/os/hal/src/h
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/hal.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal.c.i
 
 __/zubax_chibios/chibios/os/hal/src/hal.s: __/zubax_chibios/chibios/os/hal/src/hal.c.s
@@ -1637,7 +1637,7 @@ __/zubax_chibios/chibios/os/hal/src/hal.s: __/zubax_chibios/chibios/os/hal/src/h
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/hal.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal.c.s
 
 __/zubax_chibios/chibios/os/hal/src/hal_buffers.obj: __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.obj
@@ -1646,7 +1646,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_buffers.obj: __/zubax_chibios/chibios/os
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_buffers.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_buffers.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/hal_buffers.i: __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.i
@@ -1655,7 +1655,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_buffers.i: __/zubax_chibios/chibios/os/h
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_buffers.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_buffers.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.i
 
 __/zubax_chibios/chibios/os/hal/src/hal_buffers.s: __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.s
@@ -1664,7 +1664,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_buffers.s: __/zubax_chibios/chibios/os/h
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_buffers.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_buffers.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_buffers.c.s
 
 __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.obj: __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.obj
@@ -1673,7 +1673,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.obj: __/zubax_chibios/chibios/os/h
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.i: __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.i
@@ -1682,7 +1682,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.i: __/zubax_chibios/chibios/os/hal
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.i
 
 __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.s: __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.s
@@ -1691,7 +1691,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.s: __/zubax_chibios/chibios/os/hal
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_mmcsd.c.s
 
 __/zubax_chibios/chibios/os/hal/src/hal_queues.obj: __/zubax_chibios/chibios/os/hal/src/hal_queues.c.obj
@@ -1700,7 +1700,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_queues.obj: __/zubax_chibios/chibios/os/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/hal_queues.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_queues.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_queues.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_queues.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/hal_queues.i: __/zubax_chibios/chibios/os/hal/src/hal_queues.c.i
@@ -1709,7 +1709,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_queues.i: __/zubax_chibios/chibios/os/ha
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/hal_queues.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_queues.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_queues.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_queues.c.i
 
 __/zubax_chibios/chibios/os/hal/src/hal_queues.s: __/zubax_chibios/chibios/os/hal/src/hal_queues.c.s
@@ -1718,7 +1718,7 @@ __/zubax_chibios/chibios/os/hal/src/hal_queues.s: __/zubax_chibios/chibios/os/ha
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/hal_queues.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_queues.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/hal_queues.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/hal_queues.c.s
 
 __/zubax_chibios/chibios/os/hal/src/i2c.obj: __/zubax_chibios/chibios/os/hal/src/i2c.c.obj
@@ -1727,7 +1727,7 @@ __/zubax_chibios/chibios/os/hal/src/i2c.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/i2c.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2c.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2c.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/i2c.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/i2c.i: __/zubax_chibios/chibios/os/hal/src/i2c.c.i
@@ -1736,7 +1736,7 @@ __/zubax_chibios/chibios/os/hal/src/i2c.i: __/zubax_chibios/chibios/os/hal/src/i
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/i2c.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2c.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2c.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/i2c.c.i
 
 __/zubax_chibios/chibios/os/hal/src/i2c.s: __/zubax_chibios/chibios/os/hal/src/i2c.c.s
@@ -1745,7 +1745,7 @@ __/zubax_chibios/chibios/os/hal/src/i2c.s: __/zubax_chibios/chibios/os/hal/src/i
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/i2c.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2c.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2c.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/i2c.c.s
 
 __/zubax_chibios/chibios/os/hal/src/i2s.obj: __/zubax_chibios/chibios/os/hal/src/i2s.c.obj
@@ -1754,7 +1754,7 @@ __/zubax_chibios/chibios/os/hal/src/i2s.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/i2s.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2s.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2s.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/i2s.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/i2s.i: __/zubax_chibios/chibios/os/hal/src/i2s.c.i
@@ -1763,7 +1763,7 @@ __/zubax_chibios/chibios/os/hal/src/i2s.i: __/zubax_chibios/chibios/os/hal/src/i
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/i2s.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2s.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2s.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/i2s.c.i
 
 __/zubax_chibios/chibios/os/hal/src/i2s.s: __/zubax_chibios/chibios/os/hal/src/i2s.c.s
@@ -1772,7 +1772,7 @@ __/zubax_chibios/chibios/os/hal/src/i2s.s: __/zubax_chibios/chibios/os/hal/src/i
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/i2s.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2s.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/i2s.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/i2s.c.s
 
 __/zubax_chibios/chibios/os/hal/src/icu.obj: __/zubax_chibios/chibios/os/hal/src/icu.c.obj
@@ -1781,7 +1781,7 @@ __/zubax_chibios/chibios/os/hal/src/icu.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/icu.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/icu.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/icu.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/icu.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/icu.i: __/zubax_chibios/chibios/os/hal/src/icu.c.i
@@ -1790,7 +1790,7 @@ __/zubax_chibios/chibios/os/hal/src/icu.i: __/zubax_chibios/chibios/os/hal/src/i
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/icu.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/icu.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/icu.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/icu.c.i
 
 __/zubax_chibios/chibios/os/hal/src/icu.s: __/zubax_chibios/chibios/os/hal/src/icu.c.s
@@ -1799,7 +1799,7 @@ __/zubax_chibios/chibios/os/hal/src/icu.s: __/zubax_chibios/chibios/os/hal/src/i
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/icu.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/icu.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/icu.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/icu.c.s
 
 __/zubax_chibios/chibios/os/hal/src/mac.obj: __/zubax_chibios/chibios/os/hal/src/mac.c.obj
@@ -1808,7 +1808,7 @@ __/zubax_chibios/chibios/os/hal/src/mac.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/mac.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mac.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mac.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/mac.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/mac.i: __/zubax_chibios/chibios/os/hal/src/mac.c.i
@@ -1817,7 +1817,7 @@ __/zubax_chibios/chibios/os/hal/src/mac.i: __/zubax_chibios/chibios/os/hal/src/m
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/mac.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mac.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mac.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/mac.c.i
 
 __/zubax_chibios/chibios/os/hal/src/mac.s: __/zubax_chibios/chibios/os/hal/src/mac.c.s
@@ -1826,7 +1826,7 @@ __/zubax_chibios/chibios/os/hal/src/mac.s: __/zubax_chibios/chibios/os/hal/src/m
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/mac.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mac.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mac.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/mac.c.s
 
 __/zubax_chibios/chibios/os/hal/src/mmc_spi.obj: __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.obj
@@ -1835,7 +1835,7 @@ __/zubax_chibios/chibios/os/hal/src/mmc_spi.obj: __/zubax_chibios/chibios/os/hal
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mmc_spi.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mmc_spi.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/mmc_spi.i: __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.i
@@ -1844,7 +1844,7 @@ __/zubax_chibios/chibios/os/hal/src/mmc_spi.i: __/zubax_chibios/chibios/os/hal/s
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mmc_spi.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mmc_spi.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.i
 
 __/zubax_chibios/chibios/os/hal/src/mmc_spi.s: __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.s
@@ -1853,7 +1853,7 @@ __/zubax_chibios/chibios/os/hal/src/mmc_spi.s: __/zubax_chibios/chibios/os/hal/s
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mmc_spi.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/mmc_spi.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/mmc_spi.c.s
 
 __/zubax_chibios/chibios/os/hal/src/pal.obj: __/zubax_chibios/chibios/os/hal/src/pal.c.obj
@@ -1862,7 +1862,7 @@ __/zubax_chibios/chibios/os/hal/src/pal.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/pal.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pal.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pal.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/pal.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/pal.i: __/zubax_chibios/chibios/os/hal/src/pal.c.i
@@ -1871,7 +1871,7 @@ __/zubax_chibios/chibios/os/hal/src/pal.i: __/zubax_chibios/chibios/os/hal/src/p
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/pal.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pal.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pal.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/pal.c.i
 
 __/zubax_chibios/chibios/os/hal/src/pal.s: __/zubax_chibios/chibios/os/hal/src/pal.c.s
@@ -1880,7 +1880,7 @@ __/zubax_chibios/chibios/os/hal/src/pal.s: __/zubax_chibios/chibios/os/hal/src/p
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/pal.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pal.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pal.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/pal.c.s
 
 __/zubax_chibios/chibios/os/hal/src/pwm.obj: __/zubax_chibios/chibios/os/hal/src/pwm.c.obj
@@ -1889,7 +1889,7 @@ __/zubax_chibios/chibios/os/hal/src/pwm.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/pwm.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pwm.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pwm.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/pwm.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/pwm.i: __/zubax_chibios/chibios/os/hal/src/pwm.c.i
@@ -1898,7 +1898,7 @@ __/zubax_chibios/chibios/os/hal/src/pwm.i: __/zubax_chibios/chibios/os/hal/src/p
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/pwm.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pwm.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pwm.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/pwm.c.i
 
 __/zubax_chibios/chibios/os/hal/src/pwm.s: __/zubax_chibios/chibios/os/hal/src/pwm.c.s
@@ -1907,7 +1907,7 @@ __/zubax_chibios/chibios/os/hal/src/pwm.s: __/zubax_chibios/chibios/os/hal/src/p
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/pwm.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pwm.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/pwm.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/pwm.c.s
 
 __/zubax_chibios/chibios/os/hal/src/rtc.obj: __/zubax_chibios/chibios/os/hal/src/rtc.c.obj
@@ -1916,7 +1916,7 @@ __/zubax_chibios/chibios/os/hal/src/rtc.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/rtc.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/rtc.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/rtc.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/rtc.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/rtc.i: __/zubax_chibios/chibios/os/hal/src/rtc.c.i
@@ -1925,7 +1925,7 @@ __/zubax_chibios/chibios/os/hal/src/rtc.i: __/zubax_chibios/chibios/os/hal/src/r
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/rtc.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/rtc.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/rtc.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/rtc.c.i
 
 __/zubax_chibios/chibios/os/hal/src/rtc.s: __/zubax_chibios/chibios/os/hal/src/rtc.c.s
@@ -1934,7 +1934,7 @@ __/zubax_chibios/chibios/os/hal/src/rtc.s: __/zubax_chibios/chibios/os/hal/src/r
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/rtc.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/rtc.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/rtc.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/rtc.c.s
 
 __/zubax_chibios/chibios/os/hal/src/sdc.obj: __/zubax_chibios/chibios/os/hal/src/sdc.c.obj
@@ -1943,7 +1943,7 @@ __/zubax_chibios/chibios/os/hal/src/sdc.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/sdc.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/sdc.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/sdc.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/sdc.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/sdc.i: __/zubax_chibios/chibios/os/hal/src/sdc.c.i
@@ -1952,7 +1952,7 @@ __/zubax_chibios/chibios/os/hal/src/sdc.i: __/zubax_chibios/chibios/os/hal/src/s
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/sdc.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/sdc.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/sdc.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/sdc.c.i
 
 __/zubax_chibios/chibios/os/hal/src/sdc.s: __/zubax_chibios/chibios/os/hal/src/sdc.c.s
@@ -1961,7 +1961,7 @@ __/zubax_chibios/chibios/os/hal/src/sdc.s: __/zubax_chibios/chibios/os/hal/src/s
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/sdc.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/sdc.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/sdc.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/sdc.c.s
 
 __/zubax_chibios/chibios/os/hal/src/serial.obj: __/zubax_chibios/chibios/os/hal/src/serial.c.obj
@@ -1970,7 +1970,7 @@ __/zubax_chibios/chibios/os/hal/src/serial.obj: __/zubax_chibios/chibios/os/hal/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/serial.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/serial.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/serial.i: __/zubax_chibios/chibios/os/hal/src/serial.c.i
@@ -1979,7 +1979,7 @@ __/zubax_chibios/chibios/os/hal/src/serial.i: __/zubax_chibios/chibios/os/hal/sr
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/serial.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/serial.c.i
 
 __/zubax_chibios/chibios/os/hal/src/serial.s: __/zubax_chibios/chibios/os/hal/src/serial.c.s
@@ -1988,7 +1988,7 @@ __/zubax_chibios/chibios/os/hal/src/serial.s: __/zubax_chibios/chibios/os/hal/sr
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/serial.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/serial.c.s
 
 __/zubax_chibios/chibios/os/hal/src/serial_usb.obj: __/zubax_chibios/chibios/os/hal/src/serial_usb.c.obj
@@ -1997,7 +1997,7 @@ __/zubax_chibios/chibios/os/hal/src/serial_usb.obj: __/zubax_chibios/chibios/os/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/serial_usb.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial_usb.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial_usb.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/serial_usb.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/serial_usb.i: __/zubax_chibios/chibios/os/hal/src/serial_usb.c.i
@@ -2006,7 +2006,7 @@ __/zubax_chibios/chibios/os/hal/src/serial_usb.i: __/zubax_chibios/chibios/os/ha
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/serial_usb.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial_usb.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial_usb.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/serial_usb.c.i
 
 __/zubax_chibios/chibios/os/hal/src/serial_usb.s: __/zubax_chibios/chibios/os/hal/src/serial_usb.c.s
@@ -2015,7 +2015,7 @@ __/zubax_chibios/chibios/os/hal/src/serial_usb.s: __/zubax_chibios/chibios/os/ha
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/serial_usb.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial_usb.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/serial_usb.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/serial_usb.c.s
 
 __/zubax_chibios/chibios/os/hal/src/spi.obj: __/zubax_chibios/chibios/os/hal/src/spi.c.obj
@@ -2024,7 +2024,7 @@ __/zubax_chibios/chibios/os/hal/src/spi.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/spi.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/spi.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/spi.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/spi.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/spi.i: __/zubax_chibios/chibios/os/hal/src/spi.c.i
@@ -2033,7 +2033,7 @@ __/zubax_chibios/chibios/os/hal/src/spi.i: __/zubax_chibios/chibios/os/hal/src/s
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/spi.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/spi.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/spi.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/spi.c.i
 
 __/zubax_chibios/chibios/os/hal/src/spi.s: __/zubax_chibios/chibios/os/hal/src/spi.c.s
@@ -2042,7 +2042,7 @@ __/zubax_chibios/chibios/os/hal/src/spi.s: __/zubax_chibios/chibios/os/hal/src/s
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/spi.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/spi.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/spi.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/spi.c.s
 
 __/zubax_chibios/chibios/os/hal/src/st.obj: __/zubax_chibios/chibios/os/hal/src/st.c.obj
@@ -2051,7 +2051,7 @@ __/zubax_chibios/chibios/os/hal/src/st.obj: __/zubax_chibios/chibios/os/hal/src/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/st.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/st.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/st.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/st.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/st.i: __/zubax_chibios/chibios/os/hal/src/st.c.i
@@ -2060,7 +2060,7 @@ __/zubax_chibios/chibios/os/hal/src/st.i: __/zubax_chibios/chibios/os/hal/src/st
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/st.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/st.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/st.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/st.c.i
 
 __/zubax_chibios/chibios/os/hal/src/st.s: __/zubax_chibios/chibios/os/hal/src/st.c.s
@@ -2069,7 +2069,7 @@ __/zubax_chibios/chibios/os/hal/src/st.s: __/zubax_chibios/chibios/os/hal/src/st
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/st.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/st.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/st.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/st.c.s
 
 __/zubax_chibios/chibios/os/hal/src/uart.obj: __/zubax_chibios/chibios/os/hal/src/uart.c.obj
@@ -2078,7 +2078,7 @@ __/zubax_chibios/chibios/os/hal/src/uart.obj: __/zubax_chibios/chibios/os/hal/sr
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/uart.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/uart.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/uart.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/uart.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/uart.i: __/zubax_chibios/chibios/os/hal/src/uart.c.i
@@ -2087,7 +2087,7 @@ __/zubax_chibios/chibios/os/hal/src/uart.i: __/zubax_chibios/chibios/os/hal/src/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/uart.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/uart.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/uart.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/uart.c.i
 
 __/zubax_chibios/chibios/os/hal/src/uart.s: __/zubax_chibios/chibios/os/hal/src/uart.c.s
@@ -2096,7 +2096,7 @@ __/zubax_chibios/chibios/os/hal/src/uart.s: __/zubax_chibios/chibios/os/hal/src/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/uart.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/uart.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/uart.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/uart.c.s
 
 __/zubax_chibios/chibios/os/hal/src/usb.obj: __/zubax_chibios/chibios/os/hal/src/usb.c.obj
@@ -2105,7 +2105,7 @@ __/zubax_chibios/chibios/os/hal/src/usb.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/usb.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/usb.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/usb.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/usb.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/usb.i: __/zubax_chibios/chibios/os/hal/src/usb.c.i
@@ -2114,7 +2114,7 @@ __/zubax_chibios/chibios/os/hal/src/usb.i: __/zubax_chibios/chibios/os/hal/src/u
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/usb.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/usb.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/usb.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/usb.c.i
 
 __/zubax_chibios/chibios/os/hal/src/usb.s: __/zubax_chibios/chibios/os/hal/src/usb.c.s
@@ -2123,7 +2123,7 @@ __/zubax_chibios/chibios/os/hal/src/usb.s: __/zubax_chibios/chibios/os/hal/src/u
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/usb.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/usb.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/usb.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/usb.c.s
 
 __/zubax_chibios/chibios/os/hal/src/wdg.obj: __/zubax_chibios/chibios/os/hal/src/wdg.c.obj
@@ -2132,7 +2132,7 @@ __/zubax_chibios/chibios/os/hal/src/wdg.obj: __/zubax_chibios/chibios/os/hal/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/hal/src/wdg.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/wdg.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/wdg.c.obj
 .PHONY : __/zubax_chibios/chibios/os/hal/src/wdg.c.obj
 
 __/zubax_chibios/chibios/os/hal/src/wdg.i: __/zubax_chibios/chibios/os/hal/src/wdg.c.i
@@ -2141,7 +2141,7 @@ __/zubax_chibios/chibios/os/hal/src/wdg.i: __/zubax_chibios/chibios/os/hal/src/w
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/hal/src/wdg.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/wdg.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/wdg.c.i
 .PHONY : __/zubax_chibios/chibios/os/hal/src/wdg.c.i
 
 __/zubax_chibios/chibios/os/hal/src/wdg.s: __/zubax_chibios/chibios/os/hal/src/wdg.c.s
@@ -2150,7 +2150,7 @@ __/zubax_chibios/chibios/os/hal/src/wdg.s: __/zubax_chibios/chibios/os/hal/src/w
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/hal/src/wdg.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/wdg.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/hal/src/wdg.c.s
 .PHONY : __/zubax_chibios/chibios/os/hal/src/wdg.c.s
 
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.obj: __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.obj
@@ -2159,7 +2159,7 @@ __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.obj: __/zubax_chibios/chibios
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.obj
 
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.i: __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.i
@@ -2168,7 +2168,7 @@ __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.i: __/zubax_chibios/chibios/o
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.i
 
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.s: __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.s
@@ -2177,7 +2177,7 @@ __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.s: __/zubax_chibios/chibios/o
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore.c.s
 
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.obj: __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.obj
@@ -2186,7 +2186,7 @@ __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.obj: __/zubax_chibios/chi
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.obj
 
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.i: __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.i
@@ -2195,7 +2195,7 @@ __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.i: __/zubax_chibios/chibi
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.i
 
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.s: __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.s
@@ -2204,7 +2204,7 @@ __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.s: __/zubax_chibios/chibi
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/ports/ARMCMx/chcore_v7m.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chcond.obj: __/zubax_chibios/chibios/os/rt/src/chcond.c.obj
@@ -2213,7 +2213,7 @@ __/zubax_chibios/chibios/os/rt/src/chcond.obj: __/zubax_chibios/chibios/os/rt/sr
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chcond.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chcond.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chcond.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chcond.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chcond.i: __/zubax_chibios/chibios/os/rt/src/chcond.c.i
@@ -2222,7 +2222,7 @@ __/zubax_chibios/chibios/os/rt/src/chcond.i: __/zubax_chibios/chibios/os/rt/src/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chcond.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chcond.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chcond.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chcond.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chcond.s: __/zubax_chibios/chibios/os/rt/src/chcond.c.s
@@ -2231,7 +2231,7 @@ __/zubax_chibios/chibios/os/rt/src/chcond.s: __/zubax_chibios/chibios/os/rt/src/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chcond.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chcond.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chcond.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chcond.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chdebug.obj: __/zubax_chibios/chibios/os/rt/src/chdebug.c.obj
@@ -2240,7 +2240,7 @@ __/zubax_chibios/chibios/os/rt/src/chdebug.obj: __/zubax_chibios/chibios/os/rt/s
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chdebug.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdebug.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdebug.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chdebug.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chdebug.i: __/zubax_chibios/chibios/os/rt/src/chdebug.c.i
@@ -2249,7 +2249,7 @@ __/zubax_chibios/chibios/os/rt/src/chdebug.i: __/zubax_chibios/chibios/os/rt/src
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chdebug.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdebug.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdebug.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chdebug.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chdebug.s: __/zubax_chibios/chibios/os/rt/src/chdebug.c.s
@@ -2258,7 +2258,7 @@ __/zubax_chibios/chibios/os/rt/src/chdebug.s: __/zubax_chibios/chibios/os/rt/src
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chdebug.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdebug.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdebug.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chdebug.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chdynamic.obj: __/zubax_chibios/chibios/os/rt/src/chdynamic.c.obj
@@ -2267,7 +2267,7 @@ __/zubax_chibios/chibios/os/rt/src/chdynamic.obj: __/zubax_chibios/chibios/os/rt
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chdynamic.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdynamic.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdynamic.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chdynamic.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chdynamic.i: __/zubax_chibios/chibios/os/rt/src/chdynamic.c.i
@@ -2276,7 +2276,7 @@ __/zubax_chibios/chibios/os/rt/src/chdynamic.i: __/zubax_chibios/chibios/os/rt/s
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chdynamic.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdynamic.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdynamic.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chdynamic.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chdynamic.s: __/zubax_chibios/chibios/os/rt/src/chdynamic.c.s
@@ -2285,7 +2285,7 @@ __/zubax_chibios/chibios/os/rt/src/chdynamic.s: __/zubax_chibios/chibios/os/rt/s
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chdynamic.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdynamic.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chdynamic.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chdynamic.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chevents.obj: __/zubax_chibios/chibios/os/rt/src/chevents.c.obj
@@ -2294,7 +2294,7 @@ __/zubax_chibios/chibios/os/rt/src/chevents.obj: __/zubax_chibios/chibios/os/rt/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chevents.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chevents.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chevents.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chevents.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chevents.i: __/zubax_chibios/chibios/os/rt/src/chevents.c.i
@@ -2303,7 +2303,7 @@ __/zubax_chibios/chibios/os/rt/src/chevents.i: __/zubax_chibios/chibios/os/rt/sr
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chevents.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chevents.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chevents.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chevents.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chevents.s: __/zubax_chibios/chibios/os/rt/src/chevents.c.s
@@ -2312,7 +2312,7 @@ __/zubax_chibios/chibios/os/rt/src/chevents.s: __/zubax_chibios/chibios/os/rt/sr
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chevents.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chevents.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chevents.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chevents.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chheap.obj: __/zubax_chibios/chibios/os/rt/src/chheap.c.obj
@@ -2321,7 +2321,7 @@ __/zubax_chibios/chibios/os/rt/src/chheap.obj: __/zubax_chibios/chibios/os/rt/sr
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chheap.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chheap.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chheap.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chheap.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chheap.i: __/zubax_chibios/chibios/os/rt/src/chheap.c.i
@@ -2330,7 +2330,7 @@ __/zubax_chibios/chibios/os/rt/src/chheap.i: __/zubax_chibios/chibios/os/rt/src/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chheap.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chheap.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chheap.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chheap.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chheap.s: __/zubax_chibios/chibios/os/rt/src/chheap.c.s
@@ -2339,7 +2339,7 @@ __/zubax_chibios/chibios/os/rt/src/chheap.s: __/zubax_chibios/chibios/os/rt/src/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chheap.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chheap.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chheap.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chheap.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chmboxes.obj: __/zubax_chibios/chibios/os/rt/src/chmboxes.c.obj
@@ -2348,7 +2348,7 @@ __/zubax_chibios/chibios/os/rt/src/chmboxes.obj: __/zubax_chibios/chibios/os/rt/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chmboxes.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmboxes.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmboxes.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmboxes.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chmboxes.i: __/zubax_chibios/chibios/os/rt/src/chmboxes.c.i
@@ -2357,7 +2357,7 @@ __/zubax_chibios/chibios/os/rt/src/chmboxes.i: __/zubax_chibios/chibios/os/rt/sr
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chmboxes.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmboxes.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmboxes.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmboxes.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chmboxes.s: __/zubax_chibios/chibios/os/rt/src/chmboxes.c.s
@@ -2366,7 +2366,7 @@ __/zubax_chibios/chibios/os/rt/src/chmboxes.s: __/zubax_chibios/chibios/os/rt/sr
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chmboxes.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmboxes.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmboxes.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmboxes.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chmemcore.obj: __/zubax_chibios/chibios/os/rt/src/chmemcore.c.obj
@@ -2375,7 +2375,7 @@ __/zubax_chibios/chibios/os/rt/src/chmemcore.obj: __/zubax_chibios/chibios/os/rt
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chmemcore.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmemcore.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmemcore.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmemcore.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chmemcore.i: __/zubax_chibios/chibios/os/rt/src/chmemcore.c.i
@@ -2384,7 +2384,7 @@ __/zubax_chibios/chibios/os/rt/src/chmemcore.i: __/zubax_chibios/chibios/os/rt/s
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chmemcore.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmemcore.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmemcore.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmemcore.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chmemcore.s: __/zubax_chibios/chibios/os/rt/src/chmemcore.c.s
@@ -2393,7 +2393,7 @@ __/zubax_chibios/chibios/os/rt/src/chmemcore.s: __/zubax_chibios/chibios/os/rt/s
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chmemcore.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmemcore.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmemcore.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmemcore.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chmempools.obj: __/zubax_chibios/chibios/os/rt/src/chmempools.c.obj
@@ -2402,7 +2402,7 @@ __/zubax_chibios/chibios/os/rt/src/chmempools.obj: __/zubax_chibios/chibios/os/r
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chmempools.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmempools.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmempools.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmempools.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chmempools.i: __/zubax_chibios/chibios/os/rt/src/chmempools.c.i
@@ -2411,7 +2411,7 @@ __/zubax_chibios/chibios/os/rt/src/chmempools.i: __/zubax_chibios/chibios/os/rt/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chmempools.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmempools.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmempools.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmempools.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chmempools.s: __/zubax_chibios/chibios/os/rt/src/chmempools.c.s
@@ -2420,7 +2420,7 @@ __/zubax_chibios/chibios/os/rt/src/chmempools.s: __/zubax_chibios/chibios/os/rt/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chmempools.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmempools.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmempools.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmempools.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chmsg.obj: __/zubax_chibios/chibios/os/rt/src/chmsg.c.obj
@@ -2429,7 +2429,7 @@ __/zubax_chibios/chibios/os/rt/src/chmsg.obj: __/zubax_chibios/chibios/os/rt/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chmsg.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmsg.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmsg.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmsg.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chmsg.i: __/zubax_chibios/chibios/os/rt/src/chmsg.c.i
@@ -2438,7 +2438,7 @@ __/zubax_chibios/chibios/os/rt/src/chmsg.i: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chmsg.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmsg.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmsg.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmsg.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chmsg.s: __/zubax_chibios/chibios/os/rt/src/chmsg.c.s
@@ -2447,7 +2447,7 @@ __/zubax_chibios/chibios/os/rt/src/chmsg.s: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chmsg.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmsg.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmsg.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmsg.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chmtx.obj: __/zubax_chibios/chibios/os/rt/src/chmtx.c.obj
@@ -2456,7 +2456,7 @@ __/zubax_chibios/chibios/os/rt/src/chmtx.obj: __/zubax_chibios/chibios/os/rt/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chmtx.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmtx.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmtx.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmtx.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chmtx.i: __/zubax_chibios/chibios/os/rt/src/chmtx.c.i
@@ -2465,7 +2465,7 @@ __/zubax_chibios/chibios/os/rt/src/chmtx.i: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chmtx.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmtx.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmtx.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmtx.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chmtx.s: __/zubax_chibios/chibios/os/rt/src/chmtx.c.s
@@ -2474,7 +2474,7 @@ __/zubax_chibios/chibios/os/rt/src/chmtx.s: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chmtx.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmtx.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chmtx.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chmtx.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chqueues.obj: __/zubax_chibios/chibios/os/rt/src/chqueues.c.obj
@@ -2483,7 +2483,7 @@ __/zubax_chibios/chibios/os/rt/src/chqueues.obj: __/zubax_chibios/chibios/os/rt/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chqueues.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chqueues.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chqueues.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chqueues.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chqueues.i: __/zubax_chibios/chibios/os/rt/src/chqueues.c.i
@@ -2492,7 +2492,7 @@ __/zubax_chibios/chibios/os/rt/src/chqueues.i: __/zubax_chibios/chibios/os/rt/sr
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chqueues.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chqueues.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chqueues.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chqueues.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chqueues.s: __/zubax_chibios/chibios/os/rt/src/chqueues.c.s
@@ -2501,7 +2501,7 @@ __/zubax_chibios/chibios/os/rt/src/chqueues.s: __/zubax_chibios/chibios/os/rt/sr
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chqueues.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chqueues.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chqueues.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chqueues.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chregistry.obj: __/zubax_chibios/chibios/os/rt/src/chregistry.c.obj
@@ -2510,7 +2510,7 @@ __/zubax_chibios/chibios/os/rt/src/chregistry.obj: __/zubax_chibios/chibios/os/r
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chregistry.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chregistry.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chregistry.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chregistry.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chregistry.i: __/zubax_chibios/chibios/os/rt/src/chregistry.c.i
@@ -2519,7 +2519,7 @@ __/zubax_chibios/chibios/os/rt/src/chregistry.i: __/zubax_chibios/chibios/os/rt/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chregistry.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chregistry.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chregistry.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chregistry.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chregistry.s: __/zubax_chibios/chibios/os/rt/src/chregistry.c.s
@@ -2528,7 +2528,7 @@ __/zubax_chibios/chibios/os/rt/src/chregistry.s: __/zubax_chibios/chibios/os/rt/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chregistry.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chregistry.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chregistry.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chregistry.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chschd.obj: __/zubax_chibios/chibios/os/rt/src/chschd.c.obj
@@ -2537,7 +2537,7 @@ __/zubax_chibios/chibios/os/rt/src/chschd.obj: __/zubax_chibios/chibios/os/rt/sr
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chschd.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chschd.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chschd.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chschd.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chschd.i: __/zubax_chibios/chibios/os/rt/src/chschd.c.i
@@ -2546,7 +2546,7 @@ __/zubax_chibios/chibios/os/rt/src/chschd.i: __/zubax_chibios/chibios/os/rt/src/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chschd.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chschd.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chschd.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chschd.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chschd.s: __/zubax_chibios/chibios/os/rt/src/chschd.c.s
@@ -2555,7 +2555,7 @@ __/zubax_chibios/chibios/os/rt/src/chschd.s: __/zubax_chibios/chibios/os/rt/src/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chschd.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chschd.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chschd.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chschd.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chsem.obj: __/zubax_chibios/chibios/os/rt/src/chsem.c.obj
@@ -2564,7 +2564,7 @@ __/zubax_chibios/chibios/os/rt/src/chsem.obj: __/zubax_chibios/chibios/os/rt/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chsem.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsem.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsem.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chsem.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chsem.i: __/zubax_chibios/chibios/os/rt/src/chsem.c.i
@@ -2573,7 +2573,7 @@ __/zubax_chibios/chibios/os/rt/src/chsem.i: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chsem.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsem.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsem.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chsem.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chsem.s: __/zubax_chibios/chibios/os/rt/src/chsem.c.s
@@ -2582,7 +2582,7 @@ __/zubax_chibios/chibios/os/rt/src/chsem.s: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chsem.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsem.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsem.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chsem.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chstats.obj: __/zubax_chibios/chibios/os/rt/src/chstats.c.obj
@@ -2591,7 +2591,7 @@ __/zubax_chibios/chibios/os/rt/src/chstats.obj: __/zubax_chibios/chibios/os/rt/s
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chstats.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chstats.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chstats.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chstats.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chstats.i: __/zubax_chibios/chibios/os/rt/src/chstats.c.i
@@ -2600,7 +2600,7 @@ __/zubax_chibios/chibios/os/rt/src/chstats.i: __/zubax_chibios/chibios/os/rt/src
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chstats.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chstats.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chstats.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chstats.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chstats.s: __/zubax_chibios/chibios/os/rt/src/chstats.c.s
@@ -2609,7 +2609,7 @@ __/zubax_chibios/chibios/os/rt/src/chstats.s: __/zubax_chibios/chibios/os/rt/src
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chstats.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chstats.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chstats.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chstats.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chsys.obj: __/zubax_chibios/chibios/os/rt/src/chsys.c.obj
@@ -2618,7 +2618,7 @@ __/zubax_chibios/chibios/os/rt/src/chsys.obj: __/zubax_chibios/chibios/os/rt/src
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chsys.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsys.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsys.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chsys.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chsys.i: __/zubax_chibios/chibios/os/rt/src/chsys.c.i
@@ -2627,7 +2627,7 @@ __/zubax_chibios/chibios/os/rt/src/chsys.i: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chsys.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsys.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsys.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chsys.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chsys.s: __/zubax_chibios/chibios/os/rt/src/chsys.c.s
@@ -2636,7 +2636,7 @@ __/zubax_chibios/chibios/os/rt/src/chsys.s: __/zubax_chibios/chibios/os/rt/src/c
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chsys.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsys.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chsys.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chsys.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chthreads.obj: __/zubax_chibios/chibios/os/rt/src/chthreads.c.obj
@@ -2645,7 +2645,7 @@ __/zubax_chibios/chibios/os/rt/src/chthreads.obj: __/zubax_chibios/chibios/os/rt
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chthreads.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chthreads.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chthreads.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chthreads.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chthreads.i: __/zubax_chibios/chibios/os/rt/src/chthreads.c.i
@@ -2654,7 +2654,7 @@ __/zubax_chibios/chibios/os/rt/src/chthreads.i: __/zubax_chibios/chibios/os/rt/s
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chthreads.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chthreads.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chthreads.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chthreads.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chthreads.s: __/zubax_chibios/chibios/os/rt/src/chthreads.c.s
@@ -2663,7 +2663,7 @@ __/zubax_chibios/chibios/os/rt/src/chthreads.s: __/zubax_chibios/chibios/os/rt/s
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chthreads.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chthreads.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chthreads.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chthreads.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chtm.obj: __/zubax_chibios/chibios/os/rt/src/chtm.c.obj
@@ -2672,7 +2672,7 @@ __/zubax_chibios/chibios/os/rt/src/chtm.obj: __/zubax_chibios/chibios/os/rt/src/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chtm.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chtm.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chtm.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chtm.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chtm.i: __/zubax_chibios/chibios/os/rt/src/chtm.c.i
@@ -2681,7 +2681,7 @@ __/zubax_chibios/chibios/os/rt/src/chtm.i: __/zubax_chibios/chibios/os/rt/src/ch
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chtm.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chtm.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chtm.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chtm.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chtm.s: __/zubax_chibios/chibios/os/rt/src/chtm.c.s
@@ -2690,7 +2690,7 @@ __/zubax_chibios/chibios/os/rt/src/chtm.s: __/zubax_chibios/chibios/os/rt/src/ch
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chtm.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chtm.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chtm.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chtm.c.s
 
 __/zubax_chibios/chibios/os/rt/src/chvt.obj: __/zubax_chibios/chibios/os/rt/src/chvt.c.obj
@@ -2699,7 +2699,7 @@ __/zubax_chibios/chibios/os/rt/src/chvt.obj: __/zubax_chibios/chibios/os/rt/src/
 
 # target to build an object file
 __/zubax_chibios/chibios/os/rt/src/chvt.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chvt.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chvt.c.obj
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chvt.c.obj
 
 __/zubax_chibios/chibios/os/rt/src/chvt.i: __/zubax_chibios/chibios/os/rt/src/chvt.c.i
@@ -2708,7 +2708,7 @@ __/zubax_chibios/chibios/os/rt/src/chvt.i: __/zubax_chibios/chibios/os/rt/src/ch
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/rt/src/chvt.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chvt.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chvt.c.i
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chvt.c.i
 
 __/zubax_chibios/chibios/os/rt/src/chvt.s: __/zubax_chibios/chibios/os/rt/src/chvt.c.s
@@ -2717,7 +2717,7 @@ __/zubax_chibios/chibios/os/rt/src/chvt.s: __/zubax_chibios/chibios/os/rt/src/ch
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/rt/src/chvt.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chvt.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/rt/src/chvt.c.s
 .PHONY : __/zubax_chibios/chibios/os/rt/src/chvt.c.s
 
 __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.obj: __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.obj
@@ -2726,7 +2726,7 @@ __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.obj: __/zubax_chibios/chibio
 
 # target to build an object file
 __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.obj
 .PHONY : __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.obj
 
 __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.i: __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.i
@@ -2735,7 +2735,7 @@ __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.i: __/zubax_chibios/chibios/
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.i
 .PHONY : __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.i
 
 __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.s: __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.s
@@ -2744,7 +2744,7 @@ __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.s: __/zubax_chibios/chibios/
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.s
 .PHONY : __/zubax_chibios/chibios/os/various/cpp_wrappers/ch.cpp.s
 
 __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.obj: __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.obj
@@ -2753,7 +2753,7 @@ __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.obj: __/zubax_chib
 
 # target to build an object file
 __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.obj
 .PHONY : __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.obj
 
 __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.i: __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.i
@@ -2762,7 +2762,7 @@ __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.i: __/zubax_chibio
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.i
 .PHONY : __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.i
 
 __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.s: __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.s
@@ -2771,7 +2771,7 @@ __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.s: __/zubax_chibio
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.s
 .PHONY : __/zubax_chibios/chibios/os/various/cpp_wrappers/syscalls_cpp.cpp.s
 
 __/zubax_chibios/chibios/os/various/shell.obj: __/zubax_chibios/chibios/os/various/shell.c.obj
@@ -2780,7 +2780,7 @@ __/zubax_chibios/chibios/os/various/shell.obj: __/zubax_chibios/chibios/os/vario
 
 # target to build an object file
 __/zubax_chibios/chibios/os/various/shell.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/shell.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/shell.c.obj
 .PHONY : __/zubax_chibios/chibios/os/various/shell.c.obj
 
 __/zubax_chibios/chibios/os/various/shell.i: __/zubax_chibios/chibios/os/various/shell.c.i
@@ -2789,7 +2789,7 @@ __/zubax_chibios/chibios/os/various/shell.i: __/zubax_chibios/chibios/os/various
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/various/shell.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/shell.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/shell.c.i
 .PHONY : __/zubax_chibios/chibios/os/various/shell.c.i
 
 __/zubax_chibios/chibios/os/various/shell.s: __/zubax_chibios/chibios/os/various/shell.c.s
@@ -2798,7 +2798,7 @@ __/zubax_chibios/chibios/os/various/shell.s: __/zubax_chibios/chibios/os/various
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/various/shell.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/shell.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/shell.c.s
 .PHONY : __/zubax_chibios/chibios/os/various/shell.c.s
 
 __/zubax_chibios/chibios/os/various/syscalls.obj: __/zubax_chibios/chibios/os/various/syscalls.c.obj
@@ -2807,7 +2807,7 @@ __/zubax_chibios/chibios/os/various/syscalls.obj: __/zubax_chibios/chibios/os/va
 
 # target to build an object file
 __/zubax_chibios/chibios/os/various/syscalls.c.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/syscalls.c.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/syscalls.c.obj
 .PHONY : __/zubax_chibios/chibios/os/various/syscalls.c.obj
 
 __/zubax_chibios/chibios/os/various/syscalls.i: __/zubax_chibios/chibios/os/various/syscalls.c.i
@@ -2816,7 +2816,7 @@ __/zubax_chibios/chibios/os/various/syscalls.i: __/zubax_chibios/chibios/os/vari
 
 # target to preprocess a source file
 __/zubax_chibios/chibios/os/various/syscalls.c.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/syscalls.c.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/syscalls.c.i
 .PHONY : __/zubax_chibios/chibios/os/various/syscalls.c.i
 
 __/zubax_chibios/chibios/os/various/syscalls.s: __/zubax_chibios/chibios/os/various/syscalls.c.s
@@ -2825,7 +2825,7 @@ __/zubax_chibios/chibios/os/various/syscalls.s: __/zubax_chibios/chibios/os/vari
 
 # target to generate assembly for a file
 __/zubax_chibios/chibios/os/various/syscalls.c.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/syscalls.c.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/chibios/os/various/syscalls.c.s
 .PHONY : __/zubax_chibios/chibios/os/various/syscalls.c.s
 
 __/zubax_chibios/zubax_chibios/config/config.obj: __/zubax_chibios/zubax_chibios/config/config.cpp.obj
@@ -2834,7 +2834,7 @@ __/zubax_chibios/zubax_chibios/config/config.obj: __/zubax_chibios/zubax_chibios
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/config/config.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/config/config.cpp.obj
 
 __/zubax_chibios/zubax_chibios/config/config.i: __/zubax_chibios/zubax_chibios/config/config.cpp.i
@@ -2843,7 +2843,7 @@ __/zubax_chibios/zubax_chibios/config/config.i: __/zubax_chibios/zubax_chibios/c
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/config/config.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/config/config.cpp.i
 
 __/zubax_chibios/zubax_chibios/config/config.s: __/zubax_chibios/zubax_chibios/config/config.cpp.s
@@ -2852,7 +2852,7 @@ __/zubax_chibios/zubax_chibios/config/config.s: __/zubax_chibios/zubax_chibios/c
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/config/config.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/config/config.cpp.s
 
 __/zubax_chibios/zubax_chibios/config/config_cli.obj: __/zubax_chibios/zubax_chibios/config/config_cli.cpp.obj
@@ -2861,7 +2861,7 @@ __/zubax_chibios/zubax_chibios/config/config_cli.obj: __/zubax_chibios/zubax_chi
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/config/config_cli.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config_cli.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config_cli.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/config/config_cli.cpp.obj
 
 __/zubax_chibios/zubax_chibios/config/config_cli.i: __/zubax_chibios/zubax_chibios/config/config_cli.cpp.i
@@ -2870,7 +2870,7 @@ __/zubax_chibios/zubax_chibios/config/config_cli.i: __/zubax_chibios/zubax_chibi
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/config/config_cli.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config_cli.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config_cli.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/config/config_cli.cpp.i
 
 __/zubax_chibios/zubax_chibios/config/config_cli.s: __/zubax_chibios/zubax_chibios/config/config_cli.cpp.s
@@ -2879,7 +2879,7 @@ __/zubax_chibios/zubax_chibios/config/config_cli.s: __/zubax_chibios/zubax_chibi
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/config/config_cli.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config_cli.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/config/config_cli.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/config/config_cli.cpp.s
 
 __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.obj: __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.obj
@@ -2888,7 +2888,7 @@ __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.obj: __/zubax_chibios/zu
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.obj
 
 __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.i: __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.i
@@ -2897,7 +2897,7 @@ __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.i: __/zubax_chibios/zuba
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.i
 
 __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.s: __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.s
@@ -2906,7 +2906,7 @@ __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.s: __/zubax_chibios/zuba
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/platform/stm32/sys_stm32.cpp.s
 
 __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.obj: __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.obj
@@ -2915,7 +2915,7 @@ __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.obj: __/zubax_chibi
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.obj
 
 __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.i: __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.i
@@ -2924,7 +2924,7 @@ __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.i: __/zubax_chibios
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.i
 
 __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.s: __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.s
@@ -2933,7 +2933,7 @@ __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.s: __/zubax_chibios
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/platform/stm32/watchdog_stm32.cpp.s
 
 __/zubax_chibios/zubax_chibios/sys/libstdcpp.obj: __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.obj
@@ -2942,7 +2942,7 @@ __/zubax_chibios/zubax_chibios/sys/libstdcpp.obj: __/zubax_chibios/zubax_chibios
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.obj
 
 __/zubax_chibios/zubax_chibios/sys/libstdcpp.i: __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.i
@@ -2951,7 +2951,7 @@ __/zubax_chibios/zubax_chibios/sys/libstdcpp.i: __/zubax_chibios/zubax_chibios/s
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.i
 
 __/zubax_chibios/zubax_chibios/sys/libstdcpp.s: __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.s
@@ -2960,7 +2960,7 @@ __/zubax_chibios/zubax_chibios/sys/libstdcpp.s: __/zubax_chibios/zubax_chibios/s
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/sys/libstdcpp.cpp.s
 
 __/zubax_chibios/zubax_chibios/sys/sys.obj: __/zubax_chibios/zubax_chibios/sys/sys.cpp.obj
@@ -2969,7 +2969,7 @@ __/zubax_chibios/zubax_chibios/sys/sys.obj: __/zubax_chibios/zubax_chibios/sys/s
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/sys/sys.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/sys/sys.cpp.obj
 
 __/zubax_chibios/zubax_chibios/sys/sys.i: __/zubax_chibios/zubax_chibios/sys/sys.cpp.i
@@ -2978,7 +2978,7 @@ __/zubax_chibios/zubax_chibios/sys/sys.i: __/zubax_chibios/zubax_chibios/sys/sys
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/sys/sys.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/sys/sys.cpp.i
 
 __/zubax_chibios/zubax_chibios/sys/sys.s: __/zubax_chibios/zubax_chibios/sys/sys.cpp.s
@@ -2987,7 +2987,7 @@ __/zubax_chibios/zubax_chibios/sys/sys.s: __/zubax_chibios/zubax_chibios/sys/sys
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/sys/sys.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/sys/sys.cpp.s
 
 __/zubax_chibios/zubax_chibios/sys/sys_console.obj: __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.obj
@@ -2996,7 +2996,7 @@ __/zubax_chibios/zubax_chibios/sys/sys_console.obj: __/zubax_chibios/zubax_chibi
 
 # target to build an object file
 __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys_console.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys_console.cpp.obj
 .PHONY : __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.obj
 
 __/zubax_chibios/zubax_chibios/sys/sys_console.i: __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.i
@@ -3005,7 +3005,7 @@ __/zubax_chibios/zubax_chibios/sys/sys_console.i: __/zubax_chibios/zubax_chibios
 
 # target to preprocess a source file
 __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys_console.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys_console.cpp.i
 .PHONY : __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.i
 
 __/zubax_chibios/zubax_chibios/sys/sys_console.s: __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.s
@@ -3014,7 +3014,7 @@ __/zubax_chibios/zubax_chibios/sys/sys_console.s: __/zubax_chibios/zubax_chibios
 
 # target to generate assembly for a file
 __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys_console.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/__/zubax_chibios/zubax_chibios/sys/sys_console.cpp.s
 .PHONY : __/zubax_chibios/zubax_chibios/sys/sys_console.cpp.s
 
 chcoreasm_v7m_processed.obj: chcoreasm_v7m_processed.s.obj
@@ -3023,7 +3023,7 @@ chcoreasm_v7m_processed.obj: chcoreasm_v7m_processed.s.obj
 
 # target to build an object file
 chcoreasm_v7m_processed.s.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/chcoreasm_v7m_processed.s.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/chcoreasm_v7m_processed.s.obj
 .PHONY : chcoreasm_v7m_processed.s.obj
 
 crt0_v7m_processed.obj: crt0_v7m_processed.s.obj
@@ -3032,7 +3032,7 @@ crt0_v7m_processed.obj: crt0_v7m_processed.s.obj
 
 # target to build an object file
 crt0_v7m_processed.s.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/crt0_v7m_processed.s.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/crt0_v7m_processed.s.obj
 .PHONY : crt0_v7m_processed.s.obj
 
 src/ScheduledWorkItem.obj: src/ScheduledWorkItem.cpp.obj
@@ -3041,7 +3041,7 @@ src/ScheduledWorkItem.obj: src/ScheduledWorkItem.cpp.obj
 
 # target to build an object file
 src/ScheduledWorkItem.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/ScheduledWorkItem.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/ScheduledWorkItem.cpp.obj
 .PHONY : src/ScheduledWorkItem.cpp.obj
 
 src/ScheduledWorkItem.i: src/ScheduledWorkItem.cpp.i
@@ -3050,7 +3050,7 @@ src/ScheduledWorkItem.i: src/ScheduledWorkItem.cpp.i
 
 # target to preprocess a source file
 src/ScheduledWorkItem.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/ScheduledWorkItem.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/ScheduledWorkItem.cpp.i
 .PHONY : src/ScheduledWorkItem.cpp.i
 
 src/ScheduledWorkItem.s: src/ScheduledWorkItem.cpp.s
@@ -3059,7 +3059,7 @@ src/ScheduledWorkItem.s: src/ScheduledWorkItem.cpp.s
 
 # target to generate assembly for a file
 src/ScheduledWorkItem.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/ScheduledWorkItem.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/ScheduledWorkItem.cpp.s
 .PHONY : src/ScheduledWorkItem.cpp.s
 
 src/board/board.obj: src/board/board.cpp.obj
@@ -3068,7 +3068,7 @@ src/board/board.obj: src/board/board.cpp.obj
 
 # target to build an object file
 src/board/board.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/board.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/board.cpp.obj
 .PHONY : src/board/board.cpp.obj
 
 src/board/board.i: src/board/board.cpp.i
@@ -3077,7 +3077,7 @@ src/board/board.i: src/board/board.cpp.i
 
 # target to preprocess a source file
 src/board/board.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/board.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/board.cpp.i
 .PHONY : src/board/board.cpp.i
 
 src/board/board.s: src/board/board.cpp.s
@@ -3086,7 +3086,7 @@ src/board/board.s: src/board/board.cpp.s
 
 # target to generate assembly for a file
 src/board/board.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/board.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/board.cpp.s
 .PHONY : src/board/board.cpp.s
 
 src/board/interface_uart.obj: src/board/interface_uart.cpp.obj
@@ -3095,7 +3095,7 @@ src/board/interface_uart.obj: src/board/interface_uart.cpp.obj
 
 # target to build an object file
 src/board/interface_uart.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/interface_uart.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/interface_uart.cpp.obj
 .PHONY : src/board/interface_uart.cpp.obj
 
 src/board/interface_uart.i: src/board/interface_uart.cpp.i
@@ -3104,7 +3104,7 @@ src/board/interface_uart.i: src/board/interface_uart.cpp.i
 
 # target to preprocess a source file
 src/board/interface_uart.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/interface_uart.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/interface_uart.cpp.i
 .PHONY : src/board/interface_uart.cpp.i
 
 src/board/interface_uart.s: src/board/interface_uart.cpp.s
@@ -3113,7 +3113,7 @@ src/board/interface_uart.s: src/board/interface_uart.cpp.s
 
 # target to generate assembly for a file
 src/board/interface_uart.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/interface_uart.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/interface_uart.cpp.s
 .PHONY : src/board/interface_uart.cpp.s
 
 src/board/ublox.obj: src/board/ublox.cpp.obj
@@ -3122,7 +3122,7 @@ src/board/ublox.obj: src/board/ublox.cpp.obj
 
 # target to build an object file
 src/board/ublox.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/ublox.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/ublox.cpp.obj
 .PHONY : src/board/ublox.cpp.obj
 
 src/board/ublox.i: src/board/ublox.cpp.i
@@ -3131,7 +3131,7 @@ src/board/ublox.i: src/board/ublox.cpp.i
 
 # target to preprocess a source file
 src/board/ublox.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/ublox.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/ublox.cpp.i
 .PHONY : src/board/ublox.cpp.i
 
 src/board/ublox.s: src/board/ublox.cpp.s
@@ -3140,7 +3140,7 @@ src/board/ublox.s: src/board/ublox.cpp.s
 
 # target to generate assembly for a file
 src/board/ublox.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/ublox.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/board/ublox.cpp.s
 .PHONY : src/board/ublox.cpp.s
 
 src/bootloader_interface/bootloader_interface.obj: src/bootloader_interface/bootloader_interface.cpp.obj
@@ -3149,7 +3149,7 @@ src/bootloader_interface/bootloader_interface.obj: src/bootloader_interface/boot
 
 # target to build an object file
 src/bootloader_interface/bootloader_interface.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/bootloader_interface/bootloader_interface.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/bootloader_interface/bootloader_interface.cpp.obj
 .PHONY : src/bootloader_interface/bootloader_interface.cpp.obj
 
 src/bootloader_interface/bootloader_interface.i: src/bootloader_interface/bootloader_interface.cpp.i
@@ -3158,7 +3158,7 @@ src/bootloader_interface/bootloader_interface.i: src/bootloader_interface/bootlo
 
 # target to preprocess a source file
 src/bootloader_interface/bootloader_interface.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/bootloader_interface/bootloader_interface.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/bootloader_interface/bootloader_interface.cpp.i
 .PHONY : src/bootloader_interface/bootloader_interface.cpp.i
 
 src/bootloader_interface/bootloader_interface.s: src/bootloader_interface/bootloader_interface.cpp.s
@@ -3167,7 +3167,7 @@ src/bootloader_interface/bootloader_interface.s: src/bootloader_interface/bootlo
 
 # target to generate assembly for a file
 src/bootloader_interface/bootloader_interface.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/bootloader_interface/bootloader_interface.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/bootloader_interface/bootloader_interface.cpp.s
 .PHONY : src/bootloader_interface/bootloader_interface.cpp.s
 
 src/cli.obj: src/cli.cpp.obj
@@ -3176,7 +3176,7 @@ src/cli.obj: src/cli.cpp.obj
 
 # target to build an object file
 src/cli.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/cli.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/cli.cpp.obj
 .PHONY : src/cli.cpp.obj
 
 src/cli.i: src/cli.cpp.i
@@ -3185,7 +3185,7 @@ src/cli.i: src/cli.cpp.i
 
 # target to preprocess a source file
 src/cli.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/cli.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/cli.cpp.i
 .PHONY : src/cli.cpp.i
 
 src/cli.s: src/cli.cpp.s
@@ -3194,7 +3194,7 @@ src/cli.s: src/cli.cpp.s
 
 # target to generate assembly for a file
 src/cli.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/cli.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/cli.cpp.s
 .PHONY : src/cli.cpp.s
 
 src/control.obj: src/control.cpp.obj
@@ -3203,7 +3203,7 @@ src/control.obj: src/control.cpp.obj
 
 # target to build an object file
 src/control.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/control.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/control.cpp.obj
 .PHONY : src/control.cpp.obj
 
 src/control.i: src/control.cpp.i
@@ -3212,7 +3212,7 @@ src/control.i: src/control.cpp.i
 
 # target to preprocess a source file
 src/control.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/control.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/control.cpp.i
 .PHONY : src/control.cpp.i
 
 src/control.s: src/control.cpp.s
@@ -3221,7 +3221,7 @@ src/control.s: src/control.cpp.s
 
 # target to generate assembly for a file
 src/control.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/control.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/control.cpp.s
 .PHONY : src/control.cpp.s
 
 src/drone_cabinet_controller.obj: src/drone_cabinet_controller.cpp.obj
@@ -3230,7 +3230,7 @@ src/drone_cabinet_controller.obj: src/drone_cabinet_controller.cpp.obj
 
 # target to build an object file
 src/drone_cabinet_controller.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/drone_cabinet_controller.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/drone_cabinet_controller.cpp.obj
 .PHONY : src/drone_cabinet_controller.cpp.obj
 
 src/drone_cabinet_controller.i: src/drone_cabinet_controller.cpp.i
@@ -3239,7 +3239,7 @@ src/drone_cabinet_controller.i: src/drone_cabinet_controller.cpp.i
 
 # target to preprocess a source file
 src/drone_cabinet_controller.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/drone_cabinet_controller.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/drone_cabinet_controller.cpp.i
 .PHONY : src/drone_cabinet_controller.cpp.i
 
 src/drone_cabinet_controller.s: src/drone_cabinet_controller.cpp.s
@@ -3248,7 +3248,7 @@ src/drone_cabinet_controller.s: src/drone_cabinet_controller.cpp.s
 
 # target to generate assembly for a file
 src/drone_cabinet_controller.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/drone_cabinet_controller.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/drone_cabinet_controller.cpp.s
 .PHONY : src/drone_cabinet_controller.cpp.s
 
 src/express_cabinet.obj: src/express_cabinet.cpp.obj
@@ -3257,7 +3257,7 @@ src/express_cabinet.obj: src/express_cabinet.cpp.obj
 
 # target to build an object file
 src/express_cabinet.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/express_cabinet.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/express_cabinet.cpp.obj
 .PHONY : src/express_cabinet.cpp.obj
 
 src/express_cabinet.i: src/express_cabinet.cpp.i
@@ -3266,7 +3266,7 @@ src/express_cabinet.i: src/express_cabinet.cpp.i
 
 # target to preprocess a source file
 src/express_cabinet.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/express_cabinet.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/express_cabinet.cpp.i
 .PHONY : src/express_cabinet.cpp.i
 
 src/express_cabinet.s: src/express_cabinet.cpp.s
@@ -3275,7 +3275,7 @@ src/express_cabinet.s: src/express_cabinet.cpp.s
 
 # target to generate assembly for a file
 src/express_cabinet.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/express_cabinet.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/express_cabinet.cpp.s
 .PHONY : src/express_cabinet.cpp.s
 
 src/fanledadcctrl.obj: src/fanledadcctrl.cpp.obj
@@ -3284,7 +3284,7 @@ src/fanledadcctrl.obj: src/fanledadcctrl.cpp.obj
 
 # target to build an object file
 src/fanledadcctrl.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/fanledadcctrl.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/fanledadcctrl.cpp.obj
 .PHONY : src/fanledadcctrl.cpp.obj
 
 src/fanledadcctrl.i: src/fanledadcctrl.cpp.i
@@ -3293,7 +3293,7 @@ src/fanledadcctrl.i: src/fanledadcctrl.cpp.i
 
 # target to preprocess a source file
 src/fanledadcctrl.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/fanledadcctrl.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/fanledadcctrl.cpp.i
 .PHONY : src/fanledadcctrl.cpp.i
 
 src/fanledadcctrl.s: src/fanledadcctrl.cpp.s
@@ -3302,7 +3302,7 @@ src/fanledadcctrl.s: src/fanledadcctrl.cpp.s
 
 # target to generate assembly for a file
 src/fanledadcctrl.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/fanledadcctrl.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/fanledadcctrl.cpp.s
 .PHONY : src/fanledadcctrl.cpp.s
 
 src/linear_motor.obj: src/linear_motor.cpp.obj
@@ -3311,7 +3311,7 @@ src/linear_motor.obj: src/linear_motor.cpp.obj
 
 # target to build an object file
 src/linear_motor.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/linear_motor.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/linear_motor.cpp.obj
 .PHONY : src/linear_motor.cpp.obj
 
 src/linear_motor.i: src/linear_motor.cpp.i
@@ -3320,7 +3320,7 @@ src/linear_motor.i: src/linear_motor.cpp.i
 
 # target to preprocess a source file
 src/linear_motor.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/linear_motor.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/linear_motor.cpp.i
 .PHONY : src/linear_motor.cpp.i
 
 src/linear_motor.s: src/linear_motor.cpp.s
@@ -3329,7 +3329,7 @@ src/linear_motor.s: src/linear_motor.cpp.s
 
 # target to generate assembly for a file
 src/linear_motor.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/linear_motor.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/linear_motor.cpp.s
 .PHONY : src/linear_motor.cpp.s
 
 src/main.obj: src/main.cpp.obj
@@ -3338,7 +3338,7 @@ src/main.obj: src/main.cpp.obj
 
 # target to build an object file
 src/main.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/main.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/main.cpp.obj
 .PHONY : src/main.cpp.obj
 
 src/main.i: src/main.cpp.i
@@ -3347,7 +3347,7 @@ src/main.i: src/main.cpp.i
 
 # target to preprocess a source file
 src/main.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/main.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/main.cpp.i
 .PHONY : src/main.cpp.i
 
 src/main.s: src/main.cpp.s
@@ -3356,7 +3356,7 @@ src/main.s: src/main.cpp.s
 
 # target to generate assembly for a file
 src/main.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/main.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
 src/modbus_motor.obj: src/modbus_motor.cpp.obj
@@ -3365,7 +3365,7 @@ src/modbus_motor.obj: src/modbus_motor.cpp.obj
 
 # target to build an object file
 src/modbus_motor.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_motor.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_motor.cpp.obj
 .PHONY : src/modbus_motor.cpp.obj
 
 src/modbus_motor.i: src/modbus_motor.cpp.i
@@ -3374,7 +3374,7 @@ src/modbus_motor.i: src/modbus_motor.cpp.i
 
 # target to preprocess a source file
 src/modbus_motor.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_motor.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_motor.cpp.i
 .PHONY : src/modbus_motor.cpp.i
 
 src/modbus_motor.s: src/modbus_motor.cpp.s
@@ -3383,7 +3383,7 @@ src/modbus_motor.s: src/modbus_motor.cpp.s
 
 # target to generate assembly for a file
 src/modbus_motor.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_motor.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_motor.cpp.s
 .PHONY : src/modbus_motor.cpp.s
 
 src/modbus_task.obj: src/modbus_task.cpp.obj
@@ -3392,7 +3392,7 @@ src/modbus_task.obj: src/modbus_task.cpp.obj
 
 # target to build an object file
 src/modbus_task.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_task.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_task.cpp.obj
 .PHONY : src/modbus_task.cpp.obj
 
 src/modbus_task.i: src/modbus_task.cpp.i
@@ -3401,7 +3401,7 @@ src/modbus_task.i: src/modbus_task.cpp.i
 
 # target to preprocess a source file
 src/modbus_task.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_task.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_task.cpp.i
 .PHONY : src/modbus_task.cpp.i
 
 src/modbus_task.s: src/modbus_task.cpp.s
@@ -3410,7 +3410,7 @@ src/modbus_task.s: src/modbus_task.cpp.s
 
 # target to generate assembly for a file
 src/modbus_task.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_task.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/modbus_task.cpp.s
 .PHONY : src/modbus_task.cpp.s
 
 src/node.obj: src/node.cpp.obj
@@ -3419,7 +3419,7 @@ src/node.obj: src/node.cpp.obj
 
 # target to build an object file
 src/node.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/node.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/node.cpp.obj
 .PHONY : src/node.cpp.obj
 
 src/node.i: src/node.cpp.i
@@ -3428,7 +3428,7 @@ src/node.i: src/node.cpp.i
 
 # target to preprocess a source file
 src/node.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/node.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/node.cpp.i
 .PHONY : src/node.cpp.i
 
 src/node.s: src/node.cpp.s
@@ -3437,7 +3437,7 @@ src/node.s: src/node.cpp.s
 
 # target to generate assembly for a file
 src/node.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/node.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/node.cpp.s
 .PHONY : src/node.cpp.s
 
 src/sbus.obj: src/sbus.cpp.obj
@@ -3446,7 +3446,7 @@ src/sbus.obj: src/sbus.cpp.obj
 
 # target to build an object file
 src/sbus.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sbus.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sbus.cpp.obj
 .PHONY : src/sbus.cpp.obj
 
 src/sbus.i: src/sbus.cpp.i
@@ -3455,7 +3455,7 @@ src/sbus.i: src/sbus.cpp.i
 
 # target to preprocess a source file
 src/sbus.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sbus.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sbus.cpp.i
 .PHONY : src/sbus.cpp.i
 
 src/sbus.s: src/sbus.cpp.s
@@ -3464,7 +3464,7 @@ src/sbus.s: src/sbus.cpp.s
 
 # target to generate assembly for a file
 src/sbus.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sbus.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sbus.cpp.s
 .PHONY : src/sbus.cpp.s
 
 src/sdk.obj: src/sdk.cpp.obj
@@ -3473,7 +3473,7 @@ src/sdk.obj: src/sdk.cpp.obj
 
 # target to build an object file
 src/sdk.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sdk.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sdk.cpp.obj
 .PHONY : src/sdk.cpp.obj
 
 src/sdk.i: src/sdk.cpp.i
@@ -3482,7 +3482,7 @@ src/sdk.i: src/sdk.cpp.i
 
 # target to preprocess a source file
 src/sdk.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sdk.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sdk.cpp.i
 .PHONY : src/sdk.cpp.i
 
 src/sdk.s: src/sdk.cpp.s
@@ -3491,7 +3491,7 @@ src/sdk.s: src/sdk.cpp.s
 
 # target to generate assembly for a file
 src/sdk.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sdk.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/sdk.cpp.s
 .PHONY : src/sdk.cpp.s
 
 src/steper_motor.obj: src/steper_motor.cpp.obj
@@ -3500,7 +3500,7 @@ src/steper_motor.obj: src/steper_motor.cpp.obj
 
 # target to build an object file
 src/steper_motor.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/steper_motor.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/steper_motor.cpp.obj
 .PHONY : src/steper_motor.cpp.obj
 
 src/steper_motor.i: src/steper_motor.cpp.i
@@ -3509,7 +3509,7 @@ src/steper_motor.i: src/steper_motor.cpp.i
 
 # target to preprocess a source file
 src/steper_motor.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/steper_motor.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/steper_motor.cpp.i
 .PHONY : src/steper_motor.cpp.i
 
 src/steper_motor.s: src/steper_motor.cpp.s
@@ -3518,7 +3518,7 @@ src/steper_motor.s: src/steper_motor.cpp.s
 
 # target to generate assembly for a file
 src/steper_motor.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/steper_motor.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/steper_motor.cpp.s
 .PHONY : src/steper_motor.cpp.s
 
 src/tfminis.obj: src/tfminis.cpp.obj
@@ -3527,7 +3527,7 @@ src/tfminis.obj: src/tfminis.cpp.obj
 
 # target to build an object file
 src/tfminis.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/tfminis.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/tfminis.cpp.obj
 .PHONY : src/tfminis.cpp.obj
 
 src/tfminis.i: src/tfminis.cpp.i
@@ -3536,7 +3536,7 @@ src/tfminis.i: src/tfminis.cpp.i
 
 # target to preprocess a source file
 src/tfminis.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/tfminis.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/tfminis.cpp.i
 .PHONY : src/tfminis.cpp.i
 
 src/tfminis.s: src/tfminis.cpp.s
@@ -3545,7 +3545,7 @@ src/tfminis.s: src/tfminis.cpp.s
 
 # target to generate assembly for a file
 src/tfminis.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/tfminis.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/tfminis.cpp.s
 .PHONY : src/tfminis.cpp.s
 
 src/touch_detection.obj: src/touch_detection.cpp.obj
@@ -3554,7 +3554,7 @@ src/touch_detection.obj: src/touch_detection.cpp.obj
 
 # target to build an object file
 src/touch_detection.cpp.obj:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/touch_detection.cpp.obj
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/touch_detection.cpp.obj
 .PHONY : src/touch_detection.cpp.obj
 
 src/touch_detection.i: src/touch_detection.cpp.i
@@ -3563,7 +3563,7 @@ src/touch_detection.i: src/touch_detection.cpp.i
 
 # target to preprocess a source file
 src/touch_detection.cpp.i:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/touch_detection.cpp.i
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/touch_detection.cpp.i
 .PHONY : src/touch_detection.cpp.i
 
 src/touch_detection.s: src/touch_detection.cpp.s
@@ -3572,7 +3572,7 @@ src/touch_detection.s: src/touch_detection.cpp.s
 
 # target to generate assembly for a file
 src/touch_detection.cpp.s:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/touch_detection.cpp.s
+	cd /home/cfc/PX4/jk/build && $(MAKE) -f firmware/CMakeFiles/UAT.ExpressCabinet.dir/build.make firmware/CMakeFiles/UAT.ExpressCabinet.dir/src/touch_detection.cpp.s
 .PHONY : src/touch_detection.cpp.s
 
 # Help Target
@@ -3977,6 +3977,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/cfc/PX4/jk/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

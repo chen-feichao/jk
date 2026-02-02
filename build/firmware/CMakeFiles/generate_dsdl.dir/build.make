@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/cfc/PX4/UA_PCI_JK_1
+CMAKE_SOURCE_DIR = /home/cfc/PX4/jk
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/cfc/PX4/UA_PCI_JK_1/build
+CMAKE_BINARY_DIR = /home/cfc/PX4/jk/build
 
 # Utility rule file for generate_dsdl.
 
@@ -163,10 +163,10 @@ firmware/ua_dsdlc_run.stamp: ../UA_UAVCAN/libuavcan/dsdl/uavcan/protocol/param/V
 firmware/ua_dsdlc_run.stamp: ../UA_UAVCAN/libuavcan/dsdl/uavcan/tunnel/2010.Broadcast.uavcan
 firmware/ua_dsdlc_run.stamp: ../UA_UAVCAN/libuavcan/dsdl/uavcan/tunnel/63.Call.uavcan
 firmware/ua_dsdlc_run.stamp: ../UA_UAVCAN/libuavcan/dsdl/uavcan/tunnel/Protocol.uavcan
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "UA UAVCAN dsdl compiler"
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E make_directory /home/cfc/PX4/UA_PCI_JK_1/build/firmware/include/dsdlc_generated
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && ../../UA_UAVCAN/libuavcan/libuavcan/dsdl_compiler/libuavcan_dsdlc /home/cfc/PX4/UA_PCI_JK_1/UA_UAVCAN/dsdl/src/ua /home/cfc/PX4/UA_PCI_JK_1/UA_UAVCAN/libuavcan/dsdl/uavcan -O/home/cfc/PX4/UA_PCI_JK_1/build/firmware/include/dsdlc_generated
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E touch ua_dsdlc_run.stamp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/cfc/PX4/jk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "UA UAVCAN dsdl compiler"
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E make_directory /home/cfc/PX4/jk/build/firmware/include/dsdlc_generated
+	cd /home/cfc/PX4/jk/build/firmware && ../../UA_UAVCAN/libuavcan/libuavcan/dsdl_compiler/libuavcan_dsdlc /home/cfc/PX4/jk/UA_UAVCAN/dsdl/src/ua /home/cfc/PX4/jk/UA_UAVCAN/libuavcan/dsdl/uavcan -O/home/cfc/PX4/jk/build/firmware/include/dsdlc_generated
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E touch ua_dsdlc_run.stamp
 
 generate_dsdl: firmware/CMakeFiles/generate_dsdl
 generate_dsdl: firmware/ua_dsdlc_run.stamp
@@ -180,10 +180,10 @@ firmware/CMakeFiles/generate_dsdl.dir/build: generate_dsdl
 .PHONY : firmware/CMakeFiles/generate_dsdl.dir/build
 
 firmware/CMakeFiles/generate_dsdl.dir/clean:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && $(CMAKE_COMMAND) -P CMakeFiles/generate_dsdl.dir/cmake_clean.cmake
+	cd /home/cfc/PX4/jk/build/firmware && $(CMAKE_COMMAND) -P CMakeFiles/generate_dsdl.dir/cmake_clean.cmake
 .PHONY : firmware/CMakeFiles/generate_dsdl.dir/clean
 
 firmware/CMakeFiles/generate_dsdl.dir/depend:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cfc/PX4/UA_PCI_JK_1 /home/cfc/PX4/UA_PCI_JK_1/firmware /home/cfc/PX4/UA_PCI_JK_1/build /home/cfc/PX4/UA_PCI_JK_1/build/firmware /home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/generate_dsdl.dir/DependInfo.cmake
+	cd /home/cfc/PX4/jk/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cfc/PX4/jk /home/cfc/PX4/jk/firmware /home/cfc/PX4/jk/build /home/cfc/PX4/jk/build/firmware /home/cfc/PX4/jk/build/firmware/CMakeFiles/generate_dsdl.dir/DependInfo.cmake
 .PHONY : firmware/CMakeFiles/generate_dsdl.dir/depend
 

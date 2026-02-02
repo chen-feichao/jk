@@ -1,8 +1,8 @@
 # Hashes of file build rules.
-1bd88ac2229e394f66a510b59445190f ../bootloader/build/UAT.ExpressCabinet.bin
-2386d29ebe1183dc825634857fefb58b CMakeFiles/bootloader_binary
-8d6e191e6c2049f755249f5419ba52bb firmware/CMakeFiles/binaries
-337d48ded087bec1f9c82ac8f0e17d9a firmware/CMakeFiles/generate_dsdl
-4d639f5c0b7f2b48e1527263503bf8c3 firmware/chcoreasm_v7m_processed.s
-80244c55bf69cd5a7ed2c3bca44715e1 firmware/crt0_v7m_processed.s
-8c7cad8f5c066b697026a40fbf98fdc4 firmware/ua_dsdlc_run.stamp
+656fc48350716672db30f72343e6ff34 ../bootloader/build/UAT.ExpressCabinet.bin
+e9e908340072c7e46313d0c6d8ee0d26 CMakeFiles/bootloader_binary
+23b95dad33993532e9f63bb757ec4c27 firmware/CMakeFiles/binaries
+c273ada88806158b214533db81746963 firmware/CMakeFiles/generate_dsdl
+afe32d105d336b3d9df36f3abca415dd firmware/chcoreasm_v7m_processed.s
+cb97599d4b49bddb1e3db51f83ab5534 firmware/crt0_v7m_processed.s
+eb1d2370821d24448edca9f9fd245cc6 firmware/ua_dsdlc_run.stamp

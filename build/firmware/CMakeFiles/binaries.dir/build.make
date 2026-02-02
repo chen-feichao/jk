@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/cfc/PX4/UA_PCI_JK_1
+CMAKE_SOURCE_DIR = /home/cfc/PX4/jk
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/cfc/PX4/UA_PCI_JK_1/build
+CMAKE_BINARY_DIR = /home/cfc/PX4/jk/build
 
 # Utility rule file for binaries.
 
@@ -54,18 +54,18 @@ CMAKE_BINARY_DIR = /home/cfc/PX4/UA_PCI_JK_1/build
 include firmware/CMakeFiles/binaries.dir/progress.make
 
 firmware/CMakeFiles/binaries: firmware/UAT.ExpressCabinet.elf
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/cfc/PX4/UA_PCI_JK_1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) 生成复合镜像文件
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/UA_PCI_JK_1/build/firmware/*.application.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/UA_PCI_JK_1/build/firmware/*.compound.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && dd if=/dev/zero bs=32768 count=1 2>/dev/null | tr \000 \377 > /home/cfc/PX4/UA_PCI_JK_1/build/firmware/padded_bootloader.tmp.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && dd if=/home/cfc/PX4/UA_PCI_JK_1/bootloader/build/UAT.ExpressCabinet.bin of=/home/cfc/PX4/UA_PCI_JK_1/build/firmware/padded_bootloader.tmp.bin conv=notrunc 2>/dev/null
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && cat /home/cfc/PX4/UA_PCI_JK_1/build/firmware/padded_bootloader.tmp.bin /home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet.bin > /home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet-v5.9.1-d8415f35.compound.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && ../../zubax_chibios/tools/make_boot_descriptor.py /home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet.bin UAT.ExpressCabinet v5 --also-patch-descriptor-in=/home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet.elf --also-patch-descriptor-in=/home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet-v5.9.1-d8415f35.compound.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && arm-none-eabi-objcopy --add-section bootloader=/home/cfc/PX4/UA_PCI_JK_1/bootloader/build/UAT.ExpressCabinet.bin --set-section-flags bootloader=load,alloc --change-section-address bootloader=0x08000000 /home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet.elf /home/cfc/PX4/UA_PCI_JK_1/build/firmware/compound.elf 2>/dev/null
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E copy /home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet-v5.9.1-d8415f35.compound.bin /home/cfc/PX4/UA_PCI_JK_1/build/firmware/compound.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/UA_PCI_JK_1/build/firmware/*.hex
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/UA_PCI_JK_1/build/firmware/*.tmp.bin
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && ../../elf_show.sh /home/cfc/PX4/UA_PCI_JK_1/build/firmware/UAT.ExpressCabinet.elf
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/cfc/PX4/jk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) 生成复合镜像文件
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/jk/build/firmware/*.application.bin
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/jk/build/firmware/*.compound.bin
+	cd /home/cfc/PX4/jk/build/firmware && dd if=/dev/zero bs=32768 count=1 2>/dev/null | tr \000 \377 > /home/cfc/PX4/jk/build/firmware/padded_bootloader.tmp.bin
+	cd /home/cfc/PX4/jk/build/firmware && dd if=/home/cfc/PX4/jk/bootloader/build/UAT.ExpressCabinet.bin of=/home/cfc/PX4/jk/build/firmware/padded_bootloader.tmp.bin conv=notrunc 2>/dev/null
+	cd /home/cfc/PX4/jk/build/firmware && cat /home/cfc/PX4/jk/build/firmware/padded_bootloader.tmp.bin /home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet.bin > /home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet-v5.9.1-12368662.compound.bin
+	cd /home/cfc/PX4/jk/build/firmware && ../../zubax_chibios/tools/make_boot_descriptor.py /home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet.bin UAT.ExpressCabinet v5 --also-patch-descriptor-in=/home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet.elf --also-patch-descriptor-in=/home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet-v5.9.1-12368662.compound.bin
+	cd /home/cfc/PX4/jk/build/firmware && arm-none-eabi-objcopy --add-section bootloader=/home/cfc/PX4/jk/bootloader/build/UAT.ExpressCabinet.bin --set-section-flags bootloader=load,alloc --change-section-address bootloader=0x08000000 /home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet.elf /home/cfc/PX4/jk/build/firmware/compound.elf 2>/dev/null
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E copy /home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet-v5.9.1-12368662.compound.bin /home/cfc/PX4/jk/build/firmware/compound.bin
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/jk/build/firmware/*.hex
+	cd /home/cfc/PX4/jk/build/firmware && /usr/bin/cmake -E remove -f /home/cfc/PX4/jk/build/firmware/*.tmp.bin
+	cd /home/cfc/PX4/jk/build/firmware && ../../elf_show.sh /home/cfc/PX4/jk/build/firmware/UAT.ExpressCabinet.elf
 
 binaries: firmware/CMakeFiles/binaries
 binaries: firmware/CMakeFiles/binaries.dir/build.make
@@ -78,10 +78,10 @@ firmware/CMakeFiles/binaries.dir/build: binaries
 .PHONY : firmware/CMakeFiles/binaries.dir/build
 
 firmware/CMakeFiles/binaries.dir/clean:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build/firmware && $(CMAKE_COMMAND) -P CMakeFiles/binaries.dir/cmake_clean.cmake
+	cd /home/cfc/PX4/jk/build/firmware && $(CMAKE_COMMAND) -P CMakeFiles/binaries.dir/cmake_clean.cmake
 .PHONY : firmware/CMakeFiles/binaries.dir/clean
 
 firmware/CMakeFiles/binaries.dir/depend:
-	cd /home/cfc/PX4/UA_PCI_JK_1/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cfc/PX4/UA_PCI_JK_1 /home/cfc/PX4/UA_PCI_JK_1/firmware /home/cfc/PX4/UA_PCI_JK_1/build /home/cfc/PX4/UA_PCI_JK_1/build/firmware /home/cfc/PX4/UA_PCI_JK_1/build/firmware/CMakeFiles/binaries.dir/DependInfo.cmake
+	cd /home/cfc/PX4/jk/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cfc/PX4/jk /home/cfc/PX4/jk/firmware /home/cfc/PX4/jk/build /home/cfc/PX4/jk/build/firmware /home/cfc/PX4/jk/build/firmware/CMakeFiles/binaries.dir/DependInfo.cmake
 .PHONY : firmware/CMakeFiles/binaries.dir/depend
 
