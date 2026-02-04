@@ -174,6 +174,12 @@ DroneCabinetController::DroneCabinetController()
     , last_y_axis_position_homing_(0)
     , last_discharge_position_homing_(0)
     , last_homing_command_time_ms_(0)
+    , upper_door_lock_pulse_active_(false)
+    , middle_door_lock_pulse_active_(false)
+    , lower_door_lock_pulse_active_(false)
+    , upper_door_lock_pulse_start_us_(0)
+    , middle_door_lock_pulse_start_us_(0)
+    , lower_door_lock_pulse_start_us_(0)
 {
     memset(response_buffer_, 0, sizeof(response_buffer_));
     memset(xy_response_buffer_, 0, sizeof(xy_response_buffer_));
@@ -370,6 +376,9 @@ void DroneCabinetController::update()
     
     // 光栅读取 500ms
     updateGratingSensors();
+    
+    // Check door lock pulses completion (检查门锁脉冲完成)
+    checkDoorLockPulses();
     
     // Query motor position every 500ms
     // 每500ms查询一次电机位置
@@ -5685,19 +5694,74 @@ void DroneCabinetController::handleCloseRollerDoor()
 // Handle OPEN_UPPER_CABINET command (处理开上柜门命令)
 void DroneCabinetController::handleOpenUpperCabinet()
 {
-    // TODO: 实现开上柜门逻辑
+    // 触发式指令：立即设置高电平，脉冲完成由主循环检查
+    setUpperDoorLockEnable(1);
+    upper_door_lock_pulse_start_us_ = hrt_absolute_time();
+    upper_door_lock_pulse_active_ = true;
+    os::lowsyslog("[drone_cabinet] Command: OPEN_UPPER_CABINET - Lock pulse HIGH\n");
 }
 
 // Handle OPEN_MIDDLE_CABINET command (处理开中柜门命令)
 void DroneCabinetController::handleOpenMiddleCabinet()
 {
-    // TODO: 实现开中柜门逻辑
+    // 触发式指令：立即设置高电平，脉冲完成由主循环检查
+    setMiddleDoorLockEnable(1);
+    middle_door_lock_pulse_start_us_ = hrt_absolute_time();
+    middle_door_lock_pulse_active_ = true;
+    os::lowsyslog("[drone_cabinet] Command: OPEN_MIDDLE_CABINET - Lock pulse HIGH\n");
 }
 
 // Handle OPEN_LOWER_CABINET command (处理开下柜门命令)
 void DroneCabinetController::handleOpenLowerCabinet()
 {
-    // TODO: 实现开下柜门逻辑
+    // 触发式指令：立即设置高电平，脉冲完成由主循环检查
+    setLowerDoorLockEnable(1);
+    lower_door_lock_pulse_start_us_ = hrt_absolute_time();
+    lower_door_lock_pulse_active_ = true;
+    os::lowsyslog("[drone_cabinet] Command: OPEN_LOWER_CABINET - Lock pulse HIGH\n");
+}
+
+// Check door lock pulses and complete them after 100ms (检查门锁脉冲并在100ms后完成)
+void DroneCabinetController::checkDoorLockPulses()
+{
+    const uint32_t PULSE_DURATION_MS = 100;  // 100ms脉冲宽度
+    uint64_t current_time_us = hrt_absolute_time();
+    
+    // Check upper door lock pulse (检查上门锁脉冲)
+    if (upper_door_lock_pulse_active_) {
+        uint64_t elapsed_us = current_time_us - upper_door_lock_pulse_start_us_;
+        uint32_t elapsed_ms = elapsed_us / 1000;
+        
+        if (elapsed_ms >= PULSE_DURATION_MS) {
+            setUpperDoorLockEnable(0);
+            upper_door_lock_pulse_active_ = false;
+            os::lowsyslog("[drone_cabinet] Upper door lock pulse LOW (completed)\n");
+        }
+    }
+    
+    // Check middle door lock pulse (检查中门锁脉冲)
+    if (middle_door_lock_pulse_active_) {
+        uint64_t elapsed_us = current_time_us - middle_door_lock_pulse_start_us_;
+        uint32_t elapsed_ms = elapsed_us / 1000;
+        
+        if (elapsed_ms >= PULSE_DURATION_MS) {
+            setMiddleDoorLockEnable(0);
+            middle_door_lock_pulse_active_ = false;
+            os::lowsyslog("[drone_cabinet] Middle door lock pulse LOW (completed)\n");
+        }
+    }
+    
+    // Check lower door lock pulse (检查下门锁脉冲)
+    if (lower_door_lock_pulse_active_) {
+        uint64_t elapsed_us = current_time_us - lower_door_lock_pulse_start_us_;
+        uint32_t elapsed_ms = elapsed_us / 1000;
+        
+        if (elapsed_ms >= PULSE_DURATION_MS) {
+            setLowerDoorLockEnable(0);
+            lower_door_lock_pulse_active_ = false;
+            os::lowsyslog("[drone_cabinet] Lower door lock pulse LOW (completed)\n");
+        }
+    }
 }
 
 // Handle RELEASE_AIRCRAFT command (处理释放飞行器命令)

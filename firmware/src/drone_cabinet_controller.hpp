@@ -566,6 +566,14 @@ private:
     int32_t last_discharge_position_homing_; // Last discharge position during homing (归零过程中的上次下料位置)
     uint32_t last_homing_command_time_ms_; // Last time homing command was sent (上次发送归零命令的时间)
     
+    // Door lock pulse control state (门锁脉冲控制状态)
+    bool upper_door_lock_pulse_active_;    // Whether upper door lock pulse is active (上门锁脉冲是否激活)
+    bool middle_door_lock_pulse_active_;   // Whether middle door lock pulse is active (中门锁脉冲是否激活)
+    bool lower_door_lock_pulse_active_;   // Whether lower door lock pulse is active (下门锁脉冲是否激活)
+    uint64_t upper_door_lock_pulse_start_us_;  // Upper door lock pulse start time (上门锁脉冲开始时间)
+    uint64_t middle_door_lock_pulse_start_us_; // Middle door lock pulse start time (中门锁脉冲开始时间)
+    uint64_t lower_door_lock_pulse_start_us_;  // Lower door lock pulse start time (下门锁脉冲开始时间)
+    
     // Level 1 state machine handlers
     void handleLevel1Idle();
     void handleLevel1DroneLanded();
@@ -597,6 +605,9 @@ private:
     
     // Grating sensor periodic update (called every 500ms in update())
     void updateGratingSensors();
+    
+    // Door lock pulse completion check (called periodically in update())
+    void checkDoorLockPulses();
     
     // Modbus command queue management functions (UART3)
     // Modbus命令队列管理函数（串口3）
