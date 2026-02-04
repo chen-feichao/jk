@@ -65,7 +65,7 @@ mavlink_system_t mavlink_system = {1, 1};
 // Simple TEST_MODE Switch - Comment/Uncomment to enable/disable test mode
 // 简单的测试模式开关 - 注释/取消注释来启用/禁用测试模式
 // ============================================================================
-#define ENABLE_TEST_MODE  // Uncomment this line to enable test mode (取消注释启用测试模式)
+// #define ENABLE_TEST_MODE  // Uncomment this line to enable test mode (取消注释启用测试模式)
 
 namespace drone_cabinet_controller
 {
@@ -212,10 +212,10 @@ void DroneCabinetController::init()
     ::m3_x_test.setPositionEncoderMap(x_test_encoder_map);
     // os::lowsyslog("[drone_cabinet] X-axis motor initialized with position map [0, -10000, -20000, -31320]\n");
     
-    // Set initial state - start with XY axis test
-    // 设置初始状态 - 从XY轴测试开始
+    // Set initial state - start from DRONE_LANDED so that Level2 can run DOOR_INIT
+    // 设置初始状态 - 先进入 DRONE_LANDED，使二级状态机先执行 DOOR_INIT 初始化流程
     level1_state_ = Level1State::DRONE_LANDED;
-    level2_state_ = Level2State::IDLE;  // XY轴测试模式
+    level2_state_ = Level2State::IDLE;  // Level2 will immediately jump to DOOR_INIT
     level3_state_ = Level3State::IDLE;
     
     resetStateTimer();
@@ -1424,6 +1424,11 @@ void DroneCabinetController::handleLevel2StoreCloseDoor()
         // 关门完成后，返回到IDLE状态
         // After doors closed, return to IDLE state
         changeLevel2State(Level2State::IDLE);
+        // 如果当前处于 DRONE_LANDED 顶层状态，则在流程结束后回到 L1 的 IDLE
+        // If top-level state is DRONE_LANDED, return Level 1 state to IDLE after process finished
+        if (level1_state_ == Level1State::DRONE_LANDED) {
+            setLevel1State(Level1State::IDLE);
+        }
     }
     // 检查超时
     else if (checkTimeout(TIMEOUT_DOOR_OPERATION)) {
@@ -1433,6 +1438,11 @@ void DroneCabinetController::handleLevel2StoreCloseDoor()
         sendMiddleDoorCloseStop();
         os::lowsyslog("[drone_cabinet] ERROR: Door close timeout, returning to IDLE\n");
         changeLevel2State(Level2State::IDLE);
+        // 同样在超时错误情况下，也把一级状态机拉回 IDLE，避免卡在 DRONE_LANDED
+        // Also in timeout case, bring Level 1 state back to IDLE to avoid being stuck in DRONE_LANDED
+        if (level1_state_ == Level1State::DRONE_LANDED) {
+            setLevel1State(Level1State::IDLE);
+        }
     }
 }
 
@@ -5684,7 +5694,16 @@ void DroneCabinetController::handleReleaseAircraft()
 // Handle RETRACT_AIRCRAFT command (处理收纳飞行器命令)
 void DroneCabinetController::handleRetractAircraft()
 {
-    // TODO: 实现收纳飞行器逻辑
+    // 收到“收纳飞行器”指令时，启动一级状态机 DRONE_LANDED 流程，
+    // 并从 Level2 的取/存货流程入口开始执行。
+    os::lowsyslog("[drone_cabinet] Command: RETRACT_AIRCRAFT received, starting DRONE_LANDED flow\n");
+
+    // 顶层状态切换到 DRONE_LANDED，由一级状态机驱动后续逻辑
+    setLevel1State(Level1State::DRONE_LANDED);
+
+    // 确保二级状态机从取货初始化开始运行
+    // Ensure Level 2 state machine starts from retrieve/init flow
+    changeLevel2State(Level2State::RETRIEVE_INIT);
 }
 
 // Handle OPEN_DISCHARGE_DOOR command (处理开下料门命令)
