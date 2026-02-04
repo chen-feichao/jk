@@ -5724,13 +5724,26 @@ void DroneCabinetController::handleRetractAircraft()
 // Handle OPEN_DISCHARGE_DOOR command (处理开下料门命令)
 void DroneCabinetController::handleOpenDischargeDoor()
 {
-    // TODO: 实现开下料门逻辑
+    // 直接控制下料电机到“打开/出料”位置
+    // 复用已有的下料电机多位置控制接口，不经过 L2 状态机
+    os::lowsyslog("[drone_cabinet] Command: OPEN_DISCHARGE_DOOR\n");
+
+    // 在卸货流程中，下料电机通常使用 position=1 作为“打开/出料”目标
+    if (!moveDischargeMotorToPosition(1)) {
+        os::lowsyslog("[drone_cabinet] OPEN_DISCHARGE_DOOR failed: moveDischargeMotorToPosition(1) returned false\n");
+    }
 }
 
 // Handle CLOSE_DISCHARGE_DOOR command (处理关下料门命令)
 void DroneCabinetController::handleCloseDischargeDoor()
 {
-    // TODO: 实现关下料门逻辑
+    // 直接控制下料电机回到“关闭/归零”位置
+    os::lowsyslog("[drone_cabinet] Command: CLOSE_DISCHARGE_DOOR\n");
+
+    // position=0 对应 CMD1=0, CMD2=0，相当于收回下料门到基准位置
+    if (!moveDischargeMotorToPosition(0)) {
+        os::lowsyslog("[drone_cabinet] CLOSE_DISCHARGE_DOOR failed: moveDischargeMotorToPosition(0) returned false\n");
+    }
 }
 
 // Handle ADJUST_CARGO command (处理货物调整命令)
