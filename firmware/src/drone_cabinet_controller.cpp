@@ -5658,13 +5658,28 @@ void DroneCabinetController::testGratingSensors()
 // Handle OPEN_ROLLER_DOOR command (处理开卷帘门命令)
 void DroneCabinetController::handleOpenRollerDoor()
 {
-    // TODO: 实现开卷帘门逻辑
+    // 直接控制卷帘电机到“打开”位置
+    // 这里复用已有的卷帘电机多位置控制接口，不经过 L2 状态机
+    os::lowsyslog("[drone_cabinet] Command: OPEN_ROLLER_DOOR\n");
+
+    // 根据当前项目的约定，position=1 用于驱动卷帘门打开
+    // （在 REVERSE / RETRIEVE 流程里也是用 position=1 作为目标）
+    if (!moveCurtainMotorToPosition(1)) {
+        os::lowsyslog("[drone_cabinet] OPEN_ROLLER_DOOR failed: moveCurtainMotorToPosition(1) returned false\n");
+    }
 }
 
 // Handle CLOSE_ROLLER_DOOR command (处理关卷帘门命令)
 void DroneCabinetController::handleCloseRollerDoor()
 {
-    // TODO: 实现关卷帘门逻辑
+    // 直接控制卷帘电机到“关闭/归零”位置
+    // 同样复用基础的卷帘电机接口
+    os::lowsyslog("[drone_cabinet] Command: CLOSE_ROLLER_DOOR\n");
+
+    // position=0 对应 CMD1=0, CMD2=0，等价于收回卷帘门到基准位置
+    if (!moveCurtainMotorToPosition(0)) {
+        os::lowsyslog("[drone_cabinet] CLOSE_ROLLER_DOOR failed: moveCurtainMotorToPosition(0) returned false\n");
+    }
 }
 
 // Handle OPEN_UPPER_CABINET command (处理开上柜门命令)
