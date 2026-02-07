@@ -65,7 +65,7 @@ mavlink_system_t mavlink_system = {1, 1};
 // Simple TEST_MODE Switch - Comment/Uncomment to enable/disable test mode
 // 简单的测试模式开关 - 注释/取消注释来启用/禁用测试模式
 // ============================================================================
-// #define ENABLE_TEST_MODE  // Uncomment this line to enable test mode (取消注释启用测试模式)
+#define ENABLE_TEST_MODE  // Uncomment this line to enable test mode (取消注释启用测试模式)
 
 namespace drone_cabinet_controller
 {
@@ -161,6 +161,9 @@ DroneCabinetController::DroneCabinetController()
     , last_xy_send_time_us_(0)
     , weather_data_()
     , light_data_()
+    , last_keypad_key_(MetalKeypadKey::NONE)
+    , pickup_code_length_(0)
+    , pickup_code_ready_(false)
     , mavlink_rx_msg_()
     , mavlink_rx_status_()
     , x_axis_position_(0)
@@ -183,6 +186,7 @@ DroneCabinetController::DroneCabinetController()
 {
     memset(response_buffer_, 0, sizeof(response_buffer_));
     memset(xy_response_buffer_, 0, sizeof(xy_response_buffer_));
+    memset(pickup_code_buffer_, 0, sizeof(pickup_code_buffer_));
     memset(xy_cmd_queue_, 0, sizeof(xy_cmd_queue_));
     memset(xy_cmd_len_, 0, sizeof(xy_cmd_len_));
     
@@ -343,9 +347,17 @@ void DroneCabinetController::initSerialPorts()
     sdStop(SERIAL_PORT_XY_CONTROL);
     sdStart(SERIAL_PORT_XY_CONTROL, &serial_cfg6);
     
+    // Initialize UART4 (metal keypad) with 9600 baud, 8N1
+    static SerialConfig serial_cfg4;
+    serial_cfg4.speed = 9600;           // Metal keypad baudrate: 9600
+    serial_cfg4.cr2 = USART_CR2_STOP1_BITS;
+    sdStop(SERIAL_PORT_KEYPAD);
+    sdStart(SERIAL_PORT_KEYPAD, &serial_cfg4);
+    
     os::lowsyslog("[drone_cabinet] Serial ports initialized:\n");
     os::lowsyslog("  UART3 (Door Control): 9600 baud, 8N1\n");
     os::lowsyslog("  UART6 (XY Control):   115200 baud, 8N1\n");
+    os::lowsyslog("  UART4 (Keypad):       9600 baud, 8N1\n");
 }
 
 void DroneCabinetController::update()
@@ -353,6 +365,14 @@ void DroneCabinetController::update()
     // High-frequency read UART2 MAVLink data (called every 50ms)
     // 高频读取UART2 MAVLink数据（每50ms调用一次）
     readMavlinkData();
+    
+    // High-frequency read UART4 metal keypad data (called every 50ms)
+    // 高频读取UART4金属键盘数据（每50ms调用一次）
+    readKeypadData();
+    
+    // Process keypad input for pickup code
+    // 处理键盘输入用于取货码
+    processKeypadInput();
     
     // High-frequency read UART3 data (called every 50ms)
     // 高频读取UART3数据（每50ms调用一次）
@@ -530,24 +550,24 @@ void DroneCabinetController::handleLevel1DroneLanded()
             // sendMiddleDoorOpenStop();
             // sendMiddleDoorClose();
             // 下料
-            static uint32_t last_send_time = 0;
-            uint32_t time_in_state = getTimeInCurrentState();
-            setGuideLED(1); // 测试模式下关闭引导灯 高电平开灯
-            // Send commands once every 5 seconds for testing
-            // 每5秒发送一次命令用于测试
-            if ((time_in_state - last_send_time) >= 5000) {
-                sendMiddleDoorOpenStop();
-                sendMiddleDoorClose();
+            // static uint32_t last_send_time = 0;
+            // uint32_t time_in_state = getTimeInCurrentState();
+            // setGuideLED(1); // 测试模式下关闭引导灯 高电平开灯
+            // // Send commands once every 5 seconds for testing
+            // // 每5秒发送一次命令用于测试
+            // if ((time_in_state - last_send_time) >= 5000) {
+            //     sendMiddleDoorOpenStop();
+            //     sendMiddleDoorClose();
 
-                // sendMiddleDoorOpen();
-                // sendMiddleDoorCloseStop();
+            //     // sendMiddleDoorOpen();
+            //     // sendMiddleDoorCloseStop();
 
-                // sendUpperDoorClose();
-                // sendUpperDoorOpenStop();
-                // sendUpperDoorOpen();
-                // sendUpperDoorCloseStop();
-                last_send_time = time_in_state;
-            }
+            //     // sendUpperDoorClose();
+            //     // sendUpperDoorOpenStop();
+            //     // sendUpperDoorOpen();
+            //     // sendUpperDoorCloseStop();
+            //     last_send_time = time_in_state;
+            // }
 
             // //门锁测试
             // // 1、上门锁，5s 电平反转一次
@@ -1717,6 +1737,160 @@ void DroneCabinetController::readMavlinkData()
             retry_count++;
         }
     }
+}
+
+// ============================================================================
+// Metal Keypad Reading Functions (UART4)
+// 金属键盘读取函数（串口4）
+// ============================================================================
+
+// 高频从UART4读取金属键盘数据
+// 在update()中每50ms调用一次，持续读取并解析键值
+void DroneCabinetController::readKeypadData()
+{
+    const uint32_t MAX_RETRY = 10;   // 最多尝试读取10次
+    const uint32_t MAX_BYTES = 16;   // 每次调用最多读取16字节，避免长时间阻塞
+    uint32_t retry_count = 0;
+    uint32_t bytes_read_count = 0;
+    
+    // 最近一次解析到的按键，默认无
+    MetalKeypadKey detected_key = MetalKeypadKey::NONE;
+    
+    while (retry_count < MAX_RETRY && bytes_read_count < MAX_BYTES) {
+        uint8_t byte = 0;
+        size_t bytes_read = sdReadTimeout(SERIAL_PORT_KEYPAD, &byte, 1, MS2ST(1));  // 1ms 超时，非阻塞
+        
+        if (bytes_read == 1) {
+            bytes_read_count++;
+            retry_count = 0; // 读到数据则重置重试计数
+            
+            // 新协议：串口直接发送字符 '1'~'9', '*', '0', '#'
+            switch (byte) {
+                case '1': detected_key = MetalKeypadKey::KEY_1;    break;
+                case '2': detected_key = MetalKeypadKey::KEY_2;    break;
+                case '3': detected_key = MetalKeypadKey::KEY_3;    break;
+                case '4': detected_key = MetalKeypadKey::KEY_4;    break;
+                case '5': detected_key = MetalKeypadKey::KEY_5;    break;
+                case '6': detected_key = MetalKeypadKey::KEY_6;    break;
+                case '7': detected_key = MetalKeypadKey::KEY_7;    break;
+                case '8': detected_key = MetalKeypadKey::KEY_8;    break;
+                case '9': detected_key = MetalKeypadKey::KEY_9;    break;
+                case '0': detected_key = MetalKeypadKey::KEY_0;    break;
+                case '*': detected_key = MetalKeypadKey::KEY_STAR; break;
+                case '#': detected_key = MetalKeypadKey::KEY_HASH; break;
+                default:
+                    // 未知字符，暂不处理
+                    break;
+            }
+        } else {
+            // 本次未读到数据，增加重试计数
+            retry_count++;
+        }
+    }
+    
+    // 如果本次轮询中解析到了按键，则更新最近按键
+    if (detected_key != MetalKeypadKey::NONE) {
+        last_keypad_key_ = detected_key;
+    }
+}
+
+// Process keypad input for pickup code
+// 处理键盘输入用于取货码
+void DroneCabinetController::processKeypadInput()
+{
+    // 检查是否有新按键
+    if (last_keypad_key_ == MetalKeypadKey::NONE) {
+        return;
+    }
+    
+    // 处理按键输入
+    switch (last_keypad_key_) {
+        case MetalKeypadKey::KEY_0:
+        case MetalKeypadKey::KEY_1:
+        case MetalKeypadKey::KEY_2:
+        case MetalKeypadKey::KEY_3:
+        case MetalKeypadKey::KEY_4:
+        case MetalKeypadKey::KEY_5:
+        case MetalKeypadKey::KEY_6:
+        case MetalKeypadKey::KEY_7:
+        case MetalKeypadKey::KEY_8:
+        case MetalKeypadKey::KEY_9:
+            // 数字键：如果取货码已确认，清除旧数据并开始新输入
+            if (pickup_code_ready_) {
+                pickup_code_length_ = 0;
+                pickup_code_ready_ = false;
+                memset(pickup_code_buffer_, 0, sizeof(pickup_code_buffer_));
+                os::lowsyslog("[drone_cabinet] Pickup code cleared, starting new input\n");
+            }
+            // 添加到取货码缓冲区
+            if (pickup_code_length_ < PICKUP_CODE_MAX_LEN) {
+                char digit;
+                // 根据枚举值转换为字符
+                // KEY_1=1, KEY_2=2, ..., KEY_9=9, KEY_0=10
+                if (last_keypad_key_ == MetalKeypadKey::KEY_0) {
+                    digit = '0';
+                } else {
+                    // KEY_1 到 KEY_9 直接对应 1-9
+                    digit = '0' + static_cast<int>(last_keypad_key_);
+                }
+                pickup_code_buffer_[pickup_code_length_] = digit;
+                pickup_code_length_++;
+                pickup_code_buffer_[pickup_code_length_] = '\0';  // 确保字符串以null结尾
+                
+                os::lowsyslog("[drone_cabinet] Pickup code input: %s (length: %d)\n", 
+                             pickup_code_buffer_, pickup_code_length_);
+            } else {
+                os::lowsyslog("[drone_cabinet] Pickup code buffer full, max length: %d\n", PICKUP_CODE_MAX_LEN);
+            }
+            break;
+            
+        case MetalKeypadKey::KEY_STAR:
+            // '*' 键：如果取货码已确认，清除并允许重新输入；否则退格
+            if (pickup_code_ready_) {
+                pickup_code_length_ = 0;
+                pickup_code_ready_ = false;
+                memset(pickup_code_buffer_, 0, sizeof(pickup_code_buffer_));
+                os::lowsyslog("[drone_cabinet] Pickup code cleared by * key\n");
+            } else if (pickup_code_length_ > 0) {
+                // 退格，删除最后一个字符
+                pickup_code_length_--;
+                pickup_code_buffer_[pickup_code_length_] = '\0';
+                
+                os::lowsyslog("[drone_cabinet] Pickup code backspace: %s (length: %d)\n", 
+                             pickup_code_buffer_, pickup_code_length_);
+            }
+            break;
+            
+        case MetalKeypadKey::KEY_HASH:
+            // '#' 键：确认输入
+            if (pickup_code_ready_) {
+                // 如果已经确认，忽略重复的 # 键
+                os::lowsyslog("[drone_cabinet] Pickup code already confirmed, ignoring # key\n");
+            } else if (pickup_code_length_ > 0) {
+                pickup_code_ready_ = true;
+                os::lowsyslog("[drone_cabinet] Pickup code confirmed: %s (length: %d)\n", 
+                             pickup_code_buffer_, pickup_code_length_);
+            } else {
+                os::lowsyslog("[drone_cabinet] Pickup code empty, cannot confirm\n");
+            }
+            break;
+            
+        default:
+            break;
+    }
+    
+    // 清除按键标志，等待下一次按键
+    last_keypad_key_ = MetalKeypadKey::NONE;
+}
+
+// Clear pickup code buffer
+// 清除取货码缓冲区
+void DroneCabinetController::clearPickupCode()
+{
+    pickup_code_length_ = 0;
+    pickup_code_ready_ = false;
+    memset(pickup_code_buffer_, 0, sizeof(pickup_code_buffer_));
+    os::lowsyslog("[drone_cabinet] Pickup code cleared\n");
 }
 
 // Handle parsed MAVLink message
@@ -4269,8 +4443,8 @@ void DroneCabinetController::updateGratingSensors()
         
         // Silent update - no logging to avoid interference with GPIO test mode
         // 静默更新 - 不打印日志以免干扰GPIO测试模式的输出
-        os::lowsyslog("[Grating Sensors] Update: Upper: %d, Middle: %d, Lower: %d\n", 
-                      grating_upper_cached_, grating_middle_cached_, grating_lower_cached_);
+        // os::lowsyslog("[Grating Sensors] Update: Upper: %d, Middle: %d, Lower: %d\n", 
+        //               grating_upper_cached_, grating_middle_cached_, grating_lower_cached_);
     }
 }
 

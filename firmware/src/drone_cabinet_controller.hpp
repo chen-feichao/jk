@@ -110,6 +110,27 @@ namespace drone_cabinet_controller
 #define SERIAL_PORT_DOOR_CONTROL    &SD3  // UART3 for door control and weather station (shared Modbus bus)
 // UART2 is used for MAVLink telemetry output
 #define SERIAL_PORT_MAVLINK         &SD2  // UART2 for MAVLink telemetry
+// UART4 is used for metal keypad input
+#define SERIAL_PORT_KEYPAD          &SD4  // UART4 for metal keypad (9600 baud)
+
+// Metal keypad key codes (metal keypad scan codes -> logical keys)
+enum class MetalKeypadKey : uint8_t
+{
+    NONE = 0,
+    KEY_1,
+    KEY_2,
+    KEY_3,
+    KEY_4,
+    KEY_5,
+    KEY_6,
+    KEY_7,
+    KEY_8,
+    KEY_9,
+    KEY_0,
+    KEY_STAR,   // '*'
+    KEY_HASH    // '#'
+};
+
 
 // ============================================================================
 // UART3 Modbus Command Queue Configuration
@@ -474,6 +495,19 @@ public:
     bool parseLightSensorResponse(const uint8_t* response, uint16_t length);  // Parse response (解析响应)
     const LightSensorData& getLightData() const { return light_data_; }       // Get light data (获取光照数据)
     
+    // Metal keypad functions (UART4)
+    // 金属键盘功能（串口4）
+    void readKeypadData();                              // High-frequency keypad data reading (高频读取键盘数据)
+    MetalKeypadKey getLastKeypadKey() const { return last_keypad_key_; }  // 获取最新一次按键
+    
+    // Pickup code input functions (取货码输入功能)
+    // 取货码输入功能
+    void processKeypadInput();                          // Process keypad input for pickup code (处理键盘输入用于取货码)
+    bool isPickupCodeReady() const { return pickup_code_ready_; }  // Check if pickup code is confirmed (检查取货码是否已确认)
+    void clearPickupCode();                             // Clear pickup code buffer (清除取货码缓冲区)
+    const char* getPickupCode() const { return pickup_code_buffer_; }  // Get current pickup code (获取当前取货码)
+    uint8_t getPickupCodeLength() const { return pickup_code_length_; }  // Get pickup code length (获取取货码长度)
+    
     // Test mode functions
     // 测试模式函数
     void testDoorControl();                             // Test door control (测试货柜门控制)
@@ -545,6 +579,17 @@ private:
     // Light sensor data
     // 光照传感器数据
     LightSensorData light_data_;            // Parsed light sensor data (解析后的光照数据)
+    
+    // Metal keypad state (metal keypad via UART4)
+    // 金属键盘状态（串口4）
+    MetalKeypadKey last_keypad_key_;        // Last decoded keypad key (最近一次解析到的按键)
+    
+    // Pickup code input state (取货码输入状态)
+    // 取货码输入状态
+    static const uint8_t PICKUP_CODE_MAX_LEN = 16;  // Maximum pickup code length (最大取货码长度)
+    char pickup_code_buffer_[PICKUP_CODE_MAX_LEN + 1];  // Pickup code input buffer (取货码输入缓冲区)
+    uint8_t pickup_code_length_;            // Current pickup code length (当前取货码长度)
+    bool pickup_code_ready_;                // Flag indicating pickup code is confirmed (取货码已确认标志)
     
     // MAVLink message parsing state (MAVLink消息解析状态)
     // MAVLink消息解析状态
