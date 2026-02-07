@@ -28,6 +28,7 @@
 #include <zubax_chibios/os.hpp>
 #include <unistd.h>
 #include <cstring>
+#include <cstdlib>
 #include "drv_hrt.hpp"
 #include "express_cabinet.hpp"  // For accessing m3_x_test motor
 #include "modbus_task.hpp"      // For modbus_task1
@@ -367,7 +368,7 @@ void DroneCabinetController::initSerialPorts()
     os::lowsyslog("  UART4 (Keypad):       9600 baud, 8N1\n");
     os::lowsyslog("  UART5:                115200 baud, 8N1\n");
 }
-
+// feichaochen
 void DroneCabinetController::update()
 {
     // High-frequency read UART2 MAVLink data (called every 50ms)
@@ -479,8 +480,54 @@ void DroneCabinetController::update()
 
         last_mavlink_send_time = current_time;
     }
+
+    // ============================================================================
+    // MAVLink COMMAND_ACK message - send at 2 Hz via UART2
+    // command = 600: 柜子货物相关的反馈
+    // result = 1, 2, 3: 代表上中下三个柜子
+    // progress: 使用光栅状态（1=有货物，0=无货物）
+    // result_param2 = 0 或密码值（如果设置了密码）
+    // ============================================================================
+    static uint64_t last_command_ack_send_time = 0;
+    if ((current_time - last_command_ack_send_time) >= 500000) {  // 2 Hz = 500ms = 500,000 microseconds
+        // 发送上层柜子的COMMAND_ACK (result = 1)
+        mavlink_msg_command_ack_send(
+            MAVLINK_COMM_0,
+            600,  // command: 柜子货物相关的反馈
+            1,  // result: 1代表上层柜子
+            cabinet_info_[0].grating_status ? 1 : 0,  // progress: 使用光栅状态（1=有货物，0=无货物）
+            cabinet_info_[0].password,  // result_param2: 密码或0
+            0,  // target_system
+            0   // target_component
+        );
+
+        // 发送中层柜子的COMMAND_ACK (result = 2)
+        mavlink_msg_command_ack_send(
+            MAVLINK_COMM_0,
+            600,  // command: 柜子货物相关的反馈
+            2,  // result: 2代表中层柜子
+            cabinet_info_[1].grating_status ? 1 : 0,  // progress: 使用光栅状态（1=有货物，0=无货物）
+            cabinet_info_[1].password,  // result_param2: 密码或0
+            0,  // target_system
+            0   // target_component
+        );
+
+        // 发送下层柜子的COMMAND_ACK (result = 3)
+        mavlink_msg_command_ack_send(
+            MAVLINK_COMM_0,
+            600,  // command: 柜子货物相关的反馈
+            3,  // result: 3代表下层柜子
+            cabinet_info_[2].grating_status ? 1 : 0,  // progress: 使用光栅状态（1=有货物，0=无货物）
+            cabinet_info_[2].password,  // result_param2: 密码或0
+            0,  // target_system
+            0   // target_component
+        );
+        // os::lowsyslog("[mavlink] mavlink_msg_command_ack_send\n");
+        last_command_ack_send_time = current_time;
+    }
     
     // Level 1 state machine
+    // level1_state_ = Level1State::IDLE;
     switch (level1_state_) {
         case Level1State::IDLE:
             handleLevel1Idle();
@@ -1855,6 +1902,39 @@ void DroneCabinetController::readUart5Data()
             os::lowsyslog("%c", (c >= 32 && c < 127) ? c : '.');
         }
         os::lowsyslog("\n");
+        
+        // 提取数字字符串（去除换行符、回车符等）
+        char code_str[16] = {0};
+        uint8_t code_str_idx = 0;
+        for (uint8_t i = 0; i < uart5_buf_idx && code_str_idx < sizeof(code_str) - 1; i++) {
+            uint8_t c = uart5_buffer[i];
+            // 只提取数字字符
+            if (c >= '0' && c <= '9') {
+                code_str[code_str_idx++] = c;
+            }
+        }
+        code_str[code_str_idx] = '\0';
+        
+        // 如果提取到6位数字，检查是否匹配密码
+        if (code_str_idx == 6) {
+            os::lowsyslog("[UART5] Extracted 6-digit code: %s\n", code_str);
+            int8_t cabinet_index = checkAndClearPassword(code_str, 6);
+            if (cabinet_index >= 0) {
+                // 密码匹配成功并已清空，打开对应的柜门
+                if (cabinet_index == 0) {
+                    handleOpenUpperCabinet();  // 打开上层柜门
+                } else if (cabinet_index == 1) {
+                    handleOpenMiddleCabinet();  // 打开中层柜门
+                } else if (cabinet_index == 2) {
+                    handleOpenLowerCabinet();  // 打开下层柜门
+                }
+                os::lowsyslog("[UART5] Password matched and cleared from barcode scan, opened cabinet %d\n", cabinet_index);
+            } else {
+                os::lowsyslog("[UART5] Code %s does not match any cabinet password\n", code_str);
+            }
+        } else if (code_str_idx > 0) {
+            os::lowsyslog("[UART5] Extracted code length is %d (expected 6): %s\n", code_str_idx, code_str);
+        }
     }
 }
 
@@ -1934,6 +2014,21 @@ void DroneCabinetController::processKeypadInput()
                 pickup_code_ready_ = true;
                 os::lowsyslog("[drone_cabinet] Pickup code confirmed: %s (length: %d)\n", 
                              pickup_code_buffer_, pickup_code_length_);
+                
+                // 检查取货码是否匹配任一柜子密码并清空
+                int8_t cabinet_index = checkAndClearPassword(pickup_code_buffer_, pickup_code_length_);
+                if (cabinet_index >= 0) {
+                    // 密码匹配成功并已清空，打开对应的柜门
+                    if (cabinet_index == 0) {
+                        handleOpenUpperCabinet();  // 打开上层柜门
+                    } else if (cabinet_index == 1) {
+                        handleOpenMiddleCabinet();  // 打开中层柜门
+                    } else if (cabinet_index == 2) {
+                        handleOpenLowerCabinet();  // 打开下层柜门
+                    }
+                    // 清除取货码缓冲区
+                    clearPickupCode();
+                }
             } else {
                 os::lowsyslog("[drone_cabinet] Pickup code empty, cannot confirm\n");
             }
@@ -1955,6 +2050,35 @@ void DroneCabinetController::clearPickupCode()
     pickup_code_ready_ = false;
     memset(pickup_code_buffer_, 0, sizeof(pickup_code_buffer_));
     os::lowsyslog("[drone_cabinet] Pickup code cleared\n");
+}
+
+// Check if pickup code matches any cabinet password and clear it
+// 检查取货码是否匹配任一柜子密码并清空
+// Returns cabinet index (0=upper, 1=middle, 2=lower) or -1 if no match
+// 返回柜子索引（0=上层，1=中层，2=下层）或-1表示不匹配
+int8_t DroneCabinetController::checkAndClearPassword(const char* code_str, uint8_t code_length)
+{
+    // 密码必须是6位数字
+    if (code_length != 6) {
+        return -1;
+    }
+    
+    // 将字符串转换为整数
+    int32_t code_value = static_cast<int32_t>(atoi(code_str));
+    
+    // 检查是否匹配三个柜子中的任一密码
+    for (uint8_t i = 0; i < 3; i++) {
+        if (cabinet_info_[i].password == code_value && cabinet_info_[i].password != 0) {
+            // 匹配成功，清空对应柜子的密码
+            cabinet_info_[i].password = 0;
+            const char* cabinet_names[] = {"upper", "middle", "lower"};
+            os::lowsyslog("[drone_cabinet] Password matched! Cleared %s cabinet password (code: %s)\n", 
+                         cabinet_names[i], code_str);
+            return static_cast<int8_t>(i);  // 返回柜子索引
+        }
+    }
+    
+    return -1;  // 没有匹配
 }
 
 // Handle parsed MAVLink message
@@ -2040,6 +2164,19 @@ void DroneCabinetController::handleMavlinkMessage(const mavlink_message_t* msg)
                     break;
                 case 409: // ADJUST_CARGO - 货物调整
                     handleAdjustCargo();
+                    break;
+                case 500: // SET_CABINET_PASSWORD - 设置柜子密码
+                    // frame: 柜子序号 (1=上层, 2=中层, 3=下层)
+                    // x: 设置的密码
+                    if (cmd_int.frame >= 1 && cmd_int.frame <= 3) {
+                        uint8_t cabinet_index = cmd_int.frame - 1;  // 转换为数组索引 (0, 1, 2)
+                        cabinet_info_[cabinet_index].password = cmd_int.x;
+                        os::lowsyslog("[command_int] Set cabinet %d password: %ld\n", 
+                                     cmd_int.frame, static_cast<long>(cmd_int.x));
+                    } else {
+                        os::lowsyslog("[command_int] Invalid cabinet frame: %d (should be 1, 2, or 3)\n", 
+                                     cmd_int.frame);
+                    }
                     break;
                 default:
                     os::lowsyslog("[command_int] Unknown command: %d\n", cmd_int.command);
@@ -4502,6 +4639,12 @@ void DroneCabinetController::updateGratingSensors()
         grating_upper_cached_ = readGratingUpper();
         grating_middle_cached_ = readGratingMiddle();
         grating_lower_cached_ = readGratingLower();
+        
+        // Update grating status in cabinet_info_ array
+        // 更新cabinet_info_数组中的光栅状态
+        cabinet_info_[0].grating_status = grating_upper_cached_;   // 上层柜子 (index 0)
+        cabinet_info_[1].grating_status = grating_middle_cached_; // 中层柜子 (index 1)
+        cabinet_info_[2].grating_status = grating_lower_cached_;   // 下层柜子 (index 2)
         
         last_grating_update_time_us_ = current_time_us;
         

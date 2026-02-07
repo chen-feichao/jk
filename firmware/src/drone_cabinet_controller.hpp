@@ -454,6 +454,18 @@ struct LightSensorData {
     {}
 };
 
+// Cabinet information structure
+// 柜子信息数据结构
+struct CabinetInfo {
+    bool grating_status;            // Grating sensor status (光栅状态: true=有货物, false=无货物)
+    int32_t password;                // Cabinet password (柜子密码)
+    
+    CabinetInfo()
+        : grating_status(false)
+        , password(0)
+    {}
+};
+
 // ============================================================================
 // Main Controller Class
 // ============================================================================
@@ -512,6 +524,7 @@ public:
     void clearPickupCode();                             // Clear pickup code buffer (清除取货码缓冲区)
     const char* getPickupCode() const { return pickup_code_buffer_; }  // Get current pickup code (获取当前取货码)
     uint8_t getPickupCodeLength() const { return pickup_code_length_; }  // Get pickup code length (获取取货码长度)
+    int8_t checkAndClearPassword(const char* code_str, uint8_t code_length);  // Check if pickup code matches any cabinet password and clear it, returns cabinet index (0=upper, 1=middle, 2=lower) or -1 if no match (检查取货码是否匹配任一柜子密码并清空，返回柜子索引或-1)
     
     // Test mode functions
     // 测试模式函数
@@ -623,6 +636,10 @@ private:
     uint64_t upper_door_lock_pulse_start_us_;  // Upper door lock pulse start time (上门锁脉冲开始时间)
     uint64_t middle_door_lock_pulse_start_us_; // Middle door lock pulse start time (中门锁脉冲开始时间)
     uint64_t lower_door_lock_pulse_start_us_;  // Lower door lock pulse start time (下门锁脉冲开始时间)
+    
+    // Cabinet information array (柜子信息数组)
+    // Index 0 = upper cabinet (上层柜子), 1 = middle cabinet (中层柜子), 2 = lower cabinet (下层柜子)
+    CabinetInfo cabinet_info_[3];          // Array to store grating status and password for three cabinets (保存三个柜子的光栅状态和密码的数组)
     
     // Level 1 state machine handlers
     void handleLevel1Idle();
