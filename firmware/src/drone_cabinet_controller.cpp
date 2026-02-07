@@ -65,7 +65,7 @@ mavlink_system_t mavlink_system = {1, 1};
 // Simple TEST_MODE Switch - Comment/Uncomment to enable/disable test mode
 // 简单的测试模式开关 - 注释/取消注释来启用/禁用测试模式
 // ============================================================================
-#define ENABLE_TEST_MODE  // Uncomment this line to enable test mode (取消注释启用测试模式)
+// #define ENABLE_TEST_MODE  // Uncomment this line to enable test mode (取消注释启用测试模式)
 
 namespace drone_cabinet_controller
 {
@@ -354,10 +354,18 @@ void DroneCabinetController::initSerialPorts()
     sdStop(SERIAL_PORT_KEYPAD);
     sdStart(SERIAL_PORT_KEYPAD, &serial_cfg4);
     
+    // Initialize UART5 with 115200 baud, 8N1
+    static SerialConfig serial_cfg5;
+    serial_cfg5.speed = 115200;         // UART5 baudrate: 115200
+    serial_cfg5.cr2 = USART_CR2_STOP1_BITS;
+    sdStop(SERIAL_PORT_UART5);
+    sdStart(SERIAL_PORT_UART5, &serial_cfg5);
+    
     os::lowsyslog("[drone_cabinet] Serial ports initialized:\n");
     os::lowsyslog("  UART3 (Door Control): 9600 baud, 8N1\n");
     os::lowsyslog("  UART6 (XY Control):   115200 baud, 8N1\n");
     os::lowsyslog("  UART4 (Keypad):       9600 baud, 8N1\n");
+    os::lowsyslog("  UART5:                115200 baud, 8N1\n");
 }
 
 void DroneCabinetController::update()
@@ -369,6 +377,10 @@ void DroneCabinetController::update()
     // High-frequency read UART4 metal keypad data (called every 50ms)
     // 高频读取UART4金属键盘数据（每50ms调用一次）
     readKeypadData();
+    
+    // High-frequency read UART5 data (called every 50ms)
+    // 高频读取UART5数据（每50ms调用一次）
+    readUart5Data();
     
     // Process keypad input for pickup code
     // 处理键盘输入用于取货码
@@ -569,8 +581,8 @@ void DroneCabinetController::handleLevel1DroneLanded()
             //     last_send_time = time_in_state;
             // }
 
-            // //门锁测试
-            // // 1、上门锁，5s 电平反转一次
+            //门锁测试
+            // 1、上门锁，5s 电平反转一次
             // {
             //     static uint32_t last_toggle_time = 0;
             //     static uint8_t lock_state = 0;
@@ -586,7 +598,7 @@ void DroneCabinetController::handleLevel1DroneLanded()
             //     }
             // }
 
-            // // 2、中门锁
+            // 2、中门锁
             // {
             //     static uint32_t last_toggle_time = 0;
             //     static uint8_t lock_state = 0;
@@ -594,7 +606,7 @@ void DroneCabinetController::handleLevel1DroneLanded()
                 
             //     // Toggle every 1 second
             //     // 每1秒反转一次
-            //     if ((time_in_state - last_toggle_time) >= 200) {
+            //     if ((time_in_state - last_toggle_time) >= 500) {
             //         lock_state = !lock_state;
             //         setMiddleDoorLockEnable(lock_state);
             //         os::lowsyslog("[DOOR_LOCK_TEST] Middle door lock enable toggled to: %d\n", lock_state);
@@ -602,7 +614,7 @@ void DroneCabinetController::handleLevel1DroneLanded()
             //     }
             // }
 
-            // // 3、下门锁
+            // 3、下门锁
             // {
             //     static uint32_t last_toggle_time = 0;
             //     static uint8_t lock_state = 0;
@@ -1791,6 +1803,58 @@ void DroneCabinetController::readKeypadData()
     // 如果本次轮询中解析到了按键，则更新最近按键
     if (detected_key != MetalKeypadKey::NONE) {
         last_keypad_key_ = detected_key;
+    }
+}
+
+// UART5 Serial Data Reading Functions (串口5数据读取函数)
+// ============================================================================
+
+// 高频从UART5读取串口数据
+// 在update()中每50ms调用一次，持续读取数据
+void DroneCabinetController::readUart5Data()
+{
+    const uint32_t MAX_RETRY = 10;   // 最多尝试读取10次
+    const uint32_t MAX_BYTES = 16;   // 每次调用最多读取16字节，避免长时间阻塞
+    uint32_t retry_count = 0;
+    uint32_t bytes_read_count = 0;
+    
+    // 缓冲区用于收集本次读取的所有字节
+    uint8_t uart5_buffer[64] = {0};
+    uint8_t uart5_buf_idx = 0;
+    
+    while (retry_count < MAX_RETRY && bytes_read_count < MAX_BYTES) {
+        uint8_t byte = 0;
+        size_t bytes_read = sdReadTimeout(SERIAL_PORT_UART5, &byte, 1, MS2ST(1));  // 1ms 超时，非阻塞
+        
+        if (bytes_read == 1) {
+            bytes_read_count++;
+            retry_count = 0; // 读到数据则重置重试计数
+            
+            // 存储到缓冲区
+            if (uart5_buf_idx < sizeof(uart5_buffer) - 1) {
+                uart5_buffer[uart5_buf_idx++] = byte;
+            }
+            
+        } else {
+            // 本次未读到数据，增加重试计数
+            retry_count++;
+        }
+    }
+    
+    // 如果本次读取到了数据，打印接收到的数据
+    if (uart5_buf_idx > 0) {
+        // 打印十六进制格式
+        os::lowsyslog("[UART5 RX] %d bytes: ", uart5_buf_idx);
+        for (uint8_t i = 0; i < uart5_buf_idx; i++) {
+            os::lowsyslog("%02X ", uart5_buffer[i]);
+        }
+        os::lowsyslog("| ");
+        // 打印ASCII格式（可打印字符）
+        for (uint8_t i = 0; i < uart5_buf_idx; i++) {
+            uint8_t c = uart5_buffer[i];
+            os::lowsyslog("%c", (c >= 32 && c < 127) ? c : '.');
+        }
+        os::lowsyslog("\n");
     }
 }
 

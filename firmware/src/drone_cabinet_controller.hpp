@@ -112,6 +112,8 @@ namespace drone_cabinet_controller
 #define SERIAL_PORT_MAVLINK         &SD2  // UART2 for MAVLink telemetry
 // UART4 is used for metal keypad input
 #define SERIAL_PORT_KEYPAD          &SD4  // UART4 for metal keypad (9600 baud)
+// UART5 is used for general serial data reading
+#define SERIAL_PORT_UART5           &SD5  // UART5 for serial data (115200 baud)
 
 // Metal keypad key codes (metal keypad scan codes -> logical keys)
 enum class MetalKeypadKey : uint8_t
@@ -499,6 +501,9 @@ public:
     // 金属键盘功能（串口4）
     void readKeypadData();                              // High-frequency keypad data reading (高频读取键盘数据)
     MetalKeypadKey getLastKeypadKey() const { return last_keypad_key_; }  // 获取最新一次按键
+    
+    // UART5 serial data reading functions (串口5数据读取功能)
+    void readUart5Data();                               // High-frequency UART5 data reading (高频读取串口5数据)
     
     // Pickup code input functions (取货码输入功能)
     // 取货码输入功能
