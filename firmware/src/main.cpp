@@ -156,7 +156,7 @@ int main()
 
 	uint16_t vendor_specific_status_code = 0xffff;
 	node::getNode().getNodeStatusProvider().setVendorSpecificStatusCode(vendor_specific_status_code);
-    os::lowsyslog("Application Ver:26-1-9.1 \n");
+    os::lowsyslog("Application Ver:26-1.9.1 \n");
     // Initialize drone cabinet controller
     drone_cabinet_controller::init();
 //    sbus::init();

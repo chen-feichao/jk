@@ -6148,7 +6148,19 @@ void DroneCabinetController::checkDoorLockPulses()
 // Handle RELEASE_AIRCRAFT command (处理释放飞行器命令)
 void DroneCabinetController::handleReleaseAircraft()
 {
-    // TODO: 实现释放飞行器逻辑
+    // 直接控制XY轴电机回到初始位置（位置0）
+    // 复用已有的XY轴电机多位置控制接口，不经过 L2 状态机
+    os::lowsyslog("[drone_cabinet] Command: RELEASE_AIRCRAFT - Moving XY motors to initial position\n");
+
+    // X轴电机回到初始位置（position=0）
+    if (!moveXAxisToPosition(0)) {
+        os::lowsyslog("[drone_cabinet] RELEASE_AIRCRAFT failed: moveXAxisToPosition(0) returned false\n");
+    }
+
+    // Y轴电机回到初始位置（position=0）
+    if (!moveYAxisToPosition(0)) {
+        os::lowsyslog("[drone_cabinet] RELEASE_AIRCRAFT failed: moveYAxisToPosition(0) returned false\n");
+    }
 }
 
 // Handle RETRACT_AIRCRAFT command (处理收纳飞行器命令)
