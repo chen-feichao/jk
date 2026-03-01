@@ -29,7 +29,7 @@
 #include <uavcan/protocol/file/BeginFirmwareUpdate.hpp>
 #include <uavcan/transport/can_acceptance_filter_configurator.hpp>
 #include <zubax_chibios/os.hpp>
-#include "../../UA_UAVCAN/config.h"
+#include "../../UAVCAN/config.h"
 
 namespace node
 {

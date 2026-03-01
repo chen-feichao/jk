@@ -61,13 +61,13 @@ set(ZUBAX_CHIBIOS_DIR ${CMAKE_SOURCE_DIR}/zubax_chibios)
 set(CHIBIOS_DIR ${ZUBAX_CHIBIOS_DIR}/chibios)
 
 # 设置libuavcan目录
-set(LIBUAVCAN_DIR ${CMAKE_SOURCE_DIR}/UA_UAVCAN/libuavcan/libuavcan)
-set(LIBUAVCAN_STM32_DIR ${CMAKE_SOURCE_DIR}/UA_UAVCAN/libuavcan/libuavcan_drivers/stm32/driver)
-set(UAVCAN_DIR ${CMAKE_SOURCE_DIR}/UA_UAVCAN)
+set(LIBUAVCAN_DIR ${CMAKE_SOURCE_DIR}/UAVCAN/libuavcan/libuavcan)
+set(LIBUAVCAN_STM32_DIR ${CMAKE_SOURCE_DIR}/UAVCAN/libuavcan/libuavcan_drivers/stm32/driver)
+set(UAVCAN_DIR ${CMAKE_SOURCE_DIR}/UAVCAN)
 
 # 设置DSDL编译器 - 参考libuavcan/include.mk
 set(LIBUAVCAN_DSDLC ${LIBUAVCAN_DIR}/dsdl_compiler/libuavcan_dsdlc)
-set(UAVCAN_DSDL_DIR ${CMAKE_SOURCE_DIR}/UA_UAVCAN/libuavcan/dsdl/uavcan)
+set(UAVCAN_DSDL_DIR ${CMAKE_SOURCE_DIR}/UAVCAN/libuavcan/dsdl/uavcan)
 
 # 查找源文件
 file(GLOB_RECURSE CSRC "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c")
@@ -445,7 +445,6 @@ endif()
 # UAVCAN DSDL
 set(DSDLC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 set(DSDLC_INPUTS
-    "${CMAKE_SOURCE_DIR}/UA_UAVCAN/dsdl/src/ua"  # UA自定义消息
     "${UAVCAN_DSDL_DIR}"                         # 标准UAVCAN消息
 )
 set(DSDLC_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/include/dsdlc_generated")

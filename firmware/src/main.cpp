@@ -28,7 +28,7 @@
 #include "node.hpp"
 #include "cli.hpp"
 #include "drone_cabinet_controller.hpp"
-#include "../../UA_UAVCAN/config.h"
+#include "../../UAVCAN/config.h"
 
 namespace
 {

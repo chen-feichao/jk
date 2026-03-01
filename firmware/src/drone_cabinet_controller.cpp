@@ -20,7 +20,7 @@
 // Description: Implementation of drone cabinet controller system
 // which manages drone landing, cargo retrieval and storage operations
 #include "node.hpp"
-#include "../../UA_UAVCAN/config.h"
+#include "../../UAVCAN/config.h"
 
 #include "drone_cabinet_controller.hpp"
 #include <ch.hpp>
