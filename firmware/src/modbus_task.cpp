@@ -2,14 +2,14 @@
 //
 // Description: Implementation of ModbusTask worker and queues (per-instance, per-UART).
 
-#include "modbus_task.hpp"
+#include "drone_task.hpp"
 #include "drv_hrt.hpp"
 #include "zubax_chibios/sys/sys.hpp"
 #include <cstddef>
 
 using namespace time_literals;
 
-namespace modbus_task {
+namespace drone_task {
 
 // 可用串口数组（由 ChibiOS 提供的全局 SerialDriver 实例）
 // extern SerialDriver SD1, SD2, SD3, SD4, SD5, SD6;
@@ -34,7 +34,7 @@ void ModbusTask::startOnce(tprio_t prio) {
 
     _period_ms = 1_s / _frq;
 
-    os::lowsyslog("[modbus_task] startOnce success, uart_port: %d, baudrate: %ld, period_ms: %ld, time_out_ms: %lu\n", _uart_port, _baudrate, _period_ms, (systime_t)(_read_timeout_ms/CH_TIME_SCALE));
+    os::lowsyslog("[drone_task] startOnce success, uart_port: %d, baudrate: %ld, period_ms: %ld, time_out_ms: %lu\n", _uart_port, _baudrate, _period_ms, (systime_t)(_read_timeout_ms/CH_TIME_SCALE));
 
     (void)this->start(prio);
 }
@@ -63,35 +63,9 @@ bool ModbusTask::enqueueWrite(const WriteCmd& cmd) {
     return ok;
 }
 
-// 同步读取接口 - 带互斥锁保护并检查写队列状态
-const uint8_t* ModbusTask::syncRead(uint8_t device_id, uint16_t reg, uint16_t num) {
-    q_mtx_.lock();
-    
-    // 检查是否有写操作正在队列中等待
-    if (w_size_ > 0) {
-        q_mtx_.unlock();
-        // 返回错误标志：ack_read_buffer_[0] = 0 表示读取失败
-        ack_read_buffer_[0] = 0x00;
-        return ack_read_buffer_;
-    }
-    else if(hrt_elapsed_time(w_last_time_) < 200_ms)
-    {
-        q_mtx_.unlock();
-        // 返回错误标志：ack_read_buffer_[0] = 0 表示读取失败
-        ack_read_buffer_[0] = 0x00;
-        // os::lowsyslog("[w_last_time_ :%llu], [_period_ms: %lu]\n", w_last_time_, _period_ms);
-        return ack_read_buffer_;
-    }
-    q_mtx_.unlock();
-    
-    // 执行同步读取
-    r_last_time_ = hrt_absolute_time();
-    return buildRLongCmd(device_id, reg, num);
-}
-
 void ModbusTask::main() {
     char name[32];
-    snprintf(name, sizeof(name), "modbus_task-%u", _uart_port);
+    snprintf(name, sizeof(name), "drone_task-%u", _uart_port);
     setName(name);
 
     w_last_time_ = hrt_absolute_time();
@@ -108,8 +82,7 @@ void ModbusTask::main() {
         }
         
         if (w_size_ > 0 
-            && hrt_elapsed_time(w_last_time_) > _period_ms 
-            && hrt_elapsed_time(r_last_time_) > 500_ms) 
+            && hrt_elapsed_time(w_last_time_) > _period_ms) 
         {
             (void)popWrite(wcmd);
             has_work = true;
@@ -207,41 +180,6 @@ const uint8_t* ModbusTask::buildWLongCmd(uint8_t device_id, uint16_t reg, uint16
     return write_buffer_;
 }
 
-// 成员版：读长帧（构帧+发送+读ACK+校验）
-const uint8_t* ModbusTask::buildRLongCmd(uint8_t device_id, uint16_t reg, uint16_t num) {
-    read_buffer_[0] = device_id;
-    read_buffer_[1] = CMD_READ;
-    read_buffer_[2] = static_cast<uint8_t>(reg >> 8);
-    read_buffer_[3] = static_cast<uint8_t>(reg & 0xFF);
-    read_buffer_[4] = static_cast<uint8_t>(num >> 8);
-    read_buffer_[5] = static_cast<uint8_t>(num & 0xFF);
-
-    uint16_t crc = lookupTableCRC(read_buffer_, MBD_CMD_READ_SIZE);
-    read_buffer_[6] = static_cast<uint8_t>(crc >> 8);
-    read_buffer_[7] = static_cast<uint8_t>(crc & 0xFF);
-
-    serialWrite(read_buffer_, MBD_CMD_READ_SIZE + 2);
-    // int count = 0;
-    // while (count < MBD_TIME_OUT_COUNT) {
-    size_t ack_len = serialRead(ack_read_buffer_, MBD_ACK_READ_BUFFER_SIZE);
-    if (ack_len > MBD_ACK_READ_FRAME_SIZE - 1) {
-        uint8_t ack_type = checkReadResponse(ack_read_buffer_, MBD_ACK_READ_BUFFER_SIZE, device_id);
-        if (ack_type == 0x00) {
-            return ack_read_buffer_;
-        }
-    }
-    // os::lowsyslog("read %04x ack_len: %d\n", reg, ack_len);
-    for(size_t i = 0; i < ack_len; i++) {
-        os::lowsyslog(" %02x", ack_read_buffer_[i]);
-    }
-    // os::lowsyslog("\n");
-        // ++count;
-        // serialWrite(read_buffer_, MBD_CMD_READ_SIZE + 2);
-    // }
-    ack_read_buffer_[0] = 0;
-    return ack_read_buffer_;
-}
-
 // CRC 查表法
 uint16_t ModbusTask::lookupTableCRC(const uint8_t* data, uint16_t length) {
     static const uint16_t crc_table[] = {
@@ -317,32 +255,6 @@ uint8_t ModbusTask::checkWriteResponse(uint8_t* buffer, uint16_t length, uint8_t
     return 0x00;
 }
 
-// 读应答校验
-uint8_t ModbusTask::checkReadResponse(uint8_t* buffer, uint16_t length, uint8_t device_id) {
-    if (length < MBD_ACK_READ_FRAME_SIZE) return 0x04; // LENGTH 错
-
-    uint8_t* ptr = buffer;
-    while (!(*ptr == device_id && *(ptr + 1) == CMD_READ)) {
-        ptr++;
-        if (ptr > buffer + length - MBD_ACK_READ_FRAME_SIZE) return 0x04; // LENGTH 错
-    }
-
-    uint8_t ack_device_id = *ptr++;
-    if (ack_device_id != device_id) return 0x02; // ID 错
-
-    uint8_t ack_function_code = *ptr++;
-    if (ack_function_code != CMD_READ) return 0x03; // 功能码错
-
-    uint8_t data_length = *ptr++;
-    ptr += data_length;
-
-    uint16_t calc_crc = lookupTableCRC(buffer, 3 + data_length);
-    uint16_t received_crc = (static_cast<uint16_t>(*ptr++) << 8);
-    received_crc |= *ptr;
-    if (received_crc != calc_crc) return 0x01; // FRAME 错
-    return 0x00;
-}
-
 void ModbusTask::initSerialPort(uint32_t baudrate) {
     if(_uart_port < 1) {
         _uart_port = 1;
@@ -372,4 +284,4 @@ size_t ModbusTask::serialRead(uint8_t* buffer, size_t maxlen) {
     return sdReadTimeout(serial_ports[_port_index], buffer, maxlen, _read_timeout_ms);  // 20ms
 }
 
-} // namespace modbus_task
+} // namespace drone_task

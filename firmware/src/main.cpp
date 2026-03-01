@@ -27,12 +27,6 @@
 #include "board/board.hpp"
 #include "node.hpp"
 #include "cli.hpp"
-#include "tfminis.hpp"
-#include "fanledadcctrl.hpp"
-#include "control.hpp"
-#include "sdk.hpp"
-#include "sbus.hpp"
-#include "express_cabinet.hpp"
 #include "drone_cabinet_controller.hpp"
 #include "../../UA_UAVCAN/config.h"
 

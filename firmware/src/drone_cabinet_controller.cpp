@@ -30,9 +30,9 @@
 #include <cstring>
 #include <cstdlib>
 #include "drv_hrt.hpp"
-#include "express_cabinet.hpp"  // For accessing m3_x_test motor
-#include "modbus_task.hpp"      // For modbus_task1
-#include "modbus_motor.hpp"     // For buildMotorControlFrame and motor register definitions
+#include "drone_cabinet_hw.hpp" // 提供全局 modbus_task1 和 m3_x_test
+#include "drone_task.hpp"      // For modbus_task1
+#include "drone_motor.hpp"     // For buildMotorControlFrame and motor register definitions
 
 // ============================================================================
 // MAVLink Standard Include (for SKY_HANGAR_PERIPHERY_INFO)
@@ -2273,11 +2273,11 @@ bool DroneCabinetController::buildMotorPositionReadCommand(uint8_t device_id, ui
     buffer[0] = device_id;
     
     // 功能码 (Function code: 0x03 = Read Holding Registers)
-    buffer[1] = modbus_motor::CMD_READ;
+    buffer[1] = drone_motor::CMD_READ;
     
     // 寄存器地址 (Register address: 0x0B07 = ENCODER_REGISTER)
-    buffer[2] = static_cast<uint8_t>(modbus_motor::ENCODER_REGISTER >> 8);
-    buffer[3] = static_cast<uint8_t>(modbus_motor::ENCODER_REGISTER & 0xFF);
+    buffer[2] = static_cast<uint8_t>(drone_motor::ENCODER_REGISTER >> 8);
+    buffer[3] = static_cast<uint8_t>(drone_motor::ENCODER_REGISTER & 0xFF);
     
     // 读取个数 (Number of registers: 2 registers for int32_t encoder value)
     buffer[4] = 0x00;
@@ -2285,7 +2285,7 @@ bool DroneCabinetController::buildMotorPositionReadCommand(uint8_t device_id, ui
     
     // 计算CRC校验 (Calculate CRC)
     uint16_t data_length = 6;  // 从机地址到数据结束的长度
-    uint16_t crc = modbus_motor::lookupTableCRC(buffer, data_length);
+    uint16_t crc = drone_motor::lookupTableCRC(buffer, data_length);
     
     // CRC校验 (CRC, low byte first in Modbus RTU)
     // Note: lookupTableCRC may swap bytes if LittlEndian is true
@@ -2397,7 +2397,7 @@ void DroneCabinetController::parseMotorPositionResponse(uint8_t* buffer, uint16_
         
         // Check if this is a valid read response
         // 检查是否是有效的读取响应
-        if (function_code == modbus_motor::CMD_READ) {
+        if (function_code == drone_motor::CMD_READ) {
             uint8_t byte_count = buffer[i + 2];
             
             // Verify byte count (should be 4 for 2 registers)
@@ -2511,9 +2511,9 @@ bool DroneCabinetController::buildMotorControlCommand(uint8_t device_id, uint16_
         return false;
     }
     
-    // Use modbus_motor::buildMotorControlFrame to build the command frame
-    // 使用 modbus_motor::buildMotorControlFrame 构建命令帧
-    uint8_t* result = modbus_motor::buildMotorControlFrame(device_id, start_addr, 
+    // Use drone_motor::buildMotorControlFrame to build the command frame
+    // 使用 drone_motor::buildMotorControlFrame 构建命令帧
+    uint8_t* result = drone_motor::buildMotorControlFrame(device_id, start_addr, 
                                                            reg_count, value, 
                                                            buffer, frame_length);
     
@@ -2528,10 +2528,10 @@ bool DroneCabinetController::sendMotorEnable(uint8_t device_id, bool enable)
 {
     uint8_t cmd_buffer[16];
     uint16_t frame_length = 0;
-    uint16_t value = enable ? modbus_motor::ENABLE_CMD : modbus_motor::DISABLE_CMD;
+    uint16_t value = enable ? drone_motor::ENABLE_CMD : drone_motor::DISABLE_CMD;
     
     if (buildMotorControlCommand(device_id, 
-                                modbus_motor::ENABLE_REGISTER, 
+                                drone_motor::ENABLE_REGISTER, 
                                 1,  // Register count
                                 value, 
                                 cmd_buffer, 
@@ -2546,10 +2546,10 @@ bool DroneCabinetController::sendMotorMultiPosition(uint8_t device_id, bool enab
 {
     uint8_t cmd_buffer[16];
     uint16_t frame_length = 0;
-    uint16_t value = enable ? modbus_motor::MULTI_ENABLE : modbus_motor::MULTI_DISABLE;
+    uint16_t value = enable ? drone_motor::MULTI_ENABLE : drone_motor::MULTI_DISABLE;
     
     if (buildMotorControlCommand(device_id, 
-                                modbus_motor::MULTI_POS_REGISTER, 
+                                drone_motor::MULTI_POS_REGISTER, 
                                 1,  // Register count
                                 value, 
                                 cmd_buffer, 
@@ -2566,7 +2566,7 @@ bool DroneCabinetController::sendMotorCMD1(uint8_t device_id, uint16_t value)
     uint16_t frame_length = 0;
     
     if (buildMotorControlCommand(device_id, 
-                                modbus_motor::CMD1_REGISTER, 
+                                drone_motor::CMD1_REGISTER, 
                                 1,  // Register count
                                 value, 
                                 cmd_buffer, 
@@ -2583,7 +2583,7 @@ bool DroneCabinetController::sendMotorCMD2(uint8_t device_id, uint16_t value)
     uint16_t frame_length = 0;
     
     if (buildMotorControlCommand(device_id, 
-                                modbus_motor::CMD2_REGISTER, 
+                                drone_motor::CMD2_REGISTER, 
                                 1,  // Register count
                                 value, 
                                 cmd_buffer, 
@@ -2598,10 +2598,10 @@ bool DroneCabinetController::sendMotorEmergencyStop(uint8_t device_id, bool stop
 {
     uint8_t cmd_buffer[16];
     uint16_t frame_length = 0;
-    uint16_t value = stop ? modbus_motor::ENABLE_CMD : modbus_motor::DISABLE_CMD;
+    uint16_t value = stop ? drone_motor::ENABLE_CMD : drone_motor::DISABLE_CMD;
     
     if (buildMotorControlCommand(device_id, 
-                                modbus_motor::EMERGENCY_REGISTER, 
+                                drone_motor::EMERGENCY_REGISTER, 
                                 1,  // Register count
                                 value, 
                                 cmd_buffer, 
@@ -2634,20 +2634,20 @@ bool DroneCabinetController::moveXAxisToPosition(uint8_t position)
     
     switch (position) {
         case 0:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 1:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 2:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         case 4:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         default:
             return false;
@@ -2672,14 +2672,14 @@ bool DroneCabinetController::moveXAxisToPosition(uint8_t position)
     
     // Step 1.2: Reset CMD1 to 0
     // 步骤1.2：复位CMD1为0
-    if (!sendMotorCMD1(MOTOR_ADDR_X_AXIS, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD1(MOTOR_ADDR_X_AXIS, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[X-Axis] Failed to reset CMD1 to 0\n");
         success = false;
     }
     
     // Step 1.3: Reset CMD2 to 0
     // 步骤1.3：复位CMD2为0
-    if (!sendMotorCMD2(MOTOR_ADDR_X_AXIS, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD2(MOTOR_ADDR_X_AXIS, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[X-Axis] Failed to reset CMD2 to 0\n");
         success = false;
     }
@@ -2744,20 +2744,20 @@ bool DroneCabinetController::moveYAxisToPosition(uint8_t position)
     
     switch (position) {
         case 0:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 1:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 2:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         case 4:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         default:
             return false;
@@ -2782,14 +2782,14 @@ bool DroneCabinetController::moveYAxisToPosition(uint8_t position)
     
     // Step 1.2: Reset CMD1 to 0
     // 步骤1.2：复位CMD1为0
-    if (!sendMotorCMD1(MOTOR_ADDR_Y_AXIS, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD1(MOTOR_ADDR_Y_AXIS, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[Y-Axis] Failed to reset CMD1 to 0\n");
         success = false;
     }
     
     // Step 1.3: Reset CMD2 to 0
     // 步骤1.3：复位CMD2为0
-    if (!sendMotorCMD2(MOTOR_ADDR_Y_AXIS, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD2(MOTOR_ADDR_Y_AXIS, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[Y-Axis] Failed to reset CMD2 to 0\n");
         success = false;
     }
@@ -2854,20 +2854,20 @@ bool DroneCabinetController::moveCurtainMotorToPosition(uint8_t position)
     
     switch (position) {
         case 0:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 1:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 2:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         case 4:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         default:
             return false;
@@ -2889,14 +2889,14 @@ bool DroneCabinetController::moveCurtainMotorToPosition(uint8_t position)
     
     // Step 1.2: Reset CMD1 to 0
     // 步骤1.2：复位CMD1为0
-    if (!sendMotorCMD1(MOTOR_ADDR_CURTAIN, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD1(MOTOR_ADDR_CURTAIN, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[Curtain Motor] Failed to reset CMD1 to 0\n");
         success = false;
     }
     
     // Step 1.3: Reset CMD2 to 0
     // 步骤1.3：复位CMD2为0
-    if (!sendMotorCMD2(MOTOR_ADDR_CURTAIN, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD2(MOTOR_ADDR_CURTAIN, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[Curtain Motor] Failed to reset CMD2 to 0\n");
         success = false;
     }
@@ -2961,20 +2961,20 @@ bool DroneCabinetController::moveDischargeMotorToPosition(uint8_t position)
     
     switch (position) {
         case 0:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 1:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::DISABLE_CMD;  // 0
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::DISABLE_CMD;  // 0
             break;
         case 2:
-            cmd1_value = modbus_motor::DISABLE_CMD;  // 0
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::DISABLE_CMD;  // 0
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         case 4:
-            cmd1_value = modbus_motor::ENABLE_CMD;   // 1
-            cmd2_value = modbus_motor::ENABLE_CMD;    // 1
+            cmd1_value = drone_motor::ENABLE_CMD;   // 1
+            cmd2_value = drone_motor::ENABLE_CMD;    // 1
             break;
         default:
             return false;
@@ -2996,14 +2996,14 @@ bool DroneCabinetController::moveDischargeMotorToPosition(uint8_t position)
     
     // Step 1.2: Reset CMD1 to 0
     // 步骤1.2：复位CMD1为0
-    if (!sendMotorCMD1(MOTOR_ADDR_DISCHARGE, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD1(MOTOR_ADDR_DISCHARGE, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[Discharge Motor] Failed to reset CMD1 to 0\n");
         success = false;
     }
     
     // Step 1.3: Reset CMD2 to 0
     // 步骤1.3：复位CMD2为0
-    if (!sendMotorCMD2(MOTOR_ADDR_DISCHARGE, modbus_motor::DISABLE_CMD)) {
+    if (!sendMotorCMD2(MOTOR_ADDR_DISCHARGE, drone_motor::DISABLE_CMD)) {
         // os::lowsyslog("[Discharge Motor] Failed to reset CMD2 to 0\n");
         success = false;
     }

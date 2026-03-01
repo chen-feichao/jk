@@ -17,13 +17,13 @@
  * Author: Pavel Kirienko <pavel.kirienko@zubax.com>
  */
 
-// modbus_motor.cpp
-#include "modbus_motor.hpp"
+// drone_motor.cpp
+#include "drone_motor.hpp"
 #include <algorithm>
 #include <cstring>
 #include <cstdarg>  // 添加这行来支持可变参数
 
-namespace modbus_motor {  
+namespace drone_motor {
 
 uint8_t uart_status[5] = {Idle,Idle,Idle,Idle,Idle};
 
@@ -81,30 +81,12 @@ void ModbusMotorController::init() {
 }
 
 void ModbusMotorController::update() {
-    hrt_abstime last_update_time = hrt_absolute_time();
-
-    // if(_connected && _error_count > MAX_ERROR_COUNT) {
-    //     _connected = false;
-    //     setValid(false);
-    //     os::lowsyslog(" [modbus_motor %d ]: disconnected %llu.%03llu s\n", 
-    //         _device_id, hrt_absolute_time_to_s(last_update_time), hrt_absolute_time_to_ms(last_update_time) % 1000);
-    //     return;
-    // }
-    // else if(!_connected) {
-    //     // return;
-    // }
-    updateEnaPosEme();
-    // updateEnableStatus();
-    // updatePositionStatus();
-    // getEmergencyStatus();
-    updateSpeedTorqueEncoder();
-    // getCurVolTem();
-    getErrorCode();
-    setValid(true);
-    // os::lowsyslog(" [modbus_motor %d ]: r %llu.%03llu s\n", 
-    //     _device_id, hrt_absolute_time_to_s(last_update_time), hrt_absolute_time_to_ms(last_update_time) % 1000);
+    // 当前无人机柜应用中未使用周期性轮询，这里保持传感器无效状态
+    setValid(false);
 }
 
+
+#if 0  // 以下成员函数在当前工程中未使用，如需恢复请参考 modbus_motor_bp 备份
 
 void ModbusMotorController::updateState() {
     updateEnableStatus();
@@ -140,10 +122,7 @@ void ModbusMotorController::printState() {
     os::lowsyslog("  error: %d\n", _error.current);
 }
 
-bool ModbusMotorController::isValid() const {
-    return getValid();
-}
-
+// isValid() 保留在活动代码中，在 #if 0 之外重新定义
 bool ModbusMotorController::updateEnaPosEme() {
     const uint8_t* read_buffer = _task.syncRead(_device_id, ENABLE_REGISTER, 13);
     if(read_buffer[0] == _device_id) {
@@ -374,7 +353,7 @@ bool ModbusMotorController::getCurVolTem() {
 }
 
 bool ModbusMotorController::enableMotor(bool enable) {
-    modbus_task::WriteCmd cmd;
+    drone_task::WriteCmd cmd;
     uint16_t value = enable ? ENABLE_CMD : DISABLE_CMD;
     cmd.device_id = _device_id;
     cmd.reg = ENABLE_REGISTER;
@@ -389,7 +368,7 @@ bool ModbusMotorController::enableMotor(bool enable) {
 }
 
 bool ModbusMotorController::enableMultiPosition(bool enable) {
-    modbus_task::WriteCmd cmd;
+    drone_task::WriteCmd cmd;
     uint16_t value = enable ? MULTI_ENABLE : MULTI_DISABLE;
     cmd.device_id = _device_id;
     cmd.reg = MULTI_POS_REGISTER;
@@ -405,7 +384,7 @@ bool ModbusMotorController::enableMultiPosition(bool enable) {
 
 
 bool ModbusMotorController::emergencyStop(bool stop) {
-    modbus_task::WriteCmd cmd;
+    drone_task::WriteCmd cmd;
     uint16_t value = stop ? ENABLE_CMD : DISABLE_CMD;
     cmd.device_id = _device_id;
     cmd.reg = EMERGENCY_REGISTER;
@@ -430,7 +409,7 @@ bool ModbusMotorController::setPosition(uint8_t point) {
     uint8_t cmd1 = point & 0x01;
     uint8_t cmd2 = (point >> 1) & 0x01;
 
-    modbus_task::WriteCmd cmd;
+    drone_task::WriteCmd cmd;
 
     cmd.device_id = _device_id;
     cmd.reg_num = 1;
@@ -461,6 +440,12 @@ bool ModbusMotorController::setPosition(uint8_t point) {
 void ModbusMotorController::setID(uint8_t id) {
     _device_id = id;
 }
+#endif  // 未使用的 ModbusMotorController 成员函数
+
+// 简单的有效性判断实现
+bool ModbusMotorController::isValid() const {
+    return getValid();
+}
 
 // Get encoder target value for a specific position segment
 int32_t ModbusMotorController::getEncoderTargetForPosition(int16_t position) const {
@@ -476,6 +461,13 @@ void ModbusMotorController::setPositionEncoderMap(const int32_t map[4]) {
         _position_encoder_map[i] = map[i];
     }
 }
+
+/**
+ * @brief 构建写入/读取命令所需的应答校验函数前向声明
+ * 这些函数仅在本实现文件内部使用，不再对外暴露。
+ */
+WriteACKType checkWriteResponse(uint8_t* buffer, uint16_t length, uint8_t device_id, uint16_t crc_of_right);
+ReadACKType  checkReadResponse(uint8_t* buffer, uint16_t length, uint8_t device_id);
 
 /**
  * @brief 构建写入命令

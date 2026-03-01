@@ -17,7 +17,7 @@
  * Author: Pavel Kirienko <pavel.kirienko@zubax.com>
  */
 
-// modbus_motor.hpp
+// drone_motor.hpp
 #pragma once
 
 #include <cstdint>
@@ -26,7 +26,7 @@
 #include <math.h>
 #include <unistd.h>
 
-#include <modbus_task.hpp>
+#include <drone_task.hpp>
 #include <sensor.hpp>
 
 #define STM32F407xx
@@ -36,7 +36,7 @@
     #include <zubax_chibios/os.hpp>
 #endif
 
-namespace modbus_motor {
+namespace drone_motor {
     
 #if defined(STM32F407xx)
     void initSerialPort(uint8_t port, uint32_t baudrate = 115200);
@@ -142,26 +142,16 @@ extern uint8_t uart_status[5];
 // 添加写操作优先标志
 extern volatile bool write_pending;
 
-const uint8_t* buildWLongCmd(uint8_t port, uint8_t device_id, uint16_t reg,
-                             uint16_t reg_num, uint8_t data_length, uint16_t* data);
-const uint8_t* buildRLongCmd(uint8_t port, uint8_t device_id, uint16_t reg, uint16_t num);
-// Build Modbus RTU write command frame (构建Modbus RTU写命令帧)
-// Format: [从机地址|功能码|起始地址|写入个数|字节数|写入数值|CRC校验]
-// Returns: pointer to command buffer, buffer size is returned via output parameter
 uint8_t* buildMotorControlFrame(uint8_t device_id, uint16_t start_addr, 
-                                 uint16_t reg_count, uint16_t value, 
-                                 uint8_t* buffer, uint16_t* frame_length);
-uint16_t calculateCRC(const uint8_t* data, uint16_t length);
+                                uint16_t reg_count, uint16_t value, 
+                                uint8_t* buffer, uint16_t* frame_length);
+// CRC 查表函数仍然被 drone_cabinet_controller 使用
 uint16_t lookupTableCRC(const uint8_t* data, uint16_t length);
-WriteACKType checkWriteResponse(uint8_t* buffer, uint16_t length, uint8_t device_id, 
-                                uint16_t crc_of_right);
-ReadACKType checkReadResponse(uint8_t* buffer, uint16_t length, uint8_t device_id);
-CmdTYPE parseResponse(uint8_t* response, uint16_t length);
 
 class ModbusMotorController : public sensor::SensorBase {
 public:
     // 构造函数
-    ModbusMotorController(const char* name, uint8_t uart_num, uint8_t device_id, modbus_task::ModbusTask& task)
+    ModbusMotorController(const char* name, uint8_t uart_num, uint8_t device_id, drone_task::ModbusTask& task)
         : sensor::SensorBase(name)
         , _uart_num(uart_num)
         , _device_id(device_id)
@@ -195,43 +185,6 @@ public:
     // Set encoder position mapping for this motor
     void setPositionEncoderMap(const int32_t map[4]);
 
-    // 读取命令
-    void updateState();
-    bool updateEnableStatus();
-    bool updatePositionStatus();
-    bool getMultiPositionStatus();
-    bool updateEnaPosEme();
-    bool updateSpeedTorqueEncoder();
-    bool getVoltage();
-    bool getErrorCode();
-    bool getCurVolTem();
-    bool getEmergencyStatus();
-
-
-    // get state
-    int16_t getEnable() const {
-        return _enable_motor.current;
-    };
-    int16_t getPosition() const {
-        return _position.current;
-    };
-    int32_t getEncoder() const{
-        return _encoder.current;
-    };
-    int16_t getSpeed() const {
-        return _speed.current;
-    };
-
-
-    // 基本控制命令
-    bool enableMotor(bool enable);
-    bool enableMultiPosition(bool enable);
-    bool emergencyStop(bool stop);
-    bool setPosition(uint8_t point);
-    void setID(uint8_t id);
-
-    void printState();
-
     uint8_t _uart_num;
     uint8_t _device_id;
     State<int16_t> _enable_motor = {-1, -1};
@@ -251,7 +204,7 @@ public:
     uint16_t _cmd1 = 0;
     uint16_t _cmd2 = 0;
 
-    modbus_task::ModbusTask& _task;
+    drone_task::ModbusTask& _task;
 
 private:
 

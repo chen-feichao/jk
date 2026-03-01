@@ -2,7 +2,7 @@
 //
 // Description: ModbusTask provides a per-instance worker thread bound to a
 // single UART port. It offers write-priority scheduling with separate write
-// and read queues and reuses modbus_motor APIs for frame build/IO.
+// and read queues and reuses drone_motor APIs for frame build/IO.
 
 #pragma once
 
@@ -14,7 +14,7 @@
 #include <hal.h>
 #include <zubax_chibios/os.hpp>
 
-namespace modbus_task {
+namespace drone_task {
 
 // 写命令
 struct WriteCmd {
@@ -41,24 +41,17 @@ public:
     // 入队（非阻塞；满则返回 false）
     bool enqueueWrite(const WriteCmd& cmd);
 
-    // 同步读取接口（阻塞直到完成，带互斥锁保护）
-    const uint8_t* syncRead(uint8_t device_id, uint16_t reg, uint16_t num);
-
     // 线程入口
     void main() override;
 
 private:
     static constexpr size_t WRITE_Q_CAP = 16;
 
-    // 协议常量（与 modbus_motor 保持一致） - 避免与宏冲突，使用不同名称
+    // 协议常量（与 drone_motor 保持一致） - 避免与宏冲突，使用不同名称
     static constexpr uint8_t CMD_WRITE = 0x10;
-    static constexpr uint8_t CMD_READ  = 0x03;
     static constexpr uint16_t MBD_CMD_WRITE_SIZE = 9;
-    static constexpr uint16_t MBD_CMD_READ_SIZE  = 6;
     static constexpr uint16_t MBD_ACK_WRITE_FRAME_SIZE = 8;
-    static constexpr uint16_t MBD_ACK_READ_FRAME_SIZE  = 7;
     static constexpr uint16_t MBD_ACK_WRITE_BUFFER_SIZE = 32;
-    static constexpr uint16_t MBD_ACK_READ_BUFFER_SIZE  = 127;
     static constexpr int MBD_TIME_OUT_COUNT = 3;
 
     static constexpr systime_t READ_TIMEOUT_MS = 50;  // 20ms
@@ -81,7 +74,6 @@ private:
     size_t w_tail_ = 0;
     volatile size_t w_size_ = 0;
     hrt_abstime w_last_time_ = 0;
-    hrt_abstime r_last_time_ = 0;
 
     chibios_rt::Mutex q_mtx_;
     chibios_rt::CondVar q_cv_;
@@ -91,19 +83,15 @@ private:
 
     // IO 缓冲
     uint8_t write_buffer_[32];
-    uint8_t read_buffer_[64];
     uint8_t ack_write_buffer_[MBD_ACK_WRITE_BUFFER_SIZE];
-    uint8_t ack_read_buffer_[MBD_ACK_READ_BUFFER_SIZE];
 
     // 构帧+收发（成员版）
     const uint8_t* buildWLongCmd(uint8_t device_id, uint16_t reg, uint16_t reg_num,
                                  uint8_t data_length, uint16_t* data);
-    const uint8_t* buildRLongCmd(uint8_t device_id, uint16_t reg, uint16_t num);
 
     // CRC/应答校验（成员版）
     uint16_t lookupTableCRC(const uint8_t* data, uint16_t length);
     uint8_t checkWriteResponse(uint8_t* buffer, uint16_t length, uint8_t device_id, uint16_t crc_of_right);
-    uint8_t checkReadResponse(uint8_t* buffer, uint16_t length, uint8_t device_id);
 };
 
-} // namespace modbus_task
+} // namespace drone_task

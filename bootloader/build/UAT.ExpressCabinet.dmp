@@ -6,12 +6,14 @@ EXEC_P, HAS_SYMS, D_PAGED
 start address 0x080001e1
 
 Program Header:
+0x70000001 off    0x000184a0 vaddr 0x080084a0 paddr 0x080084a0 align 2**2
+         filesz 0x00000008 memsz 0x00000008 flags r--
     LOAD off    0x00010000 vaddr 0x08000000 paddr 0x08000000 align 2**16
-         filesz 0x00006ca3 memsz 0x00006ca4 flags rwx
-    LOAD off    0x00020d00 vaddr 0x20000d00 paddr 0x08006ca4 align 2**16
+         filesz 0x000084a8 memsz 0x000084a8 flags rwx
+    LOAD off    0x00020d00 vaddr 0x20000d00 paddr 0x080084a8 align 2**16
          filesz 0x00000011 memsz 0x00000011 flags rw-
-    LOAD off    0x00020d18 vaddr 0x20000d18 paddr 0x08006cb8 align 2**16
-         filesz 0x00000000 memsz 0x00001f80 flags rw-
+    LOAD off    0x00020d18 vaddr 0x20000d18 paddr 0x080084bc align 2**16
+         filesz 0x00000000 memsz 0x00001f7c flags rw-
     LOAD off    0x00030100 vaddr 0x20000100 paddr 0x20000100 align 2**16
          filesz 0x00000000 memsz 0x00000c00 flags rw-
 private flags = 5000400: [Version5 EABI] [hard-float ABI]
@@ -22,143 +24,156 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, DATA
   1 constructors  00000008  080001c0  080001c0  000101c0  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  2 .text         00006ac3  080001e0  080001e0  000101e0  2**5
+  2 .text         000082bf  080001e0  080001e0  000101e0  2**5
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  3 .textalign    00000001  08006ca3  08006ca3  00016ca3  2**0
-                  ALLOC
-  4 .mstack       00000400  20000100  20000100  00030100  2**0
-                  ALLOC
-  5 .pstack       00000800  20000500  20000500  00030100  2**0
-                  ALLOC
-  6 .data         0000000c  20000d00  08006ca4  00020d00  2**2
-                  CONTENTS, ALLOC, LOAD, DATA
-  7 .noinit       00000005  20000d0c  08006cb0  00020d0c  2**2
-                  CONTENTS, ALLOC, LOAD, DATA
-  8 .bss          00001f80  20000d18  08006cb8  00020d18  2**3
-                  ALLOC
-  9 .ram          00000000  20002c98  20002c98  00020d14  2**2
+  3 .ARM.exidx    00000008  080084a0  080084a0  000184a0  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .textalign    00000000  080084a8  080084a8  00020d11  2**0
                   CONTENTS
- 10 .ARM.attributes 00000035  00000000  00000000  00020d14  2**0
+  5 .mstack       00000400  20000100  20000100  00030100  2**0
+                  ALLOC
+  6 .pstack       00000800  20000500  20000500  00030100  2**0
+                  ALLOC
+  7 .data         0000000c  20000d00  080084a8  00020d00  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  8 .noinit       00000005  20000d0c  080084b4  00020d0c  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          00001f7c  20000d18  080084bc  00020d18  2**3
+                  ALLOC
+ 10 .ram          00000000  20002c94  20002c94  00020d14  2**2
+                  CONTENTS
+ 11 .ARM.attributes 00000035  00000000  00000000  00020d14  2**0
                   CONTENTS, READONLY
- 11 .comment      0000007e  00000000  00000000  00020d49  2**0
+ 12 .comment      0000007e  00000000  00000000  00020d49  2**0
                   CONTENTS, READONLY
- 12 .debug_info   0000b1e6  00000000  00000000  00020dc7  2**0
+ 13 .debug_info   0006fbca  00000000  00000000  00020dc7  2**0
                   CONTENTS, READONLY, DEBUGGING
- 13 .debug_abbrev 000013fe  00000000  00000000  0002bfad  2**0
+ 14 .debug_abbrev 0000c7aa  00000000  00000000  00090991  2**0
                   CONTENTS, READONLY, DEBUGGING
- 14 .debug_loc    000006f2  00000000  00000000  0002d3ab  2**0
+ 15 .debug_aranges 00001460  00000000  00000000  0009d13b  2**0
                   CONTENTS, READONLY, DEBUGGING
- 15 .debug_aranges 000000d8  00000000  00000000  0002da9d  2**0
+ 16 .debug_ranges 00002510  00000000  00000000  0009e59b  2**0
                   CONTENTS, READONLY, DEBUGGING
- 16 .debug_ranges 000001f0  00000000  00000000  0002db75  2**0
+ 17 .debug_macro  00020c70  00000000  00000000  000a0aab  2**0
                   CONTENTS, READONLY, DEBUGGING
- 17 .debug_macro  0001323a  00000000  00000000  0002dd65  2**0
+ 18 .debug_line   00022e62  00000000  00000000  000c171b  2**0
                   CONTENTS, READONLY, DEBUGGING
- 18 .debug_line   00002db8  00000000  00000000  00040f9f  2**0
+ 19 .debug_str    00077ae9  00000000  00000000  000e457d  2**0
                   CONTENTS, READONLY, DEBUGGING
- 19 .debug_str    00069490  00000000  00000000  00043d57  2**0
+ 20 .debug_frame  00003a8c  00000000  00000000  0015c068  2**2
                   CONTENTS, READONLY, DEBUGGING
- 20 .debug_frame  00000420  00000000  00000000  000ad1e8  2**2
+ 21 .debug_loc    0000c9a8  00000000  00000000  0015faf4  2**0
                   CONTENTS, READONLY, DEBUGGING
 SYMBOL TABLE:
 08000000 l    d  startup	00000000 startup
 080001c0 l    d  constructors	00000000 constructors
 080001e0 l    d  .text	00000000 .text
-08006ca3 l    d  .textalign	00000000 .textalign
+080084a0 l    d  .ARM.exidx	00000000 .ARM.exidx
+080084a8 l    d  .textalign	00000000 .textalign
 20000100 l    d  .mstack	00000000 .mstack
 20000500 l    d  .pstack	00000000 .pstack
 20000d00 l    d  .data	00000000 .data
 20000d0c l    d  .noinit	00000000 .noinit
 20000d18 l    d  .bss	00000000 .bss
-20002c98 l    d  .ram	00000000 .ram
+20002c94 l    d  .ram	00000000 .ram
 00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
 00000000 l    d  .comment	00000000 .comment
 00000000 l    d  .debug_info	00000000 .debug_info
 00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
-00000000 l    d  .debug_loc	00000000 .debug_loc
 00000000 l    d  .debug_aranges	00000000 .debug_aranges
 00000000 l    d  .debug_ranges	00000000 .debug_ranges
 00000000 l    d  .debug_macro	00000000 .debug_macro
 00000000 l    d  .debug_line	00000000 .debug_line
 00000000 l    d  .debug_str	00000000 .debug_str
 00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    d  .debug_loc	00000000 .debug_loc
 00000000 l    df *ABS*	00000000 vectors.c
 00000000 l    df *ABS*	00000000 cli.cpp
-080025e0 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_113RebootCommand7getNameEv
-080025e8 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_114ZubaxIDCommand7getNameEv
-080025f0 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_111WaitCommand7getNameEv
-080025f8 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_115DownloadCommand7getNameEv
-08002600 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_116Download2Command7getNameEv
-08002608 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_116TestFlashCommand7getNameEv
-08002610 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_118TestSerial2Command7getNameEv
-0800263a l     F .text	00000002 _ZN3cli12_GLOBAL__N_118TestSerial2CommandD2Ev
-0800263a l     F .text	00000002 _ZN3cli12_GLOBAL__N_118TestSerial2CommandD1Ev
-0800263c l     F .text	00000002 _ZN3cli12_GLOBAL__N_116TestFlashCommandD2Ev
-0800263c l     F .text	00000002 _ZN3cli12_GLOBAL__N_116TestFlashCommandD1Ev
-0800263e l     F .text	00000002 _ZN3cli12_GLOBAL__N_116Download2CommandD2Ev
-0800263e l     F .text	00000002 _ZN3cli12_GLOBAL__N_116Download2CommandD1Ev
-08002640 l     F .text	00000002 _ZN3cli12_GLOBAL__N_115DownloadCommandD2Ev
-08002640 l     F .text	00000002 _ZN3cli12_GLOBAL__N_115DownloadCommandD1Ev
-08002642 l     F .text	00000002 _ZN3cli12_GLOBAL__N_111WaitCommandD2Ev
-08002642 l     F .text	00000002 _ZN3cli12_GLOBAL__N_111WaitCommandD1Ev
-08002644 l     F .text	00000002 _ZN3cli12_GLOBAL__N_114ZubaxIDCommandD2Ev
-08002644 l     F .text	00000002 _ZN3cli12_GLOBAL__N_114ZubaxIDCommandD1Ev
-08002646 l     F .text	00000002 _ZN3cli12_GLOBAL__N_113RebootCommandD2Ev
-08002646 l     F .text	00000002 _ZN3cli12_GLOBAL__N_113RebootCommandD1Ev
-08002686 l     F .text	0000000e _ZN3cli12_GLOBAL__N_118TestSerial2CommandD0Ev
-08002694 l     F .text	0000000e _ZN3cli12_GLOBAL__N_116TestFlashCommandD0Ev
-080026a2 l     F .text	0000000e _ZN3cli12_GLOBAL__N_116Download2CommandD0Ev
-080026b0 l     F .text	0000000e _ZN3cli12_GLOBAL__N_115DownloadCommandD0Ev
-080026be l     F .text	0000000e _ZN3cli12_GLOBAL__N_111WaitCommandD0Ev
-080026cc l     F .text	0000000e _ZN3cli12_GLOBAL__N_114ZubaxIDCommandD0Ev
-080026da l     F .text	0000000e _ZN3cli12_GLOBAL__N_113RebootCommandD0Ev
-080026e8 l     F .text	00000020 _ZN3cli12_GLOBAL__N_111WaitCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
-08002708 l     F .text	00000004 _ZN3cli12_GLOBAL__N_113RebootCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
-0800270c l     F .text	00000014 _ZNK2os5shell5ShellILj10ELj200ELj8ELj40EE4echoERNS0_18BaseChannelWrapperEc.isra.7
-08002734 l     F .text	00000018 _ZN3cli12_GLOBAL__N_19CLIThreadD2Ev
-08002734 l     F .text	00000018 _ZN3cli12_GLOBAL__N_19CLIThreadD1Ev
-0800274c l     F .text	00000016 _ZN3cli12_GLOBAL__N_19CLIThreadD0Ev
-080029a4 l     F .text	00000198 _ZN3cli12_GLOBAL__N_118TestSerial2Command7executeERN2os5shell18BaseChannelWrapperEiPPc
-08002b3c l     F .text	0000014c _ZN3cli12_GLOBAL__N_116TestFlashCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
-08002c88 l     F .text	00000110 _ZN3cli12_GLOBAL__N_115DownloadCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
-08002d98 l     F .text	00000400 _ZN3cli12_GLOBAL__N_116Download2Command7executeERN2os5shell18BaseChannelWrapperEiPPc
-08003198 l     F .text	000001d0 _ZN3cli12_GLOBAL__N_114ZubaxIDCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
-0800339c l     F .text	000004c0 _ZN3cli12_GLOBAL__N_126UART2UpgradeListenerThread4mainEv
-08003a98 l     F .text	00000040 _ZN3cli12_GLOBAL__N_19CLIThread4mainEv
-08003afc l     F .text	00000074 _ZN3cli12_GLOBAL__N_19CLIThread12renderPromptEv
-08003b70 l     F .text	000001e0 _GLOBAL__sub_I__ZN3cli4initERN2os10bootloader10BootloaderE
-20001338 l     O .bss	00000a78 _ZN3cli12_GLOBAL__N_110cli_threadE
-20001db0 l     O .bss	00000958 _ZN3cli12_GLOBAL__N_129uart2_upgrade_listener_threadE
-20002708 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L10cmd_rebootE
-2000270c l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L12cmd_downloadE
-20002710 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L12cmd_zubax_idE
-20002714 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L12g_bootloaderE
-20002718 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L13cmd_download2E
-2000271c l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L14cmd_test_flashE
-20002720 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L16cmd_test_serial2E
-20002724 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L8cmd_waitE
+08002cf0 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_113RebootCommand7getNameEv
+08002cf8 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_114ZubaxIDCommand7getNameEv
+08002d00 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_111WaitCommand7getNameEv
+08002d08 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_115DownloadCommand7getNameEv
+08002d10 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_116Download2Command7getNameEv
+08002d18 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_116TestFlashCommand7getNameEv
+08002d20 l     F .text	00000008 _ZNK3cli12_GLOBAL__N_118TestSerial2Command7getNameEv
+08002d4a l     F .text	00000002 _ZN3cli12_GLOBAL__N_118TestSerial2CommandD2Ev
+08002d4a l     F .text	00000002 _ZN3cli12_GLOBAL__N_118TestSerial2CommandD1Ev
+08002d4c l     F .text	00000002 _ZN3cli12_GLOBAL__N_116TestFlashCommandD2Ev
+08002d4c l     F .text	00000002 _ZN3cli12_GLOBAL__N_116TestFlashCommandD1Ev
+08002d4e l     F .text	00000002 _ZN3cli12_GLOBAL__N_116Download2CommandD2Ev
+08002d4e l     F .text	00000002 _ZN3cli12_GLOBAL__N_116Download2CommandD1Ev
+08002d50 l     F .text	00000002 _ZN3cli12_GLOBAL__N_115DownloadCommandD2Ev
+08002d50 l     F .text	00000002 _ZN3cli12_GLOBAL__N_115DownloadCommandD1Ev
+08002d52 l     F .text	00000002 _ZN3cli12_GLOBAL__N_111WaitCommandD2Ev
+08002d52 l     F .text	00000002 _ZN3cli12_GLOBAL__N_111WaitCommandD1Ev
+08002d54 l     F .text	00000002 _ZN3cli12_GLOBAL__N_114ZubaxIDCommandD2Ev
+08002d54 l     F .text	00000002 _ZN3cli12_GLOBAL__N_114ZubaxIDCommandD1Ev
+08002d56 l     F .text	00000002 _ZN3cli12_GLOBAL__N_113RebootCommandD2Ev
+08002d56 l     F .text	00000002 _ZN3cli12_GLOBAL__N_113RebootCommandD1Ev
+08002d96 l     F .text	0000000e _ZN3cli12_GLOBAL__N_118TestSerial2CommandD0Ev
+08002da4 l     F .text	0000000e _ZN3cli12_GLOBAL__N_116TestFlashCommandD0Ev
+08002db2 l     F .text	0000000e _ZN3cli12_GLOBAL__N_116Download2CommandD0Ev
+08002dc0 l     F .text	0000000e _ZN3cli12_GLOBAL__N_115DownloadCommandD0Ev
+08002dce l     F .text	0000000e _ZN3cli12_GLOBAL__N_111WaitCommandD0Ev
+08002ddc l     F .text	0000000e _ZN3cli12_GLOBAL__N_114ZubaxIDCommandD0Ev
+08002dea l     F .text	0000000e _ZN3cli12_GLOBAL__N_113RebootCommandD0Ev
+08002df8 l     F .text	00000020 _ZN3cli12_GLOBAL__N_111WaitCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
+08002e18 l     F .text	00000004 _ZN3cli12_GLOBAL__N_113RebootCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
+08002e1c l     F .text	00000040 _ZN2os8heapless6StringILj200EE6appendEPKc.part.4
+08002e5c l     F .text	00000014 _ZNK2os5shell5ShellILj10ELj200ELj8ELj40EE4echoERNS0_18BaseChannelWrapperEc.isra.5
+08002e70 l     F .text	00000040 _ZN2os8heapless6StringILj40EE6appendEPKc.part.6
+08002eb0 l     F .text	00000074 _ZN3cli12_GLOBAL__N_19CLIThread12renderPromptEv
+08002f38 l     F .text	00000018 _ZN3cli12_GLOBAL__N_19CLIThreadD2Ev
+08002f38 l     F .text	00000018 _ZN3cli12_GLOBAL__N_19CLIThreadD1Ev
+08002f50 l     F .text	00000016 _ZN3cli12_GLOBAL__N_19CLIThreadD0Ev
+08003268 l     F .text	00000198 _ZN3cli12_GLOBAL__N_118TestSerial2Command7executeERN2os5shell18BaseChannelWrapperEiPPc
+08003400 l     F .text	0000014c _ZN3cli12_GLOBAL__N_116TestFlashCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
+0800354c l     F .text	00000110 _ZN3cli12_GLOBAL__N_115DownloadCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
+0800365c l     F .text	0000038c _ZN3cli12_GLOBAL__N_116Download2Command7executeERN2os5shell18BaseChannelWrapperEiPPc
+080039e8 l     F .text	000001d0 _ZN3cli12_GLOBAL__N_114ZubaxIDCommand7executeERN2os5shell18BaseChannelWrapperEiPPc
+08003bec l     F .text	000004c0 _ZN3cli12_GLOBAL__N_126UART2UpgradeListenerThread4mainEv
+080042f8 l     F .text	00000040 _ZN3cli12_GLOBAL__N_19CLIThread4mainEv
+08004338 l     F .text	000001e0 _GLOBAL__sub_I__ZN3cli4initERN2os10bootloader10BootloaderE
+20001778 l     O .bss	00000a78 _ZN3cli12_GLOBAL__N_110cli_threadE
+200021f0 l     O .bss	00000958 _ZN3cli12_GLOBAL__N_129uart2_upgrade_listener_threadE
+20002b48 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L10cmd_rebootE
+20002b4c l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L12cmd_downloadE
+20002b50 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L12cmd_zubax_idE
+20002b54 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L12g_bootloaderE
+20002b58 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L13cmd_download2E
+20002b5c l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L14cmd_test_flashE
+20002b60 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L16cmd_test_serial2E
+20002b64 l     O .bss	00000004 _ZN3cli12_GLOBAL__N_1L8cmd_waitE
 20000d00 l     O .data	00000004 _ZN3cli12_GLOBAL__N_1L10g_watchdogE
-0800539c l     O .text	00000014 CSWTCH.142
-080067c8 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_111WaitCommandE
-080067e0 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_113RebootCommandE
-080067f8 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_114ZubaxIDCommandE
-08006810 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_115DownloadCommandE
-08006828 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_116Download2CommandE
-08006840 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_116TestFlashCommandE
-08006858 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_118TestSerial2CommandE
-08006870 l     O .text	00000014 _ZTVN3cli12_GLOBAL__N_126UART2UpgradeListenerThreadE
-08006884 l     O .text	0000001c _ZTVN3cli12_GLOBAL__N_19CLIThreadE
-080068a0 l     O .text	0000000c _ZZN3cli12_GLOBAL__N_116Download2Command7executeERN2os5shell18BaseChannelWrapperEiPPcE10sd2_config
-080068ac l     O .text	0000000c _ZZN3cli12_GLOBAL__N_118TestSerial2Command7executeERN2os5shell18BaseChannelWrapperEiPPcE10sd2_config
-080068b8 l     O .text	0000000c _ZZN3cli12_GLOBAL__N_126UART2UpgradeListenerThread4mainEvE10sd2_config
+08005c80 l     O .text	00000014 CSWTCH.143
+08007374 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_111WaitCommandE
+0800738c l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_113RebootCommandE
+080073a4 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_114ZubaxIDCommandE
+080073bc l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_115DownloadCommandE
+080073d4 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_116Download2CommandE
+080073ec l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_116TestFlashCommandE
+08007404 l     O .text	00000018 _ZTVN3cli12_GLOBAL__N_118TestSerial2CommandE
+0800741c l     O .text	00000014 _ZTVN3cli12_GLOBAL__N_126UART2UpgradeListenerThreadE
+08007430 l     O .text	0000001c _ZTVN3cli12_GLOBAL__N_19CLIThreadE
+0800744c l     O .text	0000003d _ZZN2os10bootloader7CRC64WE3addEPKvjE19__PRETTY_FUNCTION__
+08007489 l     O .text	000000ff _ZZN2os5shell5ShellILj10ELj200ELj8ELj40EE5resetEvE19__PRETTY_FUNCTION__
+08007588 l     O .text	0000012c _ZZN2os5shell5ShellILj10ELj200ELj8ELj40EE6runForERNS0_18BaseChannelWrapperEjE19__PRETTY_FUNCTION__
+080076b4 l     O .text	00000049 _ZZN2os5stm3211FlashWriter24mapAddressToSectorNumberEjE19__PRETTY_FUNCTION__
+080076fd l     O .text	0000005e _ZZN2os8heapless6StringILj200EE6appendEPKcE19__PRETTY_FUNCTION__
+0800775b l     O .text	0000005d _ZZN2os8heapless6StringILj40EE6appendEPKcE19__PRETTY_FUNCTION__
+080077b8 l     O .text	00000032 _ZZN2os8watchdog5Timer9startMSecEjE19__PRETTY_FUNCTION__
+080077ec l     O .text	0000000c _ZZN3cli12_GLOBAL__N_116Download2Command7executeERN2os5shell18BaseChannelWrapperEiPPcE10sd2_config
+080077f8 l     O .text	0000000c _ZZN3cli12_GLOBAL__N_118TestSerial2Command7executeERN2os5shell18BaseChannelWrapperEiPPcE10sd2_config
+08007804 l     O .text	0000000c _ZZN3cli12_GLOBAL__N_126UART2UpgradeListenerThread4mainEvE10sd2_config
 00000000 l    df *ABS*	00000000 sys_console.cpp
-080044a0 l     F .text	0000004a _ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
-080044ec l     F .text	0000005c _ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
-080045ac l     F .text	0000000c _GLOBAL__sub_I__ZN2os9lowsyslogEPKcz
-20002b74 l     O .bss	00000014 _ZN2osL6mutex_E
-20002b88 l     O .bss	00000100 _ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer
+080048b8 l     F .text	0000004a _ZN2osL18writeExpandingCrLfEP11BaseChanneljPKc
+08004904 l     F .text	0000005c _ZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_list
+080049dc l     F .text	0000000c _GLOBAL__sub_I__ZN2os9lowsyslogEPKcz
+20002b70 l     O .bss	00000014 _ZN2osL6mutex_E
+20002b84 l     O .bss	00000100 _ZZN2osL12genericPrintEP11BaseChanneljPKcSt9__va_listE6buffer
 20000d04 l     O .data	00000004 _ZN2osL13stdio_stream_E
 20000d08 l     O .data	00000004 _ZN2osL30stdio_byte_write_timeout_msec_E
+08007bc1 l     O .text	00000034 _ZZN2os14setStdIOStreamEP11BaseChanneljE19__PRETTY_FUNCTION__
 00000000 l    df *ABS*	00000000 build/obj/crt0_v7m.o
 08000248 l       .text	00000000 msloop
 08000256 l       .text	00000000 psloop
@@ -174,17 +189,20 @@ e000ed04 l       *ABS*	00000000 SCB_ICSR
 10000000 l       *ABS*	00000000 ICSR_PENDSVSET
 00000000 l    df *ABS*	00000000 lib_a-memcpy.o
 00000000 l    df *ABS*	00000000 lib_a-strcmp.o
+00000000 l    df *ABS*	00000000 _aeabi_uldivmod.o
+00000000 l    df *ABS*	00000000 libgcc2.c
+00000000 l    df *ABS*	00000000 _dvmd_tls.o
 00000000 l    df *ABS*	00000000 crt1.c
 00000000 l    df *ABS*	00000000 chsys.c
-08000746 l     F .text	00000004 _idle_thread
+08000a46 l     F .text	00000004 _idle_thread
 00000000 l    df *ABS*	00000000 chvt.c
 00000000 l    df *ABS*	00000000 chschd.c
-080009ac l     F .text	00000046 wakeup
-08000a84 l     F .text	00000018 chSchIsRescRequiredI
+08000cac l     F .text	00000046 wakeup
+08000d84 l     F .text	00000018 chSchIsRescRequiredI
 00000000 l    df *ABS*	00000000 chthreads.c
 00000000 l    df *ABS*	00000000 chtm.c
 00000000 l    df *ABS*	00000000 chmtx.c
-08000ce8 l     F .text	0000001e queue_prio_insert
+08000fe8 l     F .text	0000001e queue_prio_insert
 00000000 l    df *ABS*	00000000 chevents.c
 00000000 l    df *ABS*	00000000 chmemcore.c
 20000ef0 l     O .bss	00000004 endmem
@@ -198,15 +216,15 @@ e000ed04 l       *ABS*	00000000 SCB_ICSR
 00000000 l    df *ABS*	00000000 gpt.c
 00000000 l    df *ABS*	00000000 i2c.c
 00000000 l    df *ABS*	00000000 serial.c
-0800120c l     F .text	00000006 readt
-08001212 l     F .text	0000000a read
-0800121c l     F .text	00000006 writet
-08001222 l     F .text	0000000a write
-0800122c l     F .text	00000006 gett
-08001232 l     F .text	0000000a get
-0800123c l     F .text	00000006 putt
-08001242 l     F .text	0000000a put
-08005280 l     O .text	00000020 vmt
+0800150c l     F .text	00000006 readt
+08001512 l     F .text	0000000a read
+0800151c l     F .text	00000006 writet
+08001522 l     F .text	0000000a write
+0800152c l     F .text	00000006 gett
+08001532 l     F .text	0000000a get
+0800153c l     F .text	00000006 putt
+08001542 l     F .text	0000000a put
+08005a0c l     O .text	00000020 vmt
 00000000 l    df *ABS*	00000000 spi.c
 00000000 l    df *ABS*	00000000 st.c
 00000000 l    df *ABS*	00000000 nvic.c
@@ -217,51 +235,61 @@ e000ed04 l       *ABS*	00000000 SCB_ICSR
 20000f28 l     O .bss	00000080 dma_isr_redir
 20000fa8 l     O .bss	00000004 dma_streams_mask
 00000000 l    df *ABS*	00000000 pal_lld.c
-08001ac4 l     F .text	0000001e initgpio
+08001dc4 l     F .text	0000001e initgpio
 00000000 l    df *ABS*	00000000 i2c_lld.c
 00000000 l    df *ABS*	00000000 spi_lld.c
 20001050 l     O .bss	00000002 dummytx
 00000000 l    df *ABS*	00000000 gpt_lld.c
 00000000 l    df *ABS*	00000000 st_lld.c
 00000000 l    df *ABS*	00000000 serial_lld.c
-08001ea4 l     F .text	00000010 notify1
-08001eb4 l     F .text	00000010 notify2
-08001ec4 l     F .text	00000010 notify3
-08001ed4 l     F .text	00000010 notify4
-08001ee4 l     F .text	00000010 notify5
-08001ef4 l     F .text	00000010 notify6
-08001f04 l     F .text	000000f2 serve_interrupt
-08005360 l     O .text	0000000c default_config
+080021a4 l     F .text	00000010 notify1
+080021b4 l     F .text	00000010 notify2
+080021c4 l     F .text	00000010 notify3
+080021d4 l     F .text	00000010 notify4
+080021e4 l     F .text	00000010 notify5
+080021f4 l     F .text	00000010 notify6
+08002204 l     F .text	000000f2 serve_interrupt
+08005aec l     O .text	0000000c default_config
 00000000 l    df *ABS*	00000000 chprintf.c
-080022d0 l     F .text	0000003c ch_ltoa
+080025d0 l     F .text	0000003c ch_ltoa
 00000000 l    df *ABS*	00000000 memstreams.c
-08002540 l     F .text	0000001c put
-0800255c l     F .text	0000001a get
-08002576 l     F .text	00000026 reads
-0800259c l     F .text	00000024 writes
-08005374 l     O .text	00000010 vmt
+08002840 l     F .text	0000001c put
+0800285c l     F .text	0000001a get
+08002876 l     F .text	00000026 reads
+0800289c l     F .text	00000024 writes
+08005b00 l     O .text	00000010 vmt
 00000000 l    df *ABS*	00000000 main.cpp
-20002728 l     O .bss	00000004 _ZGVZ4mainE2bl
-2000272c l     O .bss	00000440 _ZZ4mainE2bl
-0800692c l     O .text	00000075 _ZZN3app12_GLOBAL__N_1L37bootloaderStateToLEDOnOffDurationMSecEN2os10bootloader5StateEE19__PRETTY_FUNCTION__
+20001334 l     O .bss	00000004 _ZGVZ4mainE2bl
+20001338 l     O .bss	00000440 _ZZ4mainE2bl
+08005b65 l     O .text	00000022 _ZZN2os8watchdog5Timer5resetEvE19__PRETTY_FUNCTION__
+08005b87 l     O .text	00000075 _ZZN3app12_GLOBAL__N_1L37bootloaderStateToLEDOnOffDurationMSecEN2os10bootloader5StateEE19__PRETTY_FUNCTION__
 00000000 l    df *ABS*	00000000 board.cpp
 00000000 l    df *ABS*	00000000 sys_stm32.cpp
 00000000 l    df *ABS*	00000000 watchdog_stm32.cpp
-20002b6c l     O .bss	00000004 _ZL15_wdg_timeout_ms
-20002b70 l     O .bss	00000001 _ZL16_triggered_reset
+20002b68 l     O .bss	00000004 _ZL15_wdg_timeout_ms
+20002b6c l     O .bss	00000001 _ZL16_triggered_reset
 20000d0c l     O .noinit	00000004 _ZL5_mask
 20000d10 l     O .noinit	00000001 _ZL14_num_watchdogs
+080079d8 l     O .text	00000018 _ZZ13watchdogResetE19__PRETTY_FUNCTION__
+080079f0 l     O .text	00000021 _ZZ14watchdogCreateE19__PRETTY_FUNCTION__
 00000000 l    df *ABS*	00000000 libstdcpp.cpp
 00000000 l    df *ABS*	00000000 sys.cpp
-20002c88 l     O .bss	00000001 _ZN2osL19reboot_request_flagE
+20002c84 l     O .bss	00000001 _ZN2osL19reboot_request_flagE
+08007c1a l     O .text	0000005e _ZZN2os8heapless6StringILj200EE6appendEPKcE19__PRETTY_FUNCTION__
+08007c78 l     O .text	000000a4 _ZZZN2os8heapless11intToStringILi10EiJEEEDaT0_EN9ContainerC4EiE19__PRETTY_FUNCTION__
 00000000 l    df *ABS*	00000000 bootloader.cpp
-08004694 l     F .text	00000002 _ZN2os10bootloader12_GLOBAL__N_14SinkD2Ev
-08004694 l     F .text	00000002 _ZN2os10bootloader12_GLOBAL__N_14SinkD1Ev
-08004696 l     F .text	0000000e _ZN2os10bootloader12_GLOBAL__N_14SinkD0Ev
-080046b4 l     F .text	00000050 _ZN2os10bootloader12_GLOBAL__N_14Sink19handleNextDataChunkEPKvj
-08006c24 l     O .text	00000014 _ZTVN2os10bootloader12_GLOBAL__N_14SinkE
-08006c38 l     O .text	00000008 _ZZN2os10bootloader10Bootloader19locateAppDescriptorEvE5dummy
+08004b3c l     F .text	00000002 _ZN2os10bootloader12_GLOBAL__N_14SinkD2Ev
+08004b3c l     F .text	00000002 _ZN2os10bootloader12_GLOBAL__N_14SinkD1Ev
+08004b3e l     F .text	0000000e _ZN2os10bootloader12_GLOBAL__N_14SinkD0Ev
+08004b5c l     F .text	00000050 _ZN2os10bootloader12_GLOBAL__N_14Sink19handleNextDataChunkEPKvj
+08007ee8 l     O .text	00000014 _ZTVN2os10bootloader12_GLOBAL__N_14SinkE
+08007efc l     O .text	00000049 _ZZN2os10bootloader10Bootloader10upgradeAppERNS0_11IDownloaderEE19__PRETTY_FUNCTION__
+08007f45 l     O .text	00000008 _ZZN2os10bootloader10Bootloader19locateAppDescriptorEvE5dummy
+08007f4d l     O .text	000000ba _ZZZN2os8heapless11intToStringILi10EyJEEEDaT0_EN9ContainerC4EyE19__PRETTY_FUNCTION__
 00000000 l    df *ABS*	00000000 ymodem.cpp
+08008344 l     O .text	0000007d _ZZN2os10bootloader13ymodem_loader14YModemReceiver17tryParseZeroBlockEPKhjRbRmE19__PRETTY_FUNCTION__
+080083c1 l     O .text	0000006a _ZZN2os10bootloader13ymodem_loader14YModemReceiver8downloadERNS0_19IDownloadStreamSinkEE19__PRETTY_FUNCTION__
+0800842b l     O .text	00000022 _ZZN2os8watchdog5Timer5resetEvE19__PRETTY_FUNCTION__
 00000000 l    df *ABS*	00000000 ch.cpp
 00000000 l    df *ABS*	00000000 syscalls_cpp.cpp
 00000000 l    df *ABS*	00000000 memcmp.c
@@ -272,369 +300,376 @@ e000ed04 l       *ABS*	00000000 SCB_ICSR
 00000000 l    df *ABS*	00000000 strspn.c
 00000000 l    df *ABS*	00000000 chregistry.c
 00000000 l    df *ABS*	00000000 reent.c
-08006ac0 g     O .text	000000fc pal_default_config
-080014b8 g     F .text	0000002c Vector58
-08004f58 g     F .text	00000010 _ZN10chibios_rt10BaseThread5startEm
-08001594 g     F .text	00000068 Vector9C
-080016d0 g     F .text	00000030 VectorE8
-0800134c g     F .text	0000002c nvicEnableVector
-08004a60 g     F .text	000000c4 _ZN2os10bootloader10Bootloader10upgradeAppERNS0_11IDownloaderE
+080078b0 g     O .text	000000fc pal_default_config
+080017b8 g     F .text	0000002c Vector58
+080056e4 g     F .text	00000010 _ZN10chibios_rt10BaseThread5startEm
+08001894 g     F .text	00000068 Vector9C
+080019d0 g     F .text	00000030 VectorE8
+0800164c g     F .text	0000002c nvicEnableVector
+08005008 g     F .text	00000104 _ZN2os10bootloader10Bootloader10upgradeAppERNS0_11IDownloaderE
 20001054 g     O .bss	00000010 GPTD2
-08000744  w    F .text	00000002 VectorAC
-080007fc g     F .text	00000074 chSysTimerHandlerI
-08004fb4 g     F .text	00000004 _getpid
-08000bec g     F .text	0000000a chThdExit
-08000e48 g     F .text	00000028 chEvtBroadcastFlagsI
-08000a10 g     F .text	0000003c chSchGoSleepTimeoutS
-08004358 g     F .text	00000050 watchdogInit
-080011fa g     F .text	00000004 i2cInit
-08000744  w    F .text	00000002 DebugMon_Handler
-080045c4 g     F .text	0000000c _ZN2os17isRebootRequestedEv
-08004940 g     F .text	00000046 _ZN2os10bootloader10BootloaderC1ERNS0_18IAppStorageBackendEmj
-08000744  w    F .text	00000002 Vector1A0
-08000d14 g     F .text	00000094 chMtxLockS
-080014e4 g     F .text	0000002c Vector5C
-08004f9e g     F .text	00000004 _ZN10chibios_rt5Mutex6unlockEv
-08004bf0 g     F .text	00000018 _ZN2os10bootloader13ymodem_loader14YModemReceiver5abortEv
-08005384  w    O .text	00000018 _ZTVN2os5shell5impl_18HelpCommandHandlerE
-08000744  w    F .text	00000002 Vector11C
+08000a44  w    F .text	00000002 VectorAC
+08000afc g     F .text	00000074 chSysTimerHandlerI
+08005740 g     F .text	00000004 _getpid
+08000eec g     F .text	0000000a chThdExit
+08001148 g     F .text	00000028 chEvtBroadcastFlagsI
+08000d10 g     F .text	0000003c chSchGoSleepTimeoutS
+08004738 g     F .text	00000050 watchdogInit
+080014fa g     F .text	00000004 i2cInit
+08000a44  w    F .text	00000002 DebugMon_Handler
+080049f4 g     F .text	0000000c _ZN2os17isRebootRequestedEv
+08004ed4 g     F .text	00000046 _ZN2os10bootloader10BootloaderC1ERNS0_18IAppStorageBackendEmj
+08000a44  w    F .text	00000002 Vector1A0
+08001014 g     F .text	00000094 chMtxLockS
+08003090  w    F .text	00000090 _ZN2os5stm3211FlashWriter5eraseEPKvj
+080017e4 g     F .text	0000002c Vector5C
+0800572a g     F .text	00000004 _ZN10chibios_rt5Mutex6unlockEv
+08005218 g     F .text	00000018 _ZN2os10bootloader13ymodem_loader14YModemReceiver5abortEv
+08005c68  w    O .text	00000018 _ZTVN2os5shell5impl_18HelpCommandHandlerE
+08000a44  w    F .text	00000002 Vector11C
 20001244 g     O .bss	00000078 SD5
-08004f74 g     F .text	00000010 _ZN10chibios_rt10BaseThreadC2Ev
-08004328 g     F .text	0000000c HardFault_Handler
-080011f0 g     F .text	0000000a gptObjectInit
-08000744  w    F .text	00000002 Vector1B8
-08001a7c g     F .text	00000048 dmaInit
-08000744  w    F .text	00000002 Vector19C
-08004138 g     F .text	000000dc _ZN5board4initEj
-08000c74 g     F .text	0000000c chTMStartMeasurementX
-080010b4 g     F .text	00000018 oqObjectInit
-08000744  w    F .text	00000002 SysTick_Handler
-08000744  w    F .text	00000002 Vector8C
-08004f9a g     F .text	00000004 _ZN10chibios_rt5Mutex4lockEv
-08004b26  w    F .text	00000010 _ZN2os10bootloader13ymodem_loader14YModemReceiverD0Ev
-0800502c g     F .text	000000c6 memmove
-08002020 g     F .text	00000014 VectorDC
-08001dfa g     F .text	00000024 gpt_lld_serve_interrupt
-08000744  w    F .text	00000002 PendSV_Handler
-08000744  w    F .text	00000002 Vector168
-0800431c g     F .text	0000000c NMI_Handler
-08004a3a g     F .text	00000026 _ZN2os10bootloader10Bootloader10cancelBootEv
+08005700 g     F .text	00000010 _ZN10chibios_rt10BaseThreadC2Ev
+08004708 g     F .text	0000000c HardFault_Handler
+080014f0 g     F .text	0000000a gptObjectInit
+08000a44  w    F .text	00000002 Vector1B8
+08001d7c g     F .text	00000048 dmaInit
+08000a44  w    F .text	00000002 Vector19C
+08004518 g     F .text	000000dc _ZN5board4initEj
+08000f74 g     F .text	0000000c chTMStartMeasurementX
+080013b4 g     F .text	00000018 oqObjectInit
+08000a44  w    F .text	00000002 SysTick_Handler
+08000a44  w    F .text	00000002 Vector8C
+08005726 g     F .text	00000004 _ZN10chibios_rt5Mutex4lockEv
+0800510e  w    F .text	00000010 _ZN2os10bootloader13ymodem_loader14YModemReceiverD0Ev
+080057b8 g     F .text	000000c6 memmove
+08002320 g     F .text	00000014 VectorDC
+080020fa g     F .text	00000024 gpt_lld_serve_interrupt
+08000a44  w    F .text	00000002 PendSV_Handler
+08000a44  w    F .text	00000002 Vector168
+080046fc g     F .text	0000000c NMI_Handler
+08004fd8 g     F .text	00000030 _ZN2os10bootloader10Bootloader10cancelBootEv
 08000000 g     O startup	000001c0 _vectors
-08002874 g     F .text	0000005c _ZN3cli4initERN2os10bootloader10BootloaderE
+08003120 g     F .text	00000074 _ZN3cli4initERN2os10bootloader10BootloaderE
 00000000         *UND*	00000000 _port_lock
-08004cde g     F .text	0000005e _ZN2os10bootloader13ymodem_loader14YModemReceiver17tryParseZeroBlockEPKhjRbRm
-08002648  w    F .text	00000002 _ZN2os5shell5impl_18HelpCommandHandlerD2Ev
-080009f4 g     F .text	0000001c chSchGoSleepS
-08002034 g     F .text	00000014 Vector110
-08000c08 g     F .text	00000020 chThdEnqueueTimeoutS
-20002c8c  w    O .bss	00000004 __errno
+08005340 g     F .text	000000b4 _ZN2os10bootloader13ymodem_loader14YModemReceiver17tryParseZeroBlockEPKhjRbRm
+08002d58  w    F .text	00000002 _ZN2os5shell5impl_18HelpCommandHandlerD2Ev
+08000cf4 g     F .text	0000001c chSchGoSleepS
+08002334 g     F .text	00000014 Vector110
+08000f08 g     F .text	00000020 chThdEnqueueTimeoutS
+20002c88  w    O .bss	00000004 __errno
 20000f20 g     O .bss	00000008 EXTD1
 20000fac g     O .bss	0000003c I2CD1
-20002c98 g       .ram	00000000 __heap_base__
+20002c94 g       .ram	00000000 __heap_base__
 00000000         *UND*	00000000 _port_unlock
-20002c94 g     O .bss	00000004 errno
-08006ca4 g       .mstack	00000000 _etext
-08001924 g     F .text	00000028 Vector120
-08000b20 g     F .text	00000020 chThdCreateI
-08001048 g     F .text	0000006c iqReadTimeout
-080025c0 g     F .text	00000018 msObjectInit
-08000744  w    F .text	00000002 VectorC8
-08004b56 g     F .text	00000030 _ZN2os10bootloader13ymodem_loader14YModemReceiver4sendEh
-08001de8 g     F .text	00000012 gpt_lld_stop_timer
-080025d8  w    F .text	00000008 _ZNK2os5shell5impl_18HelpCommandHandler7getNameEv
-08000a4c g     F .text	00000038 chSchWakeupS
-08006c8c g     O .text	0000000c _ZTVN10chibios_rt15ThreadReferenceE
-0800393c  w    F .text	0000015c _ZN2os5shell5ShellILj10ELj200ELj8ELj40EE6runForERNS0_18BaseChannelWrapperEj
-080012d8 g     F .text	0000002e sdIncomingDataI
-08000978 g     F .text	00000014 _scheduler_init
-08000ad4 g     F .text	00000012 chSchRescheduleS
-08000b40 g     F .text	00000024 chThdCreateStatic
-08003d68  w    F .text	00000002 _ZN2os10bootloader10BootloaderD2Ev
-08000744  w    F .text	00000002 Vector94
-08000744  w    F .text	00000002 VectorA8
-08004940 g     F .text	00000046 _ZN2os10bootloader10BootloaderC2ERNS0_18IAppStorageBackendEmj
+20002c90 g     O .bss	00000004 errno
+080084a8 g       .mstack	00000000 _etext
+08001c24 g     F .text	00000028 Vector120
+08007d40  w    O .text	00000025 _ZZN2os8heapless11intToStringILi10EyJEEEDaT0_E8Alphabet
+08000e20 g     F .text	00000020 chThdCreateI
+08001348 g     F .text	0000006c iqReadTimeout
+080028c0 g     F .text	00000018 msObjectInit
+08000a44  w    F .text	00000002 VectorC8
+08005164 g     F .text	0000003c _ZN2os10bootloader13ymodem_loader14YModemReceiver4sendEh
+080020e8 g     F .text	00000012 gpt_lld_stop_timer
+08002ce8  w    F .text	00000008 _ZNK2os5shell5impl_18HelpCommandHandler7getNameEv
+08000d4c g     F .text	00000038 chSchWakeupS
+08008488 g     O .text	0000000c _ZTVN10chibios_rt15ThreadReferenceE
+08004168  w    F .text	00000190 _ZN2os5shell5ShellILj10ELj200ELj8ELj40EE6runForERNS0_18BaseChannelWrapperEj
+080015d8 g     F .text	0000002e sdIncomingDataI
+08000c78 g     F .text	00000014 _scheduler_init
+08000dd4 g     F .text	00000012 chSchRescheduleS
+08000e40 g     F .text	00000024 chThdCreateStatic
+080028f0  w    F .text	00000002 _ZN2os10bootloader10BootloaderD2Ev
+08000a44  w    F .text	00000002 Vector94
+08000a44  w    F .text	00000002 VectorA8
+08004ed4 g     F .text	00000046 _ZN2os10bootloader10BootloaderC2ERNS0_18IAppStorageBackendEmj
 08000318 g     F .text	00000134 memcpy
-080045a4 g     F .text	00000008 _ZN2os13getStdIOMutexEv
-08001e5c g     F .text	00000048 st_lld_init
-08000744  w    F .text	00000002 VectorB4
-08004f8a g     F .text	00000004 _ZN10chibios_rt10BaseThread11setPriorityEm
-08001320 g     F .text	00000014 stStartAlarm
+080049d4 g     F .text	00000008 _ZN2os13getStdIOMutexEv
+0800215c g     F .text	00000048 st_lld_init
+08000a44  w    F .text	00000002 VectorB4
+08005716 g     F .text	00000004 _ZN10chibios_rt10BaseThread11setPriorityEm
+08001620 g     F .text	00000014 stStartAlarm
+0800073c g     F .text	00000000 .hidden __aeabi_uldivmod
 200010dc g     O .bss	00000078 SD2
-0800098c g     F .text	00000020 chSchReadyI
-08000c80 g     F .text	00000040 chTMStopMeasurementX
+08000c8c g     F .text	00000020 chSchReadyI
+08000f80 g     F .text	00000040 chTMStopMeasurementX
 080001c8 g       constructors	00000000 __fini_array_end
 20000d00 g       .pstack	00000000 __main_thread_stack_end__
-08000870 g     F .text	0000001c _vt_init
-08000e98 g     F .text	00000024 chCoreAllocI
-08006bf8  w    O .text	00000025 _ZZN2os8heapless11intToStringILi10EiJEEEDaT0_E8Alphabet
-08004216 g     F .text	00000002 _ZN5board12setStatusLedEb
-08000ed0 g     F .text	0000001c _heap_init
-080045d0 g     F .text	000000c4 __assert_func
-08001820 g     F .text	0000002c Vector74
-08000f6c g     F .text	00000030 halInit
-08000744  w    F .text	00000002 Vector160
-08000744  w    F .text	00000002 Vector1B0
-08004b36 g     F .text	00000014 _ZN2os10bootloader13ymodem_loader14YModemReceiver15computeChecksumEPKvj
-0800434c g     F .text	0000000c UsageFault_Handler
-08000cc0 g     F .text	00000028 _tm_init
-08000744  w    F .text	00000002 VectorEC
+08000b70 g     F .text	0000001c _vt_init
+08001198 g     F .text	00000024 chCoreAllocI
+08007bf5  w    O .text	00000025 _ZZN2os8heapless11intToStringILi10EiJEEEDaT0_E8Alphabet
+080045f6 g     F .text	00000002 _ZN5board12setStatusLedEb
+080011d0 g     F .text	0000001c _heap_init
+08004a44 g     F .text	000000f8 __assert_func
+08001b20 g     F .text	0000002c Vector74
+0800126c g     F .text	00000030 halInit
+08000a44  w    F .text	00000002 Vector160
+08000a44  w    F .text	00000002 Vector1B0
+0800511e g     F .text	00000014 _ZN2os10bootloader13ymodem_loader14YModemReceiver15computeChecksumEPKvj
+0800472c g     F .text	0000000c UsageFault_Handler
+08000fc0 g     F .text	00000028 _tm_init
+08000a44  w    F .text	00000002 VectorEC
 20000d18 g       .bss	00000000 _bss_start
-08000fca g     F .text	00000036 iqPutI
+080012ca g     F .text	00000036 iqPutI
 20040000 g       *ABS*	00000000 __heap_end__
-20002c90 g     O .bss	00000004 .hidden __dso_handle
-08004bd6 g     F .text	0000001a _ZN2os10bootloader13ymodem_loader14YModemReceiver14flushReadQueueEv
-08004f54 g     F .text	00000002 _ZN10chibios_rt10BaseThread4mainEv
-08000744  w    F .text	00000002 Vector40
-08000744  w    F .text	00000002 VectorF8
-08001e34 g     F .text	00000028 Vector108
-08001334 g     F .text	0000000c stStopAlarm
-08001b80 g     F .text	000000f0 VectorBC
-08000744  w    F .text	00000002 Vector190
-080019f8 g     F .text	0000002c Vector150
-08006c40 g     O .text	00000014 _ZTVN2os10bootloader13ymodem_loader14YModemReceiverE
-0800194c g     F .text	0000002c Vector124
-08004f8e g     F .text	0000000c _ZN10chibios_rt5MutexC1Ev
-080042ac g     F .text	00000018 _ZN5board12readUniqueIDEv
-08001398 g     F .text	00000060 hal_lld_init
-08004b86 g     F .text	00000050 _ZN2os10bootloader13ymodem_loader14YModemReceiver7receiveEPvjj
-08004214 g     F .text	00000002 _ZN5board9setCANLedEjb
-08001d70 g     F .text	00000068 spi_lld_init
-08004d44 g     F .text	00000210 _ZN2os10bootloader13ymodem_loader14YModemReceiver8downloadERNS0_19IDownloadStreamSinkE
-08000bac g     F .text	00000040 chThdExitS
-080011e2 g     F .text	0000000a extObjectInit
-08003d58  w    F .text	00000002 _ZN5board17AppStorageBackendD1Ev
-08004548 g     F .text	00000024 _ZN2os9lowsyslogEPKcz
-08002618  w    F .text	0000000c _ZNSt17_Function_handlerIFN2os8heapless6StringILj40EEEvEPS4_E9_M_invokeERKSt9_Any_data
-08003dc8  w    F .text	000001e8 _ZN5board17AppStorageBackend5writeEjPKvj
-08000744  w    F .text	00000002 Vector148
-08000744  w    F .text	00000002 Vector188
-0800230c g     F .text	00000234 chvprintf
-080043b4 g     F .text	0000008c watchdogCreate
-08002678  w    F .text	0000000e _ZN2os5shell5impl_18HelpCommandHandlerD0Ev
-08002648  w    F .text	00000002 _ZN2os5shell5impl_18HelpCommandHandlerD1Ev
-080007f0 g     F .text	0000000c chSysHalt
-08000744  w    F .text	00000002 Vector198
-08000744  w    F .text	00000002 Vector118
-08002720  w    F .text	00000012 _ZNSt14_Function_baseD2Ev
-0800153c g     F .text	0000002c Vector64
-20002c98 g       .bss	00000000 _bss_end
-0800456c g     F .text	0000002c _ZN2os14setStdIOStreamEP11BaseChannelj
+20002c8c g     O .bss	00000004 .hidden __dso_handle
+080051f0 g     F .text	00000028 _ZN2os10bootloader13ymodem_loader14YModemReceiver14flushReadQueueEv
+080056e0 g     F .text	00000002 _ZN10chibios_rt10BaseThread4mainEv
+0800076c g     F .text	000002cc .hidden __udivmoddi4
+08000a44  w    F .text	00000002 Vector40
+08000a44  w    F .text	00000002 VectorF8
+08002134 g     F .text	00000028 Vector108
+08001634 g     F .text	0000000c stStopAlarm
+08001e80 g     F .text	000000f0 VectorBC
+08000a44  w    F .text	00000002 Vector190
+08001cf8 g     F .text	0000002c Vector150
+08008330 g     O .text	00000014 _ZTVN2os10bootloader13ymodem_loader14YModemReceiverE
+08001c4c g     F .text	0000002c Vector124
+0800571a g     F .text	0000000c _ZN10chibios_rt5MutexC1Ev
+0800468c g     F .text	00000018 _ZN5board12readUniqueIDEv
+08001698 g     F .text	00000060 hal_lld_init
+080051a0 g     F .text	00000050 _ZN2os10bootloader13ymodem_loader14YModemReceiver7receiveEPvjj
+080045f4 g     F .text	00000002 _ZN5board9setCANLedEjb
+08002070 g     F .text	00000068 spi_lld_init
+08005418 g     F .text	000002c8 _ZN2os10bootloader13ymodem_loader14YModemReceiver8downloadERNS0_19IDownloadStreamSinkE
+08000eac g     F .text	00000040 chThdExitS
+080014e2 g     F .text	0000000a extObjectInit
+080028e0  w    F .text	00000002 _ZN5board17AppStorageBackendD1Ev
+08004960 g     F .text	00000024 _ZN2os9lowsyslogEPKcz
+08002d28  w    F .text	0000000c _ZNSt17_Function_handlerIFN2os8heapless6StringILj40EEEvEPS4_E9_M_invokeERKSt9_Any_data
+08002978  w    F .text	000001e8 _ZN5board17AppStorageBackend5writeEjPKvj
+08000a44  w    F .text	00000002 Vector148
+08000a44  w    F .text	00000002 Vector188
+0800260c g     F .text	00000234 chvprintf
+08004794 g     F .text	000000a4 watchdogCreate
+08002d88  w    F .text	0000000e _ZN2os5shell5impl_18HelpCommandHandlerD0Ev
+08002d58  w    F .text	00000002 _ZN2os5shell5impl_18HelpCommandHandlerD1Ev
+08000af0 g     F .text	0000000c chSysHalt
+08000a44  w    F .text	00000002 Vector198
+08000a44  w    F .text	00000002 Vector118
+08002f24  w    F .text	00000012 _ZNSt14_Function_baseD2Ev
+0800183c g     F .text	0000002c Vector64
+20002c94 g       .bss	00000000 _bss_end
+08004984 g     F .text	00000044 _ZN2os14setStdIOStreamEP11BaseChannelj
 080001e0 g     F .text	00000000 Reset_Handler
-0800131a g     F .text	00000004 stInit
-08000744  w    F .text	00000002 VectorCC
+0800161a g     F .text	00000004 stInit
+08000a44  w    F .text	00000002 VectorCC
 20001154 g     O .bss	00000078 SD3
-08002070 g     F .text	000000ac sd_lld_init
-08000744  w    F .text	00000002 Vector54
-20002c98 g       .ram	00000000 __ram_free__
-08000744  w    F .text	00000002 Vector98
-0800200c g     F .text	00000014 VectorD8
-08002768  w    F .text	000000d0 _ZN2os10bootloader7CRC64WE3addEPKvj
-08004480 g     F .text	0000000c _ZdlPvj
-08001700 g     F .text	00000030 Vector138
-08000744  w    F .text	00000002 Vector24
-08000da8 g     F .text	00000014 chMtxLock
-08000740  w    F .text	00000002 __default_exit
-08000744  w    F .text	00000002 Vector1AC
-08000ae6 g     F .text	00000004 chSchDoReschedule
-0800074c g     F .text	000000a4 chSysInit
-080010cc g     F .text	00000014 oqResetI
-08000744  w    F .text	00000002 Vector178
-08000b94 g     F .text	00000018 chThdSleep
-08004f68 g     F .text	0000000c _ZN10chibios_rt15ThreadReference4stopEv
-080052a0 g     O .text	000000c0 _stm32_dma_streams
-080018cc g     F .text	0000002c Vector84
-080011de g     F .text	00000004 extInit
-0800130a g     F .text	00000010 spiObjectInit
+08002370 g     F .text	000000ac sd_lld_init
+08000a44  w    F .text	00000002 Vector54
+20002c94 g       .ram	00000000 __ram_free__
+08000a44  w    F .text	00000002 Vector98
+0800230c g     F .text	00000014 VectorD8
+08002f68  w    F .text	000000ec _ZN2os10bootloader7CRC64WE3addEPKvj
+08004898 g     F .text	0000000c _ZdlPvj
+08001a00 g     F .text	00000030 Vector138
+08000a44  w    F .text	00000002 Vector24
+080010a8 g     F .text	00000014 chMtxLock
+08000a40  w    F .text	00000002 __default_exit
+08000a44  w    F .text	00000002 Vector1AC
+08000de6 g     F .text	00000004 chSchDoReschedule
+08000a4c g     F .text	000000a4 chSysInit
+080013cc g     F .text	00000014 oqResetI
+08000a44  w    F .text	00000002 Vector178
+08000e94 g     F .text	00000018 chThdSleep
+080056f4 g     F .text	0000000c _ZN10chibios_rt15ThreadReference4stopEv
+08005a2c g     O .text	000000c0 _stm32_dma_streams
+08001bcc g     F .text	0000002c Vector84
+080014de g     F .text	00000004 extInit
+08004bac  w    F .text	00000080 _ZZN2os8heapless11intToStringILi10EyJEEEDaT0_EN9ContainerC1Ey
+0800160a g     F .text	00000010 spiObjectInit
 20000fe8 g     O .bss	00000034 SPID1
-08000fb8 g     F .text	00000012 iqResetI
-080013f8 g     F .text	000000c0 stm32_clock_init
-08000744  w    F .text	00000002 Vector1A4
-08002960  w    F .text	00000044 _ZN2os5shell5impl_18HelpCommandHandler7executeERNS0_18BaseChannelWrapperEiPPc
-08001ae4 g     F .text	0000009c _pal_lld_init
-0800124c g     F .text	00000004 sdInit
-08000d06 g     F .text	0000000c chMtxObjectInit
-08000744  w    F .text	00000002 VectorD0
-08000c3e g     F .text	0000001c chThdDequeueAllI
-08000e70 g     F .text	00000028 _core_init
+080012b8 g     F .text	00000012 iqResetI
+080016f8 g     F .text	000000c0 stm32_clock_init
+08000a44  w    F .text	00000002 Vector1A4
+08003224  w    F .text	00000044 _ZN2os5shell5impl_18HelpCommandHandler7executeERNS0_18BaseChannelWrapperEiPPc
+08001de4 g     F .text	0000009c _pal_lld_init
+0800154c g     F .text	00000004 sdInit
+08001006 g     F .text	0000000c chMtxObjectInit
+08000a44  w    F .text	00000002 VectorD0
+08000f3e g     F .text	0000001c chThdDequeueAllI
+08001170 g     F .text	00000028 _core_init
 20000d00 g       .data	00000000 _data_start
-08003880  w    F .text	000000bc _ZNK2os5shell5ShellILj10ELj200ELj8ELj40EE14processCommandERNS0_18BaseChannelWrapperEPKc
-08000744  w    F .text	00000002 Vector1B4
-08001290 g     F .text	0000001a sdStart
-080028d0  w    F .text	0000008e _ZN2os5shell18BaseChannelWrapper5printILj200ELj2EEEjPKcz
-08000744  w    F .text	00000002 Vector140
-080017c0 g     F .text	0000000c ext_lld_init
-08004218 g     F .text	00000024 _ZN5board7restartEv
-080016a0 g     F .text	00000030 VectorE4
-08006c78 g     O .text	00000014 _ZTVN10chibios_rt10BaseThreadE
-08001c70 g     F .text	000000d8 VectorC0
-08001a50 g     F .text	0000002c Vector158
-08000c5a g     F .text	00000018 chTMObjectInit
-080019d0 g     F .text	00000028 Vector130
+080040ac  w    F .text	000000bc _ZNK2os5shell5ShellILj10ELj200ELj8ELj40EE14processCommandERNS0_18BaseChannelWrapperEPKc
+08000a44  w    F .text	00000002 Vector1B4
+08001590 g     F .text	0000001a sdStart
+08003194  w    F .text	0000008e _ZN2os5shell18BaseChannelWrapper5printILj200ELj2EEEjPKcz
+08000a44  w    F .text	00000002 Vector140
+08001ac0 g     F .text	0000000c ext_lld_init
+080045f8 g     F .text	00000024 _ZN5board7restartEv
+080019a0 g     F .text	00000030 VectorE4
+08008474 g     O .text	00000014 _ZTVN10chibios_rt10BaseThreadE
+08001f70 g     F .text	000000d8 VectorC0
+08001d50 g     F .text	0000002c Vector158
+08000f5a g     F .text	00000018 chTMObjectInit
+08001cd0 g     F .text	00000028 Vector130
 080002e8 g     F .text	00000000 _port_switch
-0800073c  w    F .text	00000002 __core_init
+08000a3c  w    F .text	00000002 __core_init
 0003ff00 g       *ABS*	00000000 __ram_size__
-08005188 g     F .text	00000064 strncpy
-08001340 g     F .text	0000000c stSetAlarm
-0800073e  w    F .text	00000002 __late_init
-080011ec g     F .text	00000004 gptInit
+08005914 g     F .text	00000064 strncpy
+08001640 g     F .text	0000000c stSetAlarm
+08000a3e  w    F .text	00000002 __late_init
+080014ec g     F .text	00000004 gptInit
 200011cc g     O .bss	00000078 SD4
-08000f10 g     F .text	0000005c _port_irq_epilogue
-08000744  w    F .text	00000002 Vector134
-080043a8 g     F .text	0000000c watchdogTriggeredLastReset
-08000ebc g     F .text	00000014 chCoreAlloc
-08004988 g     F .text	0000004c _ZN2os10bootloader10Bootloader8getStateEv
-08000744  w    F .text	00000002 VectorF0
-08004fc8 g     F .text	00000062 memcmp
-08004b24  w    F .text	00000002 _ZN2os10bootloader13ymodem_loader14YModemReceiverD1Ev
-080045b8 g     F .text	0000000c _ZN2os13requestRebootEv
-0800112e g     F .text	00000034 oqGetI
-080019a4 g     F .text	0000002c Vector12C
+08001210 g     F .text	0000005c _port_irq_epilogue
+08000a44  w    F .text	00000002 Vector134
+08004788 g     F .text	0000000c watchdogTriggeredLastReset
+080011bc g     F .text	00000014 chCoreAlloc
+08004f1c g     F .text	00000054 _ZN2os10bootloader10Bootloader8getStateEv
+08000a44  w    F .text	00000002 VectorF0
+08005754 g     F .text	00000062 memcmp
+0800510c  w    F .text	00000002 _ZN2os10bootloader13ymodem_loader14YModemReceiverD1Ev
+080049e8 g     F .text	0000000c _ZN2os13requestRebootEv
+0800142e g     F .text	00000034 oqGetI
+08001ca4 g     F .text	0000002c Vector12C
 2000101c g     O .bss	00000034 SPID2
-08001162 g     F .text	0000007c oqWriteTimeout
+08001462 g     F .text	0000007c oqWriteTimeout
 20000d0c g       .data	00000000 _data_end
-08001dd8 g     F .text	00000010 gpt_lld_init
-08000744  w    F .text	00000002 Vector13C
-08002838  w    F .text	0000003c _ZN2os5shell5impl_9Tokenizer8tokenizeEPc
-08000744  w    F .text	00000002 Vector100
-08006ca4 g       *ABS*	00000000 _textdata
-080015fc g     F .text	00000074 VectorE0
+080020d8 g     F .text	00000010 gpt_lld_init
+08000a44  w    F .text	00000002 Vector13C
+08000a38  w    F .text	00000002 .hidden __aeabi_ldiv0
+08003054  w    F .text	0000003c _ZN2os5shell5impl_9Tokenizer8tokenizeEPc
+08000a44  w    F .text	00000002 Vector100
+080084a8 g       *ABS*	00000000 _textdata
+080018fc g     F .text	00000074 VectorE0
 00000000 g       startup	00000000 _text
-08000744  w    F .text	00000002 VectorF4
+08000a44  w    F .text	00000002 VectorF4
 080001c8 g       constructors	00000000 __fini_array_start
-08004f8e g     F .text	0000000c _ZN10chibios_rt5MutexC2Ev
-08004704 g     F .text	000001a0 _ZN2os10bootloader10Bootloader19locateAppDescriptorEv
+0800571a g     F .text	0000000c _ZN10chibios_rt5MutexC2Ev
+08004c2c g     F .text	000001d4 _ZN2os10bootloader10Bootloader19locateAppDescriptorEv
 08007f00 g       *ABS*	00000000 DeviceSignatureStorage
-080050f4 g     F .text	00000094 memset
-08004440 g     F .text	00000040 watchdogReset
-08004334 g     F .text	0000000c MemManage_Handler
-08003fb0 g     F .text	00000188 main
-080017cc g     F .text	00000028 Vector6C
-0800448c g     F .text	0000000c _ZSt21__throw_bad_exceptionv
-08000744  w    F .text	00000002 VectorA0
-08001306 g     F .text	00000004 spiInit
-08004498 g     F .text	00000004 _ZSt25__throw_bad_function_callv
-08002624  w    F .text	00000016 _ZNSt14_Function_base13_Base_managerIPFN2os8heapless6StringILj40EEEvEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
-08000eec g     F .text	00000024 SVC_Handler
+08005880 g     F .text	00000094 memset
+08004838 g     F .text	00000060 watchdogReset
+08004714 g     F .text	0000000c MemManage_Handler
+08002b60 g     F .text	00000188 main
+08001acc g     F .text	00000028 Vector6C
+080048a4 g     F .text	0000000c _ZSt21__throw_bad_exceptionv
+08000a44  w    F .text	00000002 VectorA0
+08001606 g     F .text	00000004 spiInit
+080048b0 g     F .text	00000004 _ZSt25__throw_bad_function_callv
+08004bac  w    F .text	00000080 _ZZN2os8heapless11intToStringILi10EyJEEEDaT0_EN9ContainerC2Ey
+08002d34  w    F .text	00000016 _ZNSt14_Function_base13_Base_managerIPFN2os8heapless6StringILj40EEEvEE10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation
+080011ec g     F .text	00000024 SVC_Handler
 080001c8 g       constructors	00000000 __init_array_end
-080012aa g     F .text	0000002e sdStop
-08001000 g     F .text	00000048 iqGetTimeout
-080049d4 g     F .text	00000066 _ZN2os10bootloader10Bootloader10getAppInfoEv
-08001878 g     F .text	00000028 Vector7C
-08000744  w    F .text	00000002 VectorC4
-08000744  w    F .text	00000002 Vector180
-0800690c  w    O .text	00000020 _ZTVN5board17AppStorageBackendE
-08003d5a  w    F .text	0000000e _ZN5board17AppStorageBackendD0Ev
-08001e20 g     F .text	00000014 VectorB0
-0800526a g     O .text	00000016 ch_debug
-0800385c  w    F .text	00000024 _ZN2os8heapless6StringILj200EE6appendEPKc
-08002720  w    F .text	00000012 _ZNSt14_Function_baseD1Ev
-08000744  w    F .text	00000002 Vector90
-08000e20 g     F .text	00000028 chEvtSignalI
+080015aa g     F .text	0000002e sdStop
+08001300 g     F .text	00000048 iqGetTimeout
+08004f70 g     F .text	00000066 _ZN2os10bootloader10Bootloader10getAppInfoEv
+08001b78 g     F .text	00000028 Vector7C
+08000a44  w    F .text	00000002 VectorC4
+08000a44  w    F .text	00000002 Vector180
+08005b10  w    O .text	00000020 _ZTVN5board17AppStorageBackendE
+080028e2  w    F .text	0000000e _ZN5board17AppStorageBackendD0Ev
+08002120 g     F .text	00000014 VectorB0
+080059f6 g     O .text	00000016 ch_debug
+08004a00  w    F .text	00000044 _ZN2os8heapless6StringILj200EE6appendEPKc
+08002f24  w    F .text	00000012 _ZNSt14_Function_baseD1Ev
+08000a44  w    F .text	00000002 Vector90
+08001120 g     F .text	00000028 chEvtSignalI
 08000468 g     F .text	000002dc strcmp
-08002048 g     F .text	00000014 Vector114
+08002348 g     F .text	00000014 Vector114
 20000100 g       startup	00000000 __ram_start__
 08000300 g     F .text	00000000 _port_thread_start
-080046a4  w    F .text	0000000e _ZN2os5impl_15MutexLockerImplD2Ev
-08003ad8  w    F .text	00000024 _ZN2os8heapless6StringILj40EE6appendEPKc
-08001510 g     F .text	0000002c Vector60
-08000744  w    F .text	00000002 Vector164
-08000744  w    F .text	00000002 Vector1C
-08000a9c g     F .text	00000038 chSchDoRescheduleAhead
-08000744  w    F .text	00000002 Vector1BC
-08004d3c g     F .text	00000006 _ZN2os10bootloader13ymodem_loader14YModemReceiver22processDownloadedBlockERNS0_19IDownloadStreamSinkEPvj
-08000744  w    F .text	00000002 Vector17C
-08000c28 g     F .text	00000016 chThdDequeueNextI
-08001760 g     F .text	00000030 Vector48
-08001d48 g     F .text	00000028 i2c_lld_init
+08004b4c  w    F .text	0000000e _ZN2os5impl_15MutexLockerImplD2Ev
+08001810 g     F .text	0000002c Vector60
+08000a44  w    F .text	00000002 Vector164
+08000a44  w    F .text	00000002 Vector1C
+08000d9c g     F .text	00000038 chSchDoRescheduleAhead
+08000a44  w    F .text	00000002 Vector1BC
+080053f4 g     F .text	00000024 _ZN2os10bootloader13ymodem_loader14YModemReceiver22processDownloadedBlockERNS0_19IDownloadStreamSinkEPvj
+08000a44  w    F .text	00000002 Vector17C
+08000f28 g     F .text	00000016 chThdDequeueNextI
+08001a60 g     F .text	00000030 Vector48
+08002048 g     F .text	00000028 i2c_lld_init
 200012bc g     O .bss	00000078 SD6
 20000500 g       .pstack	00000000 __process_stack_base__
-08000744  w    F .text	00000002 Vector1A8
-08000744  w    F .text	00000002 Vector16C
-0800423c g     F .text	00000070 _ZN5board15bootApplicationEv
-080017f4 g     F .text	0000002c Vector70
-08001ff8 g     F .text	00000014 VectorD4
-080011fe g     F .text	0000000e i2cObjectInit
-08000904 g     F .text	00000074 chVTDoResetI
-08003d58  w    F .text	00000002 _ZN5board17AppStorageBackendD2Ev
-08003da0  w    F .text	00000026 _ZNK5board17AppStorageBackend4readEjPvj
-08000742 g     F .text	00000002 __init_ram_areas
-080042f0 g     F .text	00000008 _ZN5board21detectHardwareVersionEv
-08001790 g     F .text	00000030 Vector4C
-08000744  w    F .text	00000002 Vector144
-080018a0 g     F .text	0000002c Vector80
-08000bf6 g     F .text	00000012 chThdResumeI
+08000a44  w    F .text	00000002 Vector1A8
+08000a44  w    F .text	00000002 Vector16C
+0800461c g     F .text	00000070 _ZN5board15bootApplicationEv
+08001af4 g     F .text	0000002c Vector70
+080022f8 g     F .text	00000014 VectorD4
+080014fe g     F .text	0000000e i2cObjectInit
+08000c04 g     F .text	00000074 chVTDoResetI
+080028e0  w    F .text	00000002 _ZN5board17AppStorageBackendD2Ev
+08002950  w    F .text	00000026 _ZNK5board17AppStorageBackend4readEjPvj
+08000a42 g     F .text	00000002 __init_ram_areas
+080046d0 g     F .text	00000008 _ZN5board21detectHardwareVersionEv
+08001a90 g     F .text	00000030 Vector4C
+08000a44  w    F .text	00000002 Vector144
+08001ba0 g     F .text	0000002c Vector80
+08000ef6 g     F .text	00000012 chThdResumeI
 08000310 g     F .text	00000000 _port_switch_from_isr
-0800205c g     F .text	00000014 Vector15C
-08001568 g     F .text	0000002c Vector68
-08000dbc g     F .text	00000064 chMtxUnlock
-0800264c  w    F .text	0000002c _ZN10chibios_rt16BaseStaticThreadILi2048EE5startEm
+0800235c g     F .text	00000014 Vector15C
+08001868 g     F .text	0000002c Vector68
+080010bc g     F .text	00000064 chMtxUnlock
+08002d5c  w    F .text	0000002c _ZN10chibios_rt16BaseStaticThreadILi2048EE5startEm
 20000500 g       .mstack	00000000 __main_stack_end__
-0800184c g     F .text	0000002c Vector78
-080048a4 g     F .text	0000009c _ZN2os10bootloader10Bootloader23verifyAppAndUpdateStateENS0_5StateE
+08001b4c g     F .text	0000002c Vector78
+08004e00 g     F .text	000000d4 _ZN2os10bootloader10Bootloader23verifyAppAndUpdateStateENS0_5StateE
 20040000 g       *ABS*	00000000 __ram_end__
-08004b4a g     F .text	0000000c _ZN2os10bootloader13ymodem_loader14YModemReceiver10kickTheDogEv
-08000744 g     F .text	00000002 _unhandled_exception
-08003d50  w    F .text	00000004 _ZN5board17AppStorageBackend12beginUpgradeEv
-08003d68  w    F .text	00000002 _ZN2os10bootloader10BootloaderD1Ev
-08001730 g     F .text	00000030 Vector170
-08001250 g     F .text	00000040 sdObjectInit
-08000744  w    F .text	00000002 Vector88
-08003388  w    F .text	00000014 _ZN2os10bootloader10app_shared5impl_19AppSharedMarshallerIN24bootloader_app_interface9AppSharedELNS1_27StorageUtilizationCheckModeE1ESt5tupleIJPvEEE16ContainerWrapperC1Ev
+08005134 g     F .text	00000030 _ZN2os10bootloader13ymodem_loader14YModemReceiver10kickTheDogEv
+08000a44 g     F .text	00000002 _unhandled_exception
+080028d8  w    F .text	00000004 _ZN5board17AppStorageBackend12beginUpgradeEv
+080028f0  w    F .text	00000002 _ZN2os10bootloader10BootloaderD1Ev
+08001a30 g     F .text	00000030 Vector170
+08001550 g     F .text	00000040 sdObjectInit
+08000a44  w    F .text	00000002 Vector88
+08003bd8  w    F .text	00000014 _ZN2os10bootloader10app_shared5impl_19AppSharedMarshallerIN24bootloader_app_interface9AppSharedELNS1_27StorageUtilizationCheckModeE1ESt5tupleIJPvEEE16ContainerWrapperC1Ev
 20000500 g       .pstack	00000000 __main_thread_stack_base__
-08003d6c  w    F .text	00000034 _ZN5board17AppStorageBackend20correctOffsetAndSizeERjS1_
-0800088c g     F .text	00000078 chVTDoSetI
-08004fb8 g     F .text	00000010 _kill
-08000744  w    F .text	00000002 Vector104
-08000744  w    F .text	00000002 Vector184
-08000744  w    F .text	00000002 Vector10C
-08003388  w    F .text	00000014 _ZN2os10bootloader10app_shared5impl_19AppSharedMarshallerIN24bootloader_app_interface9AppSharedELNS1_27StorageUtilizationCheckModeE1ESt5tupleIJPvEEE16ContainerWrapperC2Ev
+0800291c  w    F .text	00000034 _ZN5board17AppStorageBackend20correctOffsetAndSizeERjS1_
+08000b8c g     F .text	00000078 chVTDoSetI
+08005744 g     F .text	00000010 _kill
+08000a44  w    F .text	00000002 Vector104
+08000a44  w    F .text	00000002 Vector184
+08000a44  w    F .text	00000002 Vector10C
+08003bd8  w    F .text	00000014 _ZN2os10bootloader10app_shared5impl_19AppSharedMarshallerIN24bootloader_app_interface9AppSharedELNS1_27StorageUtilizationCheckModeE1ESt5tupleIJPvEEE16ContainerWrapperC2Ev
 08000314 g       .text	00000000 _port_exit_from_isr
-08004b24  w    F .text	00000002 _ZN2os10bootloader13ymodem_loader14YModemReceiverD2Ev
-08000b64 g     F .text	00000030 chThdSetPriority
-080042c4 g     F .text	0000002c _ZN5board22tryReadDeviceSignatureERSt5arrayIhLj128EE
+0800510c  w    F .text	00000002 _ZN2os10bootloader13ymodem_loader14YModemReceiverD2Ev
+08000e64 g     F .text	00000030 chThdSetPriority
+080046a4 g     F .text	0000002c _ZN5board22tryReadDeviceSignatureERSt5arrayIhLj128EE
+08000a38  w    F .text	00000002 .hidden __aeabi_idiv0
 080001c0 g       constructors	00000000 __init_array_start
-08002228 g     F .text	000000a8 sd_lld_stop
-08004f84 g     F .text	00000006 _ZN10chibios_rt10_thd_startEPv
-08000a84 g     F .text	00000018 chSchIsPreemptionRequired
-08004fa4 g     F .text	00000010 _exit
-08006ca4 g       *ABS*	00000000 _textdata_start
+08002528 g     F .text	000000a8 sd_lld_stop
+08005710 g     F .text	00000006 _ZN10chibios_rt10_thd_startEPv
+08000d84 g     F .text	00000018 chSchIsPreemptionRequired
+08005730 g     F .text	00000010 _exit
+080084a8 g       *ABS*	00000000 _textdata_start
 20001064 g     O .bss	00000078 SD1
-08000744  w    F .text	00000002 Vector14C
-08000f9c g     F .text	0000001c iqObjectInit
-08005230 g     F .text	00000034 strspn
-08000aec g     F .text	00000034 _thread_init
-08004340 g     F .text	0000000c BusFault_Handler
-08000744  w    F .text	00000002 Vector50
+08000a44  w    F .text	00000002 Vector14C
+0800129c g     F .text	0000001c iqObjectInit
+080059bc g     F .text	00000034 strspn
+08000dec g     F .text	00000034 _thread_init
+08004720 g     F .text	0000000c BusFault_Handler
+08000a44  w    F .text	00000002 Vector50
 20000d18 g     O .bss	000001d8 ch
-08004c08 g     F .text	000000d6 _ZN2os10bootloader13ymodem_loader14YModemReceiver12receiveBlockERjRh
-080046a4  w    F .text	0000000e _ZN2os5impl_15MutexLockerImplD1Ev
-08002762  w    F .text	00000006 _ZN2os8watchdog5Timer5resetEv
-08003d54  w    F .text	00000004 _ZN5board17AppStorageBackend10endUpgradeEb
-08000744  w    F .text	00000002 Vector194
-08001a24 g     F .text	0000002c Vector154
-08001378 g     F .text	00000020 nvicDisableVector
+08005230 g     F .text	00000110 _ZN2os10bootloader13ymodem_loader14YModemReceiver12receiveBlockERjRh
+08004b4c  w    F .text	0000000e _ZN2os5impl_15MutexLockerImplD1Ev
+080028f4  w    F .text	00000028 _ZN2os8watchdog5Timer5resetEv
+080028dc  w    F .text	00000004 _ZN5board17AppStorageBackend10endUpgradeEb
+08000a44  w    F .text	00000002 Vector194
+08001d24 g     F .text	0000002c Vector154
+08001678 g     F .text	00000020 nvicDisableVector
 20000100 g       .mstack	00000000 __main_stack_base__
-08001670 g     F .text	00000030 Vector44
-08000744  w    F .text	00000002 Vector28
-080042fc g     F .text	00000020 boardInit
-08000744  w    F .text	00000002 VectorB8
-0800211c g     F .text	0000010c sd_lld_start
+08001970 g     F .text	00000030 Vector44
+08000a44  w    F .text	00000002 Vector28
+080046dc g     F .text	00000020 boardInit
+08000a44  w    F .text	00000002 VectorB8
+0800241c g     F .text	0000010c sd_lld_start
 00000400 g       *ABS*	00000000 __main_stack_size__
-080018f8 g     F .text	0000002c VectorFC
+08001bf8 g     F .text	0000002c VectorFC
 20000d00 g       .pstack	00000000 __process_stack_end__
-08000744  w    F .text	00000002 Vector34
-08003368  w    F .text	00000020 _ZN2os5shell5ShellILj10ELj200ELj8ELj40EE17addCommandHandlerEPNS0_15ICommandHandlerE
-080042f8 g     F .text	00000004 __early_init
-0800449c g     F .text	00000004 __aeabi_atexit
-08001978 g     F .text	0000002c Vector128
-08004598 g     F .text	0000000c _ZN2os14getStdIOStreamEv
-08000744  w    F .text	00000002 VectorA4
+08000a44  w    F .text	00000002 Vector34
+08003bb8  w    F .text	00000020 _ZN2os5shell5ShellILj10ELj200ELj8ELj40EE17addCommandHandlerEPNS0_15ICommandHandlerE
+080046d8 g     F .text	00000004 __early_init
+080048b4 g     F .text	00000004 __aeabi_atexit
+08001c78 g     F .text	0000002c Vector128
+080049c8 g     F .text	0000000c _ZN2os14getStdIOStreamEv
+08000a44  w    F .text	00000002 VectorA4
 00000800 g       *ABS*	00000000 __process_stack_size__
-080010e0 g     F .text	0000004e oqPutTimeout
-080051ec g     F .text	00000042 strpbrk
-08000744  w    F .text	00000002 Vector20
-08004f74 g     F .text	00000010 _ZN10chibios_rt10BaseThreadC1Ev
-08000744  w    F .text	00000002 Vector18C
-08000744  w    F .text	00000002 Vector174
+080013e0 g     F .text	0000004e oqPutTimeout
+08005978 g     F .text	00000042 strpbrk
+08000a44  w    F .text	00000002 Vector20
+08005700 g     F .text	00000010 _ZN10chibios_rt10BaseThreadC1Ev
+08000a44  w    F .text	00000002 Vector18C
+08000a44  w    F .text	00000002 Vector174
 
 
